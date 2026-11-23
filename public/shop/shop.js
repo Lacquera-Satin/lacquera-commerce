@@ -1,0 +1,294 @@
+// Lacquera shop v42 client: mega menu, search, cart, product configurator, checkout.
+import * as P from '/shop/pricing.mjs?v=42';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const money = n => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+let catalogP;
+const catalog = () => catalogP ||= fetch('/shop/catalog.json?v=42').then(r => r.json());
+
+// ---------------------------------------------------------------- toast
+function toast(html) {
+  $('.lqx-toast')?.remove();
+  const t = document.createElement('div'); t.className = 'lqx-toast'; t.setAttribute('role', 'status'); t.innerHTML = html;
+  document.body.append(t); setTimeout(() => t.remove(), 5200);
+}
+
+// ---------------------------------------------------------------- mega menu
+function initNav() {
+  const triggers = $$('.lqx-cat[aria-controls]');
+  let open = null, timer;
+  const close = (focus) => { if (!open) return; open.setAttribute('aria-expanded', 'false'); $('#' + open.getAttribute('aria-controls')).hidden = true; if (focus) open.focus(); open = null; };
+  const show = b => { clearTimeout(timer); if (open === b) return; close(); open = b; b.setAttribute('aria-expanded', 'true'); $('#' + b.getAttribute('aria-controls')).hidden = false; };
+  const desktop = () => matchMedia('(min-width:1151px)').matches;
+  triggers.forEach(b => {
+    const li = b.closest('li');
+    li.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch' && desktop()) { clearTimeout(timer); timer = setTimeout(() => show(b), open ? 0 : 90); } });
+    li.addEventListener('pointerleave', () => { clearTimeout(timer); timer = setTimeout(() => close(), 160); });
+    b.addEventListener('click', () => open === b ? close() : show(b));
+    b.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); show(b); $('#' + b.getAttribute('aria-controls') + ' a')?.focus(); } });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(true); closeDrawer(); } });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.lqx-cats')) close(); });
+  const drawer = $('#lqx-drawer');
+  const closeDrawer = () => { if (drawer && !drawer.hidden) { drawer.hidden = true; $('.lqx-burger')?.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } };
+  $('.lqx-burger')?.addEventListener('click', () => { drawer.hidden = false; $('.lqx-burger').setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('.lqx-drawer-close').focus(); });
+  drawer?.addEventListener('click', e => { if (e.target === drawer || e.target.closest('.lqx-drawer-close')) closeDrawer(); });
+}
+
+// ---------------------------------------------------------------- search
+function initSearch() {
+  const box = $('.lqx-search input'); if (!box) return;
+  const out = $('.lqx-results'); let idx, sel = -1;
+  const load = () => idx ||= fetch('/shop/search-index.json?v=42').then(r => r.json());
+  const render = async () => {
+    const q = box.value.trim().toLowerCase(); if (q.length < 2) { out.classList.remove('is-open'); return; }
+    const words = q.split(/\s+/);
+    const hits = (await load()).map(it => ({it, s: words.reduce((a, w) => a + (it.t.toLowerCase().includes(w) ? 3 : 0) + (it.k.includes(w) ? 1 : 0), 0)}))
+      .filter(x => x.s >= words.length).sort((a, b) => b.s - a.s).slice(0, 8);
+    out.innerHTML = hits.length ? hits.map(h => `<a href="${h.it.u}" role="option">${esc(h.it.t)}<small>${esc(h.it.c)}</small></a>`).join('') : `<a href="/help/">No match for “${esc(box.value)}”. Ask the studio<small>Help</small></a>`;
+    out.classList.add('is-open'); sel = -1;
+  };
+  box.addEventListener('input', render); box.addEventListener('focus', () => { load(); render(); });
+  box.addEventListener('keydown', e => {
+    const a = $$('a', out); if (!a.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.setAttribute('aria-selected', String(i === sel))); }
+    if (e.key === 'Enter') { e.preventDefault(); location.href = (a[sel] || a[0]).href; }
+  });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.lqx-search')) out.classList.remove('is-open'); });
+}
+
+// ---------------------------------------------------------------- cart (browser storage, no account needed)
+const CART = 'lqx-cart-v1';
+export const cart = {
+  get() { try { return JSON.parse(localStorage.getItem(CART)) || []; } catch { return []; } },
+  set(items) { try { localStorage.setItem(CART, JSON.stringify(items)); } catch {} updateCount(); },
+  add(item) { const c = cart.get(); c.push({...item, key: Date.now().toString(36) + Math.random().toString(36).slice(2, 6)}); cart.set(c); },
+  remove(key) { cart.set(cart.get().filter(i => i.key !== key)); },
+};
+function updateCount() { $$('.lqx-count').forEach(n => { const k = cart.get().length; n.textContent = k ? String(k) : ''; }); }
+
+// ---------------------------------------------------------------- configurator
+const pill = (name, value, label, checked, sub = '', disabled = false) =>
+  `<label class="lqx-pill"><input type="radio" name="${name}" value="${esc(value)}"${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}><span>${label}${sub ? `<small>${sub}</small>` : ''}</span></label>`;
+const field = (legend, inner, small = '') => `<fieldset class="lqx-field"><legend>${legend}${small ? `<small>${small}</small>` : ''}</legend>${inner}</fieldset>`;
+const select = (name, opts, cur) => `<select name="${name}">${opts.map(o => `<option value="${esc(o.v)}"${String(o.v) === String(cur) ? ' selected' : ''}>${esc(o.t)}</option>`).join('')}</select>`;
+
+async function initConfigurator() {
+  const root = $('#lqx-config'); if (!root) return;
+  const id = root.dataset.product, c = await catalog(), prod = P.PRODUCTS[id];
+  let sel = P.defaults(c, id);
+  // URL presets, e.g. ?size=5x7&qty=100
+  const qp = new URLSearchParams(location.search);
+  for (const k of ['size', 'qty', 'variant', 'paper', 'material', 'fold', 'shape', 'lamination']) if (qp.get(k)) sel[k] = k === 'qty' ? Number(qp.get(k)) : qp.get(k);
+
+  const fixSel = () => {
+    const o = P.options(c, id, sel);
+    if (o.quantities && !o.quantities.includes(Number(sel.qty))) sel.qty = o.quantities.find(q => q >= sel.qty) || o.quantities[0];
+    if (prod.engine === 'bc' && o.surfaces && !o.surfaces.includes(sel.surface)) sel.surface = o.surfaces[0];
+    if (prod.engine === 'card') {
+      if (o.papers.length && !o.papers.some(p => p.id === sel.paper)) sel.paper = (o.papers.find(p => p.bestseller) || o.papers[0]).id;
+      if (!o.papers.length) sel.paper = null;
+      if (!o.laminations.includes(sel.lamination)) sel.lamination = o.laminations.includes('matte') ? 'matte' : o.laminations[0];
+    }
+    if (prod.engine === 'flyer') {
+      if (!o.folds.some(f => f.id === sel.fold)) sel.fold = o.folds[0]?.id;
+      if (!o.laminations.some(l => l.id === sel.lamination)) sel.lamination = o.laminations[0]?.id;
+    }
+    if (prod.engine === 'sticker') {
+      if (!o.laminations.includes(sel.lamination)) sel.lamination = 'none';
+      if (sel.size !== 'custom' && !o.sizes.some(z => z.id === sel.size)) sel.size = o.sizes[0]?.id || 'custom';
+    }
+    for (const [f, v] of Object.entries(sel.finishes || {})) { const fo = o.finishes?.find(x => x.id === f); if (v && fo && fo.state === 'no') delete sel.finishes[f]; }
+    return o;
+  };
+
+  const qtyBlock = (o) => {
+    const cells = o.quantities.map(q => {
+      const r = P.quote(c, id, {...sel, qty: q});
+      const unit = r.total && r.qty ? r.total / r.qty : 0;
+      return pill('qty', q, `<b>${q.toLocaleString('en-US')}</b>`, Number(sel.qty) === q, r.total ? `${money(r.total)} · ${unit < 1 ? (unit * 100).toFixed(1) + '¢' : money(unit)} each` : '');
+    }).join('');
+    return field(prod.engine === 'sticker' ? 'Quantity per design' : 'Quantity', `<div class="lqx-qty">${cells}</div>`);
+  };
+
+  const finishBlock = (o) => {
+    if (!o.finishes?.length) return '';
+    const base = P.quote(c, id, {...sel, finishes: {}, corners: sel.corners}).total;
+    const rows = o.finishes.map(f => {
+      const on = !!(sel.finishes?.[f.id]?.on);
+      const trial = P.quote(c, id, {...sel, finishes: {...(sel.finishes || {}), [f.id]: {on: true, sides: 1, colours: 1}}});
+      const delta = f.state === 'yes' ? (trial.quoted.length > P.quote(c, id, sel).quoted.length ? 'Priced at proof' : '+' + money(trial.total - P.quote(c, id, {...sel, finishes: Object.fromEntries(Object.entries(sel.finishes || {}).filter(([k]) => k !== f.id))}).total)) : '';
+      const off = f.state !== 'yes';
+      let sub = '';
+      if (on && f.doubles && !f.oneSide) sub += `<select data-sub="sides" data-f="${f.id}"><option value="1"${sel.finishes[f.id].sides !== 2 ? ' selected' : ''}>One side</option><option value="2"${sel.finishes[f.id].sides === 2 ? ' selected' : ''}>Both sides (×2)</option></select>`;
+      if (on && f.id === 'hotFoil') {
+        const n = sel.finishes.hotFoil.colours || 1;
+        sub += `<select data-sub="colours" data-f="hotFoil">${[1, 2, 3].map(k => `<option value="${k}"${k === n ? ' selected' : ''}>${k} foil colour${k > 1 ? 's' : ''}</option>`).join('')}</select>`;
+        for (let k = 0; k < n; k++) sub += `<select data-sub="colourName" data-i="${k}" aria-label="Foil colour ${k + 1}">${o.foilColours.map(fc => `<option${(sel.finishes.hotFoil.colourNames || [])[k] === fc ? ' selected' : ''}>${esc(fc)}</option>`).join('')}</select>`;
+      }
+      return `<div class="lqx-fin${off ? ' is-off' : ''}"><input type="checkbox" id="f-${f.id}" data-fin="${f.id}"${on ? ' checked' : ''}${off ? ' disabled' : ''}><label for="f-${f.id}"><b>${esc(f.name)}</b></label><span class="lqx-delta">${off ? (f.state === 'tbc' ? 'Being confirmed' : 'Not on this stock') : delta}</span><p>${esc(off && f.reason ? f.reason : f.text)}</p>${sub ? `<div class="lqx-sub">${sub}</div>` : ''}</div>`;
+    }).join('');
+    const count = Object.values(sel.finishes || {}).filter(v => v?.on).length;
+    return `<details class="lqx-more"${count ? ' open' : ''}><summary>Add a finish${count ? ` (${count} selected)` : ' (optional)'}</summary>${rows}</details>`;
+  };
+
+  function render() {
+    const o = fixSel();
+    let h = '';
+    if (prod.engine === 'bc') {
+      h += field('Thickness', `<div class="lqx-pills">${o.variants.map(v => pill('variant', v.id, esc(v.name), sel.variant === v.id, esc(v.lead))).join('')}</div>`);
+      const sname = {laminated: 'Lamination', fine: 'Paper', cotton: 'Paper colour', pvc: 'Surface', metal: 'Surface'}[prod.line];
+      h += field(sname, o.surfaces.length > 6 ? select('surface', o.surfaces.map(s => ({v: s, t: s})), sel.surface) : `<div class="lqx-pills">${o.surfaces.map(s => pill('surface', s, esc(s), sel.surface === s)).join('')}</div>`);
+      if (o.sizes.length > 1) h += field('Size', `<div class="lqx-pills">${o.sizes.map(s => pill(prod.line === 'metal' ? 'metalSize' : 'size', s.metal || s.id, esc(s.name), (s.metal ? sel.metalSize === s.metal : sel.size === s.id))).join('')}</div>`);
+      if (o.ink) h += field('Letterpress ink colours', `<div class="lqx-row" style="grid-template-columns:1fr 1fr">${['front', 'back'].map(side => `<label>${side === 'front' ? 'Front' : 'Back'}${select('ink-' + side, [0, 1, 2, 3].map(n => ({v: n, t: n ? n + ' colour' + (n > 1 ? 's' : '') : 'No ink' + (side === 'front' ? ' (blind)' : '')})), sel.ink?.[side] || 0)}</label>`).join('')}</div>`, 'each colour is hand-mixed and printed separately');
+      if (o.flood) h += field('Full-bleed colour', `<div class="lqx-pills">${[0, 1, 2].map(n => pill('flood', n, ['None', 'One side', 'Both sides'][n], (sel.finishes?.flood?.sides || 0) === n)).join('')}</div>`);
+      h += qtyBlock(o);
+      if (o.corners.length > 1) h += field('Corners', `<div class="lqx-pills">${pill('corners', 'square', 'Square', sel.corners !== 'rounded')}${pill('corners', 'rounded', 'Rounded', sel.corners === 'rounded')}</div>`);
+      h += finishBlock(o);
+    }
+    if (prod.engine === 'card') {
+      h += field('Size', `<div class="lqx-pills">${o.sizes.map(s => pill('size', s.id, esc(s.label), sel.size === s.id)).join('')}</div>`);
+      h += field('Thickness', `<div class="lqx-pills">${o.variants.map(v => pill('variant', v.id, esc(v.name), sel.variant === v.id, esc(v.lead))).join('')}</div>`);
+      if (o.papers.length) h += field('Paper', select('paper', o.papers.map(p => ({v: p.id, t: p.name + (p.bestseller ? ' (best seller)' : '') + (p.texture && p.texture !== 'To be confirmed' ? ' · ' + p.texture : '')})), sel.paper));
+      if (o.laminations.length > 1) h += field('Lamination', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l, {gloss: 'Gloss', matte: 'Matte', sparkle: 'Sparkle', softTouch: 'Soft-touch'}[l], sel.lamination === l)).join('')}</div>`, 'included in the price');
+      h += qtyBlock(o);
+      h += field('Corners', `<div class="lqx-pills">${pill('corners', 'square', 'Square', sel.corners !== 'rounded')}${pill('corners', 'rounded', 'Rounded', sel.corners === 'rounded')}</div>`);
+      h += finishBlock(o);
+    }
+    if (prod.engine === 'flyer') {
+      const sizes = o.sizes.map(s => ({v: s.id, t: s.label}));
+      if (o.custom) sizes.push({v: 'custom', t: 'Custom size…'});
+      if (o.folds.length > 1) h += field('Fold', `<div class="lqx-pills">${o.folds.map(f => pill('fold', f.id, esc(f.name), sel.fold === f.id)).join('')}</div>`);
+      h += field(o.folds.length > 1 || sel.fold !== 'none' ? 'Flat size (before folding)' : 'Size', sizes.length > 5 ? select('size', sizes, sel.size) : `<div class="lqx-pills">${sizes.map(s => pill('size', s.v, esc(s.t), sel.size === s.v)).join('')}</div>`);
+      if (sel.size === 'custom') h += `<div class="lqx-row"><label>Width (mm)<input type="number" min="100" max="600" step="1" name="cw" value="${sel.custom.w}"></label><label>Height (mm)<input type="number" min="100" max="600" step="1" name="ch" value="${sel.custom.h}"></label></div>`;
+      h += field('Paper', select('paper', o.papers.map(p => ({v: p.id, t: `${p.name} (${p.us})`})), sel.paper));
+      if (o.laminations.length > 1) h += field('Finish', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l.id, esc(l.name), sel.lamination === l.id)).join('')}</div>`, 'no extra charge');
+      h += qtyBlock(o);
+    }
+    if (prod.engine === 'sticker') {
+      const shapeName = {square: 'Square corners', rounded: 'Rounded corners', circle: 'Circle', custom: 'Custom shape'};
+      if (o.shapes.length > 1) h += field('Shape', `<div class="lqx-pills">${o.shapes.map(s => pill('shape', s, shapeName[s], sel.shape === s)).join('')}</div>`, 'same price for every shape');
+      const sizes = o.sizes.map(z => ({v: z.id, t: z.label + (z.sheet ? ' sheet' : '')}));
+      if (o.custom) sizes.push({v: 'custom', t: 'Custom size…'});
+      h += field('Size', sizes.length > 6 ? select('size', sizes, sel.size) : `<div class="lqx-pills">${sizes.map(s => pill('size', s.v, esc(s.t), sel.size === s.v)).join('')}</div>`);
+      if (sel.size === 'custom') h += `<div class="lqx-row"><label>${sel.shape === 'circle' ? 'Diameter' : 'Width'} (mm)<input type="number" min="18" max="430" name="cw" value="${sel.custom.w}"></label>${sel.shape === 'circle' ? '' : `<label>Height (mm)<input type="number" min="18" max="430" name="ch" value="${sel.custom.h}"></label>`}</div>`;
+      h += field('Material', o.materials.length > 4 ? select('material', o.materials.map(m => ({v: m.id, t: m.name})), sel.material) : `<div class="lqx-pills">${o.materials.map(m => pill('material', m.id, esc(m.name), sel.material === m.id)).join('')}</div>`);
+      h += qtyBlock(o);
+      h += field('Number of designs', `<input type="number" name="designs" min="1" max="50" value="${sel.designs}" style="max-width:120px">`, 'price uses the total across all designs');
+      if (o.laminations.length > 1) h += `<details class="lqx-more"${sel.lamination !== 'none' ? ' open' : ''}><summary>Lamination (optional)</summary>${field('', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l, {none: 'None', gloss: 'Gloss', matte: 'Matte', sparkle: 'Sparkle'}[l], sel.lamination === l)).join('')}</div>`)}<p class="lqx-note">Lamination is priced by the studio with your proof.</p></details>`;
+    }
+    const q = P.quote(c, id, sel);
+    const lead = q.lead ? `Ready in <b>${esc(q.lead)}</b> after proof approval` : '';
+    h += `<div class="lqx-price" aria-live="polite"><div><div class="lqx-price-total">${q.ok || q.total ? money(q.total) : '—'}</div><div class="lqx-note">${q.qty ? `${money(q.total / q.qty)} each · ` : ''}USD, tax and shipping shown at checkout</div></div><div class="lqx-price-meta">${lead}</div></div>`;
+    if (q.lines?.length > 1 || q.quoted?.length) h += `<ul class="lqx-lines">${q.lines.map(l => `<li><span>${esc(l.label)}</span><span>${l.amount == null ? 'priced at proof' : money(l.amount)}</span></li>`).join('')}</ul>`;
+    for (const e of q.errors || []) h += `<p class="lqx-msg is-err">${esc(e)}</p>`;
+    for (const w of (q.warnings || []).slice(0, 2)) h += `<p class="lqx-msg is-warn">${esc(w)}</p>`;
+    h += `<div class="lqx-cta"><button type="button" class="lqx-btn is-foil" data-go="checkout"${q.ok ? '' : ' disabled'}>Order now</button><button type="button" class="lqx-btn is-ghost" data-go="cart"${q.ok ? '' : ' disabled'}>Add to cart</button></div>`;
+    h += `<ul class="lqx-trust"><li>Free digital proof before printing</li><li>No account needed</li><li>Reprint if we make a mistake</li></ul>`;
+    root.innerHTML = h;
+    root._quote = q;
+  }
+
+  root.addEventListener('change', e => {
+    const t = e.target, n = t.name;
+    if (t.dataset.fin) { sel.finishes ||= {}; if (t.checked) sel.finishes[t.dataset.fin] = {on: true, sides: 1, colours: 1}; else delete sel.finishes[t.dataset.fin]; }
+    else if (t.dataset.sub === 'sides') sel.finishes[t.dataset.f].sides = Number(t.value);
+    else if (t.dataset.sub === 'colours') sel.finishes.hotFoil.colours = Number(t.value);
+    else if (t.dataset.sub === 'colourName') { const a = sel.finishes.hotFoil.colourNames ||= []; a[Number(t.dataset.i)] = t.value; }
+    else if (n === 'qty' || n === 'designs') sel[n] = Number(t.value);
+    else if (n?.startsWith('ink-')) { sel.ink ||= {}; sel.ink[n.slice(4)] = Number(t.value); }
+    else if (n === 'flood') { sel.finishes ||= {}; if (Number(t.value)) sel.finishes.flood = {sides: Number(t.value)}; else delete sel.finishes.flood; }
+    else if (n === 'cw' || n === 'ch') { sel.custom[n === 'cw' ? 'w' : 'h'] = Number(t.value); }
+    else if (n) sel[n] = t.value;
+    if (sel.finishes?.hotFoil && !sel.finishes.hotFoil.colourNames) sel.finishes.hotFoil.colourNames = [c.businessCards.foilColours[2]];
+    render();
+    // keep the focused control in view after re-render
+    const again = n ? root.querySelector(`[name="${n}"][value="${CSS.escape(t.value)}"]`) || root.querySelector(`[name="${n}"]`) : t.dataset.fin && root.querySelector(`[data-fin="${t.dataset.fin}"]`);
+    again?.focus({preventScroll: true});
+  });
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]'); if (!b) return;
+    const q = root._quote; if (!q?.ok) return;
+    cart.add({id, sel: structuredClone(sel), name: prod.name, image: root.dataset.image, total: q.total, lines: q.lines.map(l => l.label)});
+    if (window.gtag) gtag('event', 'add_to_cart', {currency: 'USD', value: q.total, items: [{item_id: id, item_name: prod.name, price: q.total}]});
+    if (b.dataset.go === 'checkout') location.href = '/checkout/';
+    else toast(`Added to cart: ${esc(prod.name)} <a href="/checkout/">Checkout</a>`);
+  });
+  render();
+}
+
+// ---------------------------------------------------------------- checkout
+async function initCheckout() {
+  const root = $('#lqx-checkout'); if (!root) return;
+  const [c, settings] = await Promise.all([catalog(), fetch('/shop/settings.json?v=42').then(r => r.json())]);
+  const form = $('#lqx-co-form');
+  const list = $('#lqx-co-items');
+  const countrySel = form.elements.country;
+  countrySel.innerHTML = settings.countries.map(k => `<option value="${k.code}">${esc(k.name)}</option>`).join('');
+  try { const saved = JSON.parse(localStorage.getItem('lqx-buyer') || '{}'); for (const [k, v] of Object.entries(saved)) if (form.elements[k] && v && form.elements[k].type !== 'radio') form.elements[k].value = v; } catch {}
+
+  function lines() {
+    return cart.get().map(it => ({it, q: P.quote(c, it.id, it.sel)}));
+  }
+  function shipping(subtotal) {
+    const s = settings.shipping; if (!s.enabled) return null;
+    const zone = s.zones.find(z => z.countries.includes(countrySel.value)) || s.zones.find(z => z.countries.includes('*'));
+    const speed = form.elements.speed?.value || 'standard';
+    const rate = zone?.rates?.[speed];
+    if (rate == null) return null;
+    if (speed === 'standard' && s.freeOver && subtotal >= s.freeOver) return 0;
+    return rate;
+  }
+  function render() {
+    const L = lines();
+    if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
+    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3><p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${P.PRODUCTS[it.id]?.path || '/shop/'}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${money(q.total)}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
+    const sub = L.reduce((s, x) => s + x.q.total, 0);
+    const ship = shipping(sub);
+    const quoted = L.some(x => x.q.quoted.length);
+    const total = sub + (ship || 0);
+    const payNow = settings.payments.stripe && settings.shipping.enabled && ship != null && !quoted;
+    $('#lqx-co-totals').innerHTML = `<div><span>Products</span><span>${money(sub)}</span></div><div><span>Shipping</span><span>${ship == null ? 'confirmed with your proof' : ship === 0 ? 'Free' : money(ship)}</span></div><div><span>Sales tax / VAT</span><span>${esc(settings.taxNote)}</span></div><div class="is-grand"><span>${ship == null || quoted ? 'Estimated total' : 'Total'}</span><span>${money(total)}</span></div>`;
+    const btn = $('#lqx-co-submit');
+    btn.textContent = payNow ? `Pay securely · ${money(total)}` : 'Place order (pay after proof)';
+    btn.dataset.mode = payNow ? 'pay' : 'proof';
+    $('#lqx-co-how').textContent = payNow ? 'You’ll pay on Stripe’s secure page. We email a free digital proof before anything is printed.' : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
+    $('#lqx-speed').hidden = !settings.shipping.enabled;
+    root.hidden = false;
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { cart.remove(b.dataset.remove); render(); } });
+  form.addEventListener('change', e => { if (['country', 'speed', 'artwork'].includes(e.target.name)) render(); $('#lqx-link').hidden = form.elements.artwork.value !== 'link'; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#lqx-co-submit'), err = $('#lqx-co-error'); err.hidden = true;
+    if (!form.reportValidity()) return;
+    const fd = Object.fromEntries(new FormData(form));
+    try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}
+    btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/shop/order', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
+        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: btn.dataset.mode, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd})});
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'The order could not be sent. Please try again, or email the studio.');
+      if (window.gtag) gtag('event', 'begin_checkout', {currency: 'USD', value: data.total});
+      cart.set([]); delete sessionStorage.lqxOrderKey;
+      location.href = data.payUrl || `/order/thanks/?order=${encodeURIComponent(data.order)}`;
+    } catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; btn.textContent = label; }
+  });
+  render();
+}
+
+function initThanks() {
+  const el = $('#lqx-order-no'); if (!el) return;
+  const id = new URLSearchParams(location.search).get('order'); if (id) el.textContent = id;
+}
+
+function initGallery() {
+  $$('.lqx-thumbs button').forEach(b => b.addEventListener('click', () => {
+    const main = $('.lqx-gallery > img'); main.src = b.dataset.src; main.alt = b.dataset.alt || main.alt;
+    $$('.lqx-thumbs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+}
+
+initNav(); initSearch(); updateCount(); initGallery(); initConfigurator(); initCheckout(); initThanks();

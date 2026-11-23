@@ -1,0 +1,24 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-10-24",
+  "images": [
+    {
+      "id": "hero",
+      "prompt": "Use case: product-mockup. Asset type: editorial product photograph for Lacquera, an established luxury cotton letterpress business card website. Primary request: a believable physical study of cotton letterpress business cards, showing paper texture, genuine recessed ink impression, and a visible cut edge. Scene: matte dark midnight navy tabletop with one warm ivory rectangular business card laid flat at a slight diagonal, a second ivory card resting behind it; the main card has a very small, refined navy serif wordmark reading exactly 'Lacquera' and a fine navy rule, with no contact details. Camera: close editorial product photography, low oblique angle, horizontal 3:2 composition, cards occupy about 65% of frame with generous negative space. Soft daylight from left grazes the softly textured uncoated cotton paper and reveals subtle realistic deboss around inked type. Natural imperfect paper fibers, convincing card thickness around 0.8 mm, sharp focus across card face and edge, restrained depth of field, natural neutral color. Palette: warm ivory, midnight navy, muted bronze. Avoid exaggerated emboss, gold leaf, shiny paper, floating objects, decorative props, CGI perfection, watermarks, captions, duplicated illegible text, client brands. This is a material illustration, not a client case or a real workshop claim.",
+      "path": "public/studies/cotton/hero.webp",
+      "role": "AI-generated illustrative material/process study"
+    },
+    {
+      "id": "ink",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial close-up process illustration for a premium cotton letterpress website, horizontal 3:2 photograph. Show a craftsperson's single gloved hand with a small metal ink spatula mixing a modest pool of deep midnight navy printing ink on a flat off-white mixing slab. Restrained real working surface, small traces from mixing, a short ink roller lying at the back edge, close framing with no face and no whole workshop. Physical ink has subtle viscous ridges and a muted natural sheen, not dramatic paint art. Camera slightly above at a 35-degree angle, sharp readable detail in the spatula and ink, soft daylight, warm neutral shadows, muted navy/ivory palette consistent with quiet luxury paper photography. No text, logos, watermark, luxury props, gold paint, impossible hands, printing machinery invented in the background. Convey careful manual colour mixing and setup. This is an illustrative process image, not a claim of a specific factory or employee.",
+      "path": "public/studies/cotton/ink.webp",
+      "role": "AI-generated illustrative material/process study"
+    },
+    {
+      "id": "impression",
+      "prompt": "Use case: product-mockup. Asset type: macro editorial material illustration for a luxury cotton letterpress business card page. Horizontal 3:2 close photograph of the corner and face of a thick warm ivory cotton paper card on a neutral warm grey matte surface. A tiny minimal abstract circular mark and one thin line are printed in deep navy and physically recessed slightly into the cotton paper; show the paper compressing very subtly around the printed mark, realistic fibers and a clean uncoated edge. The edge crosses the lower third diagonally and the inked mark is in the upper middle. Raking soft side light lets a customer understand the difference between a flat printed image and a tactile impression. Sharp paper texture and ink detail in the center, gentle optical falloff in the far background, no excessive grain. Understated believable commercial product photography, not CGI. No letters, words, gold foil, logos, rulers, numbers, captions, watermarks, glossy plastic surface, exaggerated cavernous emboss or torn edges.",
+      "path": "public/studies/cotton/impression.webp",
+      "role": "AI-generated illustrative material/process study"
+    }
+  ]
+}

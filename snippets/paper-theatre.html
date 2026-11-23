@@ -1,0 +1,67 @@
+<section class="paper-theatre material-showcase" id="paper" aria-label="Interactive Lacquera material study">
+  <div class="theatre-stage" data-phase="6">
+    <div class="theatre-top"><span>LACQUERA / MATERIAL STUDY</span><span>THE ART OF MAKING AN IMPRESSION</span></div>
+    <div class="material-layout">
+      <div class="material-visual">
+        <div class="material-orbit" aria-hidden="true"></div>
+        <div class="material-floor" aria-hidden="true"></div>
+        <div class="material-view-label"><span class="material-live-dot" aria-hidden="true"></span><span>Original Lacquera composition</span></div>
+        <svg class="material-fallback" viewBox="0 0 900 680" role="img" aria-label="Original Lacquera cotton card with navy crane artwork, an engraved wordmark and a metallic accent">
+          <defs>
+            <filter id="material-paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".13"/></fecomponenttransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+            <filter id="material-card-shadow" x="-30%" y="-50%" width="160%" height="210%"><feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#050d1b" flood-opacity=".5"/></filter>
+            <linearGradient id="material-gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8b6738"/><stop offset=".45" stop-color="#f3dfb1"/><stop offset=".7" stop-color="#b68d52"/><stop offset="1" stop-color="#e8d6af"/></lineargradient>
+            <g id="material-card-ink">
+              <path fill="#172944" d="M0 0H590L905 920H0Z"/>
+              <path d="M15 0 330 920M43 0 358 920M71 0 386 920" stroke="#f2ede1" stroke-opacity=".13" stroke-width="1.3" fill="none"/>
+              <g fill="none" stroke="#243b54" stroke-width="2.4" stroke-linejoin="miter" transform="translate(610 144) scale(1.29)">
+                <path d="m138 40 153 217-84 32zM48 290h217l135 126-148-11zM276 286l30-34 92 162zM316 259l29 20 57 137zM349 272l72-134 35-7-53 285zM466 132l55 64-65-28zM430 289l188-17-212 144z"/>
+                <path d="m138 40 262 376M48 290l352 126M291 257l109 159M456 131 400 416M618 272 400 416" stroke-width="1" opacity=".4"/>
+              </g>
+              <path d="M1005 102h421M1005 119h421M1005 136h421M1035 772h391M1035 789h391M1035 806h391" fill="none" stroke="#243b54" stroke-width="1" opacity=".18"/>
+              <image href="/brand/lacquera-wordmark-paper.svg" x="100" y="238" width="538" height="122"/>
+              <text x="105" y="409" fill="#f4f0e7" font-size="17" letter-spacing="5" font-family="Arial, sans-serif">PAPER. FORM. FEEL.</text>
+              <path d="M105 461h89" stroke="#f4f0e7" stroke-width="2"/>
+              <text x="109" y="804" fill="#f4f0e7" opacity=".75" font-size="16" letter-spacing="3" font-family="Arial, sans-serif">COTTON / AN ORIGINAL STUDY</text>
+              <text x="1197" y="858" fill="#243b54" font-size="14" letter-spacing="3" font-family="Arial, sans-serif">LACQUERA</text>
+            </g>
+          </defs>
+          <g class="material-fallback-stack" transform="translate(127 169) rotate(-13 320 190) skewX(-6)" filter="url(#material-card-shadow)">
+            <g class="material-fallback-back"><rect x="4" y="24" width="640" height="383" rx="2" fill="#122440" stroke="#8494a8" stroke-width="1"/></g>
+            <g class="material-fallback-middle"><rect x="2" y="14" width="640" height="383" rx="2" fill="#dbd9cd" stroke="#abb0ae" stroke-width="1"/></g>
+            <g class="material-fallback-face">
+              <rect class="material-fallback-edge" x="0" y="5" width="640" height="383" rx="2" fill="#b9b7a9"/>
+              <svg width="640" height="383" viewBox="0 0 1536 920" overflow="hidden">
+                <rect width="1536" height="920" fill="#f2eee2"/>
+                <use class="material-fallback-ink" href="#material-card-ink"/>
+                <rect width="1536" height="920" fill="#efecdf" opacity=".07" filter="url(#material-paper-grain)"/>
+                <g class="material-fallback-foil" stroke="url(#material-gold)" stroke-width="4" fill="none"><path d="M626 0 941 920M927 195l84 161 166-76-137 312z"/><circle cx="1397" cy="105" r="24" stroke-width="2"/></g>
+              </svg>
+            </g>
+          </g>
+        </svg>
+        <canvas id="paper-canvas" aria-label="Three dimensional Lacquera cotton card. Drag to turn the view. Use the process controls to inspect each finish."></canvas>
+        <div class="material-caption"><span class="material-small-label">A CLOSER LOOK</span><p data-material-title>Considered from every angle.</p><span data-material-detail>An original Lacquera composition, brought together in cotton.</span></div>
+        <div class="theatre-tools"><span class="turn-hint">Drag to turn</span><button id="reset-paper" type="button" disabled aria-label="Reset the card viewing angle">Reset view <span aria-hidden="true">↺</span></button></div>
+      </div>
+      <div class="material-details">
+        <p class="material-small-label">COTTON, CONSIDERED</p>
+        <h3>Made in layers.<br><em>Felt in detail.</em></h3>
+        <p class="material-intro">Follow the possibilities. Pause on a detail to make it your own.</p>
+        <div class="material-process" role="group" aria-label="Material and finish views">
+          <button type="button" disabled data-phase-go="0" aria-expanded="false"><span class="material-phase-symbol" aria-hidden="true">◌</span><span><strong>Cotton surface</strong><span class="material-phase-detail">Soft fibres. A naturally tactile starting point.</span></span><span class="material-phase-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" disabled data-phase-go="1" aria-expanded="false"><span class="material-phase-symbol" aria-hidden="true">◒</span><span><strong>Navy ink</strong><span class="material-phase-detail">Hand mixed. One colour printed per pass.</span></span><span class="material-phase-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" disabled data-phase-go="2" aria-expanded="false"><span class="material-phase-symbol" aria-hidden="true">⌑</span><span><strong>Recessed impression</strong><span class="material-phase-detail">Pressure presses the mark into the cotton.</span></span><span class="material-phase-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" disabled data-phase-go="3" aria-expanded="false"><span class="material-phase-symbol" aria-hidden="true">✧</span><span><strong>Metallic foil <small>Optional</small></strong><span class="material-phase-detail">A separate foil accent, revealed by the light.</span></span><span class="material-phase-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" disabled data-phase-go="4" aria-expanded="false"><span class="material-phase-symbol" aria-hidden="true">≋</span><span><strong>Bonded paper</strong><span class="material-phase-detail">Sheets bonded to build a thicker card.</span></span><span class="material-phase-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" disabled data-phase-go="5" aria-expanded="false"><span class="material-phase-symbol" aria-hidden="true">▱</span><span><strong>Painted edge <small>Optional</small></strong><span class="material-phase-detail">Colour applied to the edges after trimming.</span></span><span class="material-phase-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" disabled data-phase-go="6" class="is-active" aria-current="step" aria-expanded="true"><span class="material-phase-symbol" aria-hidden="true">◇</span><span><strong>The complete card</strong><span class="material-phase-detail">An original Lacquera composition, assembled.</span></span><span class="material-phase-arrow" aria-hidden="true">↗</span></button>
+        </div>
+        <div class="material-playback"><button type="button" data-material-toggle aria-pressed="true">Pause study</button><span>Choose any detail to pause</span></div>
+        <p class="material-qualification">Illustrated finish combinations. Your material, artwork and finishes are confirmed with your quote.</p>
+      </div>
+    </div>
+    <div class="material-timeline" data-material-progress aria-hidden="true"></div>
+    <span class="material-sr-only" data-material-status role="status" aria-live="polite"></span>
+  </div>
+</section>

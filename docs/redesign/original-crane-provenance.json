@@ -1,0 +1,52 @@
+{
+  "origin": "https://cotton-and-press-studio.lacquera.chatgpt.site/",
+  "projectId": "appgprj_6ac75cc51d0c81919a9ff5ae36a39198",
+  "archiveVersion": 14,
+  "originalRendererSha256": "57a8bec4ed1397be254aff8c382a703a92fce3f8d8d9c4242b3eb6fe61599556",
+  "originalScriptVersion": 10,
+  "cores": {
+    "vertex": {
+      "start": "  const vert =",
+      "end": "  const frag =",
+      "sha256": "7d82b7f186b6b98a10b33dbff3a23adaa5070536c1f08546dc9e6b6f8788fad3",
+      "state": "historical-original; intentionally modified for independent crease articulation"
+    },
+    "fragment": {
+      "start": "  const frag =",
+      "end": "  function shader(",
+      "sha256": "e5f2ab82c134c4eec5891789bdcaa842e72057e0a8bad3ce8e113c8acea3a811"
+    },
+    "mesh": {
+      "start": "  // Seven facets",
+      "end": "  function texture(",
+      "sha256": "c3083f9e5f79ba5cd09dd62dc43c7bb19876cc443ac3228430add8a4317119c4"
+    }
+  },
+  "articulationCorrection": {
+    "version": 39,
+    "reason": "Original restored motion was still primarily rigid; owner requires each part to move relative to its neighbours.",
+    "retained": [
+      "fragment material shader",
+      "UV and undeformed facet mesh"
+    ],
+    "modified": [
+      "vertex shader crease matrices and rotated normals",
+      "idle global pose fixed",
+      "per-part motion in crane-rig.js"
+    ]
+  },
+  "motionCompositionCorrection": {
+    "version": 40,
+    "reason": "Owner clarifies overall natural movement and individual facet movement must coexist. v39 fixed the overall pose and therefore lost part of the requested effect.",
+    "restored": [
+      "original global pointer pitch/yaw with damping",
+      "original idle roll and vertical float"
+    ],
+    "retained": [
+      "seven local crease transforms",
+      "independent panel normals and material lighting",
+      "existing unfolding and accessible entry controls"
+    ],
+    "status": "adaptation combining recovered global motion with v39 local articulation; not claimed to be an exact recovered historical version"
+  }
+}

@@ -1,0 +1,562 @@
+[
+  {
+    "route": "/business-cards/blind-deboss/",
+    "template": "product-detail",
+    "title": "Cotton Cardstock + Blind deboss | Lacquera",
+    "status": "implemented-local",
+    "path": "public/business-cards/blind-deboss/index.html"
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "template": "product-detail",
+    "title": "Cotton Cardstock + Duplexing | Lacquera",
+    "status": "implemented-local",
+    "path": "public/business-cards/duplex/index.html"
+  },
+  {
+    "route": "/business-cards/foil/",
+    "template": "product-detail",
+    "title": "Cotton Cardstock + Hot foil stamping | Lacquera",
+    "status": "implemented-local",
+    "path": "public/business-cards/foil/index.html"
+  },
+  {
+    "route": "/business-cards/",
+    "template": "collection",
+    "title": "Cotton Cardstock Business Cards \u2014 The Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/business-cards/index.html"
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "template": "product-detail",
+    "title": "Cotton Cardstock + Letterpress | Lacquera",
+    "status": "implemented-local",
+    "path": "public/business-cards/letterpress/index.html"
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "template": "product-detail",
+    "title": "Cotton Cardstock + Painted edges | Lacquera",
+    "status": "implemented-local",
+    "path": "public/business-cards/painted-edge/index.html"
+  },
+  {
+    "route": "/cases/blue-white-emblem/",
+    "template": "case-detail",
+    "title": "A blue and white pairing \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/blue-white-emblem/index.html"
+  },
+  {
+    "route": "/cases/copper-edge/",
+    "template": "case-detail",
+    "title": "Colour in the profile \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/copper-edge/index.html"
+  },
+  {
+    "route": "/cases/dark-map/",
+    "template": "case-detail",
+    "title": "Ornament after dark \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/dark-map/index.html"
+  },
+  {
+    "route": "/cases/gold-crest/",
+    "template": "case-detail",
+    "title": "Gold on ivory \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/gold-crest/index.html"
+  },
+  {
+    "route": "/cases/illustrated-colour/",
+    "template": "case-detail",
+    "title": "An illustrated identity \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/illustrated-colour/index.html"
+  },
+  {
+    "route": "/cases/",
+    "template": "collection",
+    "title": "Business Card Cases \u2014 Cotton, Foil &amp; Print Details | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/index.html"
+  },
+  {
+    "route": "/cases/rounded-contrast/",
+    "template": "case-detail",
+    "title": "Rounded contrast \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/rounded-contrast/index.html"
+  },
+  {
+    "route": "/cases/spectrum-lettering/",
+    "template": "case-detail",
+    "title": "Iridescent lettering \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/spectrum-lettering/index.html"
+  },
+  {
+    "route": "/cases/teal-mark/",
+    "template": "case-detail",
+    "title": "A natural green direction \u2014 Photographed Print Study | Lacquera",
+    "status": "implemented-local",
+    "path": "public/cases/teal-mark/index.html"
+  },
+  {
+    "route": "/configure/",
+    "template": "configuration",
+    "title": "Create your card \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/configure/index.html"
+  },
+  {
+    "route": "/contact/",
+    "template": "service-form",
+    "title": "Contact the studio \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/contact/index.html"
+  },
+  {
+    "route": "/craft/",
+    "template": "collection",
+    "title": "Business Card Finishes \u2014 Letterpress, Foil, Deboss &amp; Edges | Lacquera",
+    "status": "implemented-local",
+    "path": "public/craft/index.html"
+  },
+  {
+    "route": "/delivery/",
+    "template": "policy",
+    "title": "Delivery &amp; ordering \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/delivery/index.html"
+  },
+  {
+    "route": "/design/",
+    "template": "service-form",
+    "title": "Business Card Design Assistance \u2014 $49.99 USD | Lacquera",
+    "status": "implemented-local",
+    "path": "public/design/index.html"
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "template": "finish-detail",
+    "title": "Cold foil Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/coldfoil/index.html"
+  },
+  {
+    "route": "/finishes/deboss/",
+    "template": "finish-detail",
+    "title": "Blind deboss Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/deboss/index.html"
+  },
+  {
+    "route": "/finishes/diecut/",
+    "template": "finish-detail",
+    "title": "Die cutting Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/diecut/index.html"
+  },
+  {
+    "route": "/finishes/doming/",
+    "template": "finish-detail",
+    "title": "Domed detail Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/doming/index.html"
+  },
+  {
+    "route": "/finishes/duplex/",
+    "template": "finish-detail",
+    "title": "Duplexing Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/duplex/index.html"
+  },
+  {
+    "route": "/finishes/edge/",
+    "template": "finish-detail",
+    "title": "Painted edges Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/edge/index.html"
+  },
+  {
+    "route": "/finishes/emboss/",
+    "template": "finish-detail",
+    "title": "Embossing Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/emboss/index.html"
+  },
+  {
+    "route": "/finishes/engraving/",
+    "template": "finish-detail",
+    "title": "Laser engraving Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/engraving/index.html"
+  },
+  {
+    "route": "/finishes/etching/",
+    "template": "finish-detail",
+    "title": "Etching Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/etching/index.html"
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "template": "finish-detail",
+    "title": "Flat spot UV Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/flatuv/index.html"
+  },
+  {
+    "route": "/finishes/foil/",
+    "template": "finish-detail",
+    "title": "Hot foil stamping Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/foil/index.html"
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "template": "finish-detail",
+    "title": "Ink coating Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/inkcoat/index.html"
+  },
+  {
+    "route": "/finishes/laser/",
+    "template": "finish-detail",
+    "title": "Laser cutting Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/laser/index.html"
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "template": "finish-detail",
+    "title": "Laser numbering Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/lasernumber/index.html"
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "template": "finish-detail",
+    "title": "Letterpress Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/letterpress/index.html"
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "template": "finish-detail",
+    "title": "Printing on metal Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/metalprint/index.html"
+  },
+  {
+    "route": "/finishes/nfc/",
+    "template": "finish-detail",
+    "title": "NFC integration Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/nfc/index.html"
+  },
+  {
+    "route": "/finishes/numbering/",
+    "template": "finish-detail",
+    "title": "Printed numbering Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/numbering/index.html"
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "template": "finish-detail",
+    "title": "Raised spot UV Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/raiseduv/index.html"
+  },
+  {
+    "route": "/finishes/screen/",
+    "template": "finish-detail",
+    "title": "Screen printing Business Cards \u2014 Process &amp; Materials | Lacquera",
+    "status": "implemented-local",
+    "path": "public/finishes/screen/index.html"
+  },
+  {
+    "route": "/guide/",
+    "template": "guide",
+    "title": "Artwork &amp; questions \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/guide/index.html"
+  },
+  {
+    "route": "/",
+    "template": "home",
+    "title": "Custom Cotton Cardstock Business Cards | Lacquera",
+    "status": "implemented-local",
+    "path": "public/index.html"
+  },
+  {
+    "route": "/journal/finishing/",
+    "template": "guide",
+    "title": "A guide to finishing \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/journal/finishing/index.html"
+  },
+  {
+    "route": "/journal/first-card/",
+    "template": "guide",
+    "title": "Choosing your first card \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/journal/first-card/index.html"
+  },
+  {
+    "route": "/materials/cotton/",
+    "template": "material-detail",
+    "title": "Cotton Cardstock &amp; Letterpress \u2014 300\u2013700 gsm | Lacquera",
+    "status": "implemented-local",
+    "path": "public/materials/cotton/index.html"
+  },
+  {
+    "route": "/materials/",
+    "template": "collection",
+    "title": "Cotton Cardstock &amp; Other Materials \u2014 Paper Library | Lacquera",
+    "status": "implemented-local",
+    "path": "public/materials/index.html"
+  },
+  {
+    "route": "/materials/laminated/",
+    "template": "material-detail",
+    "title": "Coated &amp; Laminated Cards | Lacquera",
+    "status": "implemented-local",
+    "path": "public/materials/laminated/index.html"
+  },
+  {
+    "route": "/materials/metal/",
+    "template": "material-detail",
+    "title": "Metal Cards | Lacquera",
+    "status": "implemented-local",
+    "path": "public/materials/metal/index.html"
+  },
+  {
+    "route": "/materials/pvc/",
+    "template": "material-detail",
+    "title": "PVC Cards | Lacquera",
+    "status": "implemented-local",
+    "path": "public/materials/pvc/index.html"
+  },
+  {
+    "route": "/materials/uncoated/",
+    "template": "material-detail",
+    "title": "Uncoated Fine Paper | Lacquera",
+    "status": "implemented-local",
+    "path": "public/materials/uncoated/index.html"
+  },
+  {
+    "route": "/other-materials/",
+    "template": "collection",
+    "title": "Other Materials \u2014 Fine Paper, Laminated, PVC &amp; Metal | Lacquera",
+    "status": "implemented-local",
+    "path": "public/other-materials/index.html"
+  },
+  {
+    "route": "/paper-finder/",
+    "template": "collection",
+    "title": "Find your paper \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/paper-finder/index.html"
+  },
+  {
+    "route": "/papers/",
+    "template": "collection",
+    "title": "Cotton Cardstock \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/papers/index.html"
+  },
+  {
+    "route": "/pricing/",
+    "template": "guide",
+    "title": "Prices &amp; quotations \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/pricing/index.html"
+  },
+  {
+    "route": "/print/brochures/",
+    "template": "print-detail",
+    "title": "Folded brochures \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/brochures/index.html"
+  },
+  {
+    "route": "/print/flyers/",
+    "template": "print-detail",
+    "title": "Flyers \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/flyers/index.html"
+  },
+  {
+    "route": "/print/",
+    "template": "collection",
+    "title": "Other printed pieces \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/index.html"
+  },
+  {
+    "route": "/print/invitations/",
+    "template": "print-detail",
+    "title": "Invitations \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/invitations/index.html"
+  },
+  {
+    "route": "/print/paper-sleeves/",
+    "template": "print-detail",
+    "title": "Paper sleeves \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/paper-sleeves/index.html"
+  },
+  {
+    "route": "/print/postcards/",
+    "template": "print-detail",
+    "title": "Postcards \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/postcards/index.html"
+  },
+  {
+    "route": "/print/stickers/",
+    "template": "print-detail",
+    "title": "Stickers &amp; labels \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/stickers/index.html"
+  },
+  {
+    "route": "/print/thank-you-cards/",
+    "template": "print-detail",
+    "title": "Thank-you cards \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/print/thank-you-cards/index.html"
+  },
+  {
+    "route": "/privacy/",
+    "template": "policy",
+    "title": "Privacy \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/privacy/index.html"
+  },
+  {
+    "route": "/process/",
+    "template": "studio-process",
+    "title": "How it works \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/process/index.html"
+  },
+  {
+    "route": "/sample-kit/",
+    "template": "service-form",
+    "title": "Free Sample Kit \u2014 Cotton Paper &amp; Print Finishes | Lacquera",
+    "status": "implemented-local",
+    "path": "public/sample-kit/index.html"
+  },
+  {
+    "route": "/samples/colour-and-dark-stock/",
+    "template": "sample-collection",
+    "title": "Colour &amp; Dark Stock Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/colour-and-dark-stock/index.html"
+  },
+  {
+    "route": "/samples/dark-metallic-gallery/",
+    "template": "sample-collection",
+    "title": "Metallic detail on dark surfaces Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/dark-metallic-gallery/index.html"
+  },
+  {
+    "route": "/samples/edges-and-depth/",
+    "template": "sample-collection",
+    "title": "Edges &amp; Depth Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/edges-and-depth/index.html"
+  },
+  {
+    "route": "/samples/expressive-colour-gallery/",
+    "template": "sample-collection",
+    "title": "Colour and graphic identity Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/expressive-colour-gallery/index.html"
+  },
+  {
+    "route": "/samples/foil-and-light/",
+    "template": "sample-collection",
+    "title": "Foil &amp; Light Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/foil-and-light/index.html"
+  },
+  {
+    "route": "/samples/",
+    "template": "collection",
+    "title": "Sample collections Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/index.html"
+  },
+  {
+    "route": "/samples/paper-and-impression/",
+    "template": "sample-collection",
+    "title": "Paper &amp; Impression Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/paper-and-impression/index.html"
+  },
+  {
+    "route": "/samples/paper-sleeves/",
+    "template": "sample-collection",
+    "title": "Paper sleeves Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/paper-sleeves/index.html"
+  },
+  {
+    "route": "/samples/print-and-personality/",
+    "template": "sample-collection",
+    "title": "Print &amp; Personality Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/print-and-personality/index.html"
+  },
+  {
+    "route": "/samples/shape-and-detail/",
+    "template": "sample-collection",
+    "title": "Shape &amp; Detail Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/shape-and-detail/index.html"
+  },
+  {
+    "route": "/samples/shapes-and-textures-gallery/",
+    "template": "sample-collection",
+    "title": "Shapes and surfaces Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/shapes-and-textures-gallery/index.html"
+  },
+  {
+    "route": "/samples/surface-library/",
+    "template": "sample-collection",
+    "title": "Surface Library Sample Collection | Lacquera",
+    "status": "implemented-local",
+    "path": "public/samples/surface-library/index.html"
+  },
+  {
+    "route": "/studio/",
+    "template": "studio-process",
+    "title": "The studio \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/studio/index.html"
+  },
+  {
+    "route": "/terms/",
+    "template": "policy",
+    "title": "Ordering terms \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/terms/index.html"
+  },
+  {
+    "route": "/work/",
+    "template": "collection",
+    "title": "Selected work &amp; sample references \u2014 Lacquera",
+    "status": "implemented-local",
+    "path": "public/work/index.html"
+  }
+]

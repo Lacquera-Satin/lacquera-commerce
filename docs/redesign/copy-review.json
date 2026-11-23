@@ -1,0 +1,4651 @@
+[
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "Cotton Cardstock + Blind deboss"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [],
+    "after": [
+      "Cotton Cardstock + Blind deboss"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "Cotton Cardstock + Duplexing"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [],
+    "after": [
+      "Cotton Cardstock + Duplexing"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "Cotton Cardstock + Hot foil stamping"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [],
+    "after": [
+      "Cotton Cardstock + Hot foil stamping"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/foil/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/",
+    "before": [
+      "COTTON CARDSTOCK / BUSINESS CARDS"
+    ],
+    "after": [
+      "Cotton cardstock / business cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/",
+    "before": [
+      "OUR SIGNATURE MATERIAL"
+    ],
+    "after": [
+      "Our signature material"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/",
+    "before": [
+      "A raised detail, with both sides considered."
+    ],
+    "after": [
+      "A raised detail, with the reverse side checked."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/",
+    "before": [
+      "LOOKING FOR ANOTHER SURFACE?"
+    ],
+    "after": [
+      "Looking for another surface?"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "Cotton Cardstock + Letterpress"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [],
+    "after": [
+      "Cotton Cardstock + Letterpress"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "Cotton Cardstock + Painted edges"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [],
+    "after": [
+      "Cotton Cardstock + Painted edges"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/blue-white-emblem/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/blue-white-emblem/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/blue-white-emblem/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/copper-edge/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/copper-edge/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/copper-edge/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/dark-map/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/dark-map/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/dark-map/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/gold-crest/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/gold-crest/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/gold-crest/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/illustrated-colour/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/illustrated-colour/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/illustrated-colour/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/",
+    "before": [
+      "PHOTOGRAPHED PRINT WORK",
+      "Different designs. A closer look."
+    ],
+    "after": [
+      "Photographed print work",
+      "Photographed business card examples."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/rounded-contrast/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/rounded-contrast/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/rounded-contrast/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/spectrum-lettering/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/spectrum-lettering/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/spectrum-lettering/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/teal-mark/",
+    "before": [
+      "PHOTOGRAPHED WORK / MOVE TO INSPECT"
+    ],
+    "after": [
+      "Photographed work / move to inspect"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/teal-mark/",
+    "before": [
+      "FROM REFERENCE TO YOUR CARD"
+    ],
+    "after": [
+      "From reference to your card"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/cases/teal-mark/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/configure/",
+    "before": [
+      "Make an impression.",
+      "Choose the details. See the price breakdown, then send your configuration to the studio."
+    ],
+    "after": [
+      "Configure your business card.",
+      "Select paper, print and finishing. Review the estimate, then send your configuration to the studio."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/configure/",
+    "before": [
+      "Begin with material."
+    ],
+    "after": [
+      "Choose the paper and size."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/configure/",
+    "before": [
+      "Consider the detail."
+    ],
+    "after": [
+      "Select print and finishes."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/configure/",
+    "before": [
+      "Give it context."
+    ],
+    "after": [
+      "Add your project details."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/configure/",
+    "before": [
+      "Your brief,considered."
+    ],
+    "after": [
+      "Review your specification."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/contact/",
+    "before": [
+      "LET\u2019S MAKE SOMETHING",
+      "An idea isa good beginning."
+    ],
+    "after": [
+      "Let\u2019s make something",
+      "Contact Lacquera."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/craft/",
+    "before": [
+      "PRINT FINISHES",
+      "See the detail.Understand the process."
+    ],
+    "after": [
+      "Print finishes",
+      "Printing and finishing options."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/craft/",
+    "before": [
+      "A surface colour treatment is considered together with the metal and printed detail."
+    ],
+    "after": [
+      "A surface colour treatment is specified for the selected metal and printed artwork."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/craft/",
+    "before": [
+      "PLAN THE SPECIFICATION"
+    ],
+    "after": [
+      "Plan the specification"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/craft/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/craft/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/craft/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/delivery/",
+    "before": [
+      "The practicaldetails."
+    ],
+    "after": [
+      "Delivery and ordering."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/design/",
+    "before": [
+      "BUSINESS CARD DESIGN ASSISTANCE",
+      "Your identity.Ready for the card."
+    ],
+    "after": [
+      "Business card design assistance",
+      "Business card design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/design/",
+    "before": [
+      "LACQUERA DESIGN ASSISTANCE"
+    ],
+    "after": [
+      "Lacquera design assistance"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/design/",
+    "before": [
+      "A considered card layout."
+    ],
+    "after": [
+      "A business card layout prepared for print."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/design/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/design/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/design/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/design/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "Cold foil Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [],
+    "after": [
+      "Cold foil Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "Blind deboss Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [],
+    "after": [
+      "Blind deboss Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/deboss/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "Die cutting Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [],
+    "after": [
+      "Die cutting Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/diecut/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "FINISHES / LACQUERA"
+    ],
+    "after": [
+      "Finishes / Lacquera"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/doming/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "Duplexing Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [],
+    "after": [
+      "Duplexing Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/duplex/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "Painted edges Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [],
+    "after": [
+      "Painted edges Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/edge/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "Embossing Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [],
+    "after": [
+      "Embossing Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "Raised and recessed layers need to be considered together.",
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Check the position of raised and recessed layers on both sides.",
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "Raised and recessed layers need to be considered together."
+    ],
+    "after": [
+      "Check the position of raised and recessed layers on both sides."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/emboss/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "Laser engraving Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [],
+    "after": [
+      "Laser engraving Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/engraving/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "Etching Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [],
+    "after": [
+      "Etching Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/etching/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "Flat spot UV Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [],
+    "after": [
+      "Flat spot UV Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "Hot foil stamping Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [],
+    "after": [
+      "Hot foil stamping Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/foil/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "FINISHES / LACQUERA"
+    ],
+    "after": [
+      "Finishes / Lacquera"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "A surface colour treatment is considered together with the metal and printed detail."
+    ],
+    "after": [
+      "A surface colour treatment is specified for the selected metal and printed artwork."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "A surface colour treatment is considered together with the metal and printed detail.",
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "A surface colour treatment is specified for the selected metal and printed artwork.",
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "Laser cutting Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [],
+    "after": [
+      "Laser cutting Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/laser/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "FINISHES / LACQUERA"
+    ],
+    "after": [
+      "Finishes / Lacquera"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "Letterpress Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [],
+    "after": [
+      "Letterpress Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "Printing on metal Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [],
+    "after": [
+      "Printing on metal Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "FINISHES / LACQUERA"
+    ],
+    "after": [
+      "Finishes / Lacquera"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/nfc/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "FINISHES / LACQUERA"
+    ],
+    "after": [
+      "Finishes / Lacquera"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/numbering/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "Raised spot UV Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [],
+    "after": [
+      "Raised spot UV Business Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "FINISHES / LACQUERA"
+    ],
+    "after": [
+      "Finishes / Lacquera"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "THE FINISH"
+    ],
+    "after": [
+      "The finish"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "SUITABLE MATERIALS"
+    ],
+    "after": [
+      "Suitable materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "ARTWORK & PLANNING"
+    ],
+    "after": [
+      "Artwork & planning"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "KEEP THE DESIGN TOGETHER"
+    ],
+    "after": [
+      "Keep the design together"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/finishes/screen/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/guide/",
+    "before": [
+      "THE DETAILS",
+      "Good work startswith a clear file."
+    ],
+    "after": [
+      "The details",
+      "Prepare your artwork for print."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "COTTON CARDSTOCK / LACQUERA",
+      "Soft cotton.Precise colour.A lasting impression.",
+      "Custom cotton business cards, printed one colour at a time. Discover tactile paper, hand-mixed ink and finishing that brings your design into focus."
+    ],
+    "after": [
+      "Cotton cardstock / Lacquera",
+      "Custom cotton business cards.",
+      "Choose cotton paper, hand-mixed ink and compatible finishes. Configure your card or request samples before asking for a quote."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "THE CORE COLLECTION",
+      "Cotton comes first.",
+      "Choose your foundation, then build the impression around your design."
+    ],
+    "after": [
+      "Cotton cardstock",
+      "Cotton cardstock and print options.",
+      "Compare cotton stocks, printing and finishing options."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "Our core collection. Compare five cotton weights and a naturally tactile surface."
+    ],
+    "after": [
+      "Compare five cotton stocks from 300 to 700 gsm."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "A metallic detail against the quiet texture of cotton."
+    ],
+    "after": [
+      "Metallic foil on textured cotton paper."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "An uninked mark, shaped by pressure and revealed by light."
+    ],
+    "after": [
+      "A recessed design pressed into the paper without ink."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "MATERIAL / STRUCTURE / FINISHING"
+    ],
+    "after": [
+      "Card construction"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "Add an appropriate foil, edge or layer, with the whole specification considered together.",
+      "FROM THE STUDIO"
+    ],
+    "after": [
+      "Choose a compatible foil, painted edge or bonded paper layer.",
+      "Studio footage and photographs"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "PHOTOGRAPHED PROJECT",
+      "A small mark.A considered surface."
+    ],
+    "after": [
+      "Photographed project",
+      "Letterpress on cotton paper."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "COTTON FIRST. EACH FINISH IN ITS PLACE.",
+      "Explore the finishing details.",
+      "Choose a quiet impression, a change in light or a considered edge. Stock compatibility is shown on each finish page."
+    ],
+    "after": [
+      "Print and finishing",
+      "Compare print finishes.",
+      "Compare letterpress, foil, embossing and edge finishes. Each page explains compatible materials."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "OTHER MATERIALS",
+      "A different surfacefor a different brief."
+    ],
+    "after": [
+      "Other Materials",
+      "Other materialsfor a different brief."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "DESIGN ASSISTANCE"
+    ],
+    "after": [
+      "Design assistance"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "MADE FOR YOUR NEXT INTRODUCTION",
+      "The card has a place in the story.",
+      "Explore photographed directions for different identities and ways of presenting your work."
+    ],
+    "after": [
+      "Photographed references",
+      "Business card and paper references.",
+      "Browse photographed examples of typography, foil, colour and paper sleeves."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "A focused emblem, considered spacing and a small reflective detail."
+    ],
+    "after": [
+      "An emblem and metallic detail on a pale card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "HOW IT WORKS"
+    ],
+    "after": [
+      "Ordering process"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "LACQUERA / SINCE 2021",
+      "The craft behindthe first impression.",
+      "Lacquera began in 2021 with a focus on considered paper goods. Cotton letterpress brings that focus into the hand: ink adjusted by hand, each colour printed separately, and finishing chosen around the design.",
+      "BEFORE YOU CHOOSE"
+    ],
+    "after": [
+      "Lacquera \u00b7 Since 2021",
+      "A paper and print studiosince 2021.",
+      "Lacquera began in 2021. We mix ink by hand and print each colour separately. Paper, artwork and finishes are agreed in your specification.",
+      "Practical questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "Selected combinations are available. The paper, thickness, artwork and reverse-side treatment are considered together. Painted edges are not offered on Wilde stocks."
+    ],
+    "after": [
+      "Available combinations depend on paper, thickness, artwork and the reverse-side design. Painted edges are not offered on Wilde stocks."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/journal/finishing/",
+    "before": [
+      "STUDIO NOTES",
+      "A little detail. A different feeling."
+    ],
+    "after": [
+      "Studio notes",
+      "Choosing a business card finish."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/journal/finishing/",
+    "before": [
+      "A recessed or raised detail works with the surface of the card. The paper, linework, coverage and reverse-side design need to be considered together."
+    ],
+    "after": [
+      "Recessed and raised details affect the paper surface. Check linework, coverage and the reverse side when choosing a finish."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/journal/first-card/",
+    "before": [
+      "STUDIO NOTES",
+      "Start with what matters."
+    ],
+    "after": [
+      "Studio notes",
+      "Planning your first business card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/journal/first-card/",
+    "before": [
+      "A considered first card can begin with one colour, an expressive typeface or a small reflective mark. Give that detail room and keep essential information readable."
+    ],
+    "after": [
+      "Start with readable contact details and one clear design element. One ink colour, strong typography or a small foil mark can be enough."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "Cotton Cardstock Business Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "PHOTOGRAPHED WORK / HOVER TO INSPECT",
+      "A soft, substantial surface for custom letterpress. Explore hand-mixed colour, a pressed impression and finishing chosen around your artwork."
+    ],
+    "after": [
+      "Photographed work / hover to inspect",
+      "Cotton Cardstock Business Cards",
+      "Custom cotton business cards with hand-mixed ink, letterpress and compatible finishes. Compare the paper weights and photographed references below."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "BUILD ON COTTON"
+    ],
+    "after": [
+      "Cotton combinations"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "A raised detail, with both sides considered."
+    ],
+    "after": [
+      "A raised detail, with the reverse side checked."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "Lacquera, focused on paper and impression."
+    ],
+    "after": [
+      "Lacquera, a paper and print studio."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "FROM THE STUDIO"
+    ],
+    "after": [
+      "Studio footage and photographs"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "PHOTOGRAPHED PROJECT",
+      "A small mark.A considered surface."
+    ],
+    "after": [
+      "Photographed project",
+      "Letterpress on cotton paper."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "A DIRECTION FOR YOUR IDENTITY"
+    ],
+    "after": [
+      "Photographed examples"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "Personal identitiesA compact mark and considered spacing for an individual introduction.\u2197",
+      "THE MATERIAL"
+    ],
+    "after": [
+      "Personal identitiesA compact mark with clearly spaced contact information.\u2197",
+      "About the material"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "A considered contrast."
+    ],
+    "after": [
+      "Matte paper and metallic foil."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "DESIGN ASSISTANCE"
+    ],
+    "after": [
+      "Design assistance"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "KEEP EXPLORING"
+    ],
+    "after": [
+      "More materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "THE COTTON RANGE"
+    ],
+    "after": [
+      "Cotton paper specifications"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "Gsm is paper weight; it is not a thickness measurement. Compare the named stock, paper tone and intended impression together."
+    ],
+    "after": [
+      "Gsm measures paper weight, not thickness. Compare the named stock, paper tone and intended printing process."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "MATERIAL COMPARISON"
+    ],
+    "after": [
+      "Compare materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "Choose the surface around the way you want the card to feel.",
+      "COTTON FINISHES"
+    ],
+    "after": [
+      "Compare surfaces, printing methods and compatible finishes.",
+      "Finishes for cotton"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "AT A GLANCE"
+    ],
+    "after": [
+      "Specifications"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "COTTON CARDSTOCK FAQ"
+    ],
+    "after": [
+      "Cotton cardstock questions"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "Selected combinations are available. The paper, thickness, artwork and reverse-side treatment are considered together. Painted edges are not offered on Wilde stocks."
+    ],
+    "after": [
+      "Available combinations depend on paper, thickness, artwork and the reverse-side design. Painted edges are not offered on Wilde stocks."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/cotton/",
+    "before": [
+      "KEEP LEARNING"
+    ],
+    "after": [
+      "Related information"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/",
+    "before": [
+      "THE MATERIAL LIBRARY",
+      "Cotton at the centre."
+    ],
+    "after": [
+      "The material library",
+      "Compare card materials."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/",
+    "before": [
+      "COTTON CARDSTOCK",
+      "Soft paper.Precise impression."
+    ],
+    "after": [
+      "Cotton cardstock",
+      "Cotton paper and letterpress."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/",
+    "before": [
+      "MATERIAL COMPARISON"
+    ],
+    "after": [
+      "Compare materials"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/",
+    "before": [
+      "Choose the surface around the way you want the card to feel."
+    ],
+    "after": [
+      "Compare surfaces, printing methods and compatible finishes."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "Coated & Laminated Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "PHOTOGRAPHED SURFACE REFERENCES / FINAL MATERIAL CONFIRMED WITH YOUR QUOTE"
+    ],
+    "after": [
+      "Photographed surface references / final material confirmed with your quote",
+      "Coated & Laminated Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "MATERIAL SPECIFICATION"
+    ],
+    "after": [
+      "Material specifications"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "COMPATIBLE DIRECTIONS"
+    ],
+    "after": [
+      "Compatible finishes"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "BEFORE YOU ORDER"
+    ],
+    "after": [
+      "Before ordering"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/laminated/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "Metal Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "DESIGN REFERENCES PHOTOGRAPHED ON PAPER / METAL SAMPLES TO CONFIRM"
+    ],
+    "after": [
+      "Design references photographed on paper / metal samples to confirm",
+      "Metal Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "MATERIAL SPECIFICATION"
+    ],
+    "after": [
+      "Material specifications"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "COMPATIBLE DIRECTIONS"
+    ],
+    "after": [
+      "Compatible finishes"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "A surface colour treatment is considered together with the metal and printed detail."
+    ],
+    "after": [
+      "A surface colour treatment is specified for the selected metal and printed artwork."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "BEFORE YOU ORDER"
+    ],
+    "after": [
+      "Before ordering"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/metal/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "PVC Cards"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "DESIGN REFERENCES PHOTOGRAPHED ON PAPER / PVC SAMPLES TO CONFIRM"
+    ],
+    "after": [
+      "Design references photographed on paper / PVC samples to confirm",
+      "PVC Cards"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "MATERIAL SPECIFICATION"
+    ],
+    "after": [
+      "Material specifications"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "COMPATIBLE DIRECTIONS"
+    ],
+    "after": [
+      "Compatible finishes"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "BEFORE YOU ORDER"
+    ],
+    "after": [
+      "Before ordering"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/pvc/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "Uncoated Fine Paper"
+    ],
+    "after": [],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "PHOTOGRAPHED SURFACE REFERENCES / FINAL MATERIAL CONFIRMED WITH YOUR QUOTE"
+    ],
+    "after": [
+      "Photographed surface references / final material confirmed with your quote",
+      "Uncoated Fine Paper"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "MATERIAL SPECIFICATION"
+    ],
+    "after": [
+      "Material specifications"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "COMPATIBLE DIRECTIONS"
+    ],
+    "after": [
+      "Compatible finishes"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "PAPER, IN YOUR HAND"
+    ],
+    "after": [
+      "Paper, in your hand"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "BEFORE YOU ORDER"
+    ],
+    "after": [
+      "Before ordering"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "YOUR NEXT STEP"
+    ],
+    "after": [
+      "Your next step"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "Build your cotton card."
+    ],
+    "after": [
+      "Configure your cotton card."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/materials/uncoated/",
+    "before": [
+      "Feel the possibilities.",
+      "The kit is free. Shipping is confirmed for your address.",
+      "Make the idea clearer."
+    ],
+    "after": [
+      "Compare paper and finishes.",
+      "The kit is free. Shipping is confirmed for your delivery address.",
+      "Get design assistance."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/other-materials/",
+    "before": [
+      "OTHER MATERIALS",
+      "Another surface for your brief."
+    ],
+    "after": [
+      "Other Materials",
+      "Other materials."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/paper-finder/",
+    "before": [
+      "A SMALL MATERIAL EXPLORATION",
+      "What should yourcard feel like?"
+    ],
+    "after": [
+      "A small material exploration",
+      "Find a suitable card material."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/papers/",
+    "before": [
+      "Softness. With substance.",
+      "A tactile, absorbent surface for an impression you can feel. Explore five cotton weights and pair each with its own colour and finish options."
+    ],
+    "after": [
+      "Cotton paper specifications.",
+      "Compare five cotton paper weights, available colours and compatible finishes."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/papers/",
+    "before": [
+      "Wilde is excluded from painted edges and full-bleed ink. Thinner cotton stocks can be considered for NFC; heavier stocks create a stronger edge profile."
+    ],
+    "after": [
+      "Wilde is excluded from painted edges and full-bleed ink. NFC availability depends on the selected cotton construction; confirm it in your quotation."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/pricing/",
+    "before": [
+      "MATERIAL / QUANTITY / DETAIL",
+      "A clearer wayto choose."
+    ],
+    "after": [
+      "Material / quantity / detail",
+      "Business card prices and quotations."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/brochures/",
+    "before": [
+      "A story, unfolding."
+    ],
+    "after": [
+      "Custom folded brochures."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/flyers/",
+    "before": [
+      "Make the message travel."
+    ],
+    "after": [
+      "Custom printed flyers."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/",
+    "before": [
+      "AN IDENTITY / IN MANY FORMS",
+      "Beyond thebusiness card."
+    ],
+    "after": [
+      "An identity / in many forms",
+      "Other printed pieces."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/",
+    "before": [
+      "An introduction to an occasion, made through format, typography and the feeling of paper."
+    ],
+    "after": [
+      "Custom invitations with your wording, paper choice and print specification."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/",
+    "before": [
+      "Give a delivery, a purchase or a personal moment a more considered ending."
+    ],
+    "after": [
+      "Add a printed thank-you card to an order, package or personal message."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/invitations/",
+    "before": [
+      "Set the tone.",
+      "An introduction to an occasion, made through format, typography and the feeling of paper."
+    ],
+    "after": [
+      "Custom printed invitations.",
+      "Custom invitations with your wording, paper choice and print specification."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/paper-sleeves/",
+    "before": [
+      "A thoughtful enclosure."
+    ],
+    "after": [
+      "Custom paper sleeves."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/postcards/",
+    "before": [
+      "A message worth keeping."
+    ],
+    "after": [
+      "Custom printed postcards."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/stickers/",
+    "before": [
+      "The finishing touch."
+    ],
+    "after": [
+      "Stickers and labels."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/print/thank-you-cards/",
+    "before": [
+      "A small gesture, well made.",
+      "Give a delivery, a purchase or a personal moment a more considered ending."
+    ],
+    "after": [
+      "Printed thank-you cards.",
+      "Add a printed thank-you card to an order, package or personal message."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/privacy/",
+    "before": [
+      "A clear record.A considered conversation."
+    ],
+    "after": [
+      "Privacy policy."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/process/",
+    "before": [
+      "THE STUDIO / THE MAKING",
+      "From colourto impression."
+    ],
+    "after": [
+      "The studio / the making",
+      "How we print and prepare your order."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/process/",
+    "before": [
+      "YOUR PROJECT"
+    ],
+    "after": [
+      "Project details"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/sample-kit/",
+    "before": [
+      "BEFORE YOU CHOOSE YOUR CARD",
+      "The Free Sample Kit."
+    ],
+    "after": [
+      "Before you choose your card",
+      "Free sample kit."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/sample-kit/",
+    "before": [
+      "YOUR FREE SAMPLE KIT"
+    ],
+    "after": [
+      "Your free sample kit"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/sample-kit/",
+    "before": [
+      "BEFORE IT ARRIVES"
+    ],
+    "after": [
+      "Before it arrives"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/colour-and-dark-stock/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/dark-metallic-gallery/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/edges-and-depth/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/expressive-colour-gallery/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/foil-and-light/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/",
+    "before": [
+      "THE FREE SAMPLE KIT"
+    ],
+    "after": [
+      "The free sample kit"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/",
+    "before": [
+      "THE SAMPLE LIBRARY",
+      "Feel itfirst."
+    ],
+    "after": [
+      "The sample library",
+      "Browse sample collections."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/paper-and-impression/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/paper-sleeves/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/print-and-personality/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/shape-and-detail/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/shapes-and-textures-gallery/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/samples/surface-library/",
+    "before": [
+      "A MATERIAL STUDY"
+    ],
+    "after": [
+      "A material study"
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/studio/",
+    "before": [
+      "LACQUERA /",
+      "A consideredfirst impression."
+    ],
+    "after": [
+      "Lacquera /",
+      "About Lacquera."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/studio/",
+    "before": [
+      "A small foil mark or quiet impression can shape the whole."
+    ],
+    "after": [
+      "A small foil mark or recessed detail can be used with a simple layout."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/terms/",
+    "before": [
+      "Agree the details.Then make the card."
+    ],
+    "after": [
+      "Ordering terms."
+    ],
+    "newBusinessFact": false
+  },
+  {
+    "route": "/work/",
+    "before": [
+      "THE PRINT ARCHIVE / 33 STUDIES",
+      "Look closer.Find your direction."
+    ],
+    "after": [
+      "The print archive / 33 studies",
+      "Product photographs and references."
+    ],
+    "newBusinessFact": false
+  }
+]

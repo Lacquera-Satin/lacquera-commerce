@@ -1,0 +1,110 @@
+{
+  "galleryTitleContrast": {
+    "before": 2.6228417781076634,
+    "after": {
+      "background": "rgb(20, 28, 48)",
+      "color": "rgb(245, 242, 236)",
+      "contrast": 15.174951416618512,
+      "passes": true,
+      "title": "Quiet relief"
+    }
+  },
+  "narrow320": [
+    {
+      "route": "/",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "route": "/configure/?material=cotton&artwork=ready",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "route": "/sample-kit/",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "route": "/materials/cotton/",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "route": "/contact/",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "route": "/guide/",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "route": "/process/",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    },
+    {
+      "route": "/work/",
+      "actionsRight": 289,
+      "passes": true,
+      "scrollWidth": 305,
+      "width": 305
+    }
+  ],
+  "sampleKitForm": {
+    "emptyRequired": [
+      "name",
+      "email",
+      "country"
+    ],
+    "submittedLocally": true,
+    "savedAndOpenedChat": true,
+    "kitPrice": "Free",
+    "shipping": "To be confirmed based on destination"
+  },
+  "designFeeUI": {
+    "artwork": "Business card design assistance \u2014 $49.99",
+    "lines": 1,
+    "knownSubtotal": 49.99,
+    "cottonPrinting": "pending confirmation"
+  },
+  "publication": "not published",
+  "figmaScreens": "deferred by owner after Starter MCP quota limit",
+  "galleryFlow": {
+    "beforeFilter": 33,
+    "afterFilter": {
+      "pressed": [
+        "Foil & light"
+      ],
+      "shown": 4
+    },
+    "selected": {
+      "pressed": "true",
+      "tray": "Your material moodboard1 references selectedView selectionRequest these samples \u2197"
+    },
+    "persisted": {
+      "pressed": "true",
+      "tray": "Your material moodboard1 references selectedView selectionRequest these samples \u2197"
+    }
+  },
+  "inspectionLens": {
+    "thumbnailSwitch": "selected and displayed source agree",
+    "pointerInspection": "is-inspecting state and positioned lens verified"
+  }
+}

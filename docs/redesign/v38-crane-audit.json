@@ -1,0 +1,125 @@
+{
+  "layouts": [
+    {
+      "canvasCount": 1,
+      "client": 320,
+      "height": 900,
+      "renderer": "webgl",
+      "scroll": 320,
+      "skip": {
+        "bottom": 60,
+        "height": 44,
+        "left": 244.2734375,
+        "right": 298,
+        "top": 16,
+        "width": 53.7265625,
+        "x": 244.2734375,
+        "y": 16
+      },
+      "trigger": {
+        "bottom": 544,
+        "height": 260,
+        "left": 30,
+        "right": 290,
+        "top": 284,
+        "width": 260,
+        "x": 30,
+        "y": 284
+      },
+      "width": 320
+    },
+    {
+      "canvasCount": 1,
+      "client": 390,
+      "height": 900,
+      "renderer": "webgl",
+      "scroll": 390,
+      "skip": {
+        "bottom": 60,
+        "height": 44,
+        "left": 314.2734375,
+        "right": 368,
+        "top": 16,
+        "width": 53.7265625,
+        "x": 314.2734375,
+        "y": 16
+      },
+      "trigger": {
+        "bottom": 544,
+        "height": 260,
+        "left": 65,
+        "right": 325,
+        "top": 284,
+        "width": 260,
+        "x": 65,
+        "y": 284
+      },
+      "width": 390
+    },
+    {
+      "canvasCount": 1,
+      "client": 768,
+      "height": 900,
+      "renderer": "webgl",
+      "scroll": 768,
+      "skip": {
+        "bottom": 68,
+        "height": 44,
+        "left": 687.3984375,
+        "right": 741.125,
+        "top": 24,
+        "width": 53.7265625,
+        "x": 687.3984375,
+        "y": 24
+      },
+      "trigger": {
+        "bottom": 568,
+        "height": 290,
+        "left": 224,
+        "right": 544,
+        "top": 278,
+        "width": 320,
+        "x": 224,
+        "y": 278
+      },
+      "width": 768
+    },
+    {
+      "canvasCount": 1,
+      "client": 1440,
+      "height": 900,
+      "renderer": "webgl",
+      "scroll": 1440,
+      "skip": {
+        "bottom": 68,
+        "height": 44,
+        "left": 1338.2734375,
+        "right": 1392,
+        "top": 24,
+        "width": 53.7265625,
+        "x": 1338.2734375,
+        "y": 24
+      },
+      "trigger": {
+        "bottom": 568,
+        "height": 290,
+        "left": 560,
+        "right": 880,
+        "top": 278,
+        "width": 320,
+        "x": 560,
+        "y": 278
+      },
+      "width": 1440
+    }
+  ],
+  "actualWebGL": true,
+  "pointerLeftRightScreenshots": true,
+  "clickUnfoldEntry": true,
+  "pointerReplay": true,
+  "canvasCountAfterReplay": 1,
+  "skip": true,
+  "tabFocus": "skip-intro",
+  "escape": true,
+  "consoleErrors": []
+}

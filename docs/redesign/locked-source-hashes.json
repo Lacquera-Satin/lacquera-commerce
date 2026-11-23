@@ -1,0 +1,11 @@
+{
+  "server/studio.ts": "dc13718bbe34f8252f3bf55b7f44c6ecf75d579bd096cc347e855e9a99cc2ea7",
+  "server/auth.ts": "eaf02db9377be14a1d4b1c7ece5bceab84add3b03fa5fae2339101ea5829f3d6",
+  "server/worker.ts": "69294fc5b8074421dd6e8a98dc81a5f05cc8410de2e2e147a006172c3276242b",
+  "migrations/0002_admin.sql": "55b735a5819065fa8fd45d9319eb8d131a7b7dd2fe4637c875d7f6157fcbdc57",
+  "migrations/0001_chat.sql": "65b6bd0111ccb84eed08ab26eb17285e1c41a5bbfe30bdada25d05a1a98d6823",
+  "retail-prices.json": "f69b90d917a06a2a8e0947e37fb2aeeededaf4cc4cada094d6a94b1a3a6abcda",
+  "print-prices.json": "47dbf63143ac807feadf2783ba082b4b294f39863f6d73c746e61483334e6f30",
+  "catalog.json": "6a896456220f55feeff72574ace47c7e055b35bfc0a18b319110b64339695a47",
+  "wrangler.jsonc": "e02ee819489c91d0bd658d2c98de5ef5a82b9ac37570ba0c705b29765555063d"
+}

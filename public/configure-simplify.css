@@ -1,0 +1,30 @@
+/* Collapsible groups for the card configurator. */
+.cfg-more{margin:28px 0 0;border-top:1px solid #17243f26;border-bottom:1px solid #17243f26}
+.cfg-more+.cfg-more,.finish-groups>.cfg-more+.cfg-more{margin-top:0;border-top:0}
+.cfg-more>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:17px 2px;min-height:48px;color:#17243f}
+.cfg-more>summary::-webkit-details-marker{display:none}
+.cfg-more-title{font-weight:600;font-size:15px;line-height:1.3;letter-spacing:.01em}
+.cfg-more-hint{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.4;color:#17243f99;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfg-more>summary>i{flex:none;width:11px;height:11px;margin-left:auto;position:relative;align-self:center;opacity:.7}
+.cfg-more>summary>i::before,.cfg-more>summary>i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .25s ease}
+.cfg-more>summary>i::after{transform:rotate(90deg)}
+.cfg-more[open]>summary>i::after{transform:rotate(0)}
+.cfg-more>summary:hover .cfg-more-title{text-decoration:underline;text-underline-offset:4px}
+.cfg-more>summary:focus-visible{outline:2px solid #17243f;outline-offset:2px}
+.cfg-more-body{padding:6px 0 22px}
+.cfg-more-body>fieldset,.cfg-more-body>label{margin-top:18px}
+.cfg-more-body>*:first-child{margin-top:0}
+.finish-groups{margin-top:8px;border-top:1px solid #17243f26}
+.finish-groups>.cfg-more{margin:0;border-top:0}
+.finish-groups .finish-options{margin:0}
+.finish-count{flex:none!important;color:#725b3f}
+.finish-summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:36px;margin:2px 0 14px}
+.finish-none{font-size:13px;color:#17243f99}
+.finish-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid #17243f55;border-radius:999px;background:#fff;font-size:13px;line-height:1.2;color:#17243f}
+.finish-chip button{display:grid;place-items:center;width:22px;height:22px;border:0;border-radius:50%;background:#17243f12;color:#17243f;font-size:15px;line-height:1;cursor:pointer}
+.finish-chip button:hover{background:#17243f26}
+.field-pair>label:only-child{grid-column:1/-1}
+#cfg-more-send .cfg-more-body{display:flex;flex-wrap:wrap;gap:12px}
+#cfg-more-send .cfg-more-body>.field-hint,#cfg-more-send .cfg-more-body>.brief-utilities{flex:1 1 100%;margin:0}
+@media(max-width:600px){.cfg-more-hint{display:none}.cfg-more-title{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.cfg-more>summary>i::before,.cfg-more>summary>i::after{transition:none}}

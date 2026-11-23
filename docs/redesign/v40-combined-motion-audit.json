@@ -1,0 +1,27 @@
+{
+  "version": 40,
+  "status": "local visual review; not a claimed exact historical recovery",
+  "desktopWidth": 1280,
+  "mobileWidth": 390,
+  "renderer": "webgl",
+  "scriptVersion": 40,
+  "canvasCount": 1,
+  "horizontalOverflow": false,
+  "browserFlows": [
+    "pointer movement",
+    "unfold to usable homepage",
+    "replay",
+    "Escape",
+    "Skip"
+  ],
+  "consoleWarningsAndErrors": [],
+  "checks": {
+    "nodeTests": 41,
+    "projectFlowAssertions": 7,
+    "localIntegration": 20,
+    "protectedCustomerRoutes": 80,
+    "seoPages": 85,
+    "repeatableGeneratedAssets": 137
+  },
+  "deployment": "not published; no remote branch update this round"
+}

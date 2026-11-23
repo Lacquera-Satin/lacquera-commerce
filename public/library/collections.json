@@ -1,0 +1,159 @@
+[
+  {
+    "id": "paper-and-impression",
+    "title": "Paper & Impression",
+    "description": "Explore visible paper texture, understated typography and dimensional impressions.",
+    "hero": "quiet-relief",
+    "photos": [
+      "quiet-relief",
+      "botanical-relief",
+      "mountain-ink",
+      "geometric-relief",
+      "white-on-white",
+      "architectural-relief"
+    ],
+    "requestLabel": "Paper texture and impression samples"
+  },
+  {
+    "id": "foil-and-light",
+    "title": "Foil & Light",
+    "description": "Compare gold, silver and colour-shifting metallic effects across light and dark surfaces.",
+    "hero": "gold-monogram",
+    "photos": [
+      "gold-monogram",
+      "gold-serif",
+      "iridescent-wordmark",
+      "floral-outline",
+      "silver-on-charcoal",
+      "gold-field"
+    ],
+    "requestLabel": "Foil and metallic finish samples"
+  },
+  {
+    "id": "colour-and-dark-stock",
+    "title": "Colour & Dark Stock",
+    "description": "A study in coloured surfaces, pale lettering and strong contrasts.",
+    "hero": "blue-white-pair",
+    "photos": [
+      "blue-white-pair",
+      "charcoal-contrast",
+      "blush-pair",
+      "sage-impression",
+      "orange-charcoal",
+      "teal-type"
+    ],
+    "requestLabel": "Coloured and dark stock samples"
+  },
+  {
+    "id": "edges-and-depth",
+    "title": "Edges & Depth",
+    "description": "Compare edge colour, reflective edges and the visual weight of a stack.",
+    "hero": "copper-edge-columns",
+    "photos": [
+      "copper-edge-columns",
+      "blue-edge-white",
+      "red-edge-dark",
+      "gold-edge-white",
+      "silver-edge-stack",
+      "forest-gold-edge"
+    ],
+    "requestLabel": "Edge finish and thick-card samples"
+  },
+  {
+    "id": "shape-and-detail",
+    "title": "Shape & Detail",
+    "description": "Rounded corners, curved outlines and distinctive cut silhouettes.",
+    "hero": "arched-red",
+    "photos": [
+      "arched-red",
+      "pill-shaped-cards",
+      "pink-oval",
+      "oval-type-study",
+      "playful-silhouette",
+      "grace-rounded-pair"
+    ],
+    "requestLabel": "Custom shape and rounded-corner samples"
+  },
+  {
+    "id": "print-and-personality",
+    "title": "Print & Personality",
+    "description": "Bold lettering, illustration and colour combinations for expressive identities.",
+    "hero": "lime-orange-study",
+    "photos": [
+      "lime-orange-study",
+      "landscape-colour",
+      "orange-letterform",
+      "editorial-type",
+      "blue-print-stack",
+      "red-circle-stack"
+    ],
+    "requestLabel": "Printed colour and typography samples"
+  },
+  {
+    "id": "surface-library",
+    "title": "Surface Library",
+    "description": "Look closely at visible fibres, fine grains and warm or cool paper tones.",
+    "hero": "citron-fibre",
+    "photos": [
+      "citron-fibre",
+      "peach-surface",
+      "warm-ivory",
+      "grey-impression",
+      "natural-green-pair",
+      "mountain-ink"
+    ],
+    "requestLabel": "Textured paper reference samples"
+  },
+  {
+    "id": "paper-sleeves",
+    "title": "Paper sleeves",
+    "description": "Separate photographed examples of small white and ivory sleeves with thumb notches, selected to compare their shape and construction.",
+    "hero": "ivory-sleeve",
+    "photos": [
+      "ivory-sleeve",
+      "paper-sleeve-pair",
+      "ivory-sleeve-monogram"
+    ]
+  },
+  {
+    "id": "dark-metallic-gallery",
+    "title": "Metallic detail on dark surfaces",
+    "description": "A visual comparison of several distinct designs using reflective gold or copper-coloured detail on dark backgrounds.",
+    "hero": "gold-skyline",
+    "photos": [
+      "gold-skyline",
+      "copper-frame",
+      "gold-swirl",
+      "restrained-gold",
+      "navy-gold-corners",
+      "gold-panel-black"
+    ]
+  },
+  {
+    "id": "expressive-colour-gallery",
+    "title": "Colour and graphic identity",
+    "description": "Several independent designs with strong colour or graphic pattern, suitable for an inspiration collection.",
+    "hero": "yellow-colour-stack",
+    "photos": [
+      "yellow-colour-stack",
+      "bright-identity-pair",
+      "purple-identity",
+      "wine-colour-pair",
+      "black-white-swirl"
+    ]
+  },
+  {
+    "id": "shapes-and-textures-gallery",
+    "title": "Shapes and surfaces",
+    "description": "A comparison of visible corner treatments, grain-like surfaces and quiet dimensional marks.",
+    "hero": "clipped-corner-black",
+    "photos": [
+      "clipped-corner-black",
+      "rounded-monogram",
+      "white-rounded-detail",
+      "brown-grain-pair",
+      "white-relief-symbols",
+      "subtle-line-relief"
+    ]
+  }
+]

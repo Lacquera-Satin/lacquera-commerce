@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "quiet-relief",
+    "title": "Quiet relief",
+    "category": "impression",
+    "tags": [
+      "blind relief",
+      "ivory",
+      "texture"
+    ],
+    "filename": "quiet-relief.jpg",
+    "description": "A close view of pale cards with a recessed letterform and a softly textured surface.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/quiet-relief.jpg"
+  },
+  {
+    "id": "gold-monogram",
+    "title": "Gold monogram",
+    "category": "foil",
+    "tags": [
+      "gold",
+      "white",
+      "monogram"
+    ],
+    "filename": "gold-monogram.jpg",
+    "description": "White cards with a reflective gold monogram and fine gold text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/gold-monogram.jpg"
+  },
+  {
+    "id": "charcoal-contrast",
+    "title": "Charcoal contrast",
+    "category": "colour",
+    "tags": [
+      "charcoal",
+      "dark stock",
+      "gloss contrast"
+    ],
+    "filename": "charcoal-contrast.jpg",
+    "description": "A charcoal card pair with dark glossy lettering against a matte-looking surface.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/charcoal-contrast.jpg"
+  },
+  {
+    "id": "red-and-gold",
+    "title": "Red and gold",
+    "category": "foil",
+    "tags": [
+      "gold",
+      "red",
+      "pattern"
+    ],
+    "filename": "red-and-gold.jpg",
+    "description": "Deep red cards with a detailed reflective gold emblem and lettering.",
+    "width": 1600,
+    "height": 1068,
+    "thumbnail": "thumbs/red-and-gold.jpg"
+  },
+  {
+    "id": "botanical-relief",
+    "title": "Botanical relief",
+    "category": "impression",
+    "tags": [
+      "blind relief",
+      "white",
+      "botanical"
+    ],
+    "filename": "botanical-relief.jpg",
+    "description": "A white card pair with a large tone-on-tone botanical relief across the front.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/botanical-relief.jpg"
+  },
+  {
+    "id": "citron-fibre",
+    "title": "Citron fibre",
+    "category": "texture",
+    "tags": [
+      "yellow",
+      "visible fibres",
+      "minimal"
+    ],
+    "filename": "citron-fibre.jpg",
+    "description": "Yellow-green cards with visible flecks and fibres and a restrained dark inscription.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/citron-fibre.jpg"
+  },
+  {
+    "id": "orange-letterform",
+    "title": "Orange letterform",
+    "category": "print",
+    "tags": [
+      "orange ink",
+      "white",
+      "minimal"
+    ],
+    "filename": "orange-letterform.jpg",
+    "description": "Minimal white cards with a small orange wordmark and black contact typography.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/orange-letterform.jpg"
+  },
+  {
+    "id": "editorial-type",
+    "title": "Editorial type",
+    "category": "print",
+    "tags": [
+      "black ink",
+      "white",
+      "typography"
+    ],
+    "filename": "editorial-type.jpg",
+    "description": "White business cards with large black editorial typography and fine contact text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/editorial-type.jpg"
+  },
+  {
+    "id": "gold-serif",
+    "title": "Gold serif",
+    "category": "foil",
+    "tags": [
+      "gold",
+      "white",
+      "typography"
+    ],
+    "filename": "gold-serif.jpg",
+    "description": "A white card pair with large reflective gold serif lettering.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/gold-serif.jpg"
+  },
+  {
+    "id": "iridescent-wordmark",
+    "title": "Iridescent wordmark",
+    "category": "foil",
+    "tags": [
+      "iridescent",
+      "white",
+      "holographic look"
+    ],
+    "filename": "iridescent-wordmark.jpg",
+    "description": "A light card pair with a wordmark reflecting several metallic colours.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/iridescent-wordmark.jpg"
+  },
+  {
+    "id": "mountain-ink",
+    "title": "Mountain ink",
+    "category": "texture",
+    "tags": [
+      "white",
+      "texture",
+      "black ink"
+    ],
+    "filename": "mountain-ink.jpg",
+    "description": "Textured pale cards with a black mountain illustration and vertical typography.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/mountain-ink.jpg"
+  },
+  {
+    "id": "peach-surface",
+    "title": "Peach surface",
+    "category": "texture",
+    "tags": [
+      "peach",
+      "texture",
+      "warm tone"
+    ],
+    "filename": "peach-surface.jpg",
+    "description": "Peach-coloured cards with a visible irregular surface and fine pale lettering.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/peach-surface.jpg"
+  },
+  {
+    "id": "arched-red",
+    "title": "Arched red",
+    "category": "shape",
+    "tags": [
+      "arched edge",
+      "red",
+      "gold"
+    ],
+    "filename": "arched-red.jpg",
+    "description": "Red cards with a curved upper edge and gold-coloured lettering.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/arched-red.jpg"
+  },
+  {
+    "id": "geometric-relief",
+    "title": "Geometric relief",
+    "category": "impression",
+    "tags": [
+      "blind relief",
+      "pattern",
+      "white"
+    ],
+    "filename": "geometric-relief.jpg",
+    "description": "A pale card with a repeating geometric relief border and black central text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/geometric-relief.jpg"
+  },
+  {
+    "id": "floral-outline",
+    "title": "Floral outline",
+    "category": "foil",
+    "tags": [
+      "rose gold",
+      "white",
+      "botanical"
+    ],
+    "filename": "floral-outline.jpg",
+    "description": "White cards with reflective floral linework and matching fine lettering.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/floral-outline.jpg"
+  },
+  {
+    "id": "mountain-contour",
+    "title": "Mountain contour",
+    "category": "impression",
+    "tags": [
+      "blind relief",
+      "colour ink",
+      "white"
+    ],
+    "filename": "mountain-contour.jpg",
+    "description": "Pale cards combining a coloured mountain silhouette with a tone-on-tone mountain contour.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/mountain-contour.jpg"
+  },
+  {
+    "id": "white-on-white",
+    "title": "White on white",
+    "category": "impression",
+    "tags": [
+      "blind relief",
+      "white",
+      "minimal"
+    ],
+    "filename": "white-on-white.jpg",
+    "description": "A light card pair using large white-on-white lettering and small dark details.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/white-on-white.jpg"
+  },
+  {
+    "id": "warm-ivory",
+    "title": "Warm ivory",
+    "category": "texture",
+    "tags": [
+      "ivory",
+      "warm tone",
+      "minimal"
+    ],
+    "filename": "warm-ivory.jpg",
+    "description": "Warm ivory cards photographed together with small dark typography.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/warm-ivory.jpg"
+  },
+  {
+    "id": "silver-on-charcoal",
+    "title": "Silver on charcoal",
+    "category": "foil",
+    "tags": [
+      "silver",
+      "charcoal",
+      "dark stock"
+    ],
+    "filename": "silver-on-charcoal.jpg",
+    "description": "Dark textured cards with metallic silver lettering and subtle tone-on-tone type.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/silver-on-charcoal.jpg"
+  },
+  {
+    "id": "blush-pair",
+    "title": "Blush pair",
+    "category": "colour",
+    "tags": [
+      "pink",
+      "white",
+      "minimal"
+    ],
+    "filename": "blush-pair.jpg",
+    "description": "A blush pink and white card pair against a soft pink background.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/blush-pair.jpg"
+  },
+  {
+    "id": "navy-linework",
+    "title": "Navy linework",
+    "category": "impression",
+    "tags": [
+      "navy",
+      "blind relief",
+      "dark stock"
+    ],
+    "filename": "navy-linework.jpg",
+    "description": "Navy cards with large tone-on-tone curved linework and pale contact text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/navy-linework.jpg"
+  },
+  {
+    "id": "red-circle-stack",
+    "title": "Red circle stack",
+    "category": "edges",
+    "tags": [
+      "thick appearance",
+      "white",
+      "red ink"
+    ],
+    "filename": "red-circle-stack.jpg",
+    "description": "Two substantial card stacks, one showing large red circles on a white face.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/red-circle-stack.jpg"
+  },
+  {
+    "id": "pill-shaped-cards",
+    "title": "Pill-shaped cards",
+    "category": "shape",
+    "tags": [
+      "pill shape",
+      "white",
+      "gold"
+    ],
+    "filename": "pill-shaped-cards.jpg",
+    "description": "Two elongated rounded cards with a gold outline illustration and black contact text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/pill-shaped-cards.jpg"
+  },
+  {
+    "id": "sage-impression",
+    "title": "Sage impression",
+    "category": "colour",
+    "tags": [
+      "sage",
+      "white",
+      "blind relief"
+    ],
+    "filename": "sage-impression.jpg",
+    "description": "A sage green card with a large subtle monogram beside its white companion card.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/sage-impression.jpg"
+  },
+  {
+    "id": "grey-impression",
+    "title": "Grey impression",
+    "category": "texture",
+    "tags": [
+      "grey",
+      "texture",
+      "dark ink"
+    ],
+    "filename": "grey-impression.jpg",
+    "description": "Grey textured cards with a dark floral mark and indented-looking fine text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/grey-impression.jpg"
+  },
+  {
+    "id": "orange-charcoal",
+    "title": "Orange and charcoal",
+    "category": "colour",
+    "tags": [
+      "orange",
+      "charcoal",
+      "white ink"
+    ],
+    "filename": "orange-charcoal.jpg",
+    "description": "An orange and charcoal card pairing with pale lettering on both faces.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/orange-charcoal.jpg"
+  },
+  {
+    "id": "soft-grey-corners",
+    "title": "Soft grey corners",
+    "category": "shape",
+    "tags": [
+      "rounded corners",
+      "grey",
+      "ivory"
+    ],
+    "filename": "soft-grey-corners.jpg",
+    "description": "Grey and ivory cards with softly rounded corners and restrained linework.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/soft-grey-corners.jpg"
+  },
+  {
+    "id": "red-edge-dark",
+    "title": "Red edge on dark",
+    "category": "edges",
+    "tags": [
+      "red edge",
+      "charcoal",
+      "thick appearance"
+    ],
+    "filename": "red-edge-dark.jpg",
+    "description": "Dark card stacks with vivid red edges and light lettering on the faces.",
+    "width": 1600,
+    "height": 1068,
+    "thumbnail": "thumbs/red-edge-dark.jpg"
+  },
+  {
+    "id": "gold-edge-white",
+    "title": "Gold edge on white",
+    "category": "edges",
+    "tags": [
+      "gold edge",
+      "white",
+      "rounded corners"
+    ],
+    "filename": "gold-edge-white.jpg",
+    "description": "White cards and a stack with reflective gold-coloured edges.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/gold-edge-white.jpg"
+  },
+  {
+    "id": "navy-silver-line",
+    "title": "Navy and silver",
+    "category": "foil",
+    "tags": [
+      "navy",
+      "silver",
+      "illustration"
+    ],
+    "filename": "navy-silver-line.jpg",
+    "description": "Deep blue cards with fine pale metallic-looking linework and lettering.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/navy-silver-line.jpg"
+  },
+  {
+    "id": "blue-edge-white",
+    "title": "Blue edge on white",
+    "category": "edges",
+    "tags": [
+      "blue edge",
+      "white",
+      "rounded corners"
+    ],
+    "filename": "blue-edge-white.jpg",
+    "description": "A white card stack with blue edges, blue typography and rounded corners.",
+    "width": 1600,
+    "height": 1200,
+    "thumbnail": "thumbs/blue-edge-white.jpg"
+  },
+  {
+    "id": "silver-edge-stack",
+    "title": "Silver edge stack",
+    "category": "edges",
+    "tags": [
+      "silver edge",
+      "white",
+      "stack"
+    ],
+    "filename": "silver-edge-stack.jpg",
+    "description": "Two pale card stacks showing bright reflective silver-coloured edges.",
+    "width": 1600,
+    "height": 1068,
+    "thumbnail": "thumbs/silver-edge-stack.jpg"
+  },
+  {
+    "id": "rounded-black",
+    "title": "Rounded black",
+    "category": "shape",
+    "tags": [
+      "rounded corners",
+      "black",
+      "gold"
+    ],
+    "filename": "rounded-black.jpg",
+    "description": "Black cards with strongly rounded upper corners and gold-coloured text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/rounded-black.jpg"
+  },
+  {
+    "id": "gold-field",
+    "title": "Gold field",
+    "category": "foil",
+    "tags": [
+      "gold",
+      "white",
+      "large metallic area"
+    ],
+    "filename": "gold-field.jpg",
+    "description": "A close view of a white card with a broad metallic gold area and a large reverse-out mark.",
+    "width": 1600,
+    "height": 1068,
+    "thumbnail": "thumbs/gold-field.jpg"
+  },
+  {
+    "id": "playful-silhouette",
+    "title": "Playful silhouette",
+    "category": "shape",
+    "tags": [
+      "custom silhouette",
+      "yellow",
+      "illustration"
+    ],
+    "filename": "playful-silhouette.jpg",
+    "description": "Bright yellow cards cut into playful animal-like silhouettes.",
+    "width": 1600,
+    "height": 1068,
+    "thumbnail": "thumbs/playful-silhouette.jpg"
+  },
+  {
+    "id": "pink-oval",
+    "title": "Pink oval",
+    "category": "shape",
+    "tags": [
+      "oval",
+      "pink",
+      "pattern"
+    ],
+    "filename": "pink-oval.jpg",
+    "description": "A pale pink oval card with a dotted border and small central lettering.",
+    "width": 1600,
+    "height": 1068,
+    "thumbnail": "thumbs/pink-oval.jpg"
+  },
+  {
+    "id": "architectural-relief",
+    "title": "Architectural relief",
+    "category": "impression",
+    "tags": [
+      "blind relief",
+      "white",
+      "rounded corners"
+    ],
+    "filename": "architectural-relief.jpg",
+    "description": "White rounded cards with a large geometric tone-on-tone relief on one face.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/architectural-relief.jpg"
+  },
+  {
+    "id": "oval-type-study",
+    "title": "Oval type study",
+    "category": "shape",
+    "tags": [
+      "oval",
+      "colour ink",
+      "typography"
+    ],
+    "filename": "oval-type-study.jpg",
+    "description": "White oval cards with multicoloured display typography and pink lettering.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/oval-type-study.jpg"
+  },
+  {
+    "id": "forest-gold-edge",
+    "title": "Forest gold edge",
+    "category": "edges",
+    "tags": [
+      "gold edge",
+      "green",
+      "pattern"
+    ],
+    "filename": "forest-gold-edge.jpg",
+    "description": "Illustrated forest-green cards with reflective gold frames and gold-coloured edges.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/forest-gold-edge.jpg"
+  },
+  {
+    "id": "landscape-colour",
+    "title": "Landscape in colour",
+    "category": "print",
+    "tags": [
+      "colour illustration",
+      "white",
+      "landscape"
+    ],
+    "filename": "landscape-colour.jpg",
+    "description": "White cards with a layered landscape illustration in warm and green colours.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/landscape-colour.jpg"
+  },
+  {
+    "id": "blue-white-pair",
+    "title": "Blue and white",
+    "category": "colour",
+    "tags": [
+      "navy",
+      "white",
+      "texture"
+    ],
+    "filename": "blue-white-pair.jpg",
+    "description": "A navy and white business-card pair with a fine outlined emblem.",
+    "width": 1201,
+    "height": 1600,
+    "thumbnail": "thumbs/blue-white-pair.jpg"
+  },
+  {
+    "id": "natural-green-pair",
+    "title": "Natural and green",
+    "category": "texture",
+    "tags": [
+      "natural tone",
+      "green",
+      "visible fibres"
+    ],
+    "filename": "natural-green-pair.jpg",
+    "description": "Natural-coloured cards with green geometric artwork photographed with a green companion card.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/natural-green-pair.jpg"
+  },
+  {
+    "id": "copper-edge-columns",
+    "title": "Copper edge columns",
+    "category": "edges",
+    "tags": [
+      "copper edge",
+      "white",
+      "stack"
+    ],
+    "filename": "copper-edge-columns.jpg",
+    "description": "Two white card stacks photographed as tall columns with reflective copper-coloured edges.",
+    "width": 1600,
+    "height": 1068,
+    "thumbnail": "thumbs/copper-edge-columns.jpg"
+  },
+  {
+    "id": "black-calligraphy",
+    "title": "Black calligraphy",
+    "category": "colour",
+    "tags": [
+      "black",
+      "tone-on-tone",
+      "vertical"
+    ],
+    "filename": "black-calligraphy.jpg",
+    "description": "A vertical black card with dark calligraphic marks and small pale lettering.",
+    "width": 1200,
+    "height": 1600,
+    "thumbnail": "thumbs/black-calligraphy.jpg"
+  },
+  {
+    "id": "white-gold-stack",
+    "title": "White and gold stack",
+    "category": "foil",
+    "tags": [
+      "white",
+      "gold",
+      "stack"
+    ],
+    "filename": "white-gold-stack.jpg",
+    "description": "White card stacks with a gold geometric mark and delicate gold details.",
+    "width": 1600,
+    "height": 1065,
+    "thumbnail": "thumbs/white-gold-stack.jpg"
+  },
+  {
+    "id": "blue-print-stack",
+    "title": "Blue print stack",
+    "category": "print",
+    "tags": [
+      "blue",
+      "white",
+      "stack"
+    ],
+    "filename": "blue-print-stack.jpg",
+    "description": "A blue-and-white card design shown as two substantial stacks.",
+    "width": 1600,
+    "height": 1065,
+    "thumbnail": "thumbs/blue-print-stack.jpg"
+  },
+  {
+    "id": "ivory-sleeve",
+    "title": "Ivory sleeve",
+    "category": "shape",
+    "tags": [
+      "sleeve",
+      "ivory",
+      "stationery"
+    ],
+    "filename": "ivory-sleeve.jpg",
+    "description": "An ivory stationery sleeve with a small dark mark, photographed on white fabric.",
+    "width": 1200,
+    "height": 1600,
+    "thumbnail": "thumbs/ivory-sleeve.jpg"
+  },
+  {
+    "id": "lime-orange-study",
+    "title": "Lime and orange",
+    "category": "colour",
+    "tags": [
+      "lime",
+      "orange",
+      "illustration"
+    ],
+    "filename": "lime-orange-study.jpg",
+    "description": "Lime and orange cards with bold black illustrated faces arranged on a teal background.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/lime-orange-study.jpg"
+  },
+  {
+    "id": "grace-rounded-pair",
+    "title": "Rounded contrast",
+    "category": "shape",
+    "tags": [
+      "rounded corners",
+      "black",
+      "white"
+    ],
+    "filename": "grace-rounded-pair.jpg",
+    "description": "A black and white rounded card pair with a reflective gold name on the dark face.",
+    "width": 1201,
+    "height": 1600,
+    "thumbnail": "thumbs/grace-rounded-pair.jpg"
+  },
+  {
+    "id": "teal-type",
+    "title": "Teal type",
+    "category": "colour",
+    "tags": [
+      "teal",
+      "texture",
+      "gold"
+    ],
+    "filename": "teal-type.jpg",
+    "description": "A teal card pair combining a small outlined round mark with gold-coloured contact text.",
+    "width": 1600,
+    "height": 1066,
+    "thumbnail": "thumbs/teal-type.jpg"
+  },
+  {
+    "id": "fine-black-identity",
+    "title": "Fine black identity",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "black ink",
+      "white",
+      "minimal"
+    ],
+    "filename": "fine-black-identity.jpg",
+    "thumbnail": "thumbs/fine-black-identity.jpg",
+    "description": "A pair of pale cards with a small dark icon and delicate black type.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 434243
+  },
+  {
+    "id": "double-frame",
+    "title": "Double frame",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "border",
+      "white",
+      "typography"
+    ],
+    "filename": "double-frame.jpg",
+    "thumbnail": "thumbs/double-frame.jpg",
+    "description": "Two white cards with thin rectangular borders and centred black lettering.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 505260
+  },
+  {
+    "id": "gold-line-emblem",
+    "title": "Gold line emblem",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "white",
+      "linework"
+    ],
+    "filename": "gold-line-emblem.jpg",
+    "thumbnail": "thumbs/gold-line-emblem.jpg",
+    "description": "A white card pair carrying a gold-coloured symbol and fine outline graphics.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 402855
+  },
+  {
+    "id": "dark-gold-grid",
+    "title": "Dark gold grid",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "black",
+      "pattern"
+    ],
+    "filename": "dark-gold-grid.jpg",
+    "thumbnail": "thumbs/dark-gold-grid.jpg",
+    "description": "Dark cards with metallic-looking gold type and a small grid-like geometric motif.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 402796
+  },
+  {
+    "id": "gold-skyline",
+    "title": "Gold skyline",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "black",
+      "illustration"
+    ],
+    "filename": "gold-skyline.jpg",
+    "thumbnail": "thumbs/gold-skyline.jpg",
+    "description": "Vertical dark cards with a gold skyline-like illustration and matching text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 519059
+  },
+  {
+    "id": "gold-cat-outline",
+    "title": "Gold cat outline",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "white",
+      "illustration"
+    ],
+    "filename": "gold-cat-outline.jpg",
+    "thumbnail": "thumbs/gold-cat-outline.jpg",
+    "description": "Pale cards bearing a reflective gold cat-shaped outline.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 362195
+  },
+  {
+    "id": "restrained-gold",
+    "title": "Restrained gold",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "black",
+      "minimal"
+    ],
+    "filename": "restrained-gold.jpg",
+    "thumbnail": "thumbs/restrained-gold.jpg",
+    "description": "Two black cards with a narrow arrangement of fine gold-coloured lettering.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 371968
+  },
+  {
+    "id": "vertical-type",
+    "title": "Vertical type",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "vertical format",
+      "white",
+      "black ink"
+    ],
+    "filename": "vertical-type.jpg",
+    "thumbnail": "thumbs/vertical-type.jpg",
+    "description": "Two tall white cards arranged side by side with restrained black typography.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 635243
+  },
+  {
+    "id": "black-line-character",
+    "title": "Black line character",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "illustration",
+      "black ink",
+      "white"
+    ],
+    "filename": "black-line-character.jpg",
+    "thumbnail": "thumbs/black-line-character.jpg",
+    "description": "White cards with a small dark character illustration and neat contact text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 255367
+  },
+  {
+    "id": "gold-on-black-detail",
+    "title": "Gold on black detail",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "black",
+      "pattern"
+    ],
+    "filename": "gold-on-black-detail.jpg",
+    "thumbnail": "thumbs/gold-on-black-detail.jpg",
+    "description": "A dark card pair with a gold wordmark and faint patterned linework.",
+    "width": 1600,
+    "height": 1068,
+    "bytes": 181954
+  },
+  {
+    "id": "dark-type-contrast",
+    "title": "Dark type contrast",
+    "category": "colour",
+    "productType": "business-cards",
+    "tags": [
+      "charcoal",
+      "black",
+      "contrast"
+    ],
+    "filename": "dark-type-contrast.jpg",
+    "thumbnail": "thumbs/dark-type-contrast.jpg",
+    "description": "Charcoal cards combining dark large lettering with smaller pale contact text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 294411
+  },
+  {
+    "id": "copper-frame",
+    "title": "Copper frame",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "copper tone",
+      "black",
+      "border"
+    ],
+    "filename": "copper-frame.jpg",
+    "thumbnail": "thumbs/copper-frame.jpg",
+    "description": "Several black cards with fine copper-coloured border lines and centred text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 387676
+  },
+  {
+    "id": "ivory-script",
+    "title": "Ivory script",
+    "category": "texture",
+    "productType": "business-cards",
+    "tags": [
+      "ivory",
+      "script",
+      "minimal"
+    ],
+    "filename": "ivory-script.jpg",
+    "thumbnail": "thumbs/ivory-script.jpg",
+    "description": "Soft ivory cards with fine script-like lettering and compact contact details.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 198881
+  },
+  {
+    "id": "subtle-line-relief",
+    "title": "Subtle line relief",
+    "category": "impression",
+    "productType": "business-cards",
+    "tags": [
+      "white",
+      "blind relief",
+      "linework"
+    ],
+    "filename": "subtle-line-relief.jpg",
+    "thumbnail": "thumbs/subtle-line-relief.jpg",
+    "description": "A pale card pair with a large subtle curved line mark visible across one face.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 419350
+  },
+  {
+    "id": "clipped-corner-black",
+    "title": "Clipped-corner black",
+    "category": "shape",
+    "productType": "business-cards",
+    "tags": [
+      "clipped corners",
+      "black",
+      "gold"
+    ],
+    "filename": "clipped-corner-black.jpg",
+    "thumbnail": "thumbs/clipped-corner-black.jpg",
+    "description": "Dark cards with clipped corners, a thin border and gold-coloured text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 393277
+  },
+  {
+    "id": "sunburst-line",
+    "title": "Sunburst line",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "black ink",
+      "cream",
+      "illustration"
+    ],
+    "filename": "sunburst-line.jpg",
+    "thumbnail": "thumbs/sunburst-line.jpg",
+    "description": "Pale cards with a bold black radial illustration and a few gold-coloured details.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 283272
+  },
+  {
+    "id": "gold-swirl",
+    "title": "Gold swirl",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "black",
+      "emblem"
+    ],
+    "filename": "gold-swirl.jpg",
+    "thumbnail": "thumbs/gold-swirl.jpg",
+    "description": "A black card pair with a large reflective gold spiral-like emblem.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 339020
+  },
+  {
+    "id": "round-seal-white",
+    "title": "Round seal on white",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "white",
+      "rounded corners"
+    ],
+    "filename": "round-seal-white.jpg",
+    "thumbnail": "thumbs/round-seal-white.jpg",
+    "description": "White cards with rounded corners, a fine circular emblem and pale gold-coloured text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 244177
+  },
+  {
+    "id": "gold-arc",
+    "title": "Gold arc",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "white",
+      "linework"
+    ],
+    "filename": "gold-arc.jpg",
+    "thumbnail": "thumbs/gold-arc.jpg",
+    "description": "A light card pair with a thin gold arc and quiet typographic composition.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 274984
+  },
+  {
+    "id": "gold-panel-black",
+    "title": "Gold panel and black",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold field",
+      "black",
+      "contrast"
+    ],
+    "filename": "gold-panel-black.jpg",
+    "thumbnail": "thumbs/gold-panel-black.jpg",
+    "description": "A black card pair with one broad reflective gold-coloured panel.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 414030
+  },
+  {
+    "id": "gold-crest-closeup",
+    "title": "Gold crest close-up",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "white",
+      "texture"
+    ],
+    "filename": "gold-crest-closeup.jpg",
+    "thumbnail": "thumbs/gold-crest-closeup.jpg",
+    "description": "A close view of textured white cards with a small gold crest and mixed text sizes.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 326983
+  },
+  {
+    "id": "gold-emblem-relief",
+    "title": "Gold emblem relief",
+    "category": "impression",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "black",
+      "dimensional mark"
+    ],
+    "filename": "gold-emblem-relief.jpg",
+    "thumbnail": "thumbs/gold-emblem-relief.jpg",
+    "description": "A black card with a sculptural-looking gold symbol beside a dark tone-on-tone version.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 315476
+  },
+  {
+    "id": "rounded-monogram",
+    "title": "Rounded monogram",
+    "category": "shape",
+    "productType": "business-cards",
+    "tags": [
+      "rounded corners",
+      "white",
+      "black ink"
+    ],
+    "filename": "rounded-monogram.jpg",
+    "thumbnail": "thumbs/rounded-monogram.jpg",
+    "description": "Two small rounded white cards featuring a simple outlined monogram.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 430034
+  },
+  {
+    "id": "dark-map-pair",
+    "title": "Dark map pair",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "black",
+      "grey",
+      "dot pattern"
+    ],
+    "filename": "dark-map-pair.jpg",
+    "thumbnail": "thumbs/dark-map-pair.jpg",
+    "description": "A dark and light card pair using a dotted map-like pattern and pale lettering.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 289844
+  },
+  {
+    "id": "white-rounded-detail",
+    "title": "White rounded detail",
+    "category": "shape",
+    "productType": "business-cards",
+    "tags": [
+      "rounded corners",
+      "white",
+      "fine type"
+    ],
+    "filename": "white-rounded-detail.jpg",
+    "thumbnail": "thumbs/white-rounded-detail.jpg",
+    "description": "A close view of white cards with rounded corners and a small multicoloured line symbol.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 208367
+  },
+  {
+    "id": "navy-gold-corners",
+    "title": "Navy gold corners",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "navy",
+      "gold",
+      "rounded corners"
+    ],
+    "filename": "navy-gold-corners.jpg",
+    "thumbnail": "thumbs/navy-gold-corners.jpg",
+    "description": "Deep blue cards with rounded corners and reflective gold-coloured border details.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 602204
+  },
+  {
+    "id": "brown-grain-pair",
+    "title": "Brown grain pair",
+    "category": "texture",
+    "productType": "business-cards",
+    "tags": [
+      "brown",
+      "visible grain",
+      "white"
+    ],
+    "filename": "brown-grain-pair.jpg",
+    "thumbnail": "thumbs/brown-grain-pair.jpg",
+    "description": "A brown card with a visible grain-like surface beside a pale companion card.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 563200
+  },
+  {
+    "id": "white-type-charcoal",
+    "title": "White type on charcoal",
+    "category": "colour",
+    "productType": "business-cards",
+    "tags": [
+      "charcoal",
+      "white ink",
+      "texture"
+    ],
+    "filename": "white-type-charcoal.jpg",
+    "thumbnail": "thumbs/white-type-charcoal.jpg",
+    "description": "A dark textured card pair with bold white lettering on the front.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 322442
+  },
+  {
+    "id": "copper-edge-navy",
+    "title": "Copper edge with navy",
+    "category": "edges",
+    "productType": "business-cards",
+    "tags": [
+      "copper edge",
+      "navy",
+      "stack"
+    ],
+    "filename": "copper-edge-navy.jpg",
+    "thumbnail": "thumbs/copper-edge-navy.jpg",
+    "description": "Navy cards and a stack with copper-coloured edges on a warm neutral surface.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 295949
+  },
+  {
+    "id": "dark-ornament",
+    "title": "Dark ornament",
+    "category": "colour",
+    "productType": "business-cards",
+    "tags": [
+      "black",
+      "gloss contrast",
+      "pattern"
+    ],
+    "filename": "dark-ornament.jpg",
+    "thumbnail": "thumbs/dark-ornament.jpg",
+    "description": "Black cards combining large dark ornamental graphics with bold pale type.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 267067
+  },
+  {
+    "id": "yellow-colour-stack",
+    "title": "Yellow colour stack",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "yellow",
+      "colour illustration",
+      "stack"
+    ],
+    "filename": "yellow-colour-stack.jpg",
+    "thumbnail": "thumbs/yellow-colour-stack.jpg",
+    "description": "Several bright yellow card stacks with illustrated colour blocks and black text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 355867
+  },
+  {
+    "id": "bright-identity-pair",
+    "title": "Bright identity pair",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "yellow",
+      "red",
+      "typography"
+    ],
+    "filename": "bright-identity-pair.jpg",
+    "thumbnail": "thumbs/bright-identity-pair.jpg",
+    "description": "A yellow and white card pairing with oversized red and pale lettering.",
+    "width": 1600,
+    "height": 1068,
+    "bytes": 305038
+  },
+  {
+    "id": "purple-identity",
+    "title": "Purple identity",
+    "category": "colour",
+    "productType": "business-cards",
+    "tags": [
+      "purple",
+      "white",
+      "contrast"
+    ],
+    "filename": "purple-identity.jpg",
+    "thumbnail": "thumbs/purple-identity.jpg",
+    "description": "Purple and pale cards on a matching purple background.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 332100
+  },
+  {
+    "id": "black-white-swirl",
+    "title": "Black and white swirl",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "black ink",
+      "white",
+      "pattern"
+    ],
+    "filename": "black-white-swirl.jpg",
+    "thumbnail": "thumbs/black-white-swirl.jpg",
+    "description": "A black-and-white card pairing with dense swirling lines on one face.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 407217
+  },
+  {
+    "id": "wine-colour-pair",
+    "title": "Wine-colour pair",
+    "category": "colour",
+    "productType": "business-cards",
+    "tags": [
+      "wine red",
+      "pale ink",
+      "fine lines"
+    ],
+    "filename": "wine-colour-pair.jpg",
+    "thumbnail": "thumbs/wine-colour-pair.jpg",
+    "description": "Wine-red cards with a delicate pale line illustration and compact lettering.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 519217
+  },
+  {
+    "id": "white-relief-symbols",
+    "title": "White relief symbols",
+    "category": "impression",
+    "productType": "business-cards",
+    "tags": [
+      "blind relief",
+      "white",
+      "small symbols"
+    ],
+    "filename": "white-relief-symbols.jpg",
+    "thumbnail": "thumbs/white-relief-symbols.jpg",
+    "description": "A light card pair combining many tone-on-tone relief symbols with small coloured details.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 306317
+  },
+  {
+    "id": "blue-white-emblem-detail",
+    "title": "Blue and white detail",
+    "category": "texture",
+    "productType": "business-cards",
+    "tags": [
+      "white",
+      "navy",
+      "fine lines"
+    ],
+    "filename": "blue-white-emblem-detail.jpg",
+    "thumbnail": "thumbs/blue-white-emblem-detail.jpg",
+    "description": "A closer view of the pale card and outlined emblem in the blue-and-white card pairing.",
+    "width": 1201,
+    "height": 1600,
+    "bytes": 201587
+  },
+  {
+    "id": "spectrum-letter-detail",
+    "title": "Spectrum letter detail",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "iridescent",
+      "white",
+      "large letters"
+    ],
+    "filename": "spectrum-letter-detail.jpg",
+    "thumbnail": "thumbs/spectrum-letter-detail.jpg",
+    "description": "White cards with large reflective letters showing a range of metallic colours.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 285014
+  },
+  {
+    "id": "spectrum-letter-angle",
+    "title": "Spectrum letter angle",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "iridescent",
+      "white",
+      "relief lettering"
+    ],
+    "filename": "spectrum-letter-angle.jpg",
+    "thumbnail": "thumbs/spectrum-letter-angle.jpg",
+    "description": "An alternate close angle of the same large reflective lettering and green printed text.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 230591
+  },
+  {
+    "id": "warm-metallic-stack",
+    "title": "Warm metallic stack",
+    "category": "edges",
+    "productType": "business-cards",
+    "tags": [
+      "warm metallic tone",
+      "stack",
+      "rounded corners"
+    ],
+    "filename": "warm-metallic-stack.jpg",
+    "thumbnail": "thumbs/warm-metallic-stack.jpg",
+    "description": "A warm metallic-looking card stack beside pale rounded cards on a light textured surface.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 384040
+  },
+  {
+    "id": "copper-edge-overlap",
+    "title": "Copper edge overlap",
+    "category": "edges",
+    "productType": "business-cards",
+    "tags": [
+      "copper edge",
+      "white",
+      "stack"
+    ],
+    "filename": "copper-edge-overlap.jpg",
+    "thumbnail": "thumbs/copper-edge-overlap.jpg",
+    "description": "Overlapping pale card stacks reveal reflective copper-coloured edges against a pink background.",
+    "width": 1600,
+    "height": 1068,
+    "bytes": 311962
+  },
+  {
+    "id": "paper-sleeve-pair",
+    "title": "Paper sleeve and folded piece",
+    "category": "stationery",
+    "productType": "paper-sleeves",
+    "tags": [
+      "white",
+      "ivory",
+      "sleeves"
+    ],
+    "filename": "paper-sleeve-pair.jpg",
+    "thumbnail": "thumbs/paper-sleeve-pair.jpg",
+    "description": "A white folded paper piece beside an ivory sleeve, arranged on softly folded white fabric.",
+    "width": 1200,
+    "height": 1600,
+    "bytes": 606782
+  },
+  {
+    "id": "ivory-sleeve-monogram",
+    "title": "Ivory sleeve monogram",
+    "category": "stationery",
+    "productType": "paper-sleeves",
+    "tags": [
+      "ivory",
+      "thumb notch",
+      "monogram"
+    ],
+    "filename": "ivory-sleeve-monogram.jpg",
+    "thumbnail": "thumbs/ivory-sleeve-monogram.jpg",
+    "description": "An ivory paper sleeve with a semicircular thumb notch and dark monogram on white fabric.",
+    "width": 1200,
+    "height": 1600,
+    "bytes": 598406
+  },
+  {
+    "id": "gold-crest-pair",
+    "title": "Gold crest pair",
+    "category": "foil",
+    "productType": "business-cards",
+    "tags": [
+      "gold",
+      "white",
+      "vertical format"
+    ],
+    "filename": "gold-crest-pair.jpg",
+    "thumbnail": "thumbs/gold-crest-pair.jpg",
+    "description": "A wider view of the same pale gold-crest cards, showing both vertical faces.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 288914
+  },
+  {
+    "id": "dark-map-arrangement",
+    "title": "Dark map arrangement",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "black",
+      "grey",
+      "repeated arrangement"
+    ],
+    "filename": "dark-map-arrangement.jpg",
+    "thumbnail": "thumbs/dark-map-arrangement.jpg",
+    "description": "Several dark-and-light card pairs arranged in rows, with the dotted map-like motif repeated.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 359440
+  },
+  {
+    "id": "teal-mark-closeup",
+    "title": "Teal mark close-up",
+    "category": "texture",
+    "productType": "business-cards",
+    "tags": [
+      "teal",
+      "texture",
+      "fine outline"
+    ],
+    "filename": "teal-mark-closeup.jpg",
+    "thumbnail": "thumbs/teal-mark-closeup.jpg",
+    "description": "A close view of the small round mark and textured teal card surface.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 431049
+  },
+  {
+    "id": "orange-illustration-closeup",
+    "title": "Orange illustration close-up",
+    "category": "print",
+    "productType": "business-cards",
+    "tags": [
+      "orange",
+      "black ink",
+      "illustration"
+    ],
+    "filename": "orange-illustration-closeup.jpg",
+    "thumbnail": "thumbs/orange-illustration-closeup.jpg",
+    "description": "A close view of orange cards with bold black illustration and display lettering.",
+    "width": 1600,
+    "height": 1066,
+    "bytes": 583494
+  },
+  {
+    "id": "rounded-contrast-closeup",
+    "title": "Rounded contrast close-up",
+    "category": "shape",
+    "productType": "business-cards",
+    "tags": [
+      "black",
+      "white",
+      "rounded corners"
+    ],
+    "filename": "rounded-contrast-closeup.jpg",
+    "thumbnail": "thumbs/rounded-contrast-closeup.jpg",
+    "description": "A close view of overlapping black and white cards with rounded corners and a gold-coloured name.",
+    "width": 1201,
+    "height": 1600,
+    "bytes": 198865
+  }
+]

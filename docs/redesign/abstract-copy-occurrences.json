@@ -1,0 +1,617 @@
+[
+  {
+    "route": "/business-cards/blind-deboss/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/business-cards/blind-deboss/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/business-cards/duplex/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/business-cards/foil/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/business-cards/foil/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/business-cards/",
+    "tag": "p",
+    "text": "A raised detail, with both sides considered."
+  },
+  {
+    "route": "/business-cards/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "tag": "p",
+    "text": "Finishing photograph reference: Silkcards. Stock and process confirmed by Lacquera. Source photograph shows a cotton debossed impression; it is not a photograph of our letterpress production."
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/business-cards/letterpress/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/business-cards/painted-edge/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/cases/blue-white-emblem/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/cases/copper-edge/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/cases/dark-map/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/cases/gold-crest/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/cases/illustrated-colour/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/cases/",
+    "tag": "p",
+    "text": "A pale and green pairing, with a quiet recessed mark on the green face. Consider paper tone and impression as a single design decision."
+  },
+  {
+    "route": "/cases/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/cases/rounded-contrast/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/cases/spectrum-lettering/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/cases/teal-mark/",
+    "tag": "p",
+    "text": "A pale and green pairing, with a quiet recessed mark on the green face. Consider paper tone and impression as a single design decision."
+  },
+  {
+    "route": "/cases/teal-mark/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/configure/",
+    "tag": "h1",
+    "text": "Make an impression."
+  },
+  {
+    "route": "/configure/",
+    "tag": "label",
+    "text": "Blind debossAn uninked impression\uff0b"
+  },
+  {
+    "route": "/configure/",
+    "tag": "h2",
+    "text": "Your brief,considered."
+  },
+  {
+    "route": "/craft/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/craft/",
+    "tag": "p",
+    "text": "A surface colour treatment is considered together with the metal and printed detail."
+  },
+  {
+    "route": "/craft/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/design/",
+    "tag": "h2",
+    "text": "A considered card layout."
+  },
+  {
+    "route": "/design/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/coldfoil/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/deboss/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/deboss/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/diecut/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/diecut/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/doming/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/doming/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/duplex/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/duplex/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/edge/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/edge/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/emboss/",
+    "tag": "p",
+    "text": "Raised and recessed layers need to be considered together."
+  },
+  {
+    "route": "/finishes/emboss/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/emboss/",
+    "tag": "p",
+    "text": "Raised and recessed layers need to be considered together."
+  },
+  {
+    "route": "/finishes/emboss/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/engraving/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/etching/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/flatuv/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/foil/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/foil/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "tag": "p",
+    "text": "A surface colour treatment is considered together with the metal and printed detail."
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "tag": "p",
+    "text": "A surface colour treatment is considered together with the metal and printed detail."
+  },
+  {
+    "route": "/finishes/inkcoat/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/laser/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/laser/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/lasernumber/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "tag": "p",
+    "text": "Finishing photograph reference: Silkcards. Stock and process confirmed by Lacquera. Source photograph shows a cotton debossed impression; it is not a photograph of our letterpress production."
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/finishes/letterpress/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/metalprint/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/nfc/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/numbering/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/raiseduv/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/finishes/screen/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/",
+    "tag": "h1",
+    "text": "Soft cotton.Precise colour.A lasting impression."
+  },
+  {
+    "route": "/",
+    "tag": "p",
+    "text": "Choose your foundation, then build the impression around your design."
+  },
+  {
+    "route": "/",
+    "tag": "h3",
+    "text": "The impression."
+  },
+  {
+    "route": "/",
+    "tag": "p",
+    "text": "Add an appropriate foil, edge or layer, with the whole specification considered together."
+  },
+  {
+    "route": "/",
+    "tag": "h3",
+    "text": "A small mark.A considered surface."
+  },
+  {
+    "route": "/",
+    "tag": "p",
+    "text": "Choose a quiet impression, a change in light or a considered edge. Stock compatibility is shown on each finish page."
+  },
+  {
+    "route": "/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/",
+    "tag": "p",
+    "text": "A focused emblem, considered spacing and a small reflective detail."
+  },
+  {
+    "route": "/",
+    "tag": "h2",
+    "text": "The craft behindthe first impression."
+  },
+  {
+    "route": "/",
+    "tag": "p",
+    "text": "Lacquera began in 2021 with a focus on considered paper goods. Cotton letterpress brings that focus into the hand: ink adjusted by hand, each colour printed separately, and finishing chosen around the design."
+  },
+  {
+    "route": "/",
+    "tag": "p",
+    "text": "Selected combinations are available. The paper, thickness, artwork and reverse-side treatment are considered together. Painted edges are not offered on Wilde stocks."
+  },
+  {
+    "route": "/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/journal/finishing/",
+    "tag": "h1",
+    "text": "A little detail. A different feeling."
+  },
+  {
+    "route": "/journal/finishing/",
+    "tag": "p",
+    "text": "A recessed or raised detail works with the surface of the card. The paper, linework, coverage and reverse-side design need to be considered together."
+  },
+  {
+    "route": "/journal/first-card/",
+    "tag": "p",
+    "text": "A considered first card can begin with one colour, an expressive typeface or a small reflective mark. Give that detail room and keep essential information readable."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "p",
+    "text": "A soft, substantial surface for custom letterpress. Explore hand-mixed colour, a pressed impression and finishing chosen around your artwork."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "p",
+    "text": "A raised detail, with both sides considered."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "p",
+    "text": "Lacquera, focused on paper and impression."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "h3",
+    "text": "A small mark.A considered surface."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "button",
+    "text": "Personal identitiesA compact mark and considered spacing for an individual introduction.\u2197"
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "h3",
+    "text": "A tactile impression."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "h3",
+    "text": "A considered contrast."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "p",
+    "text": "Gsm is paper weight; it is not a thickness measurement. Compare the named stock, paper tone and intended impression together."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "p",
+    "text": "Ink is mixed by hand and printed one colour at a time, leaving a recessed impression."
+  },
+  {
+    "route": "/materials/cotton/",
+    "tag": "p",
+    "text": "Selected combinations are available. The paper, thickness, artwork and reverse-side treatment are considered together. Painted edges are not offered on Wilde stocks."
+  },
+  {
+    "route": "/materials/",
+    "tag": "h2",
+    "text": "Soft paper.Precise impression."
+  },
+  {
+    "route": "/materials/laminated/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/materials/metal/",
+    "tag": "p",
+    "text": "A surface colour treatment is considered together with the metal and printed detail."
+  },
+  {
+    "route": "/materials/metal/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/materials/pvc/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/materials/uncoated/",
+    "tag": "h3",
+    "text": "Feel the possibilities."
+  },
+  {
+    "route": "/paper-finder/",
+    "tag": "label",
+    "text": "A quiet impression"
+  },
+  {
+    "route": "/papers/",
+    "tag": "p",
+    "text": "A tactile, absorbent surface for an impression you can feel. Explore five cotton weights and pair each with its own colour and finish options."
+  },
+  {
+    "route": "/papers/",
+    "tag": "p",
+    "text": "Wilde is excluded from painted edges and full-bleed ink. Thinner cotton stocks can be considered for NFC; heavier stocks create a stronger edge profile."
+  },
+  {
+    "route": "/print/",
+    "tag": "p",
+    "text": "An introduction to an occasion, made through format, typography and the feeling of paper."
+  },
+  {
+    "route": "/print/",
+    "tag": "p",
+    "text": "Give a delivery, a purchase or a personal moment a more considered ending."
+  },
+  {
+    "route": "/print/invitations/",
+    "tag": "p",
+    "text": "An introduction to an occasion, made through format, typography and the feeling of paper."
+  },
+  {
+    "route": "/print/thank-you-cards/",
+    "tag": "p",
+    "text": "Give a delivery, a purchase or a personal moment a more considered ending."
+  },
+  {
+    "route": "/privacy/",
+    "tag": "h1",
+    "text": "A clear record.A considered conversation."
+  },
+  {
+    "route": "/process/",
+    "tag": "h1",
+    "text": "From colourto impression."
+  },
+  {
+    "route": "/process/",
+    "tag": "p",
+    "text": "Lacquera began in 2021. Our cotton cards are printed one colour at a time, using ink mixed and adjusted by hand. Explore the movement, ink and pressure behind the impression."
+  },
+  {
+    "route": "/process/",
+    "tag": "p",
+    "text": "Pressure makes the image. The impression remains in the sheet."
+  },
+  {
+    "route": "/sample-kit/",
+    "tag": "h3",
+    "text": "Ink & impression."
+  },
+  {
+    "route": "/sample-kit/",
+    "tag": "option",
+    "text": "Foil & impression"
+  },
+  {
+    "route": "/samples/colour-and-dark-stock/",
+    "tag": "h3",
+    "text": "Sage impression"
+  },
+  {
+    "route": "/samples/",
+    "tag": "h2",
+    "text": "Paper & Impression"
+  },
+  {
+    "route": "/samples/paper-and-impression/",
+    "tag": "h1",
+    "text": "Paper& Impression"
+  },
+  {
+    "route": "/studio/",
+    "tag": "h1",
+    "text": "A consideredfirst impression."
+  },
+  {
+    "route": "/studio/",
+    "tag": "p",
+    "text": "A small foil mark or quiet impression can shape the whole."
+  },
+  {
+    "route": "/studio/",
+    "tag": "h2",
+    "text": "A considered touch.A familiar name."
+  },
+  {
+    "route": "/terms/",
+    "tag": "p",
+    "text": "Screen previews and photographs guide the selection. Physical colour, texture, impression and appearance can vary with stock, lighting and process. Discuss critical matching requirements before approval."
+  },
+  {
+    "route": "/work/",
+    "tag": "button",
+    "text": "Impression"
+  },
+  {
+    "route": "/work/",
+    "tag": "h3",
+    "text": "Sage impression"
+  }
+]

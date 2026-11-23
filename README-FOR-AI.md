@@ -1,0 +1,74 @@
+# Lacquera v42: full product catalogue, one-page checkout, mega menu, GEO
+
+Builds on v41 (apply v41 first) and the notification patch (server/notify.ts must exist).
+
+## What it adds
+- **Catalogue from the owner's 4 Excel price books** (`data/price-books/*.xlsx`) → `public/shop/catalog.json`.
+  31 products: 5 business-card materials, 5 cards/postcards, 9 flyers/brochures, 12 stickers/labels.
+- **One pricing engine** `public/shop/pricing.mjs`, used by product pages, cart AND the Worker. Verified against
+  every default price written in the Excel files (26/26 exact) and the factory example 200×295 mm = $130.39.
+- **51 static pages** with real prices in HTML (crawlable): product pages, 4 category hubs, `/shop/`, `/prices/`,
+  `/help/`, 12 guides under `/guides/`, plus `/checkout/` and `/order/thanks/` (noindex).
+- **New header** (two rows: logo/search/account/cart/sample kit + category bar with mega panels) on new AND old pages.
+  Removes the public "Admin Dashboard" link that the old menu exposed.
+- **Order flow**: defaults pre-selected → price shown per quantity → "Order now" → one-page checkout (no account,
+  artwork optional) → order lands in the existing studio inbox + phone alert. Optional Stripe "pay now".
+- **GEO**: JSON-LD (Product/AggregateOffer, FAQPage, HowTo, BreadcrumbList, Article, ItemList), answer-first
+  paragraphs with concrete prices, `llms.txt`, `llms-full.txt`, `robots.txt` allowing AI crawlers,
+  `sitemap-shop.xml`, IndexNow key + ping script, site search index.
+- **Images**: 36 code-drawn product mockups in `public/shop/img/` (placeholders, replace with photos/AI images of
+  the same filename), and `scripts/fill-missing-images.py` that draws a stand-in for ANY referenced image that is
+  missing anywhere in `public/`.
+
+## Files
+```
+data/price-books/{business-cards,cards,flyers,stickers}.xlsx   source of truth (owner edits these)
+scripts/build-catalog.py      xlsx -> public/shop/catalog.json
+scripts/price-dump.mjs        price tables for static pages (runs pricing.mjs; Node 22)
+scripts/build-shop.py         all v42 pages, sitemap-shop.xml, llms*.txt, search index
+scripts/make-images.py        product mockups -> public/shop/img/*.jpg
+scripts/apply-v42.py          puts the v42 header on legacy pages (idempotent)
+scripts/fill-missing-images.py stand-ins for missing images (never overwrites)
+scripts/indexnow.mjs          ping IndexNow after deploy
+public/shop/{catalog.json,pricing.mjs,shop.js,shop.css,settings.json,search-index.json,img/}
+public/{business-cards/*,cards-and-postcards/,flyers-and-brochures/,stickers-and-labels/,shop/,prices/,help/,guides/,checkout/,order/}
+public/{robots.txt,llms.txt,llms-full.txt,sitemap-shop.xml,1e1f6ab1a93d83bbdf5506efca0802ca.txt}
+server/shop.ts                POST /api/shop/order, POST /api/shop/stripe-webhook, REDIRECTS map
+server/worker.ts              routing patch (diff in server/worker.diff against the notification-patch version)
+migrations/0042_shop_orders.sql
+```
+`public/business-cards/index.html` is REPLACED by the new category hub (old sub-pages foil/letterpress/... are kept
+and linked from the menu). If you want to keep the old hub, delete that one file before deploying.
+
+## Apply
+1. Copy everything into the project root (same paths). If `server/worker.ts` differs from the notification-patch
+   version, apply `server/worker.diff` by hand (5 lines: import, Env type, redirect check, `/api/shop/` route).
+2. D1 migration: `npx wrangler d1 execute <DB_NAME> --remote --file migrations/0042_shop_orders.sql`
+   (DB name is in wrangler.jsonc; the binding is `DB`).
+3. Build, in this order (append to the `content` script AFTER apply-v41.py):
+   ```
+   python3 scripts/build-catalog.py && python3 scripts/build-shop.py && python3 scripts/apply-v42.py
+   ```
+   `make-images.py` only when images should be regenerated (it overwrites public/shop/img/).
+   `fill-missing-images.py --list` first; then run it without --list if the list is what you expect.
+4. Robots/sitemap: if the project already has `public/robots.txt`, replace it with the v42 one. If it has
+   `public/sitemap.xml`, keep it; v42 pages are in `sitemap-shop.xml` (referenced from robots.txt). Otherwise copy
+   `sitemap-shop.xml` to `sitemap.xml` as well.
+5. `npx tsc --noEmit` then deploy as usual. Then `node scripts/indexnow.mjs`.
+
+Checked here: tsc passes (workers-types 4.20260515.1, TS 5.9.3); the order endpoint was run against SQLite with
+the real chat tables: valid order 201, wrong quantity 400, bad email 400, foreign Origin 403, client-sent totals
+ignored, duplicate submit returns the same order, Stripe webhook rejects bad signatures and marks paid on good ones.
+Pages checked in Chromium at 1440 px and 390 px: no JS errors; configurator, finishes, cart, checkout render.
+
+## Secrets / owner settings
+- Shipping: `public/shop/settings.json` → fill `zones[].rates`, set `"enabled": true`. Until then checkout says
+  "shipping confirmed with your proof" and nothing is charged online.
+- Stripe (optional): Cloudflare secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`; webhook endpoint
+  `https://lacqueras.com/api/shop/stripe-webhook`, event `checkout.session.completed`; then set
+  `"payments": {"stripe": true}` in settings.json and rebuild. "Pay now" appears only when shipping is known and no
+  line is "priced at proof".
+- Price changes: edit the Excel → run step 3 → deploy. Never edit catalog.json by hand.
+
+## Rollback
+Cloudflare → Workers & Pages → lacquera-studio → Deployments → previous version. The D1 table is additive.

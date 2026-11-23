@@ -1,0 +1,35 @@
+/* Loaded last: intentionally outranks the older commerce launcher declarations. */
+.studio-chat.has-chat-motion{--chat-navy:#192842;--chat-blue:#7186a7;--chat-ivory:#f8f5ee}
+.studio-chat.has-chat-motion .chat-dock{position:fixed;inset:0 auto auto 0;display:flex;align-items:center;width:max-content;max-width:calc(100vw - 24px);height:46px;z-index:76;isolation:isolate;will-change:transform;filter:drop-shadow(0 4px 12px #111b2b13)}
+.studio-chat.has-chat-motion .chat-launch{position:relative!important;inset:auto!important;display:flex;align-items:center;justify-content:center;height:46px;min-height:46px;min-width:0;max-width:calc(100vw - 58px);overflow:hidden;isolation:isolate;border:1px solid transparent;border-radius:999px!important;background:linear-gradient(var(--chat-ivory),var(--chat-ivory)) padding-box,linear-gradient(115deg,#253752,#8192ae) border-box;color:var(--chat-navy);box-shadow:none;gap:9px!important;padding:0 17px!important;font:500 12px/1.2 'DM Sans',Arial,sans-serif!important;letter-spacing:.015em;white-space:nowrap;transition:color .24s,box-shadow .24s}
+.studio-chat.has-chat-motion .chat-launch:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(115deg,#1b2a44,#617999);opacity:0;transition:opacity .28s}
+.studio-chat.has-chat-motion .chat-launch:after{content:'';position:absolute;top:-30%;left:-50%;height:160%;width:28%;z-index:-1;background:linear-gradient(90deg,transparent,#ffffff35,transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
+.studio-chat.has-chat-motion .chat-launch:hover,.studio-chat.has-chat-motion .chat-launch[aria-expanded=true]{color:#fffaf0;box-shadow:0 5px 19px #17243f1c}
+.studio-chat.has-chat-motion .chat-launch:hover:before,.studio-chat.has-chat-motion .chat-launch[aria-expanded=true]:before{opacity:1}
+.studio-chat.has-chat-motion .chat-launch:hover:after{animation:chat-shine .85s ease-out both}
+.studio-chat.has-chat-motion .chat-crane-art{display:block;width:29px;height:25px;flex:none;transform-origin:50% 62%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.studio-chat.has-chat-motion .chat-crane-art svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor}
+.studio-chat.has-chat-motion .chat-crane-art path{fill:currentColor}
+.studio-chat.has-chat-motion .chat-crane-wing{transform-box:fill-box;transform-origin:76% 90%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.studio-chat.has-chat-motion .chat-launch:hover .chat-crane-art{transform:translateY(-2px) rotate(-7deg)}
+.studio-chat.has-chat-motion .chat-launch:hover .chat-crane-wing{transform:rotate(-11deg) scaleY(1.05)}
+.studio-chat.has-chat-motion .chat-launch b{position:relative;flex:none;width:17px;height:17px;margin-left:1px;background:#243852;color:#fffaf0;font:600 9px/1 'DM Sans',Arial,sans-serif}
+.studio-chat.has-chat-motion .chat-launch:hover b,.studio-chat.has-chat-motion .chat-launch[aria-expanded=true] b{background:#f4eee0;color:#1b2940}
+.studio-chat.has-chat-motion .chat-drag-handle{display:grid;place-items:center;flex:none;width:30px;height:38px;min-height:38px;margin-left:4px;padding:0;border:1px solid #8390a440;border-radius:999px;background:#f8f5eee8;color:#64738c;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,border-color .2s}
+.studio-chat.has-chat-motion .chat-drag-handle svg{width:10px;height:16px;fill:currentColor;pointer-events:none}
+.studio-chat.has-chat-motion .chat-drag-handle:hover{background:#e9edf1;border-color:#7186a7;color:#1b2a44}
+.studio-chat.has-chat-motion .is-dragging{filter:drop-shadow(0 6px 16px #111b2b25)}
+.studio-chat.has-chat-motion .is-dragging .chat-drag-handle{cursor:grabbing;background:#21324f;color:#f8f5ee}
+.studio-chat.has-chat-motion .chat-launch:focus-visible,.studio-chat.has-chat-motion .chat-drag-handle:focus-visible,.studio-chat.has-chat-motion .chat-reset-position:focus-visible{outline:2px solid #7d91b1;outline-offset:4px}
+.studio-chat.has-chat-motion .chat-panel{inset:auto!important;right:auto!important;bottom:auto!important;z-index:75;border:1px solid #a9adab;border-radius:9px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);box-shadow:0 14px 65px #10192e35}
+.studio-chat.has-chat-motion .chat-panel[style]{inset:unset!important;left:var(--chat-panel-x)!important;top:var(--chat-panel-y)!important}
+.studio-chat.has-chat-motion .chat-panel.needs-chat-overlay{z-index:78}
+.studio-chat.has-chat-motion .chat-toolbar{align-items:center;gap:12px;flex-wrap:wrap}
+.studio-chat.has-chat-motion .chat-toolbar .chat-reset-position{font-size:9px;color:#6e7788;white-space:nowrap;margin-left:auto;min-height:28px}
+.studio-chat.has-chat-motion .chat-toolbar .chat-new{margin-left:0}
+.studio-chat.has-chat-motion .is-docked .chat-crane-art{animation:chat-arrival 1s cubic-bezier(.2,.7,.2,1) both}
+.studio-chat.has-chat-motion .is-docked .chat-launch:after{animation:chat-shine 1s .1s ease-out both}
+@keyframes chat-shine{0%{left:-50%;opacity:0}18%{opacity:.75}100%{left:135%;opacity:0}}
+@keyframes chat-arrival{0%{transform:translateY(-5px) rotate(-15deg) scale(.82)}38%{transform:translateY(1px) rotate(5deg) scale(1.08)}70%{transform:translateY(-1px) rotate(-3deg)}100%{transform:none}}
+@media(max-width:520px){.studio-chat.has-chat-motion .chat-launch{font-size:11px!important;padding:0 14px!important;gap:8px!important}.studio-chat.has-chat-motion .chat-crane-art{width:27px;height:24px}.studio-chat.has-chat-motion .chat-drag-handle{width:30px}.studio-chat.has-chat-motion .chat-panel>header{padding:17px 18px}.studio-chat.has-chat-motion .chat-toolbar{padding:7px 15px;gap:10px}.studio-chat.has-chat-motion .chat-toolbar button{font-size:9px}.studio-chat.has-chat-motion .chat-panel>footer{gap:10px;padding:11px 15px}}
+@media(prefers-reduced-motion:reduce){.studio-chat.has-chat-motion .chat-launch,.studio-chat.has-chat-motion .chat-launch:before,.studio-chat.has-chat-motion .chat-crane-art,.studio-chat.has-chat-motion .chat-crane-wing{transition:none}.studio-chat.has-chat-motion .chat-launch:after,.studio-chat.has-chat-motion .is-docked .chat-crane-art{animation:none!important}}

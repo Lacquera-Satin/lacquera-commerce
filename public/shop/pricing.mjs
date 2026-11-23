@@ -1,0 +1,391 @@
+// Lacquera pricing engine. Pure functions, no DOM: used by the product pages,
+// the checkout page and the Worker (server/shop.ts) so the price a customer
+// pays is always recomputed from catalog.json on the server.
+
+export const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const money = n => '$' + n.toFixed(2);
+
+// ---------------------------------------------------------------- product registry
+// engine: bc | card | flyer | sticker. For cards/flyers/stickers `preset` is the
+// product name used in catalog[...].products.
+export const PRODUCTS = {
+  'bc-laminated': {engine: 'bc', line: 'laminated', name: 'Laminated Paper Business Cards', short: 'Laminated Paper', category: 'business-cards', path: '/business-cards/laminated-paper/'},
+  'bc-fine': {engine: 'bc', line: 'fine', name: 'Fine Paper Business Cards', short: 'Fine Paper', category: 'business-cards', path: '/business-cards/fine-paper/'},
+  'bc-cotton': {engine: 'bc', line: 'cotton', name: 'Cotton Letterpress Business Cards', short: 'Cotton Letterpress', category: 'business-cards', path: '/business-cards/cotton-letterpress/'},
+  'bc-pvc': {engine: 'bc', line: 'pvc', name: 'Plastic PVC Business Cards', short: 'Plastic PVC', category: 'business-cards', path: '/business-cards/pvc/'},
+  'bc-metal': {engine: 'bc', line: 'metal', name: 'Metal Business Cards', short: 'Metal', category: 'business-cards', path: '/business-cards/metal/'},
+  'card-laminated': {engine: 'card', preset: 'Laminated Paper', name: 'Laminated Cards & Postcards', short: 'Laminated Paper Cards', category: 'cards-and-postcards', path: '/cards-and-postcards/laminated-paper/'},
+  'card-fine': {engine: 'card', preset: 'Fine Paper', name: 'Fine Paper Cards', short: 'Fine Paper Cards', category: 'cards-and-postcards', path: '/cards-and-postcards/fine-paper/'},
+  'postcards': {engine: 'card', preset: 'Postcards', name: 'Postcards', short: 'Postcards', category: 'cards-and-postcards', path: '/cards-and-postcards/postcards/'},
+  'invitations': {engine: 'card', preset: 'Invitations', name: 'Invitation Cards', short: 'Invitations', category: 'cards-and-postcards', path: '/cards-and-postcards/invitations/'},
+  'thank-you-cards': {engine: 'card', preset: 'Thank-you Cards', name: 'Thank You Cards', short: 'Thank-you Cards', category: 'cards-and-postcards', path: '/cards-and-postcards/thank-you-cards/'},
+  'flyers': {engine: 'flyer', preset: 'Flyers', name: 'Flyers', short: 'Flyers', category: 'flyers-and-brochures', path: '/flyers-and-brochures/flyers/'},
+  'brochures': {engine: 'flyer', preset: 'Brochures', name: 'Brochures', short: 'Brochures', category: 'flyers-and-brochures', path: '/flyers-and-brochures/brochures/'},
+  'tri-fold-brochures': {engine: 'flyer', preset: 'Tri-Fold Brochures', name: 'Tri-Fold Brochures', short: 'Tri-Fold Brochures', category: 'flyers-and-brochures', path: '/flyers-and-brochures/tri-fold-brochures/'},
+  'bi-fold-brochures': {engine: 'flyer', preset: 'Bi-Fold Brochures', name: 'Bi-Fold Brochures', short: 'Bi-Fold Brochures', category: 'flyers-and-brochures', path: '/flyers-and-brochures/bi-fold-brochures/'},
+  'menu-printing': {engine: 'flyer', preset: 'Menu Printing', name: 'Menu Printing', short: 'Menus', category: 'flyers-and-brochures', path: '/flyers-and-brochures/menu-printing/'},
+  'wedding-programs': {engine: 'flyer', preset: 'Wedding Programs', name: 'Wedding Programs', short: 'Wedding Programs', category: 'flyers-and-brochures', path: '/flyers-and-brochures/wedding-programs/'},
+  'rack-cards': {engine: 'flyer', preset: 'Rack Cards', name: 'Rack Cards', short: 'Rack Cards', category: 'flyers-and-brochures', path: '/flyers-and-brochures/rack-cards/'},
+  'real-estate-flyers': {engine: 'flyer', preset: 'Real Estate Flyers', name: 'Real Estate Flyers', short: 'Real Estate Flyers', category: 'flyers-and-brochures', path: '/flyers-and-brochures/real-estate-flyers/'},
+  'fine-paper-flyers': {engine: 'flyer', preset: 'Fine Paper Flyers', name: 'Fine Paper Flyers', short: 'Fine Paper Flyers', category: 'flyers-and-brochures', path: '/flyers-and-brochures/fine-paper-flyers/'},
+  'paper-stickers': {engine: 'sticker', preset: 'Paper Stickers', name: 'Paper Stickers', short: 'Paper Stickers', category: 'stickers-and-labels', path: '/stickers-and-labels/paper/'},
+  'fine-paper-stickers': {engine: 'sticker', preset: 'Fine Paper Stickers', name: 'Fine Paper Stickers', short: 'Fine Paper Stickers', category: 'stickers-and-labels', path: '/stickers-and-labels/fine-paper/'},
+  'clear-waterproof-stickers': {engine: 'sticker', preset: 'Clear & Waterproof Stickers', name: 'Clear & Waterproof Stickers', short: 'Clear & Waterproof', category: 'stickers-and-labels', path: '/stickers-and-labels/clear-waterproof/'},
+  'sticker-sheets': {engine: 'sticker', preset: 'Custom Sticker Sheets', name: 'Custom Sticker Sheets', short: 'Sticker Sheets', category: 'stickers-and-labels', path: '/stickers-and-labels/custom-sticker-sheets/'},
+  'return-address-labels': {engine: 'sticker', preset: 'Return Address Labels', name: 'Return Address Labels', short: 'Return Address Labels', category: 'stickers-and-labels', path: '/stickers-and-labels/return-address-labels/'},
+  'logo-stickers': {engine: 'sticker', preset: 'Logo Stickers', name: 'Logo Stickers', short: 'Logo Stickers', category: 'stickers-and-labels', path: '/stickers-and-labels/logo-stickers/'},
+  'thank-you-stickers': {engine: 'sticker', preset: 'Thank You Stickers', name: 'Thank You Stickers', short: 'Thank You Stickers', category: 'stickers-and-labels', path: '/stickers-and-labels/thank-you-stickers/'},
+  'circle-stickers': {engine: 'sticker', preset: 'Circle Stickers', name: 'Circle Stickers', short: 'Circle Stickers', category: 'stickers-and-labels', path: '/stickers-and-labels/circle-stickers/'},
+  'clear-labels': {engine: 'sticker', preset: 'Clear Labels', name: 'Clear Labels', short: 'Clear Labels', category: 'stickers-and-labels', path: '/stickers-and-labels/clear-labels/'},
+  'envelope-seals': {engine: 'sticker', preset: 'Envelope Seals', name: 'Envelope Seal Stickers', short: 'Envelope Seals', category: 'stickers-and-labels', path: '/stickers-and-labels/envelope-seals/'},
+  'candle-wine-labels': {engine: 'sticker', preset: 'Candle & Wine Labels', name: 'Candle & Wine Labels', short: 'Candle & Wine Labels', category: 'stickers-and-labels', path: '/stickers-and-labels/candle-wine-labels/'},
+  'waterproof-labels': {engine: 'sticker', preset: 'Waterproof Labels', name: 'Waterproof Labels', short: 'Waterproof Labels', category: 'stickers-and-labels', path: '/stickers-and-labels/waterproof-labels/'},
+};
+
+// Business-card product shape (no preset sheet in Excel: defined here).
+const BC_DEFAULTS = {
+  laminated: {variant: 'c320', size: 'std', qty: 100, surface: 'Matte', corners: 'square'},
+  fine: {variant: 'a350', size: 'std', qty: 100, surface: 'Ice White Smooth', corners: 'square'},
+  cotton: {variant: 'm360', size: 'std', qty: 100, surface: 'Cream White', corners: 'square', ink: {front: 1, back: 0}},
+  pvc: {variant: 'pvc038', size: 'any', qty: 100, surface: 'Frosted', corners: 'rounded'},
+  metal: {variant: 'm03', size: 'any', qty: 50, surface: 'Brushed', corners: 'rounded', finishes: {engrave: {on: true}}},
+};
+const SURFACES = {
+  laminated: v => v === 'c300' ? ['Gloss', 'Matte'] : ['Matte', 'Gloss', 'Sparkle', 'Soft-touch'],
+  fine: (v, c) => c.businessCards.fine.variants.find(x => x.id === v).surface.replace(/^纸：/, '').split('、').map(s => s.trim()),
+  cotton: (v, c) => (c.businessCards.cotton.variants.find(x => x.id === v).surface.split('颜色：')[1] || '').split('、').map(s => s.trim()),
+  pvc: () => ['Frosted', 'Matte', 'Gloss'],
+  metal: v => v === 'm03' ? ['Brushed', 'Frosted', 'Matte', 'Mirror'] : ['Frosted', 'Matte', 'Mirror'],
+};
+export function cleanLead(t) {
+  const s = String(t || '').replace(/个工作日|工作日/g, '').replace(/\s+/g, ' ').trim();
+  const m = s.match(/^([\d–-]+)\s*[，,]?\s*(?:加工艺\s*([\d–-]+))?/);
+  if (!m) return s;
+  return m[1].replace('-', '–') + ' days' + (m[2] ? ` (${m[2].replace('-', '–')} with finishes)` : '');
+}
+export const BC_SIZES = {
+  std: '3.5 × 2 in (US standard)', sq: '2.56 × 2.56 in (square)',
+  pvc: '85.5 × 54 mm (credit-card size)', metal: ['89 × 51 mm', '85 × 54 mm', '80 × 50 mm'],
+};
+
+export function defaults(catalog, id) {
+  const p = PRODUCTS[id];
+  if (p.engine === 'bc') {
+    const d = structuredClone(BC_DEFAULTS[p.line]);
+    d.finishes = d.finishes || {}; d.ink = d.ink || {front: 0, back: 0}; d.designs = 1;
+    if (p.line === 'metal') d.metalSize = BC_SIZES.metal[0];
+    return d;
+  }
+  const pr = preset(catalog, p);
+  const D = k => pr[k] && pr[k].default;
+  if (p.engine === 'card') return {variant: D('variants'), paper: D('papers'), lamination: D('laminations'), size: D('sizes'), corners: D('corners'), qty: D('quantities'), finishes: {}};
+  if (p.engine === 'flyer') return {paper: D('papers'), lamination: D('laminations'), fold: D('folds'), size: D('sizes'), qty: D('quantities'), custom: {w: 215.9, h: 279.4}};
+  const d = {material: D('materials'), shape: D('shapes'), size: D('sizes'), qty: D('quantities'), lamination: D('laminations'), delivery: D('delivery'), designs: 1, custom: {w: 50, h: 50}};
+  return d;
+}
+
+export function preset(catalog, p) {
+  const book = {card: catalog.cards, flyer: catalog.flyers, sticker: catalog.stickers}[p.engine];
+  return book.products.find(x => x.name === p.preset);
+}
+
+// ---------------------------------------------------------------- options (what the UI may show)
+export function options(catalog, id, sel) {
+  const p = PRODUCTS[id];
+  if (p.engine === 'bc') return bcOptions(catalog, p, sel);
+  if (p.engine === 'card') return cardOptions(catalog, p, sel);
+  if (p.engine === 'flyer') return flyerOptions(catalog, p, sel);
+  return stickerOptions(catalog, p, sel);
+}
+
+function bcOptions(c, p, sel) {
+  const line = c.businessCards[p.line];
+  const v = line.variants.find(x => x.id === sel.variant) || line.variants[0];
+  const finishes = Object.entries(line.availability)
+    .filter(([f]) => !['spot', 'rounded', 'backPrint'].includes(f) && !(p.line === 'cotton' && f === 'flood'))
+    .map(([f, a]) => ({id: f, ...c.finishText[f], state: a[v.id]?.state || 'no', oneSide: !!a[v.id]?.oneSide,
+      doubles: /×\s*2|x2/i.test(a._bothSides || ''), reason: reasonFor(a._note, v)}));
+  const sizes = p.line === 'pvc' ? [{id: 'any', name: BC_SIZES.pvc}] : p.line === 'metal' ? BC_SIZES.metal.map(m => ({id: 'any', name: m, metal: m})) :
+    [{id: 'std', name: BC_SIZES.std}, {id: 'sq', name: BC_SIZES.sq}];
+  return {
+    variants: line.variants.map(x => ({id: x.id, name: variantName(p.line, x), note: x.note, lead: cleanLead(x.leadTime)})),
+    surfaces: SURFACES[p.line](v.id, c), sizes, quantities: v.quantities,
+    corners: ['pvc', 'metal'].includes(p.line) ? ['rounded'] : ['square', 'rounded'],
+    finishes, foilColours: c.businessCards.foilColours,
+    ink: p.line === 'cotton', flood: p.line === 'cotton' && line.availability.flood?.[v.id]?.state === 'yes',
+  };
+}
+
+export function variantName(line, v) {
+  const t = String(v.thickness).replace(/\s+/g, ' ');
+  if (line === 'cotton') {
+    const paper = (String(v.surface).match(/纸：([^；;]+)/) || [])[1] || v.label;
+    const pt = (t.match(/≈\s*([\d.]+)\s*pt/) || [])[1];
+    return paper.replace('(placeholder)', '').replace(/\s+/g, ' ').replace(/(\d+)g\b/, '$1 gsm').trim() + (pt ? ` · ${pt}pt` : '');
+  }
+  if (line === 'pvc') return t.split('≈').pop().trim() + ' (' + t.split('≈')[0].trim() + ')';
+  if (line === 'metal') return t.replace(/\s*≈.*/, '').replace(/(\d)mm/, '$1 mm').trim() + ' metal';
+  const pt = ((t.match(/≈\s*([\d.]+)\s*pt/) || [])[1] || '') + 'pt';
+  const gsm = (t.match(/(\d+)\s*gsm/) || [])[1];
+  return `${pt} · ${gsm} gsm` + (v.method === '拼版' ? ' · value' : '');
+}
+
+function reasonFor(note, v) {
+  if (!note) return '';
+  const key = String(v.label).split(' ')[0];
+  const line = String(note).split('\n').find(l => l.includes(key)) || '';
+  return (line.split('：')[1] || line.split(':')[1] || '').trim();
+}
+
+function cardOptions(c, p, sel) {
+  const pr = preset(c, p);
+  const vs = c.cards.variants.filter(v => pr.variants.allow.includes(v.id));
+  const v = vs.find(x => x.id === sel.variant) || vs[0];
+  const thick = (v.label.match(/(\d+pt)/) || [])[1];
+  const papers = c.cards.papers.filter(pp => pr.papers.allow.includes(pp.id) && pp.thickness.includes(thick));
+  const lams = pr.laminations.allow.filter(l => (c.cards.laminationVariants[l] || []).includes(v.id));
+  const finishes = pr.finishes.allow.map(f => {
+    const a = c.cards.availability[f] || {};
+    return {id: f, ...c.finishText[f], state: a[v.id]?.state || 'no', doubles: /×\s*2/.test(a._bothSides || ''), reason: f === 'paintedEdges' ? 'Painted edges on cards are being confirmed with the factory.' : reasonFor(a._note, v)};
+  });
+  return {
+    variants: vs.map(x => ({id: x.id, name: x.label.replace(/^(Laminated|Fine) Paper /, '') + ' · ' + (String(x.thickness).match(/(\d+)\s*gsm/) || [])[1] + ' gsm', note: x.note, lead: cleanLead(x.leadTime)})),
+    papers, laminations: lams, sizes: c.cards.sizes.filter(s => pr.sizes.allow.includes(s.id)),
+    quantities: pr.quantities.allow.filter(q => v.quantities.includes(q)), corners: pr.corners.allow, finishes, foilColours: c.businessCards.foilColours,
+  };
+}
+
+function flyerOptions(c, p, sel) {
+  const f = c.flyers, pr = preset(c, p);
+  const papers = f.papers.filter(pp => pr.papers.allow.includes(pp.id) && pp.foldIds.some(x => pr.folds.allow.includes(x)));
+  const paper = papers.find(x => x.id === sel.paper) || papers[0];
+  return {
+    papers, folds: f.folds.filter(x => pr.folds.allow.includes(x.id) && paper.foldIds.includes(x.id)),
+    laminations: f.laminations.filter(x => pr.laminations.allow.includes(x.id) && paper.lamIds.includes(x.id)),
+    sizes: f.sizes.filter(s => pr.sizes.allow.includes(s.id)), custom: pr.sizes.allow.includes('custom'),
+    quantities: pr.quantities.allow,
+  };
+}
+
+function stickerOptions(c, p, sel) {
+  const s = c.stickers, pr = preset(c, p);
+  const mats = s.materials.filter(m => pr.materials.allow.includes(m.id));
+  const mat = mats.find(m => m.id === sel.material) || mats[0];
+  const shapes = pr.shapes.allow;
+  const sizes = s.sizes.filter(z => pr.sizes.allow.includes(z.id) && (sel.shape !== 'circle' || z.w === z.h) && (z.sheet ? sel.shape === 'custom' : true));
+  return {
+    materials: mats, shapes, sizes, custom: pr.sizes.allow.includes('custom'), quantities: pr.quantities.allow,
+    laminations: pr.laminations.allow.filter(l => l === 'none' || mat.laminate), delivery: pr.delivery.allow, warning: mat.warning,
+  };
+}
+
+// ---------------------------------------------------------------- quote
+export function quote(catalog, id, sel) {
+  const p = PRODUCTS[id];
+  if (!p) return {ok: false, errors: ['Unknown product.']};
+  try {
+    const r = {bc: quoteBC, card: quoteCard, flyer: quoteFlyer, sticker: quoteSticker}[p.engine](catalog, p, sel || {});
+    r.total = round2(r.lines.reduce((s, l) => s + (l.amount || 0), 0));
+    r.quoted = r.lines.filter(l => l.amount == null).map(l => l.label);
+    r.ok = !r.errors.length;
+    r.unit = r.qty ? r.total / r.qty : 0;
+    r.product = p.name;
+    return r;
+  } catch (e) {
+    return {ok: false, errors: ['This combination is not available. Please choose another option.'], lines: [], total: 0, quoted: []};
+  }
+}
+
+function tableLookup(t, qty) { const v = t?.[String(qty)]; return v == null ? null : Number(v); }
+
+function quoteBC(c, p, sel) {
+  const line = c.businessCards[p.line];
+  const v = line.variants.find(x => x.id === sel.variant);
+  const errors = [], warnings = [], lines = [];
+  if (!v) return {errors: ['Choose a card thickness.'], lines, warnings};
+  const qty = Number(sel.qty);
+  if (!v.quantities.includes(qty)) errors.push(`${variantName(p.line, v)} is sold in quantities of ${v.quantities.join(', ')}.`);
+  const size = ['pvc', 'metal', 'cotton'].includes(p.line) ? 'any' : (sel.size || 'std');
+  const base = tableLookup(line.base[v.id]?.[size] || line.base[v.id]?.any, qty);
+  const sizeLabel = p.line === 'pvc' ? BC_SIZES.pvc : p.line === 'metal' ? (sel.metalSize || BC_SIZES.metal[0]) : BC_SIZES[sel.size || 'std'];
+  lines.push({label: `${qty} × ${variantName(p.line, v)}${sel.surface ? ', ' + sel.surface : ''}, ${sizeLabel}`, amount: base});
+  const find = f => line.finishPrices.filter(x => x.finish === f && x.variants.includes(v.id))
+    .sort((a, b) => (b.size === size) - (a.size === size))[0];
+  const priceOf = (f, mult = 1) => { const e = find(f); const t = e && tableLookup(e.totals, qty); return t == null ? null : round2(t * mult); };
+  // letterpress ink colours
+  if (p.line === 'cotton') {
+    const front = +sel.ink?.front || 0, back = +sel.ink?.back || 0;
+    if (front + back > 0) lines.push({label: `Letterpress ink: ${front} colour${front === 1 ? '' : 's'} front` + (back ? `, ${back} back` : ''), amount: priceOf('spot', front + back)});
+    if (front > 3 || back > 3) errors.push('Letterpress allows up to 3 ink colours per side.');
+    const flood = sel.finishes?.flood;
+    if (flood?.sides) {
+      if (line.availability.flood?.[v.id]?.state !== 'yes') errors.push('Wilde paper is soft with an uneven surface, so full-bleed colour prints unevenly. Choose Montericca or Sumi.');
+      else lines.push({label: `Full-bleed flood colour, ${flood.sides === 2 ? 'both sides' : 'one side'}`, amount: priceOf('flood', flood.sides)});
+    }
+  }
+  if (sel.corners === 'rounded' && !['pvc', 'metal'].includes(p.line)) lines.push({label: 'Rounded corners', amount: priceOf('rounded')});
+  for (const [f, o] of Object.entries(sel.finishes || {})) {
+    if (!o || (!o.on && !o.sides) || f === 'flood') continue;
+    const a = line.availability[f]?.[v.id];
+    const txt = c.finishText[f] || {name: f};
+    if (!a || a.state === 'no') { errors.push(`${txt.name} isn't available on ${variantName(p.line, v)}. ${reasonFor(line.availability[f]?._note, v)}`.trim()); continue; }
+    const sides = o.sides === 2 ? 2 : 1;
+    if (sides === 2 && a.oneSide) { errors.push(`${txt.name} can only go on one side of this paper.`); continue; }
+    const doubles = /×\s*2|x2/i.test(line.availability[f]?._bothSides || '');
+    let mult = doubles ? sides : 1;
+    let label = txt.name;
+    if (f === 'hotFoil') { const n = Math.max(1, +o.colours || 1); mult *= n; label += ` · ${n} colour${n > 1 ? 's' : ''}`; if (o.colourNames?.length) label += ` (${o.colourNames.join(', ')})`; }
+    if (doubles || o.sides) label += sides === 2 ? ', both sides' : ', one side';
+    lines.push({label, amount: a.state === 'tbc' ? null : priceOf(f, mult)});
+  }
+  if (p.line === 'laminated' && sel.surface === 'Gloss' && sel.finishes?.flatUV?.on) errors.push('Flat UV doesn’t show on gloss film. Choose matte for UV.');
+  if (sel.corners === 'rounded' && sel.finishes?.dieCut?.on) errors.push('A die-cut shape sets the whole outline, so corners stay square.');
+  if (p.line === 'metal' && !Object.values(sel.finishes || {}).some(o => o && (o.on || o.sides))) warnings.push('Metal cards are decorated by engraving, etching or colour print. Choose at least one.');
+  if (v.method === '拼版') warnings.push('Printed on shared sheets with other orders, which keeps the price low. Colour can vary slightly between batches.');
+  if (p.line === 'cotton' && sel.finishes?.laserCut?.on && /White|Cream|Beige|Tan/.test(sel.surface || '') && parseInt(v.thickness) > 350) warnings.push('On light paper over 350 gsm, laser-cut edges can scorch slightly. Dark papers cut cleanly.');
+  const hasFinish = lines.length > 1;
+  return {lines, errors, warnings, qty, lead: leadFor(v.leadTime, hasFinish)};
+}
+
+function leadFor(text, finishing) {
+  const t = String(text || '').replace(/\s+/g, ' ');
+  const m = t.match(/^([\d–-]+)(?:.*?加工艺\s*([\d–-]+))?/);
+  if (!m) return t;
+  return (finishing && m[2] ? m[2] : m[1]).replace('-', '–') + ' business days';
+}
+
+function tierRate(tiers, area, key) {
+  for (const t of tiers) if (area <= t.max + 1e-12) return t.rate[key];
+  return tiers[tiers.length - 1].rate[key];
+}
+
+function quoteCard(c, p, sel) {
+  const k = c.cards, pr = preset(c, p);
+  const errors = [], warnings = [], lines = [];
+  const v = k.variants.find(x => x.id === sel.variant && pr.variants.allow.includes(x.id));
+  const size = k.sizes.find(s => s.id === sel.size && pr.sizes.allow.includes(s.id));
+  const qty = Number(sel.qty);
+  if (!v || !size) return {errors: ['Choose a thickness and size.'], lines, warnings};
+  if (!v.quantities.includes(qty) || !pr.quantities.allow.includes(qty)) errors.push(`${v.label} is sold in quantities of ${v.quantities.filter(q => pr.quantities.allow.includes(q)).join(', ')}.`);
+  const paper = k.papers.find(x => x.id === sel.paper);
+  const lam = sel.lamination;
+  if (lam && !(k.laminationVariants[lam] || []).includes(v.id)) errors.push('This lamination isn’t available on this thickness.');
+  const base = tableLookup(k.base[v.id]?.[size.id], qty);
+  const lamName = {none: '', gloss: 'gloss', matte: 'matte', sparkle: 'sparkle', softTouch: 'soft-touch'}[lam] || '';
+  lines.push({label: `${qty} × ${v.label}${paper ? ', ' + paper.name : ''}${lamName ? ', ' + lamName + ' lamination' : ''}, ${size.label}`, amount: base});
+  const ff = k.finishFormula, area = size.area;
+  const formula = (group) => round2(area * qty * tierRate(ff.tiers, area, group) * (ff.coef[group][String(qty)] || 0));
+  if (sel.corners === 'rounded') lines.push({label: 'Rounded corners', amount: formula('uvRound'), est: true});
+  const group = {hotFoil: 'foil', coldFoil: 'foil', raisedUV: 'foil', flatUV: 'uvRound', dieCut: 'dieCut'};
+  for (const [f, o] of Object.entries(sel.finishes || {})) {
+    if (!o || (!o.on && !o.sides)) continue;
+    const a = k.availability[f]?.[v.id];
+    const txt = c.finishText[f];
+    if (!pr.finishes.allow.includes(f) || !a || a.state !== 'yes') { errors.push(`${txt.name} isn’t available on ${v.label}.`); continue; }
+    if (!group[f]) { lines.push({label: txt.name, amount: null}); continue; }
+    const sides = o.sides === 2 ? 2 : 1, doubles = /×\s*2/.test(k.availability[f]._bothSides || '');
+    let mult = doubles ? sides : 1, label = txt.name;
+    if (f === 'hotFoil') { const n = Math.max(1, +o.colours || 1); mult *= n; label += ` · ${n} colour${n > 1 ? 's' : ''}`; if (o.colourNames?.length) label += ` (${o.colourNames.join(', ')})`; }
+    if (doubles) label += sides === 2 ? ', both sides' : ', one side';
+    lines.push({label, amount: round2(formula(group[f]) * mult), est: ['flatUV', 'dieCut'].includes(f)});
+  }
+  if (lam === 'gloss' && sel.finishes?.flatUV?.on) errors.push('Flat UV doesn’t show on gloss film. Choose matte for UV.');
+  if (sel.corners === 'rounded' && sel.finishes?.dieCut?.on) errors.push('A die-cut shape sets the whole outline, so corners stay square.');
+  if (v.method === '拼版') warnings.push('Printed on shared sheets with other orders, which keeps the price low. Colour can vary slightly between batches.');
+  return {lines, errors, warnings, qty, lead: leadFor(v.leadTime, lines.length > 1)};
+}
+
+function flyerArea(f, sel, pr) {
+  if (sel.size === 'custom') {
+    const w = +sel.custom?.w, h = +sel.custom?.h;
+    return {w, h, area: (w * h) / 1e6, label: `${w} × ${h} mm (custom)`};
+  }
+  const s = f.sizes.find(x => x.id === sel.size && pr.sizes.allow.includes(x.id));
+  return s && {w: s.w, h: s.h, area: s.area, label: s.label};
+}
+
+function quoteFlyer(c, p, sel) {
+  const f = c.flyers, pr = preset(c, p);
+  const errors = [], warnings = [], lines = [];
+  const paper = f.papers.find(x => x.id === sel.paper && pr.papers.allow.includes(x.id));
+  const fold = f.folds.find(x => x.id === sel.fold && pr.folds.allow.includes(x.id));
+  const qty = Number(sel.qty);
+  const sz = flyerArea(f, sel, pr);
+  if (!paper || !fold || !sz) return {errors: ['Choose a paper, fold and size.'], lines, warnings};
+  if (!paper.foldIds.includes(fold.id)) errors.push(`${fold.name} is only made on 157 gsm and 200 gsm coated paper.`);
+  if (!paper.lamIds.includes(sel.lamination)) errors.push(paper.coated ? 'Coated paper takes one finish: matte, gloss, gloss varnish or soft-touch.' : `${paper.name} isn’t laminated or varnished.`);
+  if (!pr.quantities.allow.includes(qty)) errors.push(`Choose ${pr.quantities.allow.join(', ')} pieces.`);
+  if (sel.size === 'custom') {
+    if (!(sz.w >= f.custom.min && sz.h >= f.custom.min && sz.w <= f.custom.max && sz.h <= f.custom.max)) errors.push(`Custom sizes run from ${f.custom.min} to ${f.custom.max} mm on each side.`);
+  }
+  const ti = f.tiers.findIndex(t => sz.area <= t + 1e-12);
+  const lam = f.laminations.find(x => x.id === sel.lamination);
+  const desc = `${qty} × ${p.engine === 'flyer' && fold.id === 'none' ? 'flyers' : 'brochures, ' + fold.name.toLowerCase()}, ${paper.name}${lam && lam.id !== 'none' ? ', ' + lam.name.toLowerCase() : ''}, ${sz.label}`;
+  if (ti < 0) { lines.push({label: desc + ' (larger than 0.144 m², priced by the studio)', amount: null}); return {lines, errors, warnings, qty, lead: '3–5 business days'}; }
+  const paperCost = round2(sz.area * qty * f.rates[paper.id][ti] * f.paperCoef[String(qty)]);
+  lines.push({label: desc, amount: paperCost});
+  if (fold.id !== 'none') lines.push({label: `Folding (${fold.name.toLowerCase()})`, amount: round2(sz.area * qty * f.rates.fold[ti] * f.foldCoef[String(qty)])});
+  if (fold.id !== 'none' && paper.gsm >= 240) warnings.push('Heavier paper (240 gsm and up) is scored before folding so the fold doesn’t crack.');
+  if (sel.lamination === 'softTouch' && fold.panels > 2) warnings.push('Soft-touch lamination can show light cracking along folds of brochures with more than two panels.');
+  return {lines, errors, warnings, qty, lead: '3–5 business days'};
+}
+
+function quoteSticker(c, p, sel) {
+  const s = c.stickers, pr = preset(c, p);
+  const errors = [], warnings = [], lines = [];
+  const mat = s.materials.find(m => m.id === sel.material && pr.materials.allow.includes(m.id));
+  if (!mat) return {errors: ['Choose a material.'], lines, warnings};
+  const qty = Number(sel.qty), designs = Math.max(1, Math.min(50, parseInt(sel.designs) || 1));
+  if (!pr.quantities.allow.includes(qty)) errors.push(`Choose ${pr.quantities.allow.join(', ')} per design.`);
+  let w, h, label, sheet = false;
+  if (sel.size === 'custom') {
+    w = +sel.custom?.w; h = sel.shape === 'circle' ? w : +sel.custom?.h; label = sel.shape === 'circle' ? `${w} mm diameter` : `${w} × ${h} mm`;
+    const C = s.custom;
+    if (!(Math.min(w, h) >= C.minW && Math.max(w, h) <= C.maxW && Math.min(w, h) <= C.maxH)) errors.push(`Custom stickers run from ${C.minW} × ${C.minH} mm up to ${C.maxW} × ${C.maxH} mm.`);
+  } else {
+    const z = s.sizes.find(x => x.id === sel.size && pr.sizes.allow.includes(x.id));
+    if (!z) return {errors: ['Choose a size.'], lines, warnings};
+    w = z.w; h = z.h; label = z.label; sheet = z.sheet;
+    if (sel.shape === 'circle' && w !== h) errors.push('Circles need a square size.');
+  }
+  const area = (w * h) / 1e6, total = qty * designs;
+  const tiers = Object.keys(s.coef).map(Number).sort((a, b) => a - b);
+  const tier = tiers.filter(t => t <= total).pop() || tiers[0];
+  const rate = s.bands[mat.band].rate;
+  const shape = {square: 'square corners', rounded: 'rounded corners', circle: 'circle', custom: 'custom shape'}[sel.shape] || '';
+  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: round2(area * total * rate * s.coef[String(tier)])});
+  if (sel.lamination && sel.lamination !== 'none') {
+    if (!mat.laminate) errors.push('Only coated paper can be laminated. Choose Coated Paper 128 or 157 gsm.');
+    else lines.push({label: {gloss: 'Gloss', matte: 'Matte', sparkle: 'Sparkle'}[sel.lamination] + ' lamination', amount: null});
+  }
+  if (mat.warning) warnings.push(mat.warning);
+  warnings.push('Stickers are laser cut, so light materials can show a faint warm edge.');
+  return {lines, errors, warnings, qty: total, lead: '3–4 business days'};
+}
+
+// ---------------------------------------------------------------- helpers for pages
+export function fromPrice(catalog, id) {
+  const q = quote(catalog, id, defaults(catalog, id));
+  return q;
+}
+
+export function minPrice(catalog, id) {
+  // lowest priced valid configuration across the base table (used for "from $X")
+  const p = PRODUCTS[id];
+  const d = defaults(catalog, id);
+  const o = options(catalog, id, d);
+  let best = null;
+  const tryQ = s => { const q = quote(catalog, id, s); if (q.ok && !q.quoted.length && (best == null || q.total < best.total)) best = {total: q.total, qty: q.qty, sel: s}; };
+  if (p.engine === 'bc') {
+    for (const v of catalog.businessCards[p.line].variants) for (const qn of v.quantities.slice(0, 1)) for (const sz of (['pvc', 'metal', 'cotton'].includes(p.line) ? ['any'] : ['std'])) tryQ({...d, variant: v.id, qty: qn, size: sz, finishes: p.line === 'metal' ? d.finishes : {}, ink: p.line === 'cotton' ? {front: 1, back: 0} : d.ink, corners: ['pvc', 'metal'].includes(p.line) ? 'rounded' : 'square'});
+  } else if (p.engine === 'card') {
+    for (const v of o.variants) for (const s of o.sizes) { const vv = catalog.cards.variants.find(x => x.id === v.id); const lam = catalog.cards.products.find(x => x.name === p.preset).laminations.allow.find(l => catalog.cards.laminationVariants[l].includes(v.id)); tryQ({...d, variant: v.id, size: s.id, qty: vv.quantities[0], lamination: lam, corners: 'square', finishes: {}}); }
+  } else if (p.engine === 'flyer') {
+    for (const pp of o.papers) for (const s of o.sizes) tryQ({...d, paper: pp.id, size: s.id, qty: o.quantities[0], lamination: pp.lamIds.includes(d.lamination) ? d.lamination : pp.lamIds[0], fold: pp.foldIds.includes(d.fold) ? d.fold : (o.folds[0] || {}).id});
+  } else {
+    for (const s of o.sizes) tryQ({...d, size: s.id, qty: o.quantities[0]});
+  }
+  return best;
+}
+
+export {money};

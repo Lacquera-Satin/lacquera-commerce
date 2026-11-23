@@ -1,0 +1,1895 @@
+{
+  "stickers": [
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 3.87
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 4.52
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 12.9
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 24.52
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 5.42
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 6.32
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 18.06
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 34.32
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 6.97
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 8.13
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 23.23
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 44.13
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 6.97
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 8.13
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 23.23
+    },
+    {
+      "size": "1 in",
+      "dimensions": "25.4 × 25.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 44.13
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 8.71
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 10.16
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 29.03
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 55.16
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 12.19
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 14.23
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 40.65
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 77.23
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 15.68
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 18.29
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 52.26
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 99.29
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 15.68
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 18.29
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 52.26
+    },
+    {
+      "size": "1.5 in",
+      "dimensions": "38.1 × 38.1 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 99.29
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 15.48
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 18.06
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 51.61
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 98.06
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 21.68
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 25.29
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 72.26
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 137.29
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 27.87
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 32.52
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 92.9
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 176.52
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 27.87
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 32.52
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 92.9
+    },
+    {
+      "size": "2 in",
+      "dimensions": "50.8 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 176.52
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 24.19
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 28.23
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 80.65
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 153.23
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 33.87
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 39.52
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 112.9
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 214.52
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 43.55
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 50.81
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 145.16
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 275.81
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 43.55
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 50.81
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 145.16
+    },
+    {
+      "size": "2.5 in",
+      "dimensions": "63.5 × 63.5 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 275.81
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 34.84
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 40.65
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 116.13
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 220.64
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 48.77
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 56.9
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 162.58
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 308.9
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 62.71
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 73.16
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 209.03
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 397.16
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 62.71
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 73.16
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 209.03
+    },
+    {
+      "size": "3 in",
+      "dimensions": "76.2 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 397.16
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 7.74
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 9.03
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 25.81
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 49.03
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 10.84
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 12.65
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 36.13
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 68.65
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 13.94
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 16.26
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 46.45
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 88.26
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 13.94
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 16.26
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 46.45
+    },
+    {
+      "size": "1 × 2 in",
+      "dimensions": "25.4 × 50.8 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 88.26
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 23.23
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 27.1
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 77.42
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 147.1
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 32.52
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 37.94
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 108.39
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 205.94
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 41.81
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 48.77
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 139.35
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 264.77
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 41.81
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 48.77
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 139.35
+    },
+    {
+      "size": "2 × 3 in",
+      "dimensions": "50.8 × 76.2 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 264.77
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 27.1
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 31.61
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 90.32
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 171.61
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 37.94
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 44.26
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 126.45
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 240.26
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 48.77
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 56.9
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 162.58
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 308.9
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 48.77
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 56.9
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 162.58
+    },
+    {
+      "size": "2 × 3.5 in",
+      "dimensions": "50.8 × 88.9 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 308.9
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 46.45
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 54.19
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 154.84
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 294.19
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 65.03
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 75.87
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 216.77
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 411.87
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 83.61
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 97.55
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 278.71
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 529.55
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 83.61
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 97.55
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 278.71
+    },
+    {
+      "size": "3 × 4 in",
+      "dimensions": "76.2 × 101.6 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 529.55
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 50,
+      "total": 92.9
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 100,
+      "total": 108.39
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 500,
+      "total": 309.68
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Paper",
+      "materialId": "paper",
+      "quantity": 1000,
+      "total": 588.39
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 50,
+      "total": 130.06
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 100,
+      "total": 151.74
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 500,
+      "total": 433.55
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Textured paper",
+      "materialId": "textured",
+      "quantity": 1000,
+      "total": 823.74
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 50,
+      "total": 167.23
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 100,
+      "total": 195.1
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 500,
+      "total": 557.42
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Gold flake & pearl",
+      "materialId": "pearl",
+      "quantity": 1000,
+      "total": 1059.09
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 50,
+      "total": 167.23
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 100,
+      "total": 195.1
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 500,
+      "total": 557.42
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Clear & waterproof film",
+      "materialId": "film",
+      "quantity": 1000,
+      "total": 1059.09
+    }
+  ],
+  "cards": [
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Uncoated 13pt",
+      "quantity": 200,
+      "total": 44.22
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Uncoated 16pt",
+      "quantity": 50,
+      "total": 51.1
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Uncoated 32pt",
+      "quantity": 50,
+      "total": 83.61
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "Uncoated 13pt",
+      "quantity": 200,
+      "total": 53.11
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "Uncoated 16pt",
+      "quantity": 50,
+      "total": 54.19
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "Uncoated 32pt",
+      "quantity": 50,
+      "total": 86.71
+    },
+    {
+      "size": "6 × 9 in",
+      "dimensions": "152.4 × 228.6 mm",
+      "material": "Uncoated 16pt",
+      "quantity": 50,
+      "total": 52.26
+    },
+    {
+      "size": "6 × 9 in",
+      "dimensions": "152.4 × 228.6 mm",
+      "material": "Uncoated 32pt",
+      "quantity": 50,
+      "total": 87.79
+    },
+    {
+      "size": "A6 105 × 148 mm",
+      "dimensions": "105 × 148 mm",
+      "material": "Uncoated 13pt",
+      "quantity": 200,
+      "total": 41.77
+    },
+    {
+      "size": "A6 105 × 148 mm",
+      "dimensions": "105 × 148 mm",
+      "material": "Uncoated 16pt",
+      "quantity": 50,
+      "total": 46.62
+    },
+    {
+      "size": "A6 105 × 148 mm",
+      "dimensions": "105 × 148 mm",
+      "material": "Uncoated 32pt",
+      "quantity": 50,
+      "total": 74.59
+    },
+    {
+      "size": "A5 148 × 210 mm",
+      "dimensions": "148 × 210 mm",
+      "material": "Uncoated 16pt",
+      "quantity": 50,
+      "total": 55.94
+    },
+    {
+      "size": "A5 148 × 210 mm",
+      "dimensions": "148 × 210 mm",
+      "material": "Uncoated 32pt",
+      "quantity": 50,
+      "total": 91.38
+    },
+    {
+      "size": "Square 5.5 × 5.5 in",
+      "dimensions": "139.7 × 139.7 mm",
+      "material": "Uncoated 13pt",
+      "quantity": 200,
+      "total": 49.18
+    },
+    {
+      "size": "Square 5.5 × 5.5 in",
+      "dimensions": "139.7 × 139.7 mm",
+      "material": "Uncoated 16pt",
+      "quantity": 50,
+      "total": 52.69
+    },
+    {
+      "size": "Square 5.5 × 5.5 in",
+      "dimensions": "139.7 × 139.7 mm",
+      "material": "Uncoated 32pt",
+      "quantity": 50,
+      "total": 84.31
+    },
+    {
+      "size": "DL 99 × 210 mm",
+      "dimensions": "99 × 210 mm",
+      "material": "Uncoated 13pt",
+      "quantity": 200,
+      "total": 52.39
+    },
+    {
+      "size": "DL 99 × 210 mm",
+      "dimensions": "99 × 210 mm",
+      "material": "Uncoated 16pt",
+      "quantity": 50,
+      "total": 56.13
+    },
+    {
+      "size": "DL 99 × 210 mm",
+      "dimensions": "99 × 210 mm",
+      "material": "Uncoated 32pt",
+      "quantity": 50,
+      "total": 89.81
+    }
+  ],
+  "flyers": [
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 200,
+      "total": 52.34
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 500,
+      "total": 90.58
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 1000,
+      "total": 140.9
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 5000,
+      "total": 664.26
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 200,
+      "total": 48.31
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 500,
+      "total": 83.61
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 1000,
+      "total": 130.06
+    },
+    {
+      "size": "4 × 6 in",
+      "dimensions": "101.6 × 152.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 5000,
+      "total": 613.16
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 200,
+      "total": 76.32
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 500,
+      "total": 132.1
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 1000,
+      "total": 205.48
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 5000,
+      "total": 968.71
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 200,
+      "total": 70.45
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 500,
+      "total": 121.94
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 1000,
+      "total": 189.68
+    },
+    {
+      "size": "5 × 7 in",
+      "dimensions": "127 × 177.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 5000,
+      "total": 894.19
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 200,
+      "total": 78.5
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 500,
+      "total": 135.87
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 1000,
+      "total": 211.35
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 5000,
+      "total": 996.39
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 200,
+      "total": 72.46
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 500,
+      "total": 125.42
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 1000,
+      "total": 195.1
+    },
+    {
+      "size": "4 × 9 in",
+      "dimensions": "101.6 × 228.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 5000,
+      "total": 919.74
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 200,
+      "total": 94.1
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 500,
+      "total": 162.87
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 1000,
+      "total": 253.35
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 5000,
+      "total": 1194.38
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "White card 250 gsm",
+      "quantity": 200,
+      "total": 86.26
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "White card 250 gsm",
+      "quantity": 500,
+      "total": 149.3
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "White card 250 gsm",
+      "quantity": 1000,
+      "total": 232.24
+    },
+    {
+      "size": "5.5 × 8.5 in",
+      "dimensions": "139.7 × 215.9 mm",
+      "material": "White card 250 gsm",
+      "quantity": 5000,
+      "total": 1094.85
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 200,
+      "total": 156.84
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 500,
+      "total": 271.45
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 1000,
+      "total": 422.26
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 5000,
+      "total": 1990.64
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 200,
+      "total": 141.15
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 500,
+      "total": 244.31
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 1000,
+      "total": 380.03
+    },
+    {
+      "size": "8.5 × 11 in",
+      "dimensions": "215.9 × 279.4 mm",
+      "material": "White card 250 gsm",
+      "quantity": 5000,
+      "total": 1791.58
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 200,
+      "total": 184.64
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 500,
+      "total": 319.57
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 1000,
+      "total": 497.11
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 5000,
+      "total": 2343.53
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 200,
+      "total": 164.68
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 500,
+      "total": 285.02
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 1000,
+      "total": 443.37
+    },
+    {
+      "size": "8.5 × 14 in",
+      "dimensions": "215.9 × 355.6 mm",
+      "material": "White card 250 gsm",
+      "quantity": 5000,
+      "total": 2090.17
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 200,
+      "total": 250.94
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 500,
+      "total": 434.32
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 1000,
+      "total": 675.61
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "Pearl paper 240 gsm",
+      "quantity": 5000,
+      "total": 3185.03
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 200,
+      "total": 219.57
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 500,
+      "total": 380.03
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 1000,
+      "total": 591.16
+    },
+    {
+      "size": "11 × 17 in",
+      "dimensions": "279.4 × 431.8 mm",
+      "material": "White card 250 gsm",
+      "quantity": 5000,
+      "total": 2786.9
+    }
+  ],
+  "stickerMaterials": [
+    {
+      "name": "Coated Paper 128gsm",
+      "group": "Paper"
+    },
+    {
+      "name": "Coated Paper 157gsm",
+      "group": "Paper"
+    },
+    {
+      "name": "White Label Paper",
+      "group": "Paper"
+    },
+    {
+      "name": "Light Kraft",
+      "group": "Paper"
+    },
+    {
+      "name": "Brown Kraft",
+      "group": "Paper"
+    },
+    {
+      "name": "Writable (uncoated)",
+      "group": "Paper"
+    },
+    {
+      "name": "Off-White Grass Fiber",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Off-White Cotton",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Dark Yellow Grass Fiber",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Woodgrain",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Linen, Bright White",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Pearl Shimmer, Bright White",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Laid, Bright White",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Washi",
+      "group": "Textured paper"
+    },
+    {
+      "name": "Red with Gold Flakes",
+      "group": "Gold flake & pearl"
+    },
+    {
+      "name": "Washi with Gold Flakes",
+      "group": "Gold flake & pearl"
+    },
+    {
+      "name": "Gold Shimmer",
+      "group": "Gold flake & pearl"
+    },
+    {
+      "name": "White Waterproof (PP)",
+      "group": "Clear & waterproof film"
+    },
+    {
+      "name": "Clear",
+      "group": "Clear & waterproof film"
+    },
+    {
+      "name": "Matte Silver",
+      "group": "Clear & waterproof film"
+    }
+  ]
+}

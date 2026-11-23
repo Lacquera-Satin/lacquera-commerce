@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const context=vm.createContext({module:{exports:{}},window:{},document:{querySelector:()=>null},URLSearchParams});
+vm.runInContext(await readFile(new URL('../public/configure.js',import.meta.url),'utf8'),context);
+const resolve=(initial,query)=>{assert.equal(typeof context.module.exports.resolveArtwork,'function','Configuration must resolve explicit artwork choices before applying a stored sample request');return context.module.exports.resolveArtwork(initial,new URLSearchParams(query));};
+test('design help replaces a previous sample request',()=>{const s=resolve({request:'samples',artwork:'I am exploring materials first'},'artwork=help');assert.equal(s.request,'cards');assert.equal(s.artwork,'Business card design assistance — $49.99');});
+test('ready artwork replaces a previous sample request',()=>{const s=resolve({request:'samples'},'artwork=ready');assert.equal(s.request,'cards');assert.equal(s.artwork,'Print-ready artwork');});
+test('an explicit sample request stays free and exploratory',()=>{const s=resolve({request:'cards'},'request=samples&artwork=help');assert.equal(s.request,'samples');assert.equal(s.artwork,'I am exploring materials first');});
+test('ready selection removes a carried design-service request',()=>{const s=resolve({request:'design'},'request=design&artwork=ready');assert.equal(s.request,'cards');assert.equal(s.artwork,'Print-ready artwork');});
+test('an explicit design request keeps the documented service choice',()=>{const s=resolve({request:'cards'},'request=design');assert.equal(s.request,'design');assert.equal(s.artwork,'Business card design assistance — $49.99');});

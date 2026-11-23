@@ -1,0 +1,44 @@
+{
+  "layouts": [
+    {
+      "canvases": 1,
+      "client": 320,
+      "renderer": "webgl",
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "canvases": 1,
+      "client": 390,
+      "renderer": "webgl",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "canvases": 1,
+      "client": 768,
+      "renderer": "webgl",
+      "scroll": 768,
+      "width": 768
+    },
+    {
+      "canvases": 1,
+      "client": 1440,
+      "renderer": "webgl",
+      "scroll": 1440,
+      "width": 1440
+    }
+  ],
+  "entered": {
+    "entered": true,
+    "homeEnabled": true
+  },
+  "replay": {
+    "count": 1,
+    "renderer": "webgl"
+  },
+  "escape": true,
+  "actualShaderCompile": true,
+  "leftRightScreenshots": true,
+  "consoleErrors": []
+}

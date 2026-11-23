@@ -1,0 +1,15 @@
+{
+  "sourcePage": "https://silkcards.com/",
+  "sourceVideo": "https://silkcards.com/videos/home-3d-build-with-music.mp4",
+  "sourceSha256": "9dca2919bc92010b41517645bd7cc044dfec9ad8874492a87476d5ddb1142777",
+  "preparedVideo": "/reference-film/silkcards-build-silent.mp4",
+  "videoSha256": "3eb8c2fe15866582026bc077c06673752d4af006d9624d20b89337b164c08c19",
+  "width": 1920,
+  "height": 1080,
+  "durationSeconds": 20.3,
+  "audioTracks": 0,
+  "processing": "Video track copied without recompression; music track removed. Original visual branding retained.",
+  "poster": "/reference-film/silkcards-build-poster.jpg",
+  "posterAtSeconds": 16,
+  "temporaryReference": true
+}

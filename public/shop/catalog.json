@@ -1,0 +1,6098 @@
+{
+ "generated": "2026-11-23",
+ "currency": "USD",
+ "note": "Generated from data/price-books/*.xlsx by scripts/build-catalog.py. Do not edit by hand.",
+ "businessCards": {
+  "laminated": {
+   "variants": [
+    {
+     "id": "c300",
+     "label": "13pt\nshared sheet",
+     "thickness": "300 gsm · 0.32 mm ≈ 13 pt",
+     "method": "拼版",
+     "surface": "覆膜：光膜、哑膜（标配，同价）",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 200,
+     "quantities": [
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "2–3，加工艺 5–7",
+     "note": "Printed on shared press sheets with other orders, which keeps the price low.",
+     "tag": ""
+    },
+    {
+     "id": "c320",
+     "label": "15pt\ndigital",
+     "thickness": "320 gsm · 0.38 mm ≈ 15 pt",
+     "method": "数码",
+     "surface": "覆膜：光膜、哑膜、星光膜、触感膜（标配，同价）",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "2–3，加工艺 5–7",
+     "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nAll four laminations, hot foil, cold foil and raised UV.",
+     "tag": ""
+    },
+    {
+     "id": "c640",
+     "label": "32pt\ndigital",
+     "thickness": "640 gsm · 0.8 mm ≈ 32 pt",
+     "method": "数码",
+     "surface": "覆膜：光膜、哑膜、星光膜、触感膜（标配，同价）",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "2–3，加工艺 4–5",
+     "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nA thick card with the same options as 15pt.",
+     "tag": ""
+    }
+   ],
+   "base": {
+    "c320": {
+     "std": {
+      "50": 14.0,
+      "100": 18.0,
+      "200": 24.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 140.0,
+      "3000": 195.0,
+      "4000": 240.0,
+      "5000": 275.0,
+      "10000": 500.0
+     },
+     "sq": {
+      "50": 24.0,
+      "100": 26.0,
+      "200": 32.0,
+      "500": 65.0,
+      "1000": 120.0,
+      "2000": 220.0,
+      "3000": 300.0,
+      "4000": 360.0,
+      "5000": 400.0,
+      "10000": 700.0
+     }
+    },
+    "c640": {
+     "std": {
+      "50": 30.0,
+      "100": 34.0,
+      "200": 40.0,
+      "500": 85.0,
+      "1000": 160.0,
+      "2000": 300.0,
+      "3000": 420.0,
+      "4000": 520.0,
+      "5000": 600.0,
+      "10000": 1100.0
+     },
+     "sq": {
+      "50": 40.0,
+      "100": 44.0,
+      "200": 50.0,
+      "500": 110.0,
+      "1000": 210.0,
+      "2000": 400.0,
+      "3000": 570.0,
+      "4000": 720.0,
+      "5000": 850.0,
+      "10000": 1600.0
+     }
+    },
+    "c300": {
+     "std": {
+      "200": 13.0,
+      "500": 20.0,
+      "1000": 30.0,
+      "2000": 58.0,
+      "3000": 84.0,
+      "4000": 108.0,
+      "5000": 130.0,
+      "10000": 250.0
+     },
+     "sq": {
+      "200": 20.0,
+      "500": 35.0,
+      "1000": 60.0,
+      "2000": 110.0,
+      "3000": 150.0,
+      "4000": 160.0,
+      "5000": 175.0,
+      "10000": 300.0
+     }
+    }
+   },
+   "availability": {
+    "hotFoil": {
+     "c300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c320": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c640": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面 ×2"
+    },
+    "coldFoil": {
+     "c300": {
+      "state": "no",
+      "oneSide": false
+     },
+     "c320": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c640": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面 ×2"
+    },
+    "raisedUV": {
+     "c300": {
+      "state": "no",
+      "oneSide": false
+     },
+     "c320": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c640": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面 ×2"
+    },
+    "flatUV": {
+     "c300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c320": {
+      "state": "no",
+      "oneSide": false
+     },
+     "c640": {
+      "state": "no",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "单双面同价"
+    },
+    "dieCut": {
+     "c300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c320": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c640": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "paintedEdges": {
+     "c300": {
+      "state": "no",
+      "oneSide": false
+     },
+     "c320": {
+      "state": "no",
+      "oneSide": false
+     },
+     "c640": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "rounded": {
+     "c300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c320": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "c640": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    }
+   },
+   "finishPrices": [
+    {
+     "finish": "hotFoil",
+     "variants": [
+      "c300"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "200": 20.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 160.0,
+      "3000": 210.0,
+      "4000": 280.0,
+      "5000": 300.0,
+      "10000": 600.0
+     }
+    },
+    {
+     "finish": "hotFoil",
+     "variants": [
+      "c320",
+      "c640"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 20.0,
+      "100": 20.0,
+      "200": 20.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 160.0,
+      "3000": 210.0,
+      "4000": 280.0,
+      "5000": 300.0,
+      "10000": 600.0
+     }
+    },
+    {
+     "finish": "coldFoil",
+     "variants": [
+      "c320",
+      "c640"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 20.0,
+      "100": 20.0,
+      "200": 20.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 160.0,
+      "3000": 210.0,
+      "4000": 280.0,
+      "5000": 300.0,
+      "10000": 600.0
+     }
+    },
+    {
+     "finish": "raisedUV",
+     "variants": [
+      "c320",
+      "c640"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 20.0,
+      "100": 20.0,
+      "200": 20.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 160.0,
+      "3000": 210.0,
+      "4000": 280.0,
+      "5000": 300.0,
+      "10000": 600.0
+     }
+    },
+    {
+     "finish": "flatUV",
+     "variants": [
+      "c300"
+     ],
+     "size": "std",
+     "unit": "每面",
+     "totals": {
+      "200": 15.0,
+      "500": 35.0,
+      "1000": 70.0,
+      "2000": 102.0,
+      "3000": 126.0,
+      "4000": 152.0,
+      "5000": 170.0,
+      "10000": 250.0
+     }
+    },
+    {
+     "finish": "flatUV",
+     "variants": [
+      "c300"
+     ],
+     "size": "sq",
+     "unit": "每面",
+     "totals": {
+      "200": 16.0,
+      "500": 40.0,
+      "1000": 70.0,
+      "2000": 130.0,
+      "3000": 180.0,
+      "4000": 260.0,
+      "5000": 325.0,
+      "10000": 650.0
+     }
+    },
+    {
+     "finish": "rounded",
+     "variants": [
+      "c300"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "200": 7.0,
+      "500": 15.0,
+      "1000": 28.0,
+      "2000": 52.0,
+      "3000": 66.0,
+      "4000": 84.0,
+      "5000": 100.0,
+      "10000": 180.0
+     }
+    },
+    {
+     "finish": "rounded",
+     "variants": [
+      "c320",
+      "c640"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 7.0,
+      "100": 7.0,
+      "200": 7.0,
+      "500": 15.0,
+      "1000": 28.0,
+      "2000": 52.0,
+      "3000": 66.0,
+      "4000": 84.0,
+      "5000": 100.0,
+      "10000": 180.0
+     }
+    },
+    {
+     "finish": "flatUV",
+     "variants": [
+      "c320",
+      "c640"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "200": 15.0,
+      "500": 35.0,
+      "1000": 70.0,
+      "2000": 102.0,
+      "3000": 126.0,
+      "4000": 152.0,
+      "5000": 170.0,
+      "10000": 250.0
+     },
+     "derived": true
+    },
+    {
+     "finish": "paintedEdges",
+     "variants": [
+      "c640"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 50.0,
+      "100": 50.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 180.0,
+      "2000": 350.0,
+      "3000": 510.0,
+      "4000": 660.0,
+      "5000": 800.0,
+      "10000": 1600.0
+     },
+     "derived": true
+    }
+   ]
+  },
+  "fine": {
+   "variants": [
+    {
+     "id": "a300",
+     "label": "13pt\nshared sheet",
+     "thickness": "300 gsm  0.32 mm ≈ 13 pt",
+     "method": "拼版",
+     "surface": "纸：Smooth White、Eggshell、Linen、Pearl White、Yarou、Bamboo Fiber",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 200,
+     "quantities": [
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "2–3，加工艺 4–5",
+     "note": "Printed on shared press sheets with other orders, which keeps the price low.",
+     "tag": ""
+    },
+    {
+     "id": "a350",
+     "label": "16pt\ndigital",
+     "thickness": "350 gsm · 0.4 mm ≈ 16 pt",
+     "method": "数码",
+     "surface": "纸：Ice White Smooth、Linen、Eggshell、Pinhole、Weimei White、True Color、Kraft、Absorbent",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "2–3，加工艺 4–5",
+     "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nEight papers, including our best-selling Ice White Smooth.",
+     "tag": ""
+    },
+    {
+     "id": "a700",
+     "label": "32pt\ndigital",
+     "thickness": "700 gsm · 0.8 mm ≈ 32 pt",
+     "method": "数码",
+     "surface": "纸：Ice White Smooth、Linen、Pinhole、Weimei White",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "3–4，加工艺 4–5",
+     "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nTwo 16pt sheets bonded together.",
+     "tag": ""
+    }
+   ],
+   "base": {
+    "a350": {
+     "std": {
+      "50": 20.0,
+      "100": 30.0,
+      "200": 40.0,
+      "500": 75.0,
+      "1000": 120.0,
+      "2000": 220.0,
+      "3000": 300.0,
+      "4000": 360.0,
+      "5000": 400.0,
+      "10000": 700.0
+     },
+     "sq": {
+      "50": 25.0,
+      "100": 35.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 160.0,
+      "2000": 300.0,
+      "3000": 420.0,
+      "4000": 520.0,
+      "5000": 600.0,
+      "10000": 1100.0
+     }
+    },
+    "a700": {
+     "std": {
+      "50": 35.0,
+      "100": 55.0,
+      "200": 90.0,
+      "500": 200.0,
+      "1000": 300.0,
+      "2000": 460.0,
+      "3000": 630.0,
+      "4000": 800.0,
+      "5000": 950.0,
+      "10000": 1800.0
+     },
+     "sq": {
+      "50": 40.0,
+      "100": 65.0,
+      "200": 110.0,
+      "500": 250.0,
+      "1000": 400.0,
+      "2000": 660.0,
+      "3000": 930.0,
+      "4000": 1200.0,
+      "5000": 1450.0,
+      "10000": 2800.0
+     }
+    },
+    "a300": {
+     "std": {
+      "200": 18.0,
+      "500": 25.0,
+      "1000": 45.0,
+      "2000": 88.0,
+      "3000": 129.0,
+      "4000": 168.0,
+      "5000": 205.0,
+      "10000": 400.0
+     },
+     "sq": {
+      "200": 28.0,
+      "500": 50.0,
+      "1000": 80.0,
+      "2000": 150.0,
+      "3000": 210.0,
+      "4000": 260.0,
+      "5000": 300.0,
+      "10000": 550.0
+     }
+    }
+   },
+   "availability": {
+    "hotFoil": {
+     "a300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "a350": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "a700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面 ×2"
+    },
+    "dieCut": {
+     "a300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "a350": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "a700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "paintedEdges": {
+     "a300": {
+      "state": "no",
+      "oneSide": false
+     },
+     "a350": {
+      "state": "no",
+      "oneSide": false
+     },
+     "a700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "rounded": {
+     "a300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "a350": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "a700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    }
+   },
+   "finishPrices": [
+    {
+     "finish": "hotFoil",
+     "variants": [
+      "a300"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "200": 20.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 160.0,
+      "3000": 210.0,
+      "4000": 280.0,
+      "5000": 300.0,
+      "10000": 600.0
+     }
+    },
+    {
+     "finish": "hotFoil",
+     "variants": [
+      "a350",
+      "a700"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 20.0,
+      "100": 20.0,
+      "200": 20.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 160.0,
+      "3000": 210.0,
+      "4000": 280.0,
+      "5000": 300.0,
+      "10000": 600.0
+     }
+    },
+    {
+     "finish": "rounded",
+     "variants": [
+      "a300"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "200": 7.0,
+      "500": 15.0,
+      "1000": 28.0,
+      "2000": 52.0,
+      "3000": 66.0,
+      "4000": 84.0,
+      "5000": 100.0,
+      "10000": 180.0
+     }
+    },
+    {
+     "finish": "rounded",
+     "variants": [
+      "a350",
+      "a700"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 7.0,
+      "100": 7.0,
+      "200": 7.0,
+      "500": 15.0,
+      "1000": 28.0,
+      "2000": 52.0,
+      "3000": 66.0,
+      "4000": 84.0,
+      "5000": 100.0,
+      "10000": 180.0
+     }
+    },
+    {
+     "finish": "paintedEdges",
+     "variants": [
+      "a700"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 50.0,
+      "100": 50.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 180.0,
+      "2000": 350.0,
+      "3000": 510.0,
+      "4000": 660.0,
+      "5000": 800.0,
+      "10000": 1600.0
+     },
+     "derived": true
+    }
+   ]
+  },
+  "cotton": {
+   "variants": [
+    {
+     "id": "w300",
+     "label": "300g\nWilde · thickness TBC",
+     "thickness": "300 gsm · 0.6 mm ≈ 24 pt",
+     "method": "凸版",
+     "surface": "纸：Wilde 300g；颜色：White、Light Tan、Espresso、Black",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "5–7",
+     "note": "Our thinnest letterpress paper. Thickness is being measured.",
+     "tag": "薄"
+    },
+    {
+     "id": "m360",
+     "label": "24pt\nMontericca 360g",
+     "thickness": "360 gsm · 0.6 mm ≈ 24 pt",
+     "method": "凸版",
+     "surface": "纸：Montericca 360g；颜色：Beige、Cream White、Earth Gray、Navy、Teal、Black",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "5–7",
+     "note": "",
+     "tag": "薄"
+    },
+    {
+     "id": "w450",
+     "label": "26pt\nWilde 450g",
+     "thickness": "450 gsm · 0.65 mm ≈ 26 pt",
+     "method": "凸版",
+     "surface": "纸：Wilde 450g；颜色：White、Light Tan、Espresso、Black",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "5–7",
+     "note": "",
+     "tag": ""
+    },
+    {
+     "id": "m530",
+     "label": "33pt\nMontericca 530g",
+     "thickness": "530 gsm · 0.85 mm ≈ 33 pt",
+     "method": "凸版",
+     "surface": "纸：Montericca 530g；颜色：Beige、Cream White、Earth Gray、Navy、Teal、Black",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "5–7",
+     "note": "",
+     "tag": ""
+    },
+    {
+     "id": "s700",
+     "label": "39pt\nSumi (placeholder) 700g",
+     "thickness": "700 gsm · 1 mm ≈ 39 pt",
+     "method": "凸版",
+     "surface": "纸：Sumi (placeholder) 700g；颜色：White、Bright Red、Navy、Charcoal、Denim Blue、Black",
+     "sizes": "标准 3.5×2 in / 方形 2.56×2.56 in",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "5–7",
+     "note": "Our thickest card, about 1.0 mm.",
+     "tag": ""
+    }
+   ],
+   "base": {
+    "w300": {
+     "any": {
+      "50": 27.71,
+      "100": 29.16,
+      "200": 35.0,
+      "500": 72.91,
+      "1000": 122.5,
+      "2000": 239.16,
+      "3000": 350.0,
+      "4000": 455.0,
+      "5000": 554.16
+     }
+    },
+    "m360": {
+     "any": {
+      "50": 27.71,
+      "100": 29.16,
+      "200": 35.0,
+      "500": 72.91,
+      "1000": 122.5,
+      "2000": 239.16,
+      "3000": 350.0,
+      "4000": 455.0,
+      "5000": 554.16
+     }
+    },
+    "w450": {
+     "any": {
+      "50": 27.71,
+      "100": 29.16,
+      "200": 35.0,
+      "500": 72.91,
+      "1000": 122.5,
+      "2000": 239.16,
+      "3000": 350.0,
+      "4000": 455.0,
+      "5000": 554.16
+     }
+    },
+    "m530": {
+     "any": {
+      "50": 31.67,
+      "100": 33.33,
+      "200": 40.0,
+      "500": 83.33,
+      "1000": 140.0,
+      "2000": 273.33,
+      "3000": 400.0,
+      "4000": 520.0,
+      "5000": 633.33
+     }
+    },
+    "s700": {
+     "any": {
+      "50": 31.67,
+      "100": 33.33,
+      "200": 40.0,
+      "500": 83.33,
+      "1000": 140.0,
+      "2000": 273.33,
+      "3000": 400.0,
+      "4000": 520.0,
+      "5000": 633.33
+     }
+    }
+   },
+   "availability": {
+    "spot": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "flood": {
+     "w300": {
+      "state": "no",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "no",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "hotFoil": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面 ×2"
+    },
+    "deboss": {
+     "w300": {
+      "state": "yes",
+      "oneSide": true
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": true
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面 ×2"
+    },
+    "emboss": {
+     "w300": {
+      "state": "yes",
+      "oneSide": true
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": true
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "凹凸不分单双面"
+    },
+    "doming": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面 ×2"
+    },
+    "dieCut": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "laserCut": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "paintedEdges": {
+     "w300": {
+      "state": "no",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "no",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "duplex": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "nfc": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "rounded": {
+     "w300": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m360": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "w450": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m530": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "s700": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    }
+   },
+   "finishPrices": [
+    {
+     "finish": "spot",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每面每色",
+     "totals": {
+      "50": 15.83,
+      "100": 16.67,
+      "200": 20.0,
+      "500": 41.67,
+      "1000": 70.0,
+      "2000": 136.67,
+      "3000": 200.0,
+      "4000": 260.0,
+      "5000": 316.67
+     }
+    },
+    {
+     "finish": "flood",
+     "variants": [
+      "m360",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 23.75,
+      "100": 25.0,
+      "200": 30.0,
+      "500": 62.5,
+      "1000": 105.0,
+      "2000": 205.0,
+      "3000": 300.0,
+      "4000": 390.0,
+      "5000": 475.0
+     }
+    },
+    {
+     "finish": "hotFoil",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 19.79,
+      "100": 20.83,
+      "200": 25.0,
+      "500": 52.08,
+      "1000": 87.5,
+      "2000": 170.83,
+      "3000": 250.0,
+      "4000": 325.0,
+      "5000": 395.83
+     }
+    },
+    {
+     "finish": "deboss",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 19.79,
+      "100": 20.83,
+      "200": 25.0,
+      "500": 52.08,
+      "1000": 87.5,
+      "2000": 170.83,
+      "3000": 250.0,
+      "4000": 325.0,
+      "5000": 395.83
+     }
+    },
+    {
+     "finish": "emboss",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 50.0,
+      "100": 50.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 180.0,
+      "2000": 350.0,
+      "3000": 510.0,
+      "4000": 660.0,
+      "5000": 800.0
+     }
+    },
+    {
+     "finish": "doming",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 23.75,
+      "100": 25.0,
+      "200": 30.0,
+      "500": 62.5,
+      "1000": 105.0,
+      "2000": 205.0,
+      "3000": 300.0,
+      "4000": 390.0,
+      "5000": 475.0
+     }
+    },
+    {
+     "finish": "dieCut",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 50.0,
+      "100": 50.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 180.0,
+      "2000": 350.0,
+      "3000": 510.0,
+      "4000": 660.0,
+      "5000": 800.0
+     }
+    },
+    {
+     "finish": "laserCut",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 50.0,
+      "100": 50.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 180.0,
+      "2000": 350.0,
+      "3000": 510.0,
+      "4000": 660.0,
+      "5000": 800.0
+     }
+    },
+    {
+     "finish": "paintedEdges",
+     "variants": [
+      "m360",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 50.0,
+      "100": 50.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 180.0,
+      "2000": 350.0,
+      "3000": 510.0,
+      "4000": 660.0,
+      "5000": 800.0
+     }
+    },
+    {
+     "finish": "duplex",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 50.0,
+      "100": 50.0,
+      "200": 50.0,
+      "500": 100.0,
+      "1000": 180.0,
+      "2000": 350.0,
+      "3000": 510.0,
+      "4000": 660.0,
+      "5000": 800.0
+     }
+    },
+    {
+     "finish": "rounded",
+     "variants": [
+      "w300",
+      "m360",
+      "w450",
+      "m530",
+      "s700"
+     ],
+     "size": "any",
+     "unit": "每张",
+     "totals": {
+      "50": 7.0,
+      "100": 7.0,
+      "200": 7.0,
+      "500": 15.0,
+      "1000": 28.0,
+      "2000": 52.0,
+      "3000": 66.0,
+      "4000": 84.0,
+      "5000": 100.0
+     }
+    }
+   ]
+  },
+  "pvc": {
+   "variants": [
+    {
+     "id": "pvc038",
+     "label": "15 mil\n0.38 mm",
+     "thickness": "0.38 mm ≈ 15 mil",
+     "method": "",
+     "surface": "表面：磨砂、哑光、亮光（同价）",
+     "sizes": "85.5×54 mm",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "2–3",
+     "note": "",
+     "tag": ""
+    },
+    {
+     "id": "pvc076",
+     "label": "30 mil\n0.76 mm · credit card",
+     "thickness": "0.76 mm ≈ 30 mil",
+     "method": "",
+     "surface": "表面：磨砂、哑光、亮光（同价）",
+     "sizes": "85.5×54 mm",
+     "minimum": 50,
+     "quantities": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "leadTime": "3–5",
+     "note": "The same thickness as a credit card.",
+     "tag": ""
+    },
+    {
+     "id": "pvc084",
+     "label": "33 mil\n0.84 mm · from 10 cards",
+     "thickness": "0.84 mm ≈ 33 mil",
+     "method": "",
+     "surface": "表面：磨砂、哑光、亮光（同价）",
+     "sizes": "85.5×54 mm",
+     "minimum": 10,
+     "quantities": [
+      10,
+      20,
+      50,
+      100,
+      200,
+      500
+     ],
+     "leadTime": "5–7",
+     "note": "The only card you can order from 10.\nWe are confirming whether this price includes the NFC chip.",
+     "tag": ""
+    }
+   ],
+   "base": {
+    "pvc084": {
+     "any": {
+      "10": 100.0,
+      "20": 110.0,
+      "30": 120.0,
+      "40": 140.0,
+      "50": 150.0,
+      "100": 280.0,
+      "200": 500.0,
+      "500": 1000.0,
+      "1000": 1800.0,
+      "2000": 3200.0
+     }
+    },
+    "pvc038": {
+     "any": {
+      "50": 30.0,
+      "100": 32.0,
+      "200": 36.0,
+      "500": 80.0,
+      "1000": 150.0,
+      "2000": 280.0,
+      "3000": 420.0,
+      "4000": 520.0,
+      "5000": 650.0,
+      "10000": 1200.0
+     }
+    },
+    "pvc076": {
+     "any": {
+      "50": 80.0,
+      "100": 86.0,
+      "200": 96.0,
+      "500": 180.0,
+      "1000": 320.0,
+      "2000": 600.0,
+      "3000": 900.0,
+      "4000": 1120.0,
+      "5000": 1400.0,
+      "10000": 2500.0
+     }
+    }
+   },
+   "availability": {
+    "backPrint": {
+     "pvc038": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc076": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc084": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    },
+    "laserNumber": {
+     "pvc038": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc076": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc084": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价待确认"
+    },
+    "printNumber": {
+     "pvc038": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc076": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc084": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价待确认"
+    },
+    "hotFoil": {
+     "pvc038": {
+      "state": "no",
+      "oneSide": false
+     },
+     "pvc076": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc084": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价待确认"
+    },
+    "nfc": {
+     "pvc038": {
+      "state": "no",
+      "oneSide": false
+     },
+     "pvc076": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "pvc084": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": ""
+    }
+   },
+   "finishPrices": [
+    {
+     "finish": "laserNumber",
+     "variants": [
+      "pvc038",
+      "pvc076"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 12.0,
+      "100": 12.0,
+      "200": 14.0,
+      "500": 30.0,
+      "1000": 50.0,
+      "2000": 100.0,
+      "3000": 135.0,
+      "4000": 180.0,
+      "5000": 200.0,
+      "10000": 400.0
+     }
+    },
+    {
+     "finish": "laserNumber",
+     "variants": [
+      "pvc084"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "10": 2.4,
+      "20": 2.4,
+      "30": 2.1,
+      "40": 2.4,
+      "50": 2.5,
+      "100": 5.0,
+      "200": 9.0,
+      "500": 22.5,
+      "1000": 40.0,
+      "2000": 80.0
+     }
+    },
+    {
+     "finish": "printNumber",
+     "variants": [
+      "pvc038",
+      "pvc076"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 12.0,
+      "100": 12.0,
+      "200": 14.0,
+      "500": 30.0,
+      "1000": 50.0,
+      "2000": 100.0,
+      "3000": 135.0,
+      "4000": 180.0,
+      "5000": 200.0,
+      "10000": 400.0
+     }
+    },
+    {
+     "finish": "printNumber",
+     "variants": [
+      "pvc084"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "10": 2.4,
+      "20": 2.4,
+      "30": 2.1,
+      "40": 2.4,
+      "50": 2.5,
+      "100": 5.0,
+      "200": 9.0,
+      "500": 22.5,
+      "1000": 40.0,
+      "2000": 80.0
+     }
+    },
+    {
+     "finish": "hotFoil",
+     "variants": [
+      "pvc076"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "50": 20.0,
+      "100": 20.0,
+      "200": 20.0,
+      "500": 45.0,
+      "1000": 80.0,
+      "2000": 160.0,
+      "3000": 210.0,
+      "4000": 280.0,
+      "5000": 300.0,
+      "10000": 600.0
+     }
+    }
+   ]
+  },
+  "metal": {
+   "variants": [
+    {
+     "id": "m03",
+     "label": "12pt\n0.3 mm",
+     "thickness": "0.3 mm ≈ 12 pt",
+     "method": "",
+     "surface": "磨砂、哑光、镜面、拉丝",
+     "sizes": "89×51 mm / 85×54 mm / 80×50 mm",
+     "minimum": 5,
+     "quantities": [
+      5,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000
+     ],
+     "leadTime": "12-15",
+     "note": "Metal details come from our current store and are being confirmed with the factory.\nWith engraving, color print or plating, the current store lists $420–500 for 50 cards.",
+     "tag": ""
+    },
+    {
+     "id": "m05",
+     "label": "20pt\n0.5 mm",
+     "thickness": "0.5 mm ≈ 20 pt",
+     "method": "",
+     "surface": "磨砂、哑光、镜面",
+     "sizes": "89×51 mm / 85×54 mm / 80×50 mm",
+     "minimum": 5,
+     "quantities": [
+      5,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000
+     ],
+     "leadTime": "12-15",
+     "note": "Metal details come from our current store and are being confirmed with the factory.\nWith engraving, color print or plating, the current store lists $420–500 for 50 cards.",
+     "tag": ""
+    },
+    {
+     "id": "m08",
+     "label": "32pt\n0.8 mm",
+     "thickness": "0.8 mm ≈ 32 pt",
+     "method": "",
+     "surface": "磨砂、哑光、镜面",
+     "sizes": "89×51 mm / 85×54 mm / 80×50 mm",
+     "minimum": 5,
+     "quantities": [
+      5,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000
+     ],
+     "leadTime": "12-15",
+     "note": "Metal details come from our current store and are being confirmed with the factory.\nWith engraving, color print or plating, the current store lists $420–500 for 50 cards.",
+     "tag": ""
+    },
+    {
+     "id": "m10",
+     "label": "40pt\n1 mm",
+     "thickness": "1mm ≈ 40 pt",
+     "method": "",
+     "surface": "磨砂、哑光、镜面",
+     "sizes": "89×51 mm / 85×54 mm / 80×50 mm",
+     "minimum": 5,
+     "quantities": [
+      5,
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000
+     ],
+     "leadTime": "12-15",
+     "note": "Metal details come from our current store and are being confirmed with the factory.\nWith engraving, color print or plating, the current store lists $420–500 for 50 cards.",
+     "tag": ""
+    }
+   ],
+   "base": {
+    "m03": {
+     "any": {
+      "5": 60.0,
+      "25": 65.0,
+      "50": 70.0,
+      "100": 80.0,
+      "200": 154.0,
+      "500": 370.0,
+      "1000": 710.0,
+      "2000": 1380.0
+     }
+    },
+    "m05": {
+     "any": {
+      "5": 75.0,
+      "25": 81.25,
+      "50": 87.5,
+      "100": 100.0,
+      "200": 192.0,
+      "500": 465.0,
+      "1000": 890.0,
+      "2000": 1720.0
+     }
+    },
+    "m08": {
+     "any": {
+      "5": 90.0,
+      "25": 97.5,
+      "50": 105.0,
+      "100": 120.0,
+      "200": 232.0,
+      "500": 555.0,
+      "1000": 1070.0,
+      "2000": 2080.0
+     }
+    },
+    "m10": {
+     "any": {
+      "5": 105.0,
+      "25": 113.75,
+      "50": 122.5,
+      "100": 140.0,
+      "200": 270.0,
+      "500": 650.0,
+      "1000": 1240.0,
+      "2000": 2420.0
+     }
+    }
+   },
+   "availability": {
+    "engrave": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "-"
+    },
+    "colorPrint": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价格x2"
+    },
+    "colorFill": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价格x2"
+    },
+    "laserNumber": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价格x2"
+    },
+    "screenNumber": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价格x2"
+    },
+    "nfc": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "-"
+    },
+    "clearCoat": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价格x2"
+    },
+    "etch": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "双面价格x2"
+    },
+    "shape": {
+     "m03": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m05": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m08": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "m10": {
+      "state": "yes",
+      "oneSide": false
+     },
+     "_note": "",
+     "_bothSides": "-"
+    }
+   },
+   "finishPrices": [
+    {
+     "finish": "engrave",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "整卡",
+     "totals": {
+      "5": 51.45,
+      "25": 54.25,
+      "50": 57.0,
+      "100": 60.0,
+      "200": 114.0,
+      "500": 270.0,
+      "1000": 510.0,
+      "2000": 980.0
+     }
+    },
+    {
+     "finish": "colorPrint",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "5": 85.75,
+      "25": 90.25,
+      "50": 95.0,
+      "100": 100.0,
+      "200": 190.0,
+      "500": 451.5,
+      "1000": 857.0,
+      "2000": 1630.0
+     }
+    },
+    {
+     "finish": "colorFill",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "5": 21.45,
+      "25": 22.5,
+      "50": 24.0,
+      "100": 25.0,
+      "200": 48.0,
+      "500": 115.0,
+      "1000": 210.0,
+      "2000": 400.0
+     }
+    },
+    {
+     "finish": "laserNumber",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "5": 34.3,
+      "25": 36.0,
+      "50": 38.0,
+      "100": 40.0,
+      "200": 76.0,
+      "500": 180.0,
+      "1000": 340.0,
+      "2000": 660.0
+     }
+    },
+    {
+     "finish": "screenNumber",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "5": 17.15,
+      "25": 18.0,
+      "50": 19.0,
+      "100": 20.0,
+      "200": 38.0,
+      "500": 90.0,
+      "1000": 170.0,
+      "2000": 320.0
+     }
+    },
+    {
+     "finish": "nfc",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "整卡",
+     "totals": {
+      "5": 128.65,
+      "25": 135.5,
+      "50": 142.5,
+      "100": 150.0,
+      "200": 286.0,
+      "500": 675.0,
+      "1000": 1290.0,
+      "2000": 2440.0
+     }
+    },
+    {
+     "finish": "clearCoat",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "5": 34.3,
+      "25": 36.0,
+      "50": 38.0,
+      "100": 40.0,
+      "200": 76.0,
+      "500": 180.0,
+      "1000": 340.0,
+      "2000": 660.0
+     }
+    },
+    {
+     "finish": "etch",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "每面",
+     "totals": {
+      "5": 51.45,
+      "25": 54.25,
+      "50": 57.0,
+      "100": 60.0,
+      "200": 114.0,
+      "500": 270.0,
+      "1000": 510.0,
+      "2000": 980.0
+     }
+    },
+    {
+     "finish": "shape",
+     "variants": [
+      "m03",
+      "m05",
+      "m08",
+      "m10"
+     ],
+     "size": "any",
+     "unit": "整卡",
+     "totals": {
+      "5": 51.45,
+      "25": 54.25,
+      "50": 57.0,
+      "100": 60.0,
+      "200": 114.0,
+      "500": 270.0,
+      "1000": 510.0,
+      "2000": 980.0
+     }
+    }
+   ]
+  },
+  "foilColours": [
+   "Black Gold",
+   "Blue Gold",
+   "Bright Gold",
+   "Bright Silver",
+   "Green Gold",
+   "Matte Gold",
+   "Matte Silver",
+   "Red Gold",
+   "Rose Gold",
+   "Aged Gold",
+   "Muted Purple Gold",
+   "Laser Silver"
+  ]
+ },
+ "cards": {
+  "variants": [
+   {
+    "id": "cl300",
+    "label": "Laminated Paper 13pt",
+    "labelZh": "铜版纸 13pt\nLaminated Paper 13pt",
+    "thickness": "300 gsm · 0.32 mm ≈ 13 pt",
+    "method": "拼版",
+    "minimum": 200,
+    "quantities": [
+     200,
+     500,
+     1000,
+     2000,
+     5000
+    ],
+    "leadTime": "2–3，加工艺 5–7",
+    "note": "Printed on shared press sheets with other orders, which keeps the price low."
+   },
+   {
+    "id": "cl320",
+    "label": "Laminated Paper 15pt",
+    "labelZh": "铜版纸 15pt\nLaminated Paper 15pt",
+    "thickness": "320 gsm · 0.38 mm ≈ 15 pt",
+    "method": "数码",
+    "minimum": 50,
+    "quantities": [
+     50,
+     100,
+     200,
+     500,
+     1000,
+     2000,
+     5000
+    ],
+    "leadTime": "2–3，加工艺 5–7",
+    "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nAll four laminations, hot foil, cold foil and raised UV."
+   },
+   {
+    "id": "cl640",
+    "label": "Laminated Paper 32pt",
+    "labelZh": "铜版纸 32pt\nLaminated Paper 32pt",
+    "thickness": "640 gsm · 0.8 mm ≈ 32 pt",
+    "method": "数码",
+    "minimum": 50,
+    "quantities": [
+     50,
+     100,
+     200,
+     500,
+     1000,
+     2000,
+     5000
+    ],
+    "leadTime": "2–3，加工艺 5–7",
+    "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nA thick card with the same options as 15pt."
+   },
+   {
+    "id": "cf300",
+    "label": "Fine Paper 13pt",
+    "labelZh": "艺术纸 13pt\nFine Paper 13pt",
+    "thickness": "300 gsm · 0.32 mm ≈ 13 pt",
+    "method": "拼版",
+    "minimum": 200,
+    "quantities": [
+     200,
+     500,
+     1000,
+     2000,
+     5000
+    ],
+    "leadTime": "4–5",
+    "note": "Printed on shared press sheets with other orders, which keeps the price low."
+   },
+   {
+    "id": "cf350",
+    "label": "Fine Paper 16pt",
+    "labelZh": "艺术纸 16pt\nFine Paper 16pt",
+    "thickness": "350 gsm · 0.4 mm ≈ 16 pt",
+    "method": "数码",
+    "minimum": 50,
+    "quantities": [
+     50,
+     100,
+     200,
+     500,
+     1000,
+     2000,
+     5000
+    ],
+    "leadTime": "4–5",
+    "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nEight papers, including our best-selling Ice White Smooth."
+   },
+   {
+    "id": "cf700",
+    "label": "Fine Paper 32pt",
+    "labelZh": "艺术纸 32pt\nFine Paper 32pt",
+    "thickness": "700 gsm · 0.8 mm ≈ 32 pt",
+    "method": "数码",
+    "minimum": 50,
+    "quantities": [
+     50,
+     100,
+     200,
+     500,
+     1000,
+     2000,
+     5000
+    ],
+    "leadTime": "4–5",
+    "note": "Digitally printed, so color is more consistent than on 13pt’s shared sheets.\nTwo 16pt sheets bonded together."
+   }
+  ],
+  "sizes": [
+   {
+    "id": "4x6",
+    "label": "4 × 6 in",
+    "w": 101.6,
+    "h": 152.4,
+    "area": 0.01548384
+   },
+   {
+    "id": "5x7",
+    "label": "5 × 7 in",
+    "w": 127.0,
+    "h": 177.8,
+    "area": 0.0225806
+   },
+   {
+    "id": "6x9",
+    "label": "6 × 9 in",
+    "w": 152.4,
+    "h": 228.6,
+    "area": 0.03483864
+   },
+   {
+    "id": "a6",
+    "label": "105 × 148 mm",
+    "w": 105.0,
+    "h": 148.0,
+    "area": 0.01554
+   },
+   {
+    "id": "a5",
+    "label": "148 × 210 mm",
+    "w": 148.0,
+    "h": 210.0,
+    "area": 0.03108
+   },
+   {
+    "id": "sq55",
+    "label": "5.5 × 5.5 in",
+    "w": 139.7,
+    "h": 139.7,
+    "area": 0.01951609
+   },
+   {
+    "id": "dl",
+    "label": "99 × 210 mm",
+    "w": 99.0,
+    "h": 210.0,
+    "area": 0.02079
+   }
+  ],
+  "base": {
+   "cl300": {
+    "4x6": {
+     "200": 33.82,
+     "500": 60.39,
+     "1000": 88.57,
+     "2000": 152.98,
+     "3000": 217.39,
+     "4000": 273.75,
+     "5000": 332.13
+    },
+    "5x7": {
+     "200": 37.94,
+     "500": 67.74,
+     "1000": 99.35,
+     "2000": 171.61,
+     "3000": 243.87,
+     "4000": 307.1,
+     "5000": 372.58
+    },
+    "6x9": {
+     "200": 52.68,
+     "500": 94.06,
+     "1000": 137.96,
+     "2000": 238.3,
+     "3000": 338.63,
+     "4000": 426.42,
+     "5000": 517.35
+    },
+    "a6": {
+     "200": 31.33,
+     "500": 55.94,
+     "1000": 82.05,
+     "2000": 141.72,
+     "3000": 201.4,
+     "4000": 253.61,
+     "5000": 307.69
+    },
+    "a5": {
+     "200": 46.99,
+     "500": 83.92,
+     "1000": 123.08,
+     "2000": 212.59,
+     "3000": 302.1,
+     "4000": 380.42,
+     "5000": 461.54
+    },
+    "sq55": {
+     "200": 36.07,
+     "500": 64.4,
+     "1000": 94.46,
+     "2000": 163.15,
+     "3000": 231.85,
+     "4000": 291.96,
+     "5000": 354.22
+    },
+    "dl": {
+     "200": 38.42,
+     "500": 68.61,
+     "1000": 100.62,
+     "2000": 173.8,
+     "3000": 246.99,
+     "4000": 311.02,
+     "5000": 377.34
+    }
+   },
+   "cl320": {
+    "4x6": {
+     "50": 35.3,
+     "100": 47.07,
+     "200": 64.72,
+     "500": 117.68,
+     "1000": 194.17,
+     "2000": 353.03,
+     "3000": 476.59,
+     "4000": 588.39,
+     "5000": 676.64
+    },
+    "5x7": {
+     "50": 36.58,
+     "100": 48.77,
+     "200": 67.06,
+     "500": 121.94,
+     "1000": 201.19,
+     "2000": 365.81,
+     "3000": 493.84,
+     "4000": 609.68,
+     "5000": 701.13
+    },
+    "6x9": {
+     "50": 37.63,
+     "100": 50.17,
+     "200": 68.98,
+     "500": 125.42,
+     "1000": 206.94,
+     "2000": 376.26,
+     "3000": 507.95,
+     "4000": 627.1,
+     "5000": 721.16
+    },
+    "a6": {
+     "50": 31.7,
+     "100": 42.27,
+     "200": 58.12,
+     "500": 105.67,
+     "1000": 174.36,
+     "2000": 317.02,
+     "3000": 427.97,
+     "4000": 528.36,
+     "5000": 607.61
+    },
+    "a5": {
+     "50": 39.16,
+     "100": 52.21,
+     "200": 71.79,
+     "500": 130.54,
+     "1000": 215.38,
+     "2000": 391.61,
+     "3000": 528.67,
+     "4000": 652.68,
+     "5000": 750.58
+    },
+    "sq55": {
+     "50": 35.13,
+     "100": 46.84,
+     "200": 64.4,
+     "500": 117.1,
+     "1000": 193.21,
+     "2000": 351.29,
+     "3000": 474.24,
+     "4000": 585.48,
+     "5000": 673.31
+    },
+    "dl": {
+     "50": 37.42,
+     "100": 49.9,
+     "200": 68.61,
+     "500": 124.74,
+     "1000": 205.82,
+     "2000": 374.22,
+     "3000": 505.2,
+     "4000": 623.7,
+     "5000": 717.25
+    }
+   },
+   "cl640": {
+    "4x6": {
+     "50": 83.61,
+     "100": 83.61,
+     "200": 83.61,
+     "500": 185.81,
+     "1000": 343.74,
+     "2000": 650.32,
+     "3000": 891.87,
+     "4000": 1114.84,
+     "5000": 1300.64
+    },
+    "5x7": {
+     "50": 69.1,
+     "100": 69.1,
+     "200": 69.1,
+     "500": 153.55,
+     "1000": 284.06,
+     "2000": 537.42,
+     "3000": 737.03,
+     "4000": 921.29,
+     "5000": 1074.84
+    },
+    "6x9": {
+     "50": 56.44,
+     "100": 56.44,
+     "200": 56.44,
+     "500": 125.42,
+     "1000": 232.03,
+     "2000": 438.97,
+     "3000": 602.01,
+     "4000": 752.51,
+     "5000": 877.93
+    },
+    "a6": {
+     "50": 69.93,
+     "100": 69.93,
+     "200": 69.93,
+     "500": 155.4,
+     "1000": 287.49,
+     "2000": 543.9,
+     "3000": 745.92,
+     "4000": 932.4,
+     "5000": 1087.8
+    },
+    "a5": {
+     "50": 61.54,
+     "100": 61.54,
+     "200": 61.54,
+     "500": 136.75,
+     "1000": 252.99,
+     "2000": 478.63,
+     "3000": 656.41,
+     "4000": 820.51,
+     "5000": 957.26
+    },
+    "sq55": {
+     "50": 73.77,
+     "100": 73.77,
+     "200": 73.77,
+     "500": 163.94,
+     "1000": 303.28,
+     "2000": 573.77,
+     "3000": 786.89,
+     "4000": 983.61,
+     "5000": 1147.55
+    },
+    "dl": {
+     "50": 78.59,
+     "100": 78.59,
+     "200": 78.59,
+     "500": 174.64,
+     "1000": 323.08,
+     "2000": 611.23,
+     "3000": 838.25,
+     "4000": 1047.82,
+     "5000": 1222.45
+    }
+   },
+   "cf300": {
+    "4x6": {
+     "200": 44.22,
+     "500": 78.97,
+     "1000": 115.82,
+     "2000": 200.05,
+     "3000": 284.28,
+     "4000": 357.99,
+     "5000": 434.32
+    },
+    "5x7": {
+     "200": 53.11,
+     "500": 94.84,
+     "1000": 139.1,
+     "2000": 240.26,
+     "3000": 341.42,
+     "4000": 429.93,
+     "5000": 521.61
+    },
+    "6x9": {
+     "200": 76.09,
+     "500": 135.87,
+     "1000": 199.28,
+     "2000": 344.21,
+     "3000": 489.13,
+     "4000": 615.95,
+     "5000": 747.29
+    },
+    "a6": {
+     "200": 41.77,
+     "500": 74.59,
+     "1000": 109.4,
+     "2000": 188.97,
+     "3000": 268.53,
+     "4000": 338.15,
+     "5000": 410.26
+    },
+    "a5": {
+     "200": 67.88,
+     "500": 121.21,
+     "1000": 177.78,
+     "2000": 307.07,
+     "3000": 436.36,
+     "4000": 549.49,
+     "5000": 666.67
+    },
+    "sq55": {
+     "200": 49.18,
+     "500": 87.82,
+     "1000": 128.81,
+     "2000": 222.48,
+     "3000": 316.16,
+     "4000": 398.13,
+     "5000": 483.02
+    },
+    "dl": {
+     "200": 52.39,
+     "500": 93.55,
+     "1000": 137.21,
+     "2000": 237.01,
+     "3000": 336.8,
+     "4000": 424.12,
+     "5000": 514.55
+    }
+   },
+   "cf350": {
+    "4x6": {
+     "50": 51.1,
+     "100": 76.65,
+     "200": 102.19,
+     "500": 191.61,
+     "1000": 306.58,
+     "2000": 562.06,
+     "3000": 766.45,
+     "4000": 919.74,
+     "5000": 1021.93
+    },
+    "5x7": {
+     "50": 54.19,
+     "100": 81.29,
+     "200": 108.39,
+     "500": 203.23,
+     "1000": 325.16,
+     "2000": 596.13,
+     "3000": 812.9,
+     "4000": 975.48,
+     "5000": 1083.87
+    },
+    "6x9": {
+     "50": 52.26,
+     "100": 78.39,
+     "200": 104.52,
+     "500": 195.97,
+     "1000": 313.55,
+     "2000": 574.84,
+     "3000": 783.87,
+     "4000": 940.64,
+     "5000": 1045.16
+    },
+    "a6": {
+     "50": 46.62,
+     "100": 69.93,
+     "200": 93.24,
+     "500": 174.83,
+     "1000": 279.72,
+     "2000": 512.82,
+     "3000": 699.3,
+     "4000": 839.16,
+     "5000": 932.4
+    },
+    "a5": {
+     "50": 55.94,
+     "100": 83.92,
+     "200": 111.89,
+     "500": 209.79,
+     "1000": 335.66,
+     "2000": 615.38,
+     "3000": 839.16,
+     "4000": 1006.99,
+     "5000": 1118.88
+    },
+    "sq55": {
+     "50": 52.69,
+     "100": 79.04,
+     "200": 105.39,
+     "500": 197.6,
+     "1000": 316.16,
+     "2000": 579.63,
+     "3000": 790.4,
+     "4000": 948.48,
+     "5000": 1053.87
+    },
+    "dl": {
+     "50": 56.13,
+     "100": 84.2,
+     "200": 112.27,
+     "500": 210.5,
+     "1000": 336.8,
+     "2000": 617.46,
+     "3000": 842.0,
+     "4000": 1010.39,
+     "5000": 1122.66
+    }
+   },
+   "cf700": {
+    "4x6": {
+     "50": 83.61,
+     "100": 125.42,
+     "200": 217.39,
+     "500": 473.81,
+     "1000": 724.64,
+     "2000": 1114.84,
+     "3000": 1505.03,
+     "4000": 1895.22,
+     "5000": 2229.67
+    },
+    "5x7": {
+     "50": 86.71,
+     "100": 130.06,
+     "200": 225.44,
+     "500": 491.35,
+     "1000": 751.48,
+     "2000": 1156.13,
+     "3000": 1560.77,
+     "4000": 1965.42,
+     "5000": 2312.25
+    },
+    "6x9": {
+     "50": 87.79,
+     "100": 131.69,
+     "200": 228.26,
+     "500": 497.5,
+     "1000": 760.88,
+     "2000": 1170.58,
+     "3000": 1580.28,
+     "4000": 1989.98,
+     "5000": 2341.16
+    },
+    "a6": {
+     "50": 74.59,
+     "100": 111.89,
+     "200": 193.94,
+     "500": 422.69,
+     "1000": 646.46,
+     "2000": 994.56,
+     "3000": 1342.66,
+     "4000": 1690.75,
+     "5000": 1989.12
+    },
+    "a5": {
+     "50": 91.38,
+     "100": 137.06,
+     "200": 237.58,
+     "500": 517.79,
+     "1000": 791.92,
+     "2000": 1218.34,
+     "3000": 1644.75,
+     "4000": 2071.17,
+     "5000": 2436.67
+    },
+    "sq55": {
+     "50": 84.31,
+     "100": 126.46,
+     "200": 219.2,
+     "500": 477.75,
+     "1000": 730.68,
+     "2000": 1124.13,
+     "3000": 1517.57,
+     "4000": 1911.02,
+     "5000": 2248.25
+    },
+    "dl": {
+     "50": 89.81,
+     "100": 134.72,
+     "200": 233.51,
+     "500": 508.94,
+     "1000": 778.38,
+     "2000": 1197.5,
+     "3000": 1616.63,
+     "4000": 2035.76,
+     "5000": 2395.01
+    }
+   }
+  },
+  "finishFormula": {
+   "coef": {
+    "foil": {
+     "50": 16.8,
+     "100": 8.4,
+     "200": 4.2,
+     "500": 3.7,
+     "1000": 3.3,
+     "2000": 3.3,
+     "3000": 2.9,
+     "4000": 2.9,
+     "5000": 2.5
+    },
+    "uvRound": {
+     "50": 12.0,
+     "100": 9.0,
+     "200": 6.0,
+     "500": 4.5,
+     "1000": 3.6,
+     "2000": 3.3,
+     "3000": 3.0,
+     "4000": 2.7,
+     "5000": 2.4
+    },
+    "dieCut": {
+     "50": 12.0,
+     "100": 9.0,
+     "200": 6.0,
+     "500": 4.5,
+     "1000": 3.6,
+     "2000": 3.3,
+     "3000": 3.0,
+     "4000": 2.7,
+     "5000": 2.4
+    }
+   },
+   "tiers": [
+    {
+     "max": 0.005,
+     "rate": {
+      "foil": 5.0,
+      "uvRound": 7.0,
+      "dieCut": 7.0
+     }
+    },
+    {
+     "max": 0.0085,
+     "rate": {
+      "foil": 4.85,
+      "uvRound": 6.5,
+      "dieCut": 6.5
+     }
+    },
+    {
+     "max": 0.012,
+     "rate": {
+      "foil": 4.7,
+      "uvRound": 6.0,
+      "dieCut": 6.0
+     }
+    },
+    {
+     "max": 0.0155,
+     "rate": {
+      "foil": 4.65,
+      "uvRound": 5.5,
+      "dieCut": 5.5
+     }
+    },
+    {
+     "max": 0.019,
+     "rate": {
+      "foil": 4.5,
+      "uvRound": 5.0,
+      "dieCut": 5.0
+     }
+    },
+    {
+     "max": 0.0225,
+     "rate": {
+      "foil": 4.35,
+      "uvRound": 4.5,
+      "dieCut": 4.5
+     }
+    },
+    {
+     "max": 0.026,
+     "rate": {
+      "foil": 4.2,
+      "uvRound": 4.0,
+      "dieCut": 4.0
+     }
+    },
+    {
+     "max": 0.0295,
+     "rate": {
+      "foil": 4.05,
+      "uvRound": 3.5,
+      "dieCut": 3.5
+     }
+    },
+    {
+     "max": 0.033,
+     "rate": {
+      "foil": 3.9,
+      "uvRound": 3.0,
+      "dieCut": 3.0
+     }
+    },
+    {
+     "max": 0.0365,
+     "rate": {
+      "foil": 3.75,
+      "uvRound": 2.5,
+      "dieCut": 2.5
+     }
+    }
+   ]
+  },
+  "papers": [
+   {
+    "id": "p0",
+    "zh": "荷兰白卡",
+    "name": "Smooth White",
+    "bestseller": false,
+    "thickness": [
+     "13pt"
+    ],
+    "texture": "Smooth",
+    "note": ""
+   },
+   {
+    "id": "p1",
+    "zh": "蛋壳纹",
+    "name": "Eggshell",
+    "bestseller": false,
+    "thickness": [
+     "13pt"
+    ],
+    "texture": "Eggshell",
+    "note": ""
+   },
+   {
+    "id": "p2",
+    "zh": "布纹莱尼",
+    "name": "Linen",
+    "bestseller": false,
+    "thickness": [
+     "13pt"
+    ],
+    "texture": "Linen weave",
+    "note": ""
+   },
+   {
+    "id": "p3",
+    "zh": "冰白珠光",
+    "name": "Pearl White",
+    "bestseller": false,
+    "thickness": [
+     "13pt"
+    ],
+    "texture": "Pearlescent",
+    "note": "A pearl layer sits on the surface. How it takes ink and pen is checked on a sample."
+   },
+   {
+    "id": "p4",
+    "zh": "雅柔",
+    "name": "Yarou",
+    "bestseller": false,
+    "thickness": [
+     "13pt"
+    ],
+    "texture": "To be confirmed",
+    "note": ""
+   },
+   {
+    "id": "p5",
+    "zh": "竹丝纹",
+    "name": "Bamboo Fiber",
+    "bestseller": false,
+    "thickness": [
+     "13pt"
+    ],
+    "texture": "Fine fiber lines",
+    "note": ""
+   },
+   {
+    "id": "p6",
+    "zh": "白滑影（冰白）",
+    "name": "Ice White Smooth",
+    "bestseller": true,
+    "thickness": [
+     "16pt",
+     "32pt"
+    ],
+    "texture": "Smooth",
+    "note": ""
+   },
+   {
+    "id": "p7",
+    "zh": "德国经典麻纱纹超自",
+    "name": "Linen",
+    "bestseller": false,
+    "thickness": [
+     "16pt",
+     "32pt"
+    ],
+    "texture": "Linen weave",
+    "note": ""
+   },
+   {
+    "id": "p8",
+    "zh": "英国尼桑蛋壳纹",
+    "name": "Eggshell",
+    "bestseller": false,
+    "thickness": [
+     "16pt"
+    ],
+    "texture": "Eggshell",
+    "note": ""
+   },
+   {
+    "id": "p9",
+    "zh": "哥蒙德针孔超自",
+    "name": "Pinhole",
+    "bestseller": false,
+    "thickness": [
+     "16pt",
+     "32pt"
+    ],
+    "texture": "To be confirmed",
+    "note": ""
+   },
+   {
+    "id": "p10",
+    "zh": "白唯美",
+    "name": "Weimei White",
+    "bestseller": false,
+    "thickness": [
+     "16pt",
+     "32pt"
+    ],
+    "texture": "To be confirmed",
+    "note": ""
+   },
+   {
+    "id": "p11",
+    "zh": "真彩印画",
+    "name": "True Color",
+    "bestseller": false,
+    "thickness": [
+     "16pt"
+    ],
+    "texture": "To be confirmed",
+    "note": "340gsm, not 350gsm."
+   },
+   {
+    "id": "p12",
+    "zh": "进口牛卡",
+    "name": "Kraft",
+    "bestseller": false,
+    "thickness": [
+     "16pt"
+    ],
+    "texture": "Kraft",
+    "note": ""
+   },
+   {
+    "id": "p13",
+    "zh": "吸水棉纸",
+    "name": "Absorbent",
+    "bestseller": false,
+    "thickness": [
+     "16pt"
+    ],
+    "texture": "Soft, absorbent",
+    "note": "0.53 mm, thicker than the rest of this group."
+   }
+  ],
+  "availability": {
+   "hotFoil": {
+    "cl300": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cl320": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cl640": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf300": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf350": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf700": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "_note": "",
+    "_bothSides": "双面 ×2"
+   },
+   "coldFoil": {
+    "cl300": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cl320": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cl640": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf300": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf350": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf700": {
+     "state": "no",
+     "oneSide": false
+    },
+    "_note": "铜版纸 13pt：13pt can’t take cold foil. Choose 15pt or 32pt.\n艺术纸 13pt / 艺术纸 16pt / 艺术纸 32pt：Cold foil on Fine Paper is being confirmed.",
+    "_bothSides": "双面 ×2"
+   },
+   "raisedUV": {
+    "cl300": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cl320": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cl640": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf300": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf350": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf700": {
+     "state": "no",
+     "oneSide": false
+    },
+    "_note": "铜版纸 13pt：13pt takes flat UV, not raised UV. Choose 15pt or 32pt for raised UV.",
+    "_bothSides": "双面 ×2"
+   },
+   "flatUV": {
+    "cl300": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cl320": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cl640": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf300": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf350": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf700": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "_note": "铜版纸 15pt：Flat UV on 15pt is being confirmed. Raised UV is available.\n铜版纸 32pt：Flat UV on 32pt is being confirmed. Raised UV is available.",
+    "_bothSides": "单双面同价"
+   },
+   "dieCut": {
+    "cl300": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cl320": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cl640": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf300": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf350": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "cf700": {
+     "state": "yes",
+     "oneSide": false
+    },
+    "_note": "",
+    "_bothSides": ""
+   },
+   "paintedEdges": {
+    "cl300": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cl320": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cl640": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf300": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf350": {
+     "state": "no",
+     "oneSide": false
+    },
+    "cf700": {
+     "state": "no",
+     "oneSide": false
+    },
+    "_note": "铜版纸 13pt / 铜版纸 15pt / 艺术纸 13pt / 艺术纸 16pt：Painted edges need a thick card; on 32pt they are being confirmed.\n铜版纸 32pt / 艺术纸 32pt：Painted edges on 32pt are being confirmed.",
+    "_bothSides": ""
+   }
+  },
+  "laminationVariants": {
+   "none": [
+    "cf300",
+    "cf350",
+    "cf700"
+   ],
+   "gloss": [
+    "cl300",
+    "cl320",
+    "cl640"
+   ],
+   "matte": [
+    "cl300",
+    "cl320",
+    "cl640"
+   ],
+   "sparkle": [
+    "cl320",
+    "cl640"
+   ],
+   "softTouch": [
+    "cl320",
+    "cl640"
+   ]
+  },
+  "products": [
+   {
+    "name": "Laminated Paper",
+    "zh": "铜版纸",
+    "type": "product",
+    "parent": "母规则",
+    "url": "/cards-and-postcards/laminated-paper",
+    "blurb": "Smooth coated cards and postcards, laminated as standard, so photos and color stay bright.",
+    "variants": {
+     "allow": [
+      "cl300",
+      "cl320",
+      "cl640"
+     ],
+     "default": "cl320"
+    },
+    "papers": {
+     "allow": [],
+     "default": null
+    },
+    "laminations": {
+     "allow": [
+      "gloss",
+      "matte",
+      "sparkle",
+      "softTouch"
+     ],
+     "default": "matte"
+    },
+    "sizes": {
+     "allow": [
+      "4x6",
+      "5x7",
+      "6x9",
+      "a6",
+      "a5",
+      "sq55",
+      "dl"
+     ],
+     "default": "4x6"
+    },
+    "corners": {
+     "allow": [
+      "square",
+      "rounded"
+     ],
+     "default": "square"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "default": 50
+    },
+    "finishes": {
+     "allow": [
+      "hotFoil",
+      "coldFoil",
+      "raisedUV",
+      "flatUV",
+      "dieCut",
+      "paintedEdges"
+     ],
+     "default": null
+    }
+   },
+   {
+    "name": "Fine Paper",
+    "zh": "艺术纸",
+    "type": "product",
+    "parent": "母规则",
+    "url": "/cards-and-postcards/fine-paper",
+    "blurb": "Uncoated cards and postcards with a natural feel that take a pen.",
+    "variants": {
+     "allow": [
+      "cf300",
+      "cf350",
+      "cf700"
+     ],
+     "default": "cf350"
+    },
+    "papers": {
+     "allow": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9",
+      "p10",
+      "p11",
+      "p12",
+      "p13"
+     ],
+     "default": "p6"
+    },
+    "laminations": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "sizes": {
+     "allow": [
+      "4x6",
+      "5x7",
+      "6x9",
+      "a6",
+      "a5",
+      "sq55",
+      "dl"
+     ],
+     "default": "4x6"
+    },
+    "corners": {
+     "allow": [
+      "square",
+      "rounded"
+     ],
+     "default": "square"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "default": 50
+    },
+    "finishes": {
+     "allow": [
+      "hotFoil",
+      "coldFoil",
+      "flatUV",
+      "dieCut",
+      "paintedEdges"
+     ],
+     "default": null
+    }
+   },
+   {
+    "name": "Postcards",
+    "zh": "明信片",
+    "type": "preset",
+    "parent": "Laminated Paper",
+    "url": "/cards-and-postcards/postcards",
+    "blurb": "4 × 6, 5 × 7 and 6 × 9 in postcards on Laminated Paper, printed full color on both sides.",
+    "variants": {
+     "allow": [
+      "cl300",
+      "cl320",
+      "cl640"
+     ],
+     "default": "cl320"
+    },
+    "papers": {
+     "allow": [],
+     "default": null
+    },
+    "laminations": {
+     "allow": [
+      "gloss",
+      "matte",
+      "sparkle",
+      "softTouch"
+     ],
+     "default": "matte"
+    },
+    "sizes": {
+     "allow": [
+      "4x6",
+      "5x7",
+      "6x9"
+     ],
+     "default": "4x6"
+    },
+    "corners": {
+     "allow": [
+      "square",
+      "rounded"
+     ],
+     "default": "square"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "default": 50
+    },
+    "finishes": {
+     "allow": [
+      "hotFoil",
+      "coldFoil",
+      "raisedUV",
+      "flatUV",
+      "dieCut",
+      "paintedEdges"
+     ],
+     "default": null
+    }
+   },
+   {
+    "name": "Invitations",
+    "zh": "邀请卡",
+    "type": "preset",
+    "parent": "Fine Paper",
+    "url": "/cards-and-postcards/invitations",
+    "blurb": "5 × 7 in, A5 and DL invitations on uncoated Fine Paper.",
+    "variants": {
+     "allow": [
+      "cf300",
+      "cf350",
+      "cf700"
+     ],
+     "default": "cf350"
+    },
+    "papers": {
+     "allow": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9",
+      "p10",
+      "p11",
+      "p12",
+      "p13"
+     ],
+     "default": "p6"
+    },
+    "laminations": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "sizes": {
+     "allow": [
+      "5x7",
+      "a5",
+      "dl"
+     ],
+     "default": "5x7"
+    },
+    "corners": {
+     "allow": [
+      "square",
+      "rounded"
+     ],
+     "default": "square"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "default": 50
+    },
+    "finishes": {
+     "allow": [
+      "hotFoil",
+      "coldFoil",
+      "flatUV",
+      "dieCut",
+      "paintedEdges"
+     ],
+     "default": null
+    }
+   },
+   {
+    "name": "Thank-you Cards",
+    "zh": "感谢卡",
+    "type": "preset",
+    "parent": "Fine Paper",
+    "url": "/cards-and-postcards/thank-you-cards",
+    "blurb": "A6 and 4 × 6 in thank-you cards on uncoated Fine Paper you can write on.",
+    "variants": {
+     "allow": [
+      "cf300",
+      "cf350",
+      "cf700"
+     ],
+     "default": "cf350"
+    },
+    "papers": {
+     "allow": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9",
+      "p10",
+      "p11",
+      "p12",
+      "p13"
+     ],
+     "default": "p6"
+    },
+    "laminations": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "sizes": {
+     "allow": [
+      "4x6",
+      "a6"
+     ],
+     "default": "a6"
+    },
+    "corners": {
+     "allow": [
+      "square",
+      "rounded"
+     ],
+     "default": "square"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000
+     ],
+     "default": 50
+    },
+    "finishes": {
+     "allow": [
+      "hotFoil",
+      "coldFoil",
+      "flatUV",
+      "dieCut",
+      "paintedEdges"
+     ],
+     "default": null
+    }
+   }
+  ]
+ },
+ "flyers": {
+  "tiers": [
+   0.028,
+   0.042,
+   0.059,
+   0.076,
+   0.093,
+   0.11,
+   0.127,
+   0.144
+  ],
+  "rates": {
+   "coated-paper-157gsm": [
+    2.1,
+    1.9,
+    1.7,
+    1.5,
+    1.35,
+    1.2,
+    1.1,
+    1.0
+   ],
+   "coated-paper-200gsm": [
+    2.3,
+    2.1,
+    1.9,
+    1.7,
+    1.55,
+    1.4,
+    1.3,
+    1.2
+   ],
+   "coated-paper-300gsm": [
+    2.6,
+    2.4,
+    2.2,
+    2.0,
+    1.85,
+    1.7,
+    1.6,
+    1.55
+   ],
+   "pearl-paper-240gsm": [
+    2.6,
+    2.4,
+    2.2,
+    2.0,
+    1.85,
+    1.7,
+    1.6,
+    1.55
+   ],
+   "white-card-250gsm": [
+    2.4,
+    2.2,
+    2.0,
+    1.8,
+    1.65,
+    1.5,
+    1.4,
+    1.3
+   ],
+   "fine-ultra-white-300gsm": [
+    3.4,
+    3.2,
+    3.0,
+    2.8,
+    2.6,
+    2.4,
+    2.2,
+    2.0
+   ],
+   "fold": [
+    2.3,
+    2.1,
+    1.9,
+    1.7,
+    1.55,
+    1.4,
+    1.3,
+    1.2
+   ]
+  },
+  "paperCoef": {
+   "200": 6.5,
+   "500": 4.5,
+   "1000": 3.5,
+   "2000": 3.45,
+   "3000": 3.4,
+   "4000": 3.35,
+   "5000": 3.3
+  },
+  "foldCoef": {
+   "200": 1.0,
+   "500": 0.87,
+   "1000": 0.77,
+   "2000": 0.72,
+   "3000": 0.67,
+   "4000": 0.62,
+   "5000": 0.57
+  },
+  "papers": [
+   {
+    "id": "coated-paper-157gsm",
+    "zh": "157g铜版纸",
+    "name": "Coated Paper 157gsm",
+    "gsm": 157,
+    "us": "≈ 106 lb text",
+    "coated": true,
+    "description": "",
+    "folds": "不折、对折、风琴 3 折、包心 3 折、关门 4 折、风琴 4 折、风琴 5 折",
+    "note": "",
+    "foldIds": [
+     "none",
+     "half",
+     "z",
+     "tri",
+     "gate",
+     "acc4",
+     "acc5"
+    ],
+    "lamIds": [
+     "matte",
+     "gloss",
+     "varnish",
+     "softTouch"
+    ]
+   },
+   {
+    "id": "coated-paper-200gsm",
+    "zh": "200g铜版纸",
+    "name": "Coated Paper 200gsm",
+    "gsm": 200,
+    "us": "≈ 74 lb cover",
+    "coated": true,
+    "description": "",
+    "folds": "不折、对折、风琴 3 折、包心 3 折、关门 4 折、风琴 4 折、风琴 5 折",
+    "note": "",
+    "foldIds": [
+     "none",
+     "half",
+     "z",
+     "tri",
+     "gate",
+     "acc4",
+     "acc5"
+    ],
+    "lamIds": [
+     "matte",
+     "gloss",
+     "varnish",
+     "softTouch"
+    ]
+   },
+   {
+    "id": "coated-paper-300gsm",
+    "zh": "300g铜版纸",
+    "name": "Coated Paper 300gsm",
+    "gsm": 300,
+    "us": "≈ 111 lb cover",
+    "coated": true,
+    "description": "",
+    "folds": "不折、对折、风琴 3 折、包心 3 折",
+    "note": "Heavier paper (240 gsm and up) needs a score line before folding, or the fold can crack.",
+    "foldIds": [
+     "none",
+     "half",
+     "z",
+     "tri"
+    ],
+    "lamIds": [
+     "matte",
+     "gloss",
+     "varnish",
+     "softTouch"
+    ]
+   },
+   {
+    "id": "pearl-paper-240gsm",
+    "zh": "240g珠光纸",
+    "name": "Pearl Paper 240gsm",
+    "gsm": 240,
+    "us": "≈ 89 lb cover",
+    "coated": false,
+    "description": "A pearlescent paper with a soft shimmer. Not coated, so it isn’t laminated or varnished.",
+    "folds": "不折、对折、风琴 3 折、包心 3 折",
+    "note": "Heavier paper (240 gsm and up) needs a score line before folding, or the fold can crack.",
+    "foldIds": [
+     "none",
+     "half",
+     "z",
+     "tri"
+    ],
+    "lamIds": [
+     "none"
+    ]
+   },
+   {
+    "id": "white-card-250gsm",
+    "zh": "250g白卡纸",
+    "name": "White Card 250gsm",
+    "gsm": 250,
+    "us": "≈ 92 lb cover",
+    "coated": false,
+    "description": "A smooth, bright white card. Not coated, so it isn’t laminated or varnished.",
+    "folds": "不折、对折、风琴 3 折、包心 3 折",
+    "note": "Heavier paper (240 gsm and up) needs a score line before folding, or the fold can crack.",
+    "foldIds": [
+     "none",
+     "half",
+     "z",
+     "tri"
+    ],
+    "lamIds": [
+     "none"
+    ]
+   },
+   {
+    "id": "fine-ultra-white-300gsm",
+    "zh": "300美兰典雅超白",
+    "name": "Fine Ultra White 300gsm",
+    "gsm": 300,
+    "us": "≈ 111 lb cover",
+    "coated": false,
+    "description": "A smooth, bright white uncoated paper with a fine feel. Not laminated or varnished.",
+    "folds": "不折、对折、风琴 3 折、包心 3 折",
+    "note": "Heavier paper (240 gsm and up) needs a score line before folding, or the fold can crack.",
+    "foldIds": [
+     "none",
+     "half",
+     "z",
+     "tri"
+    ],
+    "lamIds": [
+     "none"
+    ]
+   }
+  ],
+  "sizes": [
+   {
+    "id": "fl-4x6",
+    "label": "4 × 6 in",
+    "w": 101.6,
+    "h": 152.4,
+    "area": 0.01548384,
+    "sold": true
+   },
+   {
+    "id": "fl-5x7",
+    "label": "5 × 7 in",
+    "w": 127.0,
+    "h": 177.8,
+    "area": 0.0225806,
+    "sold": true
+   },
+   {
+    "id": "fl-4x9",
+    "label": "4 × 9 in (Rack card)",
+    "w": 101.6,
+    "h": 228.6,
+    "area": 0.02322576,
+    "sold": true
+   },
+   {
+    "id": "fl-5_5x8_5",
+    "label": "5.5 × 8.5 in (Half letter)",
+    "w": 139.7,
+    "h": 215.9,
+    "area": 0.03016123,
+    "sold": true
+   },
+   {
+    "id": "fl-8_5x11",
+    "label": "8.5 × 11 in (Letter)",
+    "w": 215.9,
+    "h": 279.4,
+    "area": 0.06032246,
+    "sold": true
+   },
+   {
+    "id": "fl-8_5x14",
+    "label": "8.5 × 14 in (Legal)",
+    "w": 215.9,
+    "h": 355.6,
+    "area": 0.07677404,
+    "sold": true
+   },
+   {
+    "id": "fl-11x17",
+    "label": "11 × 17 in (Tabloid)",
+    "w": 279.4,
+    "h": 431.8,
+    "area": 0.12064492,
+    "sold": true
+   },
+   {
+    "id": "fl-a5",
+    "label": "148 × 210 mm",
+    "w": 148.0,
+    "h": 210.0,
+    "area": 0.03108,
+    "sold": false
+   },
+   {
+    "id": "fl-a4",
+    "label": "210 × 297 mm",
+    "w": 210.0,
+    "h": 297.0,
+    "area": 0.06237,
+    "sold": false
+   }
+  ],
+  "custom": {
+   "min": 100,
+   "max": 600,
+   "maxArea": 0.144
+  },
+  "products": [
+   {
+    "name": "Flyers",
+    "zh": "单页",
+    "type": "product",
+    "parent": "母规则",
+    "url": "/flyers-and-brochures/flyers",
+    "blurb": "Flat, unfolded flyers on six papers, from 4 × 6 to 11 × 17 in or a size of your own.",
+    "papers": {
+     "allow": [
+      "coated-paper-157gsm",
+      "coated-paper-200gsm",
+      "coated-paper-300gsm",
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "coated-paper-157gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "varnish"
+    },
+    "folds": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "sizes": {
+     "allow": [
+      "fl-4x6",
+      "fl-5x7",
+      "fl-4x9",
+      "fl-5_5x8_5",
+      "fl-8_5x11",
+      "fl-8_5x14",
+      "fl-11x17",
+      "custom"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   },
+   {
+    "name": "Brochures",
+    "zh": "折页",
+    "type": "product",
+    "parent": "母规则",
+    "url": "/flyers-and-brochures/brochures",
+    "blurb": "Folded brochures: half fold, tri-fold, Z-fold, gate fold and 4- or 5-panel accordion, on six papers.",
+    "papers": {
+     "allow": [
+      "coated-paper-157gsm",
+      "coated-paper-200gsm",
+      "coated-paper-300gsm",
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "coated-paper-157gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "varnish"
+    },
+    "folds": {
+     "allow": [
+      "half",
+      "z",
+      "tri",
+      "gate",
+      "acc4",
+      "acc5"
+     ],
+     "default": "tri"
+    },
+    "sizes": {
+     "allow": [
+      "fl-8_5x11",
+      "fl-8_5x14",
+      "fl-11x17",
+      "custom"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   },
+   {
+    "name": "Tri-Fold Brochures",
+    "zh": "三折页",
+    "type": "preset",
+    "parent": "Brochures",
+    "url": "/flyers-and-brochures/tri-fold-brochures",
+    "blurb": "The classic three-panel brochure: 8.5 × 11 in, letter-folded.",
+    "papers": {
+     "allow": [
+      "coated-paper-157gsm",
+      "coated-paper-200gsm",
+      "coated-paper-300gsm",
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "coated-paper-157gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "varnish"
+    },
+    "folds": {
+     "allow": [
+      "tri"
+     ],
+     "default": "tri"
+    },
+    "sizes": {
+     "allow": [
+      "fl-8_5x11"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   },
+   {
+    "name": "Menu Printing",
+    "zh": "菜单",
+    "type": "preset",
+    "parent": "Brochures",
+    "url": "/flyers-and-brochures/menu-printing",
+    "blurb": "Folded menus for restaurants, cafés and takeout: half fold, tri-fold or Z-fold.",
+    "papers": {
+     "allow": [
+      "coated-paper-157gsm",
+      "coated-paper-200gsm",
+      "coated-paper-300gsm",
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "coated-paper-200gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "matte"
+    },
+    "folds": {
+     "allow": [
+      "half",
+      "z",
+      "tri"
+     ],
+     "default": "tri"
+    },
+    "sizes": {
+     "allow": [
+      "fl-8_5x11",
+      "fl-8_5x14",
+      "fl-11x17"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   },
+   {
+    "name": "Wedding Programs",
+    "zh": "婚礼节目单",
+    "type": "preset",
+    "parent": "Brochures",
+    "url": "/flyers-and-brochures/wedding-programs",
+    "blurb": "Ceremony programs: 8.5 × 11 in folded in half to 5.5 × 8.5 in.",
+    "papers": {
+     "allow": [
+      "coated-paper-157gsm",
+      "coated-paper-200gsm",
+      "coated-paper-300gsm",
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "fine-ultra-white-300gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "none"
+    },
+    "folds": {
+     "allow": [
+      "half"
+     ],
+     "default": "half"
+    },
+    "sizes": {
+     "allow": [
+      "fl-8_5x11"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 200
+    }
+   },
+   {
+    "name": "Rack Cards",
+    "zh": "展架卡",
+    "type": "preset",
+    "parent": "Flyers",
+    "url": "/flyers-and-brochures/rack-cards",
+    "blurb": "Tall 4 × 9 in cards for brochure racks, front desks and counters.",
+    "papers": {
+     "allow": [
+      "coated-paper-300gsm",
+      "white-card-250gsm"
+     ],
+     "default": "coated-paper-300gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "gloss"
+    },
+    "folds": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "sizes": {
+     "allow": [
+      "fl-4x9"
+     ],
+     "default": "fl-4x9"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   },
+   {
+    "name": "Bi-Fold Brochures",
+    "zh": "对折页",
+    "type": "preset",
+    "parent": "Brochures",
+    "url": "/flyers-and-brochures/bi-fold-brochures",
+    "blurb": "Brochures folded once down the middle.",
+    "papers": {
+     "allow": [
+      "coated-paper-157gsm",
+      "coated-paper-200gsm",
+      "coated-paper-300gsm",
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "coated-paper-157gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "varnish"
+    },
+    "folds": {
+     "allow": [
+      "half"
+     ],
+     "default": "half"
+    },
+    "sizes": {
+     "allow": [
+      "fl-8_5x11",
+      "fl-8_5x14",
+      "fl-11x17",
+      "custom"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   },
+   {
+    "name": "Real Estate Flyers",
+    "zh": "房产单页",
+    "type": "preset",
+    "parent": "Flyers",
+    "url": "/flyers-and-brochures/real-estate-flyers",
+    "blurb": "Letter-size flyers for listings and open houses.",
+    "papers": {
+     "allow": [
+      "coated-paper-157gsm",
+      "coated-paper-200gsm",
+      "coated-paper-300gsm",
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "coated-paper-157gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "matte",
+      "gloss",
+      "varnish",
+      "softTouch"
+     ],
+     "default": "varnish"
+    },
+    "folds": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "sizes": {
+     "allow": [
+      "fl-8_5x11"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   },
+   {
+    "name": "Fine Paper Flyers",
+    "zh": "特种纸单页",
+    "type": "preset",
+    "parent": "Flyers",
+    "url": "/flyers-and-brochures/fine-paper-flyers",
+    "blurb": "Flyers on pearl, white card or fine ultra white paper.",
+    "papers": {
+     "allow": [
+      "pearl-paper-240gsm",
+      "white-card-250gsm",
+      "fine-ultra-white-300gsm"
+     ],
+     "default": "fine-ultra-white-300gsm"
+    },
+    "laminations": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "folds": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "sizes": {
+     "allow": [
+      "fl-4x6",
+      "fl-5x7",
+      "fl-4x9",
+      "fl-5_5x8_5",
+      "fl-8_5x11",
+      "fl-8_5x14",
+      "fl-11x17",
+      "custom"
+     ],
+     "default": "fl-8_5x11"
+    },
+    "quantities": {
+     "allow": [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 500
+    }
+   }
+  ],
+  "folds": [
+   {
+    "id": "none",
+    "name": "No fold",
+    "panels": 1,
+    "text": "A flat sheet, delivered unfolded."
+   },
+   {
+    "id": "half",
+    "name": "Half fold (bi-fold)",
+    "panels": 2,
+    "text": "Folded once down the middle: 2 panels on each side."
+   },
+   {
+    "id": "tri",
+    "name": "Tri-fold (letter fold)",
+    "panels": 3,
+    "text": "Folded in thirds, one end tucked inside the other: 3 panels on each side."
+   },
+   {
+    "id": "z",
+    "name": "Z-fold",
+    "panels": 3,
+    "text": "Folded in thirds in a zigzag, like a Z: 3 panels on each side."
+   },
+   {
+    "id": "gate",
+    "name": "Gate fold",
+    "panels": 4,
+    "text": "Both ends fold in to meet in the middle, like a pair of doors."
+   },
+   {
+    "id": "acc4",
+    "name": "4-panel accordion",
+    "panels": 4,
+    "text": "Three zigzag folds: 4 panels on each side."
+   },
+   {
+    "id": "acc5",
+    "name": "5-panel accordion",
+    "panels": 5,
+    "text": "Four zigzag folds: 5 panels on each side."
+   }
+  ],
+  "laminations": [
+   {
+    "id": "none",
+    "name": "No coating",
+    "text": "The paper as it is, with no film or varnish."
+   },
+   {
+    "id": "matte",
+    "name": "Matte lamination",
+    "text": "A thin matte film: no glare, softer colour."
+   },
+   {
+    "id": "gloss",
+    "name": "Gloss lamination",
+    "text": "A thin gloss film: brighter colour with a shine."
+   },
+   {
+    "id": "varnish",
+    "name": "Gloss varnish",
+    "text": "A clear gloss coat over the print instead of a film."
+   },
+   {
+    "id": "softTouch",
+    "name": "Soft-touch lamination",
+    "text": "A velvety matte film that feels soft in the hand."
+   }
+  ]
+ },
+ "stickers": {
+  "bands": {
+   "sp10": {
+    "name": "Paper",
+    "rate": 10.0,
+    "materials": [
+     "128克铜版纸不干胶",
+     "157克铜版纸不干胶",
+     "艾利不干胶",
+     "浅色牛皮纸不干胶",
+     "深色牛皮纸不干胶",
+     "书写纸不干胶"
+    ]
+   },
+   "sf14": {
+    "name": "Textured",
+    "rate": 14.0,
+    "materials": [
+     "米白草香纸不干胶",
+     "米白毛棉不干胶",
+     "深黄草香纸不干胶",
+     "树纹纸不干胶",
+     "布纹纸超白不干胶",
+     "珠光超白不干胶",
+     "刚古水纹超白不干胶",
+     "美纹纸不干胶"
+    ]
+   },
+   "sf18": {
+    "name": "Gold flake & pearl",
+    "rate": 18.0,
+    "materials": [
+     "大红洒金不干胶",
+     "美纹洒金不干胶",
+     "流金珠光不干胶"
+    ]
+   },
+   "sc18": {
+    "name": "Film",
+    "rate": 18.0,
+    "materials": [
+     "厚底PP合成纸",
+     "5丝透明",
+     "5丝哑银"
+    ]
+   }
+  },
+  "coef": {
+   "50": 12.0,
+   "100": 7.0,
+   "200": 4.5,
+   "500": 4.0,
+   "1000": 3.8,
+   "2000": 3.6,
+   "3000": 3.4,
+   "4000": 3.2,
+   "5000": 3.0
+  },
+  "materials": [
+   {
+    "zh": "128克铜版纸不干胶",
+    "name": "Coated Paper 128gsm",
+    "band": "sp10",
+    "rate": 10.0,
+    "laminate": true,
+    "warning": "",
+    "description": "",
+    "id": "m0"
+   },
+   {
+    "zh": "157克铜版纸不干胶",
+    "name": "Coated Paper 157gsm",
+    "band": "sp10",
+    "rate": 10.0,
+    "laminate": true,
+    "warning": "",
+    "description": "",
+    "id": "m1"
+   },
+   {
+    "zh": "艾利不干胶",
+    "name": "White Label Paper",
+    "band": "sp10",
+    "rate": 10.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m2"
+   },
+   {
+    "zh": "浅色牛皮纸不干胶",
+    "name": "Light Kraft",
+    "band": "sp10",
+    "rate": 10.0,
+    "laminate": false,
+    "warning": "We don’t print white ink, so on kraft, white areas show the brown paper and light colors look darker.",
+    "description": "",
+    "id": "m3"
+   },
+   {
+    "zh": "深色牛皮纸不干胶",
+    "name": "Brown Kraft",
+    "band": "sp10",
+    "rate": 10.0,
+    "laminate": false,
+    "warning": "We don’t print white ink, so on kraft, white areas show the brown paper and light colors look darker.",
+    "description": "",
+    "id": "m4"
+   },
+   {
+    "zh": "书写纸不干胶",
+    "name": "Writable (uncoated)",
+    "band": "sp10",
+    "rate": 10.0,
+    "laminate": false,
+    "warning": "",
+    "description": "Uncoated, so it takes pen and pencil.",
+    "id": "m5"
+   },
+   {
+    "zh": "米白草香纸不干胶",
+    "name": "Off-White Grass Fiber",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m6"
+   },
+   {
+    "zh": "米白毛棉不干胶",
+    "name": "Off-White Cotton",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m7"
+   },
+   {
+    "zh": "深黄草香纸不干胶",
+    "name": "Dark Yellow Grass Fiber",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m8"
+   },
+   {
+    "zh": "树纹纸不干胶",
+    "name": "Woodgrain",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m9"
+   },
+   {
+    "zh": "布纹纸超白不干胶",
+    "name": "Linen, Bright White",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m10"
+   },
+   {
+    "zh": "珠光超白不干胶",
+    "name": "Pearl Shimmer, Bright White",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m11"
+   },
+   {
+    "zh": "刚古水纹超白不干胶",
+    "name": "Laid, Bright White",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m12"
+   },
+   {
+    "zh": "美纹纸不干胶",
+    "name": "Washi",
+    "band": "sf14",
+    "rate": 14.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m13"
+   },
+   {
+    "zh": "大红洒金不干胶",
+    "name": "Red with Gold Flakes",
+    "band": "sf18",
+    "rate": 18.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m14"
+   },
+   {
+    "zh": "美纹洒金不干胶",
+    "name": "Washi with Gold Flakes",
+    "band": "sf18",
+    "rate": 18.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m15"
+   },
+   {
+    "zh": "流金珠光不干胶",
+    "name": "Gold Shimmer",
+    "band": "sf18",
+    "rate": 18.0,
+    "laminate": false,
+    "warning": "",
+    "description": "",
+    "id": "m16"
+   },
+   {
+    "zh": "厚底PP合成纸",
+    "name": "White Waterproof (PP)",
+    "band": "sc18",
+    "rate": 18.0,
+    "laminate": false,
+    "warning": "",
+    "description": "A thick white plastic (PP) film that resists water and tearing.",
+    "id": "m17"
+   },
+   {
+    "zh": "5丝透明",
+    "name": "Clear",
+    "band": "sc18",
+    "rate": 18.0,
+    "laminate": false,
+    "warning": "We don’t print white ink, so on clear and matte silver, white areas show the film and light colors look see-through.",
+    "description": "Clear film, 0.05 mm (about 2 mil). No white ink.",
+    "id": "m18"
+   },
+   {
+    "zh": "5丝哑银",
+    "name": "Matte Silver",
+    "band": "sc18",
+    "rate": 18.0,
+    "laminate": false,
+    "warning": "We don’t print white ink, so on clear and matte silver, white areas show the film and light colors look see-through.",
+    "description": "Matte silver film, 0.05 mm (about 2 mil). No white ink.",
+    "id": "m19"
+   }
+  ],
+  "sizes": [
+   {
+    "id": "s1in",
+    "label": "1 × 1 in",
+    "w": 25.4,
+    "h": 25.4,
+    "area": 0.00064516,
+    "perSheet": 150,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 圆形 / 任意形状"
+   },
+   {
+    "id": "s1_5in",
+    "label": "1.5 × 1.5 in",
+    "w": 38.1,
+    "h": 38.1,
+    "area": 0.00145161,
+    "perSheet": 70,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 圆形 / 任意形状"
+   },
+   {
+    "id": "s2in",
+    "label": "2 × 2 in",
+    "w": 50.8,
+    "h": 50.8,
+    "area": 0.00258064,
+    "perSheet": 40,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 圆形 / 任意形状"
+   },
+   {
+    "id": "s2_5in",
+    "label": "2.5 × 2.5 in",
+    "w": 63.5,
+    "h": 63.5,
+    "area": 0.00403225,
+    "perSheet": 24,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 圆形 / 任意形状"
+   },
+   {
+    "id": "s3in",
+    "label": "3 × 3 in",
+    "w": 76.2,
+    "h": 76.2,
+    "area": 0.00580644,
+    "perSheet": 15,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 圆形 / 任意形状"
+   },
+   {
+    "id": "s1x2",
+    "label": "1 × 2 in",
+    "w": 25.4,
+    "h": 50.8,
+    "area": 0.00129032,
+    "perSheet": 80,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 任意形状"
+   },
+   {
+    "id": "s2x3",
+    "label": "2 × 3 in",
+    "w": 50.8,
+    "h": 76.2,
+    "area": 0.00387096,
+    "perSheet": 25,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 任意形状"
+   },
+   {
+    "id": "s2x3_5",
+    "label": "2 × 3.5 in",
+    "w": 50.8,
+    "h": 88.9,
+    "area": 0.00451612,
+    "perSheet": 24,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 任意形状"
+   },
+   {
+    "id": "s3x4",
+    "label": "3 × 4 in",
+    "w": 76.2,
+    "h": 101.6,
+    "area": 0.00774192,
+    "perSheet": 12,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 任意形状"
+   },
+   {
+    "id": "s4x6",
+    "label": "4 × 6 in",
+    "w": 101.6,
+    "h": 152.4,
+    "area": 0.01548384,
+    "perSheet": 4,
+    "sheet": false,
+    "shapes": "直角 / 圆角 / 任意形状"
+   },
+   {
+    "id": "sheet-a6",
+    "label": "A6 sheet",
+    "w": 105.0,
+    "h": 148.0,
+    "area": 0.01554,
+    "perSheet": 8,
+    "sheet": true,
+    "shapes": "任意形状"
+   },
+   {
+    "id": "sheet-4x6",
+    "label": "4 × 6 sheet",
+    "w": 101.6,
+    "h": 152.4,
+    "area": 0.01548384,
+    "perSheet": 4,
+    "sheet": true,
+    "shapes": "任意形状"
+   },
+   {
+    "id": "sheet-5x7",
+    "label": "5 × 7 sheet",
+    "w": 127.0,
+    "h": 177.8,
+    "area": 0.0225806,
+    "perSheet": 4,
+    "sheet": true,
+    "shapes": "任意形状"
+   },
+   {
+    "id": "sheet-a5",
+    "label": "A5 sheet",
+    "w": 148.0,
+    "h": 210.0,
+    "area": 0.03108,
+    "perSheet": 4,
+    "sheet": true,
+    "shapes": "任意形状"
+   }
+  ],
+  "custom": {
+   "minW": 18,
+   "minH": 18,
+   "maxW": 430,
+   "maxH": 301
+  },
+  "products": [
+   {
+    "name": "Paper Stickers",
+    "zh": "普通纸",
+    "type": "product",
+    "parent": "母规则",
+    "url": "/stickers-and-labels/paper",
+    "blurb": "Everyday sticker paper for packaging, seals, price tags and labels you can write on.",
+    "variants": {
+     "allow": [
+      "sp10"
+     ],
+     "default": "sp10"
+    },
+    "materials": {
+     "allow": [
+      "m0",
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+     ],
+     "default": "m1"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded",
+      "circle",
+      "custom"
+     ],
+     "default": "circle"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in",
+      "s1x2",
+      "s2x3",
+      "s2x3_5",
+      "s3x4",
+      "s4x6",
+      "sheet-a6",
+      "sheet-4x6",
+      "sheet-5x7",
+      "sheet-a5",
+      "custom"
+     ],
+     "default": "s2in"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Fine Paper Stickers",
+    "zh": "精品纸",
+    "type": "product",
+    "parent": "母规则",
+    "url": "/stickers-and-labels/fine-paper",
+    "blurb": "Textured, gold-flake and shimmer papers for weddings, candles, wine and gift packaging.",
+    "variants": {
+     "allow": [
+      "sf14",
+      "sf18"
+     ],
+     "default": "sf14"
+    },
+    "materials": {
+     "allow": [
+      "m6",
+      "m7",
+      "m8",
+      "m9",
+      "m10",
+      "m11",
+      "m12",
+      "m13",
+      "m14",
+      "m15",
+      "m16"
+     ],
+     "default": "m7"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded",
+      "circle",
+      "custom"
+     ],
+     "default": "circle"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in",
+      "s1x2",
+      "s2x3",
+      "s2x3_5",
+      "s3x4",
+      "s4x6",
+      "sheet-a6",
+      "sheet-4x6",
+      "sheet-5x7",
+      "sheet-a5",
+      "custom"
+     ],
+     "default": "s2in"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Clear & Waterproof Stickers",
+    "zh": "薄膜",
+    "type": "product",
+    "parent": "母规则",
+    "url": "/stickers-and-labels/clear-waterproof",
+    "blurb": "Clear, matte silver and white plastic films for bottles, jars and cosmetics.",
+    "variants": {
+     "allow": [
+      "sc18"
+     ],
+     "default": "sc18"
+    },
+    "materials": {
+     "allow": [
+      "m17",
+      "m18",
+      "m19"
+     ],
+     "default": "m17"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded",
+      "circle",
+      "custom"
+     ],
+     "default": "square"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in",
+      "s1x2",
+      "s2x3",
+      "s2x3_5",
+      "s3x4",
+      "s4x6",
+      "sheet-a6",
+      "sheet-4x6",
+      "sheet-5x7",
+      "sheet-a5",
+      "custom"
+     ],
+     "default": "s2x3"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Custom Sticker Sheets",
+    "zh": "贴纸页",
+    "type": "preset",
+    "parent": "Paper Stickers",
+    "url": "/stickers-and-labels/custom-sticker-sheets",
+    "blurb": "Several stickers on one small sheet, kiss-cut so each one peels off.",
+    "variants": {
+     "allow": [
+      "sp10"
+     ],
+     "default": "sp10"
+    },
+    "materials": {
+     "allow": [
+      "m0",
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+     ],
+     "default": "m1"
+    },
+    "shapes": {
+     "allow": [
+      "custom"
+     ],
+     "default": "custom"
+    },
+    "sizes": {
+     "allow": [
+      "sheet-a6",
+      "sheet-4x6",
+      "sheet-5x7",
+      "sheet-a5"
+     ],
+     "default": "sheet-a6"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 50
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "mixed"
+     ],
+     "default": "mixed"
+    }
+   },
+   {
+    "name": "Return Address Labels",
+    "zh": "回邮地址标签",
+    "type": "preset",
+    "parent": "Paper Stickers",
+    "url": "/stickers-and-labels/return-address-labels",
+    "blurb": "Small rectangle labels with your name and return address.",
+    "variants": {
+     "allow": [
+      "sp10"
+     ],
+     "default": "sp10"
+    },
+    "materials": {
+     "allow": [
+      "m0",
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+     ],
+     "default": "m1"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded"
+     ],
+     "default": "square"
+    },
+    "sizes": {
+     "allow": [
+      "s1x2",
+      "custom"
+     ],
+     "default": "s1x2"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 200
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Logo Stickers",
+    "zh": "Logo 贴纸",
+    "type": "preset",
+    "parent": "Paper Stickers",
+    "url": "/stickers-and-labels/logo-stickers",
+    "blurb": "Round and square stickers with your logo, for packaging and giveaways.",
+    "variants": {
+     "allow": [
+      "sp10"
+     ],
+     "default": "sp10"
+    },
+    "materials": {
+     "allow": [
+      "m0",
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+     ],
+     "default": "m1"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded",
+      "circle"
+     ],
+     "default": "circle"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in",
+      "custom"
+     ],
+     "default": "s2in"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Thank You Stickers",
+    "zh": "感谢贴",
+    "type": "preset",
+    "parent": "Paper Stickers",
+    "url": "/stickers-and-labels/thank-you-stickers",
+    "blurb": "Round thank-you stickers to seal orders, mailers and gift bags.",
+    "variants": {
+     "allow": [
+      "sp10"
+     ],
+     "default": "sp10"
+    },
+    "materials": {
+     "allow": [
+      "m0",
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+     ],
+     "default": "m1"
+    },
+    "shapes": {
+     "allow": [
+      "circle"
+     ],
+     "default": "circle"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in"
+     ],
+     "default": "s1_5in"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Circle Stickers",
+    "zh": "圆形贴纸",
+    "type": "preset",
+    "parent": "Paper Stickers",
+    "url": "/stickers-and-labels/circle-stickers",
+    "blurb": "Round paper stickers from 1 to 3 inches across, or any size you need.",
+    "variants": {
+     "allow": [
+      "sp10"
+     ],
+     "default": "sp10"
+    },
+    "materials": {
+     "allow": [
+      "m0",
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+     ],
+     "default": "m1"
+    },
+    "shapes": {
+     "allow": [
+      "circle"
+     ],
+     "default": "circle"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in",
+      "custom"
+     ],
+     "default": "s2in"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Clear Labels",
+    "zh": "透明标签",
+    "type": "preset",
+    "parent": "Clear & Waterproof Stickers",
+    "url": "/stickers-and-labels/clear-labels",
+    "blurb": "Clear film labels that let the jar or bottle show through.",
+    "variants": {
+     "allow": [
+      "sc18"
+     ],
+     "default": "sc18"
+    },
+    "materials": {
+     "allow": [
+      "m18"
+     ],
+     "default": "m18"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded",
+      "circle",
+      "custom"
+     ],
+     "default": "square"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in",
+      "s1x2",
+      "s2x3",
+      "s2x3_5",
+      "s3x4",
+      "s4x6",
+      "sheet-a6",
+      "sheet-4x6",
+      "sheet-5x7",
+      "sheet-a5",
+      "custom"
+     ],
+     "default": "s2x3"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Envelope Seals",
+    "zh": "信封封口贴",
+    "type": "preset",
+    "parent": "Fine Paper Stickers",
+    "url": "/stickers-and-labels/envelope-seals",
+    "blurb": "Round gold-flake and shimmer seals for wedding invitations and letters.",
+    "variants": {
+     "allow": [
+      "sf18"
+     ],
+     "default": "sf18"
+    },
+    "materials": {
+     "allow": [
+      "m14",
+      "m15",
+      "m16"
+     ],
+     "default": "m15"
+    },
+    "shapes": {
+     "allow": [
+      "circle"
+     ],
+     "default": "circle"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "custom"
+     ],
+     "default": "s1_5in"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Candle & Wine Labels",
+    "zh": "蜡烛 / 酒标",
+    "type": "preset",
+    "parent": "Fine Paper Stickers",
+    "url": "/stickers-and-labels/candle-wine-labels",
+    "blurb": "Textured paper labels for candles, wine and spirits.",
+    "variants": {
+     "allow": [
+      "sf14"
+     ],
+     "default": "sf14"
+    },
+    "materials": {
+     "allow": [
+      "m6",
+      "m7",
+      "m8",
+      "m9",
+      "m10",
+      "m11",
+      "m12",
+      "m13"
+     ],
+     "default": "m7"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded"
+     ],
+     "default": "square"
+    },
+    "sizes": {
+     "allow": [
+      "s2x3",
+      "s2x3_5",
+      "s3x4",
+      "s4x6",
+      "custom"
+     ],
+     "default": "s3x4"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   },
+   {
+    "name": "Waterproof Labels",
+    "zh": "防水标签",
+    "type": "preset",
+    "parent": "Clear & Waterproof Stickers",
+    "url": "/stickers-and-labels/waterproof-labels",
+    "blurb": "White plastic (PP) labels that resist water.",
+    "variants": {
+     "allow": [
+      "sc18"
+     ],
+     "default": "sc18"
+    },
+    "materials": {
+     "allow": [
+      "m17"
+     ],
+     "default": "m17"
+    },
+    "shapes": {
+     "allow": [
+      "square",
+      "rounded",
+      "circle",
+      "custom"
+     ],
+     "default": "square"
+    },
+    "sizes": {
+     "allow": [
+      "s1in",
+      "s1_5in",
+      "s2in",
+      "s2_5in",
+      "s3in",
+      "s1x2",
+      "s2x3",
+      "s2x3_5",
+      "s3x4",
+      "s4x6",
+      "sheet-a6",
+      "sheet-4x6",
+      "sheet-5x7",
+      "sheet-a5",
+      "custom"
+     ],
+     "default": "s2x3"
+    },
+    "quantities": {
+     "allow": [
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+     ],
+     "default": 100
+    },
+    "laminations": {
+     "allow": [
+      "none",
+      "gloss",
+      "matte",
+      "sparkle"
+     ],
+     "default": "none"
+    },
+    "delivery": {
+     "allow": [
+      "single",
+      "mixed"
+     ],
+     "default": "single"
+    }
+   }
+  ]
+ },
+ "finishText": {
+  "hotFoil": {
+   "name": "Hot foil",
+   "text": "Metallic foil pressed in with heat. Choose one or more of 12 foil colours.",
+   "perSide": true
+  },
+  "coldFoil": {
+   "name": "Cold foil",
+   "text": "Foil applied during printing, so it can be printed over in colour.",
+   "perSide": true
+  },
+  "raisedUV": {
+   "name": "Raised spot UV",
+   "text": "A clear, glossy layer you can feel, on just the parts you choose.",
+   "perSide": true
+  },
+  "flatUV": {
+   "name": "Flat spot UV",
+   "text": "A flat, clear gloss on just the parts you choose.",
+   "perSide": false
+  },
+  "rounded": {
+   "name": "Rounded corners",
+   "text": "Rounded instead of square corners.",
+   "perSide": false
+  },
+  "paintedEdges": {
+   "name": "Painted edges",
+   "text": "Colour on the four edges of the card.",
+   "perSide": false
+  },
+  "spot": {
+   "name": "Letterpress ink colour",
+   "text": "One hand-mixed Pantone ink, pressed into the cotton.",
+   "perSide": false
+  },
+  "flood": {
+   "name": "Full-bleed flood",
+   "text": "Ink across the whole side.",
+   "perSide": true
+  },
+  "deboss": {
+   "name": "Blind deboss",
+   "text": "Your design pressed into the paper, with or without ink.",
+   "perSide": true
+  },
+  "emboss": {
+   "name": "Emboss",
+   "text": "Your design raised up from the paper.",
+   "perSide": true
+  },
+  "doming": {
+   "name": "Doming (resin)",
+   "text": "A raised, clear resin dome over a small area.",
+   "perSide": true
+  },
+  "dieCut": {
+   "name": "Die-cut shape",
+   "text": "Cut to a custom outline instead of a rectangle.",
+   "perSide": false
+  },
+  "laserCut": {
+   "name": "Laser cut-out",
+   "text": "Fine cut-out details through the card.",
+   "perSide": false
+  },
+  "duplex": {
+   "name": "Duplex (two layers)",
+   "text": "Two sheets bonded together for extra thickness, or a colour between them.",
+   "perSide": false
+  },
+  "laserNumber": {
+   "name": "Laser numbering",
+   "text": "A unique laser-marked number on every card.",
+   "perSide": true
+  },
+  "printNumber": {
+   "name": "Printed numbering",
+   "text": "A unique printed number on every card, such as a member ID.",
+   "perSide": true
+  },
+  "screenNumber": {
+   "name": "Screen-printed numbering",
+   "text": "A unique screen-printed number on every card.",
+   "perSide": true
+  },
+  "engrave": {
+   "name": "Laser engraving",
+   "text": "Your design engraved into the metal.",
+   "perSide": false
+  },
+  "colorPrint": {
+   "name": "Full-colour print",
+   "text": "Full colour printed on the metal surface.",
+   "perSide": true
+  },
+  "colorFill": {
+   "name": "Colour fill",
+   "text": "A solid ink colour on the metal surface.",
+   "perSide": true
+  },
+  "nfc": {
+   "name": "NFC chip",
+   "text": "A tap-to-share NFC chip inside the card.",
+   "perSide": false
+  },
+  "clearCoat": {
+   "name": "Protective clear coat",
+   "text": "A clear coat that protects the printed metal surface.",
+   "perSide": true
+  },
+  "etch": {
+   "name": "Etching",
+   "text": "Design etched into the metal for a fine, recessed texture.",
+   "perSide": true
+  },
+  "shape": {
+   "name": "Custom shape",
+   "text": "Cut to a custom outline.",
+   "perSide": false
+  },
+  "backPrint": {
+   "name": "Print on the back",
+   "text": "Print the second side.",
+   "perSide": false
+  }
+ }
+}

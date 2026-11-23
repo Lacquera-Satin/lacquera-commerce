@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "sourceSite": "https://silkcards.com/",
+  "collectedDate": "2026-10-26",
+  "usage": "User-requested temporary Silkcards reference imagery for Lacquera; replace with the user's own photographs. Original downloaded bytes are preserved.",
+  "finishes": {
+    "letterpress": {
+      "label": "Cotton / letterpress-look visual reference",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Cotton-Business-Cards",
+          "originalLabel": "Cotton + Deboss",
+          "alt": "Recessed blind-debossed detail on a cotton business card.",
+          "sourceContext": "Signature Cotton Combinations",
+          "role": "main",
+          "path": "/reference-finishes/cotton-deboss.webp",
+          "sourceImage": "https://silkcards.com/i/henry/cotton/combos/cotton-deboss-2x.webp?v=1790271605",
+          "width": 1600,
+          "height": 900,
+          "bytes": 89630,
+          "sha256": "5a661cc8aa46e16a5226d57af48037486e895db78feb615c810a9e93b7aee0ee"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Cotton-Business-Cards",
+          "originalLabel": "Cotton + Foil",
+          "alt": "Metallic foil detail on a textured cotton business card.",
+          "sourceContext": "Signature Cotton Combinations",
+          "role": "detail",
+          "path": "/reference-finishes/cotton-letterpress-foil.webp",
+          "sourceImage": "https://silkcards.com/i/henry/cotton/combos/letterpress-foil-2x.webp?v=1790271605",
+          "width": 880,
+          "height": 492,
+          "bytes": 47002,
+          "sha256": "05336245b852a8f05ab0f0f49bfb8d5eb65d837f70e90394f9bc52c20957e07e"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Cotton-Business-Cards",
+          "originalLabel": "Cotton + Emboss",
+          "alt": "Cotton card with a raised embossed detail and printed lettering.",
+          "sourceContext": "Signature Cotton Combinations",
+          "role": "detail",
+          "path": "/reference-finishes/cotton-letterpress-emboss.webp",
+          "sourceImage": "https://silkcards.com/i/henry/cotton/combos/letterpress-emboss-2x.webp?v=1790271605",
+          "width": 880,
+          "height": 587,
+          "bytes": 53088,
+          "sha256": "f369e6243d4f19bbac2ef3e303b29ed797e4b14444dad16bd8f512686b2758df"
+        }
+      ],
+      "matchType": "cotton-visual-reference-only",
+      "notes": "Silkcards marketing calls these Cotton Letterpress Cards, but its FAQ states the letterpress look is achieved with print and debossing, unlike traditional letterpress. These photos can illustrate cotton and recessed printed work; they do not document a traditional letterpress manufacturing process.",
+      "processCaveatSource": "https://silkcards.com/pages/faq/18"
+    },
+    "foil": {
+      "label": "Foil",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Foil",
+          "alt": "Gold foil stamping across a card surface, mirror-bright.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-foil.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-foil-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 47384,
+          "sha256": "a0e0506d95b44db7bcea242f0dafedc1a30118e89258d0536a277687a752eccd"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Cotton-Business-Cards",
+          "originalLabel": "Cotton + Foil",
+          "alt": "Metallic foil detail on a textured cotton business card.",
+          "sourceContext": "Signature Cotton Combinations",
+          "role": "detail",
+          "path": "/reference-finishes/cotton-letterpress-foil.webp",
+          "sourceImage": "https://silkcards.com/i/henry/cotton/combos/letterpress-foil-2x.webp?v=1790271605",
+          "width": 880,
+          "height": 492,
+          "bytes": 47002,
+          "sha256": "05336245b852a8f05ab0f0f49bfb8d5eb65d837f70e90394f9bc52c20957e07e"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Foil-Business-Cards",
+          "originalLabel": "Foil",
+          "alt": "Navy card with gold, pink, copper, blue, green and silver foil detail and a teal foiled edge.",
+          "sourceContext": "Foil as design",
+          "role": "detail",
+          "path": "/reference-finishes/foil-multiple-colors.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/118-foil-as-design-visual-1785952648-2x.webp",
+          "width": 1280,
+          "height": 715,
+          "bytes": 45146,
+          "sha256": "903f30864f95c87384ded41595bc2a453c5ace8adb1b5303e240188ff96030bb"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "deboss": {
+      "label": "Blind Deboss",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Embossed-Business-Cards",
+          "originalLabel": "Emboss / Deboss",
+          "alt": "Side-lit macro of recessed WINDOW DESIGNS lettering and a circular mark on a dark business card.",
+          "sourceContext": "Product detail gallery",
+          "role": "main",
+          "notes": "Source gallery alt specifically identifies blind debossing. Do not label this image as raised embossing.",
+          "path": "/reference-finishes/deboss-window-designs.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_124_1_1785953020.webp",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 58060,
+          "sha256": "7479206852fbc193b680d50033329e7a6347191d53f9cc1dce56eb2a10b2c0ff"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Cotton-Business-Cards",
+          "originalLabel": "Cotton + Deboss",
+          "alt": "Recessed blind-debossed detail on a cotton business card.",
+          "sourceContext": "Signature Cotton Combinations",
+          "role": "detail",
+          "path": "/reference-finishes/cotton-deboss.webp",
+          "sourceImage": "https://silkcards.com/i/henry/cotton/combos/cotton-deboss-2x.webp?v=1790271605",
+          "width": 1600,
+          "height": 900,
+          "bytes": 89630,
+          "sha256": "5a661cc8aa46e16a5226d57af48037486e895db78feb615c810a9e93b7aee0ee"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "emboss": {
+      "label": "Emboss",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Embossed-Business-Cards",
+          "originalLabel": "Emboss",
+          "alt": "White Arlington Resources card with a blind-embossed logo and a teal foiled edge.",
+          "sourceContext": "Emboss design close-up",
+          "role": "main",
+          "path": "/reference-finishes/emboss-arlington.webp",
+          "sourceImage": "https://silkcards.com/i/henry/emboss/design/emboss-design-2x.webp?v=1790271605",
+          "width": 1500,
+          "height": 970,
+          "bytes": 50672,
+          "sha256": "37cfd9ed93dc7dc55eec2334cfe85194af4162cf94d9d4c9652cbd98e9dd53e8"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Cotton-Business-Cards",
+          "originalLabel": "Cotton + Emboss",
+          "alt": "Cotton card with a raised embossed detail and printed lettering.",
+          "sourceContext": "Signature Cotton Combinations",
+          "role": "detail",
+          "path": "/reference-finishes/cotton-letterpress-emboss.webp",
+          "sourceImage": "https://silkcards.com/i/henry/cotton/combos/letterpress-emboss-2x.webp?v=1790271605",
+          "width": 880,
+          "height": 587,
+          "bytes": 53088,
+          "sha256": "f369e6243d4f19bbac2ef3e303b29ed797e4b14444dad16bd8f512686b2758df"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "edge": {
+      "label": "Colored Edges",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Colored-Edge-Business-Cards",
+          "originalLabel": "Colored Edges",
+          "alt": "Stack of square black FRED agency business cards with a blue painted edge.",
+          "sourceContext": "Product detail gallery",
+          "role": "main",
+          "path": "/reference-finishes/edge-blue-fred.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_123_4_1785953020.webp",
+          "width": 2120,
+          "height": 1120,
+          "bytes": 112538,
+          "sha256": "e9b65dbad4a49beae1cf8ce14b46e4dc7f0aa9e47ff37c514d3bbc9e216e47b3"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Colored-Edge-Business-Cards",
+          "originalLabel": "Colored Edges",
+          "alt": "Purple cold-foil business cards with a holographic donut illustration and matching purple colored edges.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "path": "/reference-finishes/edge-purple-donut.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_123_3_1785953020.webp",
+          "width": 2120,
+          "height": 1120,
+          "bytes": 284658,
+          "sha256": "517008db340579c5694d315e325e16cc9e1adedc4caed4c13e0c519152ca76fe"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "duplex": {
+      "label": "Multi-Board Construction",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Thick-Business-Cards",
+          "originalLabel": "Thick + Silk",
+          "alt": "Thick white Arlington Resources cards with an embossed logo and teal finished edges.",
+          "sourceContext": "Signature Thick Combinations",
+          "role": "main",
+          "notes": "Source presents this as Thick + Silk bonded multi-board construction. It is a broader thickness reference, not a visible cross-section of exactly two cotton sheets.",
+          "path": "/reference-finishes/layered-thick-silk.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/125-combos-thick-silk-1786035377-2x.webp",
+          "width": 1500,
+          "height": 820,
+          "bytes": 45536,
+          "sha256": "b2dbc8cd155a827bfe1330271350c0278350026e2939f9baa3ba1c54b7534ccb"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Thick-Business-Cards",
+          "originalLabel": "Thick + Suede",
+          "alt": "Thick navy Lucent Studio cards with multicolor foil and a turquoise finished edge.",
+          "sourceContext": "Signature Thick Combinations",
+          "role": "detail",
+          "notes": "Source presents this as a bonded multi-board thick card. The photograph is a broader thick-construction reference, not a cross-section of exactly two sheets.",
+          "path": "/reference-finishes/layered-suede.webp",
+          "sourceImage": "https://silkcards.com/i/henry/thick/combos/suede-hd-2x.webp?v=1790271605",
+          "width": 1600,
+          "height": 893,
+          "bytes": 59096,
+          "sha256": "6bf92ffa5681bcea3d35fc74a136442bbadbaf1e70be4b441ae9c9012d5e26f4"
+        }
+      ],
+      "matchType": "broader-construction-counterpart",
+      "notes": "Silkcards Multi-Board Construction is a genuine bonded-board counterpart; the pictured constructions may use two or more boards rather than exactly two cotton sheets."
+    },
+    "diecut": {
+      "label": "Die Cut",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Die-Cut",
+          "alt": "A precision die-cut shape cut clean through a premium card.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-diecut.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-die-cut-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 45554,
+          "sha256": "7865b84d86dd099c453b198f5ae3bc1460666506a6ae051b1d3358aa7696f13e"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Die-Cut-Business-Cards",
+          "originalLabel": "Die Cut",
+          "alt": "Linen Utopia business card with foil and a custom die-cut outline.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "path": "/reference-finishes/diecut-utopia.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_121_bf2_1785964590.jpg",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 192847,
+          "sha256": "58a6622812903004ff603452fe4876d9ce7d392d0819561c8247e6af552e095e"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Die-Cut-Business-Cards",
+          "originalLabel": "Shape Cut",
+          "alt": "Business card with a custom-cut shape.",
+          "sourceContext": "Signature Die-Cut Combinations",
+          "role": "detail",
+          "path": "/reference-finishes/diecut-shape.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/121-combos-shape-cut-1786033473-2x.webp",
+          "width": 1500,
+          "height": 820,
+          "bytes": 195184,
+          "sha256": "b9f7553717f53faf710005832d15fd916d3a8bc415952e02a2d63ebaa9a5828b"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "raiseduv": {
+      "label": "Raised Spot UV",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Raised Spot UV",
+          "alt": "Raised spot UV gloss with tactile relief under the light.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-raiseduv.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-raised-spot-uv-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 27784,
+          "sha256": "8c015a3994fbf2933304044c0488ba330ad52ccf6d831d50af441184d98a8750"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Raised-Spot-UV-Business-Cards",
+          "originalLabel": "Raised Spot UV",
+          "alt": "Bliss creative marketing card on 32pt silk with clear raised spot UV detail.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "path": "/reference-finishes/raiseduv-bliss.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_187_s1_1786748889.jpg",
+          "width": 1680,
+          "height": 1120,
+          "bytes": 204286,
+          "sha256": "f8e2850936679e2fc0e4d9b0ec3cacf82290bb14aae38195e83b6f41b325ef7d"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Raised-Spot-UV-Business-Cards",
+          "originalLabel": "32pt Suede - Raised UV - The Art of Strategy",
+          "alt": "The Art of Strategy card with clear raised UV motifs on 32pt suede.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "path": "/reference-finishes/raiseduv-strategy.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_187_s2_1786749228.jpg",
+          "width": 1680,
+          "height": 1120,
+          "bytes": 100722,
+          "sha256": "a2b1d36a9df154334ed37b861837f4acab8557bff5f306b5b7b64cb74be53a94"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "flatuv": {
+      "label": "Spot UV",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Spot UV",
+          "alt": "Custom-shaped card with photographic greenhouse artwork, used by Silkcards for its Spot UV homepage card.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-flatuv.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-spot-uv-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 36788,
+          "sha256": "270ab016373178f3b11b05b6fa18ff5a448dffdf2e012c967739b0deae642148"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Spot-UV-Business-Cards",
+          "originalLabel": "Spot UV",
+          "alt": "Black Creative Agencies cards with spot UV gloss, a silver and copper foil starburst and colored edges.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "path": "/reference-finishes/spotuv-creative.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_120_1_1785953020.webp",
+          "width": 2120,
+          "height": 1120,
+          "bytes": 103748,
+          "sha256": "b44133aaf3c5e1298e1c3f8fd6b62774132c219f79fa2593330fd790128adcc1"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Spot-UV-Business-Cards",
+          "originalLabel": "Spot UV",
+          "alt": "Dark Food and Drink card with an orange foil script logo, spot UV gloss and colored edges.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "path": "/reference-finishes/spotuv-food.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_120_2_1785953020.webp",
+          "width": 1920,
+          "height": 1014,
+          "bytes": 208560,
+          "sha256": "53725b7d36d7b8dd1eab40c0904ff702758e20f0cbd1d72ec984a69c729cab79"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "coldfoil": {
+      "label": "Cold Foil",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Cold-Foil-Business-Cards",
+          "originalLabel": "Cold Foil",
+          "alt": "Stack of blue Perfect Pool cold-foil business cards with gloss detail.",
+          "sourceContext": "Product detail gallery",
+          "role": "main",
+          "path": "/reference-finishes/coldfoil-gallery-one.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_119_s1_1786038998.jpg",
+          "width": 1680,
+          "height": 1120,
+          "bytes": 297689,
+          "sha256": "0234c4bd250a2dc8db3ba46d47cd6a887c19ec87faa12f2e640ffe734bcba8d7"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Cold-Foil-Business-Cards",
+          "originalLabel": "Cold Foil",
+          "alt": "Fanned rounded Taste the Feeling cold-foil cards with colorful dots.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "path": "/reference-finishes/coldfoil-gallery-two.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_119_s2_1786038998.jpg",
+          "width": 1671,
+          "height": 1120,
+          "bytes": 366663,
+          "sha256": "649d3581670b5aed319fac47b62785654adf38daedd56986d63d2ae3932dac28"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Cold-Foil-Business-Cards",
+          "originalLabel": "Cold Foil + Spot UV",
+          "alt": "Cold-foil business card combining a metallic base with selective spot UV gloss.",
+          "sourceContext": "Signature Cold Foil Combinations",
+          "role": "detail",
+          "path": "/reference-finishes/coldfoil-spotuv.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/119-combos-cold-foil-spot-uv-1786039073-2x.webp",
+          "width": 1500,
+          "height": 820,
+          "bytes": 97046,
+          "sha256": "fa1746dd5fea1c71e785ea5bba7d7349e385b4bf94ff71fcaa20d213d1d478ac"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "laser": {
+      "label": "Laser Cut",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Die-Cut-Business-Cards",
+          "originalLabel": "Laser Face Cut",
+          "alt": "Multi-board Oracle business card with a gold laser face cut visible through the middle board.",
+          "sourceContext": "Die-cut advantage",
+          "role": "main",
+          "path": "/reference-finishes/laser-oracle.webp",
+          "sourceImage": "https://silkcards.com/i/henry/die-cut/advantage/layered-facecut-oracle-2x.webp?v=1790271605",
+          "width": 1600,
+          "height": 893,
+          "bytes": 130882,
+          "sha256": "1f154c9f3a84a018f1241a2eece7f962d4b36a2694bd55d8f4720fffe773a119"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Metal-Business-Cards",
+          "originalLabel": "Metal / Laser Cut",
+          "alt": "Gold Circle Techno metal card with laser-cut geometric openings and printed blue detail.",
+          "sourceContext": "Metal best-for: founders and executives",
+          "role": "detail",
+          "path": "/reference-finishes/laser-founders.webp",
+          "sourceImage": "https://silkcards.com/i/henry/metal/best-for/founders-2x.webp?v=1790271605",
+          "width": 1650,
+          "height": 929,
+          "bytes": 243874,
+          "sha256": "050ee267c47dcf7a6a14f8fec8995e0a58401db6878d888f1b97fffba44858ab"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "engraving": {
+      "label": "Laser Engraving",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Metal-Business-Cards",
+          "originalLabel": "Gold Metal - Die Cut - PMS Ink - Laser Engraving",
+          "alt": "Gold Noodle House metal business card with laser engraving, printed PMS ink and die-cut detail.",
+          "sourceContext": "Product detail gallery",
+          "role": "main",
+          "path": "/reference-finishes/engraving-noodle-house.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_117_bf4_1785964590.jpg",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 357804,
+          "sha256": "bcb62de4d7d2c570287df12c1cf79e7d0b768e972c841257b4d29c60a7413ff2"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Metal-Business-Cards",
+          "originalLabel": "Metal / Laser Engraving",
+          "alt": "Rose-gold 3D MLS Listings metal card with laser-cut and engraved detail.",
+          "sourceContext": "Metal best-for: real estate",
+          "role": "detail",
+          "path": "/reference-finishes/engraving-real-estate.webp",
+          "sourceImage": "https://silkcards.com/i/henry/metal/best-for/real-estate-2x.webp?v=1790271605",
+          "width": 1650,
+          "height": 1100,
+          "bytes": 357742,
+          "sha256": "3fd0d94f0f3597623837530ae4f58ee7e4bb4c1d7889d11f41614087e0b813c4"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "etching": {
+      "label": "Etched Metal",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Metal-Business-Cards",
+          "originalLabel": "Etched Metal",
+          "alt": "Etched detail on a metal business card.",
+          "sourceContext": "Signature Metal Combinations: Etched Metal",
+          "role": "main",
+          "path": "/reference-finishes/metal-etching.webp",
+          "sourceImage": "https://silkcards.com/i/henry/metal/craft/etched-hd-2x.webp?v=1790271605",
+          "width": 1600,
+          "height": 900,
+          "bytes": 305206,
+          "sha256": "ae159de0b77b11abdbfd56ea30910db26948b9597707128be30de2554e7c4e97"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "metalprint": {
+      "label": "PMS Ink on Metal",
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/print/Metal-Business-Cards",
+          "originalLabel": "Gold Metal - PMS - Special Texture - Die Cut",
+          "alt": "Gold Circle Techno metal card with PMS-printed detail, texture and a cut-out design.",
+          "sourceContext": "Product detail gallery",
+          "role": "main",
+          "notes": "Source identifies PMS ink printing; it does not establish screen printing as the application method.",
+          "path": "/reference-finishes/metal-print-gold.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_117_7_1684339275.jpg",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 314234,
+          "sha256": "acfd9e73774163a91c5bd403c36ef9eae1fcc7f1fbccb97112685c7ab0f0d667"
+        },
+        {
+          "sourcePage": "https://silkcards.com/print/Metal-Business-Cards",
+          "originalLabel": "Black Metal - PMS - Diecut",
+          "alt": "Black Arrow Advisor metal business card with PMS-printed text and a cut-out arrow.",
+          "sourceContext": "Product detail gallery",
+          "role": "detail",
+          "notes": "Source identifies PMS ink printing; do not relabel as screen printing.",
+          "path": "/reference-finishes/metal-print-black.jpg",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/pic_117_7_1684355629.jpg",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 330877,
+          "sha256": "c77430a59a3e5341f17bb71e5f4b5c576aa364331ce92a848183b63a72821507"
+        }
+      ],
+      "matchType": "source-labeled-process"
+    }
+  },
+  "homepageCards": [
+    {
+      "id": "foil",
+      "label": "Foil",
+      "detailPage": "https://silkcards.com/print/Foil-Business-Cards",
+      "targetFinishIds": [
+        "foil"
+      ],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Foil",
+          "alt": "Gold foil stamping across a card surface, mirror-bright.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-foil.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-foil-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 47384,
+          "sha256": "a0e0506d95b44db7bcea242f0dafedc1a30118e89258d0536a277687a752eccd"
+        }
+      ]
+    },
+    {
+      "id": "raisedfoil",
+      "label": "Raised Foil",
+      "detailPage": "https://silkcards.com/print/Raised-Foil-Business-Cards",
+      "targetFinishIds": [],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Raised Foil",
+          "alt": "Raised foil rising off the card with visible height and texture.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-raisedfoil.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-raised-foil-1786653542-2x.webp",
+          "width": 600,
+          "height": 240,
+          "bytes": 23854,
+          "sha256": "14c82ad21987aa8a47140f4282e8ed9bfa988e369ab6673749d0b5880b491eb8"
+        }
+      ]
+    },
+    {
+      "id": "flatuv",
+      "label": "Spot UV",
+      "detailPage": "https://silkcards.com/print/Spot-UV-Business-Cards",
+      "targetFinishIds": [
+        "flatuv"
+      ],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Spot UV",
+          "alt": "Custom-shaped card with photographic greenhouse artwork, used by Silkcards for its Spot UV homepage card.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-flatuv.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-spot-uv-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 36788,
+          "sha256": "270ab016373178f3b11b05b6fa18ff5a448dffdf2e012c967739b0deae642148"
+        }
+      ]
+    },
+    {
+      "id": "raiseduv",
+      "label": "Raised Spot UV",
+      "detailPage": "https://silkcards.com/print/Raised-Spot-UV-Business-Cards",
+      "targetFinishIds": [
+        "raiseduv"
+      ],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Raised Spot UV",
+          "alt": "Raised spot UV gloss with tactile relief under the light.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-raiseduv.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-raised-spot-uv-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 27784,
+          "sha256": "8c015a3994fbf2933304044c0488ba330ad52ccf6d831d50af441184d98a8750"
+        }
+      ]
+    },
+    {
+      "id": "emboss-deboss",
+      "label": "Emboss / Deboss",
+      "detailPage": "https://silkcards.com/print/Embossed-Business-Cards",
+      "targetFinishIds": [
+        "emboss",
+        "deboss"
+      ],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Emboss / Deboss",
+          "alt": "An embossed design pressed into the card, creating tactile depth.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-emboss-deboss.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-emboss-deboss-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 12126,
+          "sha256": "abe99f306faa71e9ba60b0c2f99d5c239e9dfb2b756584d18801b89269b439da"
+        }
+      ]
+    },
+    {
+      "id": "diecut",
+      "label": "Die-Cut",
+      "detailPage": "https://silkcards.com/print/Die-Cut-Business-Cards",
+      "targetFinishIds": [
+        "diecut"
+      ],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Die-Cut",
+          "alt": "A precision die-cut shape cut clean through a premium card.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "path": "/reference-finishes/home-diecut.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-die-cut-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 45554,
+          "sha256": "7865b84d86dd099c453b198f5ae3bc1460666506a6ae051b1d3358aa7696f13e"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "Edge Finishes",
+      "detailPage": "https://silkcards.com/print/Colored-Edge-Business-Cards",
+      "targetFinishIds": [
+        "edge"
+      ],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Edge Finishes",
+          "alt": "Black card beside fanned card stacks showing gold, silver and rainbow foil edges.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "notes": "This exact homepage Edge Finishes image demonstrates foil edges; the Painted Edges mapping uses separately verified colored-edge photos.",
+          "path": "/reference-finishes/home-edge.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-edge-finishes-1785952648-2x.webp",
+          "width": 640,
+          "height": 361,
+          "bytes": 46520,
+          "sha256": "42b9196bd47417c5f072b1774a68c6dc8bee99b738b195ee9ac9894e2eecf234"
+        }
+      ]
+    },
+    {
+      "id": "duplex",
+      "label": "Multi-Board Construction",
+      "detailPage": "https://silkcards.com/print/Thick-Business-Cards",
+      "targetFinishIds": [],
+      "images": [
+        {
+          "sourcePage": "https://silkcards.com/",
+          "originalLabel": "Multi-Board Construction",
+          "alt": "Clear card with a cut-out stylized head profile and a red heart detail.",
+          "sourceContext": "Homepage signature finish card",
+          "role": "main",
+          "notes": "Source homepage places this photograph under Multi-Board Construction, but visual inspection shows a clear plastic cut-out card. Retained as the exact homepage reference only; excluded from the duplex finish mapping.",
+          "path": "/reference-finishes/home-duplex.webp",
+          "sourceImage": "https://silkcards.s3.amazonaws.com/productimages/section/home-finishes-layered-construction-1785952648-2x.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 29040,
+          "sha256": "805828bd985beb0e7af60a22cc143ed63cf71013038c10ff381cc67e1018dc12"
+        }
+      ],
+      "mappingWarning": "Source uses a clear plastic cut-out photo in this Multi-Board slot; do not use this image as a duplexing example."
+    }
+  ],
+  "unmatched": [
+    "doming",
+    "nfc",
+    "screen",
+    "inkcoat",
+    "lasernumber",
+    "numbering"
+  ],
+  "unmatchedDetails": {
+    "doming": "No source-labeled domed resin or clear doming photo found. Raised UV and raised foil are different processes and were not substituted.",
+    "nfc": "No source-labeled NFC-integrated card photo found. QR codes were not substituted for NFC.",
+    "screen": "Metal examples identify PMS ink printing, without specifying screen printing. Those are mapped only to metalprint.",
+    "inkcoat": "No source-labeled ink-coating process photo found. Black metal stock is not sufficient evidence of a coating method.",
+    "lasernumber": "The source mentions engraved variable data as an option, but no verified laser-numbering image was found.",
+    "numbering": "No verified photograph of individual printed card numbering was found; static card text and QR codes were not substituted."
+  },
+  "notes": [
+    "All downloaded assets preserve the original public image bytes, including any branding or embedded labels.",
+    "Homepage Raised Foil is included in homepageCards but has no corresponding existing Lacquera finish ID; it must not be relabeled as cold foil, hot foil, doming or raised spot UV.",
+    "The homepage Emboss / Deboss card combines two processes; accurate separate detail images are mapped under emboss and deboss.",
+    "Visual QA rejected three misleading source assignments: the Multi-Board homepage slot shows a clear plastic cut-out card; the source Intelliante gallery image actually reads Social Justice; the Raised Spot UV height-advantage image shows a laser-cut / Spot UV spec card. The latter two were excluded and the exact homepage image was retained with a warning only.",
+    "Edge Finishes on the homepage includes both painted and foiled edges. The edge finish mapping leads with a specifically colored-edge example."
+  ],
+  "summary": {
+    "uniqueImages": 34,
+    "matchedFinishIds": 14,
+    "unmatchedFinishIds": 6,
+    "totalBytes": 4921840
+  }
+}

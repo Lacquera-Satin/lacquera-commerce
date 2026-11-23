@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666 430" role="img" aria-label="Lacquera paper crane">
+  <g fill="#f8f6ef">
+    <path d="M138 40 291 257 207 289Z"/>
+    <path d="M48 290 265 290 400 416 252 405Z"/>
+    <path d="M276 286 306 252 398 414Z"/>
+    <path d="M316 259 345 279 402 416Z"/>
+    <path d="M349 272 421 138 456 131 403 416Z"/>
+    <path d="M466 132 521 196 456 168Z"/>
+    <path d="M430 289 618 272 406 416Z"/>
+  </g>
+  <g fill="none" stroke="#121831" stroke-width="4" stroke-linejoin="miter">
+    <path d="M266 290 400 416"/>
+    <path d="M306 252 403 416"/>
+    <path d="M344 279 403 416"/>
+    <path d="M456 132 403 416"/>
+  </g>
+</svg>
