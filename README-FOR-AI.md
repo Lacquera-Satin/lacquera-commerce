@@ -34,15 +34,15 @@ public/shop/{catalog.json,pricing.mjs,shop.js,shop.css,settings.json,search-inde
 public/{business-cards/*,cards-and-postcards/,flyers-and-brochures/,stickers-and-labels/,shop/,prices/,help/,guides/,checkout/,order/}
 public/{robots.txt,llms.txt,llms-full.txt,sitemap-shop.xml,1e1f6ab1a93d83bbdf5506efca0802ca.txt}
 server/shop.ts                POST /api/shop/order, POST /api/shop/stripe-webhook, REDIRECTS map
-server/worker.ts              routing patch (diff in server/worker.diff against the notification-patch version)
+server/worker.ts              Worker routes for Studio, auth, notifications and shop ordering
 migrations/0042_shop_orders.sql
 ```
 `public/business-cards/index.html` is REPLACED by the new category hub (old sub-pages foil/letterpress/... are kept
 and linked from the menu). If you want to keep the old hub, delete that one file before deploying.
 
 ## Apply
-1. Copy everything into the project root (same paths). If `server/worker.ts` differs from the notification-patch
-   version, apply `server/worker.diff` by hand (5 lines: import, Env type, redirect check, `/api/shop/` route).
+1. Copy everything into the project root (same paths). The current `server/worker.ts` already includes the
+   Studio/auth/notification and shop routes; do not apply an old diff over it.
 2. D1 migration: `npx wrangler d1 execute <DB_NAME> --remote --file migrations/0042_shop_orders.sql`
    (DB name is in wrangler.jsonc; the binding is `DB`).
 3. Build, in this order (append to the `content` script AFTER apply-v41.py):
