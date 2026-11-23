@@ -19,7 +19,6 @@ LOCKUP = re.compile(
     r'<img src="/icons/crane-(blue|light)\.svg" alt="">'
     r'<img class="sc-wordmark" src="/brand/lacquera-wordmark(?:-light)?\.svg(?:\?v=\d+)?" alt="Lacquera" width="1969" height="351">'
     r'</a>')
-INTRO_BLOCK = re.compile(r'<div class="intro original-crane" id="intro".*?<p id="opening-status" class="sr-only">.*?</p>\s*</div>', re.S)
 PENDING = ("<script>try{if(sessionStorage.getItem('lacquera-intro-seen')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)"
            "document.documentElement.classList.add('intro-pending')}catch(e){document.documentElement.classList.add('intro-pending')}</script>"
            "<noscript><style>.intro-v41{display:none!important}</style></noscript>\n")
@@ -42,15 +41,14 @@ def lockup(html):
 
 
 def opening(html):
-    if 'intro-v41' in html or 'class="intro original-crane"' not in html:
+    if 'intro-v41' not in html:
         return html, False
-    snippet = (ROOT / 'snippets' / 'intro-v41.html').read_text(encoding='utf8')
-    html, n = INTRO_BLOCK.subn(lambda _m: PENDING + snippet, html, count=1)
-    if not n:
-        raise SystemExit('index.html: opening block not found, nothing changed')
-    html = re.sub(r'<script[^>]*src="/(?:crane-rig|original-crane)\.js[^"]*"[^>]*></script>', '', html)
-    html = re.sub(r'(<script[^>]*src="/)intro-motion\.js[^"]*("[^>]*></script>)', rf'\g<1>intro-v41.js?v={V}\2', html)
-    return add_link(html, '/intro-v41.css'), True
+    changed = False
+    if 'lacquera-intro-seen' not in html:
+        html = PENDING + html
+        changed = True
+    html = add_link(html, '/intro-v41.css')
+    return html, changed
 
 
 def configurator(html):

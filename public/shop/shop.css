@@ -129,6 +129,8 @@
 .lqx-product{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:48px;padding:18px 0 56px}
 .lqx-gallery{position:sticky;top:140px;align-self:start}
 .lqx-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:#e9e4da}
+.lqx-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 auto 46px;max-width:1180px}
+.lqx-gallery-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:#e9e4da}
 .lqx-thumbs{display:flex;gap:10px;margin-top:10px}
 .lqx-thumbs button{border:1px solid var(--rule);padding:0;background:none;cursor:pointer;width:84px;border-radius:2px;overflow:hidden}
 .lqx-thumbs button[aria-pressed=true]{border-color:var(--ink)}

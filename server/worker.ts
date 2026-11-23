@@ -69,6 +69,12 @@ export default {
       result.headers.set('X-Content-Type-Options', 'nosniff');
       result.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
       result.headers.set('X-Frame-Options', 'SAMEORIGIN');
+      if ((result.headers.get('Content-Type') || '').toLowerCase().startsWith('text/html')) {
+        // HTML is the routing shell; never let an edge retain a retired homepage or opening.
+        result.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+        result.headers.set('CDN-Cache-Control', 'no-store');
+        result.headers.set('X-Lacquera-Opening', 'v41');
+      }
       if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/')) {
         result.headers.set('Cache-Control', 'no-store, private');
         result.headers.set('Referrer-Policy', 'no-referrer');

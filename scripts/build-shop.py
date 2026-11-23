@@ -72,7 +72,7 @@ CATS = {
         'desc': 'Custom card sleeves, pocket folders, envelopes and invitation suites with custom shapes, liners, embossing and foil.',
         'h1': 'Card sleeves, envelopes & invitations',
         'lead': 'Custom presentation pieces made to your dimensions: card sleeves, pocket folders, envelopes, invitation suites and gift card sleeves. Every project is priced at proof / 校样时报价.',
-        'products': ['card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'],
+        'products': ['card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves', 'wedding-invitations'],
     },
 }
 
@@ -147,6 +147,13 @@ COPY = {
         intro='A6 and 4 × 6 in thank-you cards on uncoated fine paper that takes a pen, the classic package insert for small shops and a lovely wedding thank-you.',
         keys='thank you cards small business package insert custom thank you notes wedding',
         use='Order inserts, wedding thank-yous, client gifts and handwritten notes.'),
+    'wedding-invitations': dict(
+        title='Wedding Invitations & Save the Dates | Lacquera',
+        desc='Wedding invitations and Save the Date cards printed to your dimensions with coordinated envelopes, sleeves, foil, embossing and proofing.',
+        h1='Wedding invitations & Save the Dates',
+        intro='A considered wedding paper suite, from a single Save the Date to a complete invitation set. Choose the card size, paper, envelope, sleeve and finishing with the studio.',
+        keys='wedding invitations save the date invitation suite custom wedding stationery envelopes foil',
+        use='Wedding invitations, Save the Dates, RSVP cards, ceremony details and coordinated paper suites.'),
     'flyers': dict(
         title='Flyer Printing: 4×6 to 11×17 in on 6 Papers | Lacquera',
         desc='Flyer printing from 200 pieces on six papers, in 4×6, 5×7, 4×9, half letter, letter, legal, tabloid or custom sizes. Full colour both sides, matte, gloss or soft-touch.',
@@ -303,6 +310,7 @@ for _pid, _title, _intro, _use, _keys in [
     ('invitation-suites', 'Invitation Suites: Card, Sleeve, Envelope & Seal', 'A coordinated invitation suite combining the invitation card, sleeve, envelope and seal, matched across paper and finish.', 'Weddings, launches, celebrations and formal events.', 'invitation suite card sleeve envelope seal'),
     ('embossed-foil-sleeves', 'Embossed & Foil Sleeves', 'Presentation sleeves with embossing, debossing or foil details for a tactile first impression.', 'Luxury stationery, product launches, gift packaging and premium cards.', 'embossed foil sleeves debossed presentation'),
     ('gift-card-sleeves', 'Gift Card Sleeves with Optional Ribbon', 'Gift card sleeves with a custom fit, printed detail and optional ribbon closure, finished to match your brand.', 'Gift cards, vouchers, hospitality and retail packaging.', 'gift card sleeves ribbon closure custom'),
+    ('wedding-invitations', 'Wedding Invitations & Save the Dates', 'Wedding invitations and Save the Date cards made to your dimensions, with coordinated envelopes, sleeves, inserts and finishing.', 'Weddings, engagement announcements, RSVP cards and full invitation suites.', 'wedding invitations save the date rsvp invitation suite envelopes'),
 ]:
     COPY[_pid] = dict(title=f'{_title} | Lacquera', desc=_intro, h1=_title, intro=_intro, keys=_keys,
                       use=_use)
@@ -320,6 +328,14 @@ def product_faq(pid, r):
     q = d['qty']
     if p['engine'] == 'sleeve':
         out.append((f'How much do {q:,} {p["short"].lower()} cost?', 'This product is priced at proof / 校样时报价 after we confirm the dimensions, materials, quantity and finishing.'))
+        if pid == 'wedding-invitations':
+            out.extend([
+                ('What can be included in a wedding invitation suite?', 'A suite can include the invitation, RSVP card, details card, envelope, liner, sleeve, seal and matching Save the Date. We confirm the final pieces and dimensions in the proof.'),
+                ('What paper is best for wedding invitations?', 'Uncoated fine paper is easiest to write on and gives a soft stationery feel. Cotton or textured stocks add tactile depth; coated or laminated card suits photographs and bright colour.'),
+                ('How early should I order wedding invitations?', 'Allow time for design, proof approval, production and mailing. A practical plan is to begin several months before the mail date, with the schedule confirmed once the quantity and finishing are known.'),
+                ('Can you match the invitation and envelope?', 'Yes. We coordinate paper colour, dimensions, liners, seals and finishing across the invitation, envelope and any sleeve.'),
+                ('Are Save the Dates priced separately?', 'They can be ordered as a separate card or included in a suite. The final price is confirmed at proof based on size, paper, quantity and finishing.'),
+            ])
     else:
         out.append((f'How much do {q:,} {p["short"].lower()} cost?' if p['engine'] != 'bc' else f'How much do {q} {p["short"].lower()} business cards cost?',
                     f'{q:,} {p["name"].lower()} with our default options cost {money(d["total"])} ({each(d["total"], q)} each), before shipping. '
@@ -357,7 +373,7 @@ def product_faq(pid, r):
         out.append(('Do you print white ink?', 'No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.'))
         out.append(('Does the shape change the price?', 'No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.'))
         out.append(('Can I order several designs?', 'Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.'))
-    return out + FAQ_COMMON
+    return (out + FAQ_COMMON)[:8]
 
 # ------------------------------------------------------------------ html shell
 MENU = [
@@ -392,6 +408,25 @@ CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.
 
 
 def img(slug):
+    attachment_images = {
+        'postcards': 'postcards.webp',
+        'invitations': 'invitation-fold.webp',
+        'thank-you-cards': 'thank-you-cards.webp',
+        'card-laminated': 'cards.webp',
+        'card-fine': 'postcard-stack.webp',
+        'flyers': 'flyers.webp',
+        'tri-fold-brochures': 'booklets.webp',
+        'bi-fold-brochures': 'menu-card.webp',
+        'brochures': 'invitation-fold.webp',
+        'menu-printing': 'bookmark-flyer.webp',
+        'rack-cards': 'label-card.webp',
+        'real-estate-flyers': 'sticker-sheet.webp',
+        'wedding-programs': 'custom-envelopes.webp',
+        'fine-paper-flyers': 'paper-sleeve.webp',
+        'wedding-invitations': 'wedding-save-date-01.webp',
+    }
+    if slug in attachment_images:
+        return '/shop/img/' + attachment_images[slug]
     ext = 'png' if slug in {'sleeves-category', 'card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'} else 'webp' if slug in {'bc-laminated', 'bc-cotton', 'bc-pvc', 'bc-metal'} else 'jpg'
     return f'/shop/img/{slug}.{ext}'
 
@@ -402,7 +437,23 @@ def image_alt(pid):
         'bc-cotton': 'White cotton letterpress business card stack with a blind embossed Marlena Schreckengost Visual Design mark.',
         'bc-pvc': 'Black PVC business card stack with Project M Technical Experts branding.',
         'bc-metal': 'Brushed gold metal business cards with engraved lettering and printed contact details.',
-    }.get(pid, f'{D[pid]["name"]} by Lacquera')
+    }.get(pid, {
+        'postcards': 'A stack of printed postcards with photographic and typographic designs.',
+        'invitations': 'A folded invitation card with a photograph and fine paper panels.',
+        'thank-you-cards': 'A set of printed thank-you cards with a floral image and message.',
+        'card-laminated': 'Colourful art cards held together as a printed postcard set.',
+        'card-fine': 'Photographic postcards arranged as a small printed stack.',
+        'flyers': 'Bright printed flyers arranged in a flat-lay composition.',
+        'tri-fold-brochures': 'A folded booklet opened to show printed panels and paper texture.',
+        'bi-fold-brochures': 'A folded menu card and brochure pieces arranged for a print sample.',
+        'brochures': 'A coordinated printed invitation-style brochure with folded panels.',
+        'menu-printing': 'Tall printed cards arranged as a menu and promotional flyer sample.',
+        'rack-cards': 'A selection of narrow printed cards arranged as a rack-card sample.',
+        'real-estate-flyers': 'A stack of image-led printed sheets for promotional distribution.',
+        'wedding-programs': 'A paper sleeve and invitation-style printed piece arranged as a stationery sample.',
+        'fine-paper-flyers': 'A fine-paper printed sleeve and card sample with tactile stock.',
+        'wedding-invitations': 'A wedding Save the Date card and invitation suite sample on fine paper.',
+    }.get(pid, f'{D[pid]["name"]} by Lacquera'))
 
 
 def header():
@@ -575,17 +626,27 @@ def product_page(pid):
         opts = '<h3>Materials</h3><ul>' + ''.join(f'<li><b>{E(m["name"])}</b>{": " + E(m["description"]) if m["description"] else ""} {E(m["warning"])}</li>' for m in p['materials']) + '</ul>'
     related = [x for x in cat['products'] if x != pid][:4]
     rel = ''.join(tile(x) for x in related)
+    gallery = []
+    if pid == 'wedding-invitations':
+        gallery = [f'wedding-save-date-0{i}.webp' for i in range(1, 7)]
+    gallery_html = ''
+    if gallery:
+        gallery_html = '<div class="lqx-gallery-grid">' + ''.join(
+            f'<img src="/shop/img/{name}" alt="Wedding invitation and Save the Date print sample {i}" loading="lazy" width="900" height="1200">'
+            for i, name in enumerate(gallery, 1)
+        ) + '</div>'
     body = f'''<div class="lqx-wrap">{cr}
 <div class="lqx-product"><div class="lqx-gallery"><img src="{img(pid)}" alt="{E(image_alt(pid))}" width="1200" height="900" fetchpriority="high"></div>
 <div><h1>{E(cp['h1'])}</h1><p class="lqx-sum">{E(cp['intro'])}</p>
 <div class="lqx-config" id="lqx-config" data-product="{pid}" data-image="{img(pid)}"><p class="lqx-note">{'Priced at proof / 校样时报价.' if quoted_product else 'Loading prices… From ' + money(p['min']['total'] if p.get('min') else d['total']) + '.'}</p></div></div></div></div>
+{gallery_html}
 <section class="lqx-section" id="price"><div class="lqx-wrap"><h2>{E(p['name'])} prices</h2><div class="lqx-answer"><p>{answer}</p></div><div style="margin-top:28px">{tables}</div></div></section>
 <section class="lqx-section" id="specs"><div class="lqx-wrap lqx-facts"><div><h2>Quick facts</h2><p>{E(cp['use'])}</p><p class="lqx-note">Last updated {TODAY}.</p></div><dl class="lqx-dl">{fact_rows}</dl></div></section>
 <section class="lqx-section" id="options"><div class="lqx-wrap"><h2>Options explained</h2>{opts}</div></section>
 <section class="lqx-section" id="how"><div class="lqx-wrap"><h2>How ordering works</h2><ol class="lqx-steps"><li><h3>Choose and see the price</h3><p>The best-selling options are already selected. Change anything and the price updates instantly.</p></li><li><h3>Check out in one page</h3><p>Email, delivery address, done. No account. Send artwork now, later by email, or ask us to design it.</p></li><li><h3>Approve your free proof</h3><p>We email a digital proof within one business day. We print only after you approve.</p></li></ol></div></section>
 <section class="lqx-section" id="faq"><div class="lqx-wrap"><h2>Questions about {E(p['short'].lower())}</h2>{fh}</div></section>
 <section class="lqx-section"><div class="lqx-wrap"><h2>Related products</h2><div class="lqx-grid">{rel}</div></div></section>'''
-    prod_ld = {"@type": "Product", "@id": url + "#product", "name": p['name'], "description": cp['desc'], "image": SITE + img(pid), "sku": pid,
+    prod_ld = {"@type": "Product", "@id": url + "#product", "name": p['name'], "description": cp['desc'], "image": [SITE + img(pid)] + [SITE + '/shop/img/' + x for x in gallery],
                "brand": {"@type": "Brand", "name": "Lacquera"}, "manufacturer": {"@id": SITE + "/#organization"}, "category": cat['name'],
                "offers": ({"@type": "Offer", "priceCurrency": "USD", "description": "Priced at proof / 校样时报价", "url": url} if quoted_product else offer_ld(pid, url)),
                "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in facts(pid)]}

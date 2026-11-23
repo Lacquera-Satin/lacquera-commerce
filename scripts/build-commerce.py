@@ -181,7 +181,6 @@ for p in public.rglob('index.html'):
   s=s.replace('<link rel="stylesheet" href="experience.css?v=9">','<link rel="stylesheet" href="experience.css?v=9"><link rel="stylesheet" href="/interiors.css?v=12">',1)
   s=s.replace('</head>','<link rel="stylesheet" href="/editorial.css?v=18"></head>')
   s=re.sub(r'<script src="/?(?:paper-engine|editorial|intro-particles|theatre-story|press-story)\.js\?v=\d+" defer></script>','',s)
-  s=re.sub(r'<script src="intro-motion\.js\?v=\d+" defer></script>','<script src="/paper-engine.js?v=18" defer></script><script src="/theatre-story.js?v=18" defer></script><script src="/editorial.js?v=18" defer></script><script src="intro-motion.js?v=18" defer></script><script src="/press-story.js?v=18" defer></script>',s)
  if p.parent.name=='process':
   story=(root/'snippets/letterpress-story.html').read_text().strip()
   s=s.replace('<section class="process-roadmap wrap">',story+'<section class="process-roadmap wrap">',1)

@@ -50,10 +50,6 @@ for row in coverage:
         for old,new in copy['html'].items():
             if old in source:
                 changes.append({'route':route,'before':old,'after':new,'newFact':False});source=source.replace(old,new)
-    if route=='/':
-        # The owner explicitly restored this original scene, including its invitation.
-        opening=(ROOT/'snippets/opening-crane.html').read_text().strip()
-        source=re.sub(r'<div class="intro[^"]*"[^>]*id="intro".*?(?=\s*<div[^>]*id="site-content")',lambda _:opening,source,count=1,flags=re.S)
     heading=copy['headings'].get(route)
     if heading:
         source=re.sub(r'(<h1\b[^>]*>).*?(</h1>)',lambda m:m[1]+html.escape(heading)+m[2],source,count=1,flags=re.S)
@@ -82,8 +78,6 @@ for row in coverage:
         icon='<a class="account-entry" href="/account/" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>'
         source=source.replace('<div class="header-actions">','<div class="header-actions">'+icon,1)
         source=source.replace('<a href="/admin/">Studio login</a>','<a href="/account/">Your account</a><a href="/admin/">Studio login</a>')
-    # Refresh motion assets without altering shared business scripts.
-    source=re.sub(r'(/(?:intro-motion|original-crane|crane-rig)\.(?:js|css))\?v=\d+',r'\1?v=40',source)
     path.write_text(source)
     row['status']='implemented-local'
 # Dynamic client copy: exact display strings only; no logic, values or API paths change.

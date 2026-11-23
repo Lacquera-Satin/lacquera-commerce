@@ -46,6 +46,7 @@ export const PRODUCTS = {
   'invitation-suites': {engine: 'sleeve', name: 'Invitation Suites', short: 'Invitation Suites', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/invitation-suites/'},
   'embossed-foil-sleeves': {engine: 'sleeve', name: 'Embossed & Foil Sleeves', short: 'Embossed & Foil Sleeves', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/embossed-foil-sleeves/'},
   'gift-card-sleeves': {engine: 'sleeve', name: 'Gift Card Sleeves', short: 'Gift Card Sleeves', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/gift-card-sleeves/'},
+  'wedding-invitations': {engine: 'sleeve', name: 'Wedding Invitations & Save the Dates', short: 'Wedding Invitations & Save the Dates', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/wedding-invitations/'},
 };
 
 // Business-card product shape (no preset sheet in Excel: defined here).

@@ -561,6 +561,7 @@ def build_sleeves():
         ('invitation-suites', 'Invitation Suites', '邀请函套装', 'Coordinated invitation card, sleeve, envelope and seal sets.', 'invitation-suites.png'),
         ('embossed-foil-sleeves', 'Embossed & Foil Sleeves', '压凹凸与烫金卡套', 'Premium sleeves with embossed, debossed or foil details.', 'embossed-foil-sleeves.png'),
         ('gift-card-sleeves', 'Gift Card Sleeves', '礼品卡套', 'Gift card sleeves with optional ribbon closure and custom finishing.', 'gift-card-sleeves.png'),
+        ('wedding-invitations', 'Wedding Invitations & Save the Dates', '婚礼邀请函与 Save the Date', 'Wedding invitations and Save the Date cards with coordinated paper, envelopes, sleeves and finishing.', 'wedding-save-date-01.webp'),
     ]
     return {
         'name': 'Card Sleeves, Envelopes & Invitations',

@@ -136,7 +136,11 @@ def design_section():
 def final_paths():
     return section('start',head('YOUR NEXT STEP','Choose where to begin.','Build a specification, compare existing samples, or talk through your design.')+'<div class="sc-grid sc-three sc-paths">'+''.join(f'<a href="{url}"><span class="sc-eyebrow">{label}</span><h3>{title}</h3><p>{text}</p><span aria-hidden="true">↗</span></a>' for label,title,text,url in [('CONFIGURE','Build your cotton card.','Paper, colour and finishing, in one quote request.','/configure/?material=cotton'),('FREE SAMPLE KIT','Feel the possibilities.','The kit is free. Shipping is confirmed for your address.','/sample-kit/'),('DESIGN HELP / $49.99','Make the idea clearer.','Business card design assistance, with the print in mind.','/design/')])+'</div>','sc-warm')
 def home():
-    old=(P/'index.html').read_text();intro=(ROOT/'snippets/opening-crane.html').read_text()
+    old=(P/'index.html').read_text()
+    intro=(ROOT/'snippets/intro-v41.html').read_text().strip()
+    pending=("<script>try{if(sessionStorage.getItem('lacquera-intro-seen')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)"
+             "document.documentElement.classList.add('intro-pending')}catch(e){document.documentElement.classList.add('intro-pending')}</script>"
+             "<noscript><style>.intro-v41{display:none!important}</style></noscript>")
     hero_images=[
         image('gold-crest-pair',cls='is-active',eager=True),
         image('/hero-embossed-green.jpg','Green cotton business card with blind-embossed lettering',cls='hero-embossed-green',srcset='/hero-embossed-green.jpg 564w'),
@@ -152,8 +156,10 @@ def home():
     journey=section('how-it-works',head('HOW IT WORKS','From your idea to a cotton card.','A clear specification keeps the artwork, material and quotation together.')+'<div class="sc-journey">'+''.join('<article><span class="sc-step-dot" aria-hidden="true"></span><h3>'+a+'</h3><p>'+b+'</p></article>' for a,b in steps)+'</div>','sc-soft')
     trust=section('trust','<div class="sc-split"><div><p class="sc-eyebrow">LACQUERA / SINCE 2021</p><h2>The craft behind<br>the first impression.</h2><p>Lacquera began in 2021 with a focus on considered paper goods. Cotton letterpress brings that focus into the hand: ink adjusted by hand, each colour printed separately, and finishing chosen around the design.</p>'+button('/process/','Watch the making',True)+'</div><div class="sc-fact-grid"><article><strong>2021</strong><span>The beginning of Lacquera</span></article><article><strong>5 stocks</strong><span>Current cotton paper options</span></article><article><strong>One colour</strong><span>Printed in each letterpress pass</span></article><article><strong>Your design</strong><span>A specification prepared around your artwork</span></article></div></div>','sc-dark')
     body=hero+product+build+proof_section()+finishes+sample_section()+design_section()+moments+journey+trust+section('learn',head('BEFORE YOU CHOOSE','A few useful answers.','Understand the paper and process before you build your quotation.')+faq(COMMON_FAQ))+final_paths()
-    scripts=['/catalog.js','/library-data.js','/interiors.js','/expansion.js','/studio-chat.js','/chat-motion.js','/project-start.js','/commerce.js','/reference-film.js','/crane-rig.js','/original-crane.js','/intro-motion.js','/showroom.js']
-    s=re.sub(r'<body\b.*',lambda _:'<body class="studio-shell showroom-page showroom-home">'+intro+'<div id="site-content" class="site-content">'+header(True)+'<main id="main">'+body+'</main>'+footer(True)+'</div>'+''.join(f'<script src="{x}?v={VERSION}" defer></script>' for x in scripts)+'</body></html>',old,flags=re.S)
+    scripts=['/catalog.js','/library-data.js','/interiors.js','/expansion.js','/studio-chat.js','/chat-motion.js','/project-start.js','/commerce.js','/reference-film.js','/intro-v41.js','/showroom.js']
+    s=re.sub(r'<body\b.*',lambda _:'<body class="studio-shell showroom-page showroom-home">'+pending+intro+'<div id="site-content" class="site-content">'+header(True)+'<main id="main">'+body+'</main>'+footer(True)+'</div>'+''.join(f'<script src="{x}?v={VERSION}" defer></script>' for x in scripts)+'</body></html>',old,flags=re.S)
+    if '/intro-v41.css' not in s:
+        s=s.replace('</head>',f'<link rel="stylesheet" href="/intro-v41.css?v={VERSION}"></head>',1)
     if 'family=Cormorant+Garamond' not in s:s=s.replace('</head>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;display=swap"></head>')
     (P/'index.html').write_text(s)
 
@@ -304,12 +310,12 @@ def shared_shell(s,home_page=False):
     s=re.sub(r'<body\b([^>]*)>',lambda m:'<body'+m[1]+('' if 'showroom-page' in m[1] or 'data-showroom' in m[1] else ' data-showroom="true"')+'>',s,count=1)
     if '/showroom.css' not in s:s=s.replace('</head>',f'<link rel="stylesheet" href="/showroom.css?v={VERSION}"></head>')
     if '/showroom.js' not in s:s=s.replace('</body>',f'<script src="/showroom.js?v={VERSION}" defer></script></body>')
-    s=re.sub(r'(href|src)="(styles.css|photos/[^\"]+|crane-mark.svg|intro-motion.css[^\"]*|intro-motion.js[^\"]*|site.js[^\"]*)"',lambda m:m[1]+'="/'+m[2]+'"',s)
+    s=re.sub(r'(href|src)="(styles.css|photos/[^\"]+|crane-mark.svg|site.js[^\"]*)"',lambda m:m[1]+'="/'+m[2]+'"',s)
     s=s.replace('family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600','family=Manrope:wght@400;500;600;700;800')
     if 'family=Manrope' not in s:s=s.replace('</head>','<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>')
     s=re.sub(r'(/(?:admin/admin|admin/login/login|studies/cotton-review)\.js)\?v=\d+',r'\1?v='+VERSION,s)
     s=re.sub(r'(/library-data\.js)\?v=\d+',r'\1?v='+VERSION,s)
-    s=re.sub(r'(/(?:showroom|intro-motion|theatre-story|paper-engine)\.(?:css|js))\?v=\d+',r'\1?v='+VERSION,s)
+    s=re.sub(r'(/(?:showroom|intro-v41)\.(?:css|js))\?v=\d+',r'\1?v='+VERSION,s)
     s=re.sub(r'href="/craft/#(foil|deboss|emboss|edge|diecut|duplex)"',r'href="/finishes/\1/"',s)
     s=s.replace('href="/brand-crane.png"','href="/icons/crane-blue.svg"')
     s=s.replace('<option value="cotton">Cotton paper</option>','<option value="cotton">Cotton Cardstock</option>')
@@ -369,12 +375,17 @@ def seo(path,s):
     if slug=='/materials/cotton/':title='Cotton Cardstock & Letterpress — 300–700 gsm | Lacquera'
     if slug.startswith('/samples/'):title=title.replace(' Sample Collection | Lacquera','').replace(' | Lacquera','').replace(' — Lacquera','')+' Sample Collection | Lacquera'
     if slug.startswith('/business-cards/') and len(slug.strip('/').split('/'))==2:
-        title='Cotton Cardstock + '+fm[{'blind-deboss':'deboss','painted-edge':'edge'}.get(slug.strip('/').split('/')[-1],slug.strip('/').split('/')[-1])][1]+' | Lacquera'
+        card_id=slug.strip('/').split('/')[-1]
+        finish_id={'blind-deboss':'deboss','painted-edge':'edge'}.get(card_id,card_id)
+        title='Cotton Cardstock + '+(fm[finish_id][1] if finish_id in fm else card_id.replace('-',' ').title())+' | Lacquera'
     desc=DESCRIPTIONS.get(slug)
     if slug.startswith('/finishes/'):
         f=fm.get(slug.strip('/').split('/')[-1]);desc=(f[1]+' at Lacquera. '+f[3]+' Stock compatibility, artwork and quotation explained.') if f else None
     if slug.startswith('/business-cards/') and len(slug.strip('/').split('/'))==2:
-        id=slug.strip('/').split('/')[-1];f=fm[{'blind-deboss':'deboss','painted-edge':'edge'}.get(id,id)];desc='Custom cotton cardstock cards with '+f[1].lower()+'. Compare paper weights, see photographed references and configure this combination with Lacquera.'
+        id=slug.strip('/').split('/')[-1]
+        finish_id={'blind-deboss':'deboss','painted-edge':'edge'}.get(id,id)
+        finish_label=fm[finish_id][1].lower() if finish_id in fm else id.replace('-',' ')
+        desc='Custom cotton cardstock cards with '+finish_label+'. Compare paper weights, see photographed references and configure this combination with Lacquera.'
     if slug.startswith('/materials/') and len(slug.strip('/').split('/'))==2 and 'cotton' not in slug:
         names={'uncoated':'uncoated fine paper','laminated':'coated and laminated business cards','pvc':'PVC business cards','metal':'metal business cards'}
         id=slug.strip('/').split('/')[-1];desc='Explore '+names[id]+' in Lacquera Other Materials. Compare thickness, available surfaces and compatible finishing, then configure a quotation.'

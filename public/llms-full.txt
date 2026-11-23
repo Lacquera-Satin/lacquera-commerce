@@ -50,8 +50,6 @@ FAQ
   A: The minimum is 200 for 13pt · 300 gsm · value, 50 for 15pt · 320 gsm, 50 for 32pt · 640 gsm.
 - Q: Which lamination should I choose?
   A: Matte is the most popular: no glare and easy to read. Gloss makes colour pop, soft-touch feels velvety, and sparkle adds a fine glitter. All cost the same. 13pt comes in gloss or matte only.
-- Q: Can I add spot UV to gloss lamination?
-  A: Flat UV does not show on gloss film, so choose matte for flat UV. Raised UV is available on 15pt and 32pt with any film.
 
 ### Fine Paper Business Cards
 URL: https://lacqueras.com/business-cards/fine-paper/
@@ -136,8 +134,6 @@ FAQ
   A: The minimum is 50 for Wilde 300 gsm · 24pt, 50 for Montericca 360 gsm · 24pt, 50 for Wilde 450 gsm · 26pt, 50 for Montericca 530 gsm · 33pt, 50 for Sumi 700 gsm · 39pt.
 - Q: Why does each ink colour add to the price?
   A: Letterpress inks are mixed by hand and every colour is printed separately on its own plate, so each extra colour is another press setup and pass.
-- Q: Can I have painted edges on every cotton paper?
-  A: Painted edges work on Montericca 360 and 530 gsm and Sumi 700 gsm. Wilde paper has soft edges, so it does not take painted edges or full-bleed colour.
 
 ### Plastic PVC Business Cards
 URL: https://lacqueras.com/business-cards/pvc/
@@ -176,8 +172,6 @@ FAQ
   A: The minimum is 50 for 15 mil (0.38 mm), 50 for 30 mil (0.76 mm), 10 for 33 mil (0.84 mm).
 - Q: Can you add an NFC chip?
   A: Yes, on 30 mil and 33 mil cards. 33 mil cards start at 10 pieces. NFC pricing is confirmed with your proof.
-- Q: What size are PVC cards?
-  A: Credit-card size, 85.5 × 54 mm, with rounded corners. Design your file at 88.5 × 57 mm and keep content 4 mm inside the edge.
 
 ### Metal Business Cards
 URL: https://lacqueras.com/business-cards/metal/
@@ -265,8 +259,6 @@ FAQ
   A: Fine paper cards are uncoated and take pen and pencil. Laminated cards have a film that resists ink, so they are better for photos and bright colour.
 - Q: Do you print both sides?
   A: Yes. Full colour on both sides is included in every price.
-- Q: Is 4 × 6 in a standard postcard size?
-  A: Yes. 4 × 6 in is the most common US postcard size and fits USPS postcard rates (up to 6 × 4.25 in). 5 × 7 and 6 × 9 in are mailed at letter or large-postcard rates; check current USPS rules before mailing.
 
 ### Invitation Cards
 URL: https://lacqueras.com/cards-and-postcards/invitations/
@@ -413,8 +405,6 @@ FAQ
   A: Fine paper cards are uncoated and take pen and pencil. Laminated cards have a film that resists ink, so they are better for photos and bright colour.
 - Q: Do you print both sides?
   A: Yes. Full colour on both sides is included in every price.
-- Q: Is 4 × 6 in a standard postcard size?
-  A: Yes. 4 × 6 in is the most common US postcard size and fits USPS postcard rates (up to 6 × 4.25 in). 5 × 7 and 6 × 9 in are mailed at letter or large-postcard rates; check current USPS rules before mailing.
 
 ### Fine Paper Cards
 URL: https://lacqueras.com/cards-and-postcards/fine-paper/
@@ -503,8 +493,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Circle Stickers
 URL: https://lacqueras.com/stickers-and-labels/circle-stickers/
@@ -542,8 +530,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Custom Sticker Sheets
 URL: https://lacqueras.com/stickers-and-labels/custom-sticker-sheets/
@@ -581,8 +567,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Thank You Stickers
 URL: https://lacqueras.com/stickers-and-labels/thank-you-stickers/
@@ -620,8 +604,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Envelope Seal Stickers
 URL: https://lacqueras.com/stickers-and-labels/envelope-seals/
@@ -659,8 +641,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Return Address Labels
 URL: https://lacqueras.com/stickers-and-labels/return-address-labels/
@@ -698,8 +678,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Candle & Wine Labels
 URL: https://lacqueras.com/stickers-and-labels/candle-wine-labels/
@@ -737,8 +715,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Clear Labels
 URL: https://lacqueras.com/stickers-and-labels/clear-labels/
@@ -776,8 +752,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Waterproof Labels
 URL: https://lacqueras.com/stickers-and-labels/waterproof-labels/
@@ -815,8 +789,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Paper Stickers
 URL: https://lacqueras.com/stickers-and-labels/paper/
@@ -854,8 +826,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Fine Paper Stickers
 URL: https://lacqueras.com/stickers-and-labels/fine-paper/
@@ -907,8 +877,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ### Clear & Waterproof Stickers
 URL: https://lacqueras.com/stickers-and-labels/clear-waterproof/
@@ -946,8 +914,6 @@ FAQ
   A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
-- Q: Can I order several designs?
-  A: Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.
 
 ## Flyers & Brochures
 
@@ -1045,10 +1011,6 @@ FAQ
   A: Yes. Full colour on both sides costs the same as one side.
 - Q: Which paper should I choose?
   A: 157 gsm coated is a light, economical flyer paper. 200 gsm feels sturdier, and 300 gsm is card weight. Pearl, white card and fine ultra-white are uncoated papers for a premium feel; they are not laminated.
-- Q: Is the size before or after folding?
-  A: Sizes are the flat sheet before folding. A letter-size (8.5 × 11 in) tri-fold folds to about 3.7 × 8.5 in; a half fold makes 5.5 × 8.5 in.
-- Q: Which papers can take a gate or accordion fold?
-  A: Gate folds and 4- or 5-panel accordions are made on 157 gsm and 200 gsm coated paper. Heavier papers are scored before folding so the fold does not crack.
 
 ### Bi-Fold Brochures
 URL: https://lacqueras.com/flyers-and-brochures/bi-fold-brochures/
@@ -1097,10 +1059,6 @@ FAQ
   A: Yes. Full colour on both sides costs the same as one side.
 - Q: Which paper should I choose?
   A: 157 gsm coated is a light, economical flyer paper. 200 gsm feels sturdier, and 300 gsm is card weight. Pearl, white card and fine ultra-white are uncoated papers for a premium feel; they are not laminated.
-- Q: Is the size before or after folding?
-  A: Sizes are the flat sheet before folding. A letter-size (8.5 × 11 in) tri-fold folds to about 3.7 × 8.5 in; a half fold makes 5.5 × 8.5 in.
-- Q: Which papers can take a gate or accordion fold?
-  A: Gate folds and 4- or 5-panel accordions are made on 157 gsm and 200 gsm coated paper. Heavier papers are scored before folding so the fold does not crack.
 
 ### Brochures
 URL: https://lacqueras.com/flyers-and-brochures/brochures/
@@ -1149,10 +1107,6 @@ FAQ
   A: Yes. Full colour on both sides costs the same as one side.
 - Q: Which paper should I choose?
   A: 157 gsm coated is a light, economical flyer paper. 200 gsm feels sturdier, and 300 gsm is card weight. Pearl, white card and fine ultra-white are uncoated papers for a premium feel; they are not laminated.
-- Q: Is the size before or after folding?
-  A: Sizes are the flat sheet before folding. A letter-size (8.5 × 11 in) tri-fold folds to about 3.7 × 8.5 in; a half fold makes 5.5 × 8.5 in.
-- Q: Which papers can take a gate or accordion fold?
-  A: Gate folds and 4- or 5-panel accordions are made on 157 gsm and 200 gsm coated paper. Heavier papers are scored before folding so the fold does not crack.
 
 ### Menu Printing
 URL: https://lacqueras.com/flyers-and-brochures/menu-printing/
@@ -1201,10 +1155,6 @@ FAQ
   A: Yes. Full colour on both sides costs the same as one side.
 - Q: Which paper should I choose?
   A: 157 gsm coated is a light, economical flyer paper. 200 gsm feels sturdier, and 300 gsm is card weight. Pearl, white card and fine ultra-white are uncoated papers for a premium feel; they are not laminated.
-- Q: Is the size before or after folding?
-  A: Sizes are the flat sheet before folding. A letter-size (8.5 × 11 in) tri-fold folds to about 3.7 × 8.5 in; a half fold makes 5.5 × 8.5 in.
-- Q: Which papers can take a gate or accordion fold?
-  A: Gate folds and 4- or 5-panel accordions are made on 157 gsm and 200 gsm coated paper. Heavier papers are scored before folding so the fold does not crack.
 
 ### Rack Cards
 URL: https://lacqueras.com/flyers-and-brochures/rack-cards/
@@ -1347,10 +1297,6 @@ FAQ
   A: Yes. Full colour on both sides costs the same as one side.
 - Q: Which paper should I choose?
   A: 157 gsm coated is a light, economical flyer paper. 200 gsm feels sturdier, and 300 gsm is card weight. Pearl, white card and fine ultra-white are uncoated papers for a premium feel; they are not laminated.
-- Q: Is the size before or after folding?
-  A: Sizes are the flat sheet before folding. A letter-size (8.5 × 11 in) tri-fold folds to about 3.7 × 8.5 in; a half fold makes 5.5 × 8.5 in.
-- Q: Which papers can take a gate or accordion fold?
-  A: Gate folds and 4- or 5-panel accordions are made on 157 gsm and 200 gsm coated paper. Heavier papers are scored before folding so the fold does not crack.
 
 ### Fine Paper Flyers
 URL: https://lacqueras.com/flyers-and-brochures/fine-paper-flyers/
@@ -1538,6 +1484,33 @@ FAQ
   A: This product is priced at proof / 校样时报价 after we confirm the dimensions, materials, quantity and finishing.
 - Q: How long does it take?
   A: Production takes To confirm with proof after you approve the proof. Shipping time is added on top and shown at checkout.
+
+### Wedding Invitations & Save the Dates
+URL: https://lacqueras.com/sleeves-envelopes-invitations/wedding-invitations/
+
+Wedding invitations and Save the Date cards made to your dimensions, with coordinated envelopes, sleeves, inserts and finishing.
+
+- Format: Custom dimensions and custom shape, including arched notch options
+- Paper and finish: Paper stock, printing, embossing, debossing, foil, liners and optional ribbon are selected with the proof
+- Minimum order: Confirmed with the proof
+- Price: Priced at proof / 校样时报价
+- Production time: Confirmed with the proof
+
+Custom specification
+
+| Quantity | Specification |
+|---|---|
+
+FAQ
+
+- Q: How much do 100 wedding invitations & save the dates cost?
+  A: This product is priced at proof / 校样时报价 after we confirm the dimensions, materials, quantity and finishing.
+- Q: What can be included in a wedding invitation suite?
+  A: A suite can include the invitation, RSVP card, details card, envelope, liner, sleeve, seal and matching Save the Date. We confirm the final pieces and dimensions in the proof.
+- Q: What paper is best for wedding invitations?
+  A: Uncoated fine paper is easiest to write on and gives a soft stationery feel. Cotton or textured stocks add tactile depth; coated or laminated card suits photographs and bright colour.
+- Q: How early should I order wedding invitations?
+  A: Allow time for design, proof approval, production and mailing. A practical plan is to begin several months before the mail date, with the schedule confirmed once the quantity and finishing are known.
 
 ## Ordering policy
 

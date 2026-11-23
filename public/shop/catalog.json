@@ -6073,6 +6073,23 @@
      "Finishes"
     ],
     "priceNote": "Priced at proof / 校样时报价."
+   },
+   {
+    "id": "wedding-invitations",
+    "name": "Wedding Invitations & Save the Dates",
+    "zh": "婚礼邀请函与 Save the Date",
+    "blurb": "Wedding invitations and Save the Date cards with coordinated paper, envelopes, sleeves and finishing.",
+    "image": "wedding-save-date-01.webp",
+    "minimum": "To confirm",
+    "lead": "To confirm",
+    "options": [
+     "Custom size",
+     "Custom shape",
+     "Paper stock",
+     "Print sides",
+     "Finishes"
+    ],
+    "priceNote": "Priced at proof / 校样时报价."
    }
   ]
  },
