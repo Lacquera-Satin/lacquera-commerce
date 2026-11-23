@@ -392,12 +392,13 @@ CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.
 
 
 def img(slug):
-    ext = 'png' if slug in {'sleeves-category', 'card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'} else 'webp' if slug in {'bc-cotton', 'bc-pvc', 'bc-metal'} else 'jpg'
+    ext = 'png' if slug in {'sleeves-category', 'card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'} else 'webp' if slug in {'bc-laminated', 'bc-cotton', 'bc-pvc', 'bc-metal'} else 'jpg'
     return f'/shop/img/{slug}.{ext}'
 
 
 def image_alt(pid):
     return {
+        'bc-laminated': 'Holographic laminated business card sheet with repeated FRACAS branding and printed contact details.',
         'bc-cotton': 'White cotton letterpress business card stack with a blind embossed Marlena Schreckengost Visual Design mark.',
         'bc-pvc': 'Black PVC business card stack with Project M Technical Experts branding.',
         'bc-metal': 'Brushed gold metal business cards with engraved lettering and printed contact details.',
