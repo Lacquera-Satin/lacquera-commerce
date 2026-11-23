@@ -186,7 +186,7 @@ async function stripeWebhook(request: Request, env: ShopEnv, ctx?: ExecutionCont
 
 export async function handleShop(request: Request, env: ShopEnv, ctx?: ExecutionContext): Promise<Response> {
   try {
-    if (!env.DB) throw new HttpError(503, 'Ordering is temporarily unavailable. Please email wanggan1028@gmail.com.');
+    if (!env.DB) throw new HttpError(503, 'Ordering is temporarily unavailable. Please email lacqueras@gmail.com.');
     const path = new URL(request.url).pathname.replace(/\/$/, '');
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);
@@ -195,7 +195,7 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
   } catch (e) {
     if (e instanceof HttpError) return json({error: e.message}, e.status);
     console.error('Shop error', e instanceof Error ? e.message : 'unknown');
-    return json({error: 'We could not place the order. Please try again or email wanggan1028@gmail.com.'}, 500);
+    return json({error: 'We could not place the order. Please try again or email lacqueras@gmail.com.'}, 500);
   }
 }
 

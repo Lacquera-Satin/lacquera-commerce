@@ -17,7 +17,7 @@ D = json.loads(subprocess.check_output(['node', str(ROOT / 'scripts' / 'price-du
 C = json.loads((PUB / 'shop' / 'catalog.json').read_text())
 E = html.escape
 ORG = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Lacquera", "url": SITE + "/",
-       "logo": SITE + "/brand/lacquera-lockup.svg", "email": "wanggan1028@gmail.com", "telephone": "+8615729216219",
+       "logo": SITE + "/brand/lacquera-lockup.svg", "email": "lacqueras@gmail.com", "telephone": "+8615729216219",
        "foundingDate": "2021",
        "sameAs": ["https://www.instagram.com/lacquera_01/", "https://www.facebook.com/share/19Z6e3REoR/?mibextid=wwXIfr",
                   "https://www.xiaohongshu.com/user/profile/60742a6100000000010026f2", "https://x.com/Satin_wg", "https://t.me/Satinoo1"]}
@@ -398,7 +398,7 @@ def footer():
             ('Flyers & brochures', [('Flyers', '/flyers-and-brochures/flyers/'), ('Tri-fold brochures', '/flyers-and-brochures/tri-fold-brochures/'), ('Menus', '/flyers-and-brochures/menu-printing/'), ('Rack cards', '/flyers-and-brochures/rack-cards/'), ('All prices', '/prices/')]),
             ('Help', [('Help & FAQ', '/help/'), ('How ordering works', '/help/#ordering'), ('Artwork setup', '/guides/artwork-setup/'), ('Delivery', '/delivery/'), ('Contact', '/contact/')])]
     c = ''.join(f'<div><h3>{E(h)}</h3><ul>' + ''.join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in items) + '</ul></div>' for h, items in cols)
-    return f'''<footer class="lqx-footer"><div class="lqx-wrap"><div class="lqx-foot-grid"><div><img src="/brand/lacquera-lockup-light.svg?v=41" alt="Lacquera" width="185" height="34" style="height:30px;width:auto;margin-bottom:14px"><p style="max-width:32ch;font-size:14px;color:#b7b3c6">Paper, printing and finishing for business cards, cards, stickers and brochures, since 2021.</p><p style="font-size:14px"><a href="mailto:wanggan1028@gmail.com">wanggan1028@gmail.com</a></p></div>{c}</div>
+    return f'''<footer class="lqx-footer"><div class="lqx-wrap"><div class="lqx-foot-grid"><div><img src="/brand/lacquera-lockup-light.svg?v=41" alt="Lacquera" width="185" height="34" style="height:30px;width:auto;margin-bottom:14px"><p style="max-width:32ch;font-size:14px;color:#b7b3c6">Paper, printing and finishing for business cards, cards, stickers and brochures, since 2021.</p><p style="font-size:14px"><a href="mailto:lacqueras@gmail.com">lacqueras@gmail.com</a></p></div>{c}</div>
 <div class="lqx-foot-bottom"><span>&copy; {datetime.date.today().year} Lacquera. Prices in USD.</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></span></div></div></footer>'''
 
 
@@ -773,7 +773,7 @@ def help_page():
     _, fld = faq_html(allf)
     toc = ' · '.join(f'<a href="#{s}">{E(t)}</a>' for s, t, _ in HELP)
     page('/help/', 'Help & FAQ: Ordering, Proofs, Payment, Shipping | Lacquera', 'How ordering works at Lacquera: instant prices, one-page checkout without an account, free digital proofs, payment, shipping and samples.',
-         f'<div class="lqx-wrap">{cr}<h1>Help &amp; FAQ</h1><p class="lqx-lead">Ordering takes three steps: choose, check out, approve your free proof.</p><p>{toc}</p><p>Still stuck? <a href="/contact/">Message the studio</a> or email <a href="mailto:wanggan1028@gmail.com">wanggan1028@gmail.com</a>.</p></div>{secs}', [crld, fld])
+         f'<div class="lqx-wrap">{cr}<h1>Help &amp; FAQ</h1><p class="lqx-lead">Ordering takes three steps: choose, check out, approve your free proof.</p><p>{toc}</p><p>Still stuck? <a href="/contact/">Message the studio</a> or email <a href="mailto:lacqueras@gmail.com">lacqueras@gmail.com</a>.</p></div>{secs}', [crld, fld])
 
 
 def shop_page():
@@ -828,7 +828,7 @@ def geo_files():
             p = D[pid]; lines.append(f'- [{p["name"]}]({SITE}{p["path"]}): {COPY[pid]["intro"].split(". ")[0]}. From {money(p["min"]["total"])} for {p["min"]["qty"]:,}; {p["default"]["lead"]}.')
         lines.append('')
     lines += ['## Guides', ''] + [f'- [{h}]({SITE}/guides/{s}/): {d}' for s, h, d in GUIDES] + ['', '## Ordering', '',
-              f'- [Help & FAQ]({SITE}/help/): one-page checkout, free proof, payment and shipping.', f'- [Full price list]({SITE}/prices/): every product by size and quantity.', f'- [Free sample kit]({SITE}/sample-kit/)', f'- [Contact]({SITE}/contact/): wanggan1028@gmail.com', '',
+              f'- [Help & FAQ]({SITE}/help/): one-page checkout, free proof, payment and shipping.', f'- [Full price list]({SITE}/prices/): every product by size and quantity.', f'- [Free sample kit]({SITE}/sample-kit/)', f'- [Contact]({SITE}/contact/): lacqueras@gmail.com', '',
               '## Optional', '', f'- [Detailed product facts and price tables]({SITE}/llms-full.txt)']
     (PUB / 'llms.txt').write_text('\n'.join(lines) + '\n')
     full = ['# Lacquera: product facts and prices', f'Updated {TODAY}. Prices in USD per order, before shipping. Source: Lacquera live price book.', '']
