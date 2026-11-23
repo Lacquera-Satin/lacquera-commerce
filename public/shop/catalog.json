@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-23",
+ "generated": "2026-11-24",
  "currency": "USD",
  "note": "Generated from data/price-books/*.xlsx by scripts/build-catalog.py. Do not edit by hand.",
  "businessCards": {
