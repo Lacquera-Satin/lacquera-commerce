@@ -1,0 +1,453 @@
+{
+  "finishes": {
+    "letterpress": {
+      "label": "Cotton / letterpress-look visual reference",
+      "images": [
+        {
+          "alt": "Recessed blind-debossed detail on a cotton business card.",
+          "path": "/reference-finishes/cotton-deboss.webp",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "alt": "Metallic foil detail on a textured cotton business card.",
+          "path": "/reference-finishes/cotton-letterpress-foil.webp",
+          "width": 880,
+          "height": 492
+        },
+        {
+          "alt": "Cotton card with a raised embossed detail and printed lettering.",
+          "path": "/reference-finishes/cotton-letterpress-emboss.webp",
+          "width": 880,
+          "height": 587
+        }
+      ],
+      "matchType": "cotton-visual-reference-only",
+      "notes": "Lacquera marketing calls these Cotton Letterpress Cards, but its FAQ states the letterpress look is achieved with print and debossing, unlike traditional letterpress. These photos can illustrate cotton and recessed printed work; they do not document a traditional letterpress manufacturing process.",
+      "processCaveatSource": "https://Lacquera.com/pages/faq/18"
+    },
+    "foil": {
+      "label": "Foil",
+      "images": [
+        {
+          "alt": "Gold foil stamping across a card surface, mirror-bright.",
+          "path": "/reference-finishes/home-foil.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "alt": "Metallic foil detail on a textured cotton business card.",
+          "path": "/reference-finishes/cotton-letterpress-foil.webp",
+          "width": 880,
+          "height": 492
+        },
+        {
+          "alt": "Navy card with gold, pink, copper, blue, green and silver foil detail and a teal foiled edge.",
+          "path": "/reference-finishes/foil-multiple-colors.webp",
+          "width": 1280,
+          "height": 715
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "deboss": {
+      "label": "Blind Deboss",
+      "images": [
+        {
+          "alt": "Side-lit macro of recessed WINDOW DESIGNS lettering and a circular mark on a dark business card.",
+          "notes": "Source gallery alt specifically identifies blind debossing. Do not label this image as raised embossing.",
+          "path": "/reference-finishes/deboss-window-designs.webp",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "alt": "Recessed blind-debossed detail on a cotton business card.",
+          "path": "/reference-finishes/cotton-deboss.webp",
+          "width": 1600,
+          "height": 900
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "emboss": {
+      "label": "Emboss",
+      "images": [
+        {
+          "alt": "White white embossed card reference card with a blind-embossed logo and a teal foiled edge.",
+          "path": "/reference-finishes/emboss-arlington.webp",
+          "width": 1500,
+          "height": 970
+        },
+        {
+          "alt": "Cotton card with a raised embossed detail and printed lettering.",
+          "path": "/reference-finishes/cotton-letterpress-emboss.webp",
+          "width": 880,
+          "height": 587
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "edge": {
+      "label": "Colored Edges",
+      "images": [
+        {
+          "alt": "Stack of square black dark agency card reference business cards with a blue painted edge.",
+          "path": "/reference-finishes/edge-blue-fred.webp",
+          "width": 2120,
+          "height": 1120
+        },
+        {
+          "alt": "Purple cold-foil business cards with a holographic donut illustration and matching purple colored edges.",
+          "path": "/reference-finishes/edge-purple-donut.webp",
+          "width": 2120,
+          "height": 1120
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "duplex": {
+      "label": "Multi-Board Construction",
+      "images": [
+        {
+          "alt": "Thick white white embossed card reference cards with an embossed logo and teal finished edges.",
+          "notes": "Source presents this as Thick + Silk bonded multi-board construction. It is a broader thickness reference, not a visible cross-section of exactly two cotton sheets.",
+          "path": "/reference-finishes/layered-thick-silk.webp",
+          "width": 1500,
+          "height": 820
+        },
+        {
+          "alt": "Thick navy Lucent Studio cards with multicolor foil and a turquoise finished edge.",
+          "notes": "Source presents this as a bonded multi-board thick card. The photograph is a broader thick-construction reference, not a cross-section of exactly two sheets.",
+          "path": "/reference-finishes/layered-suede.webp",
+          "width": 1600,
+          "height": 893
+        }
+      ],
+      "matchType": "broader-construction-counterpart",
+      "notes": "Lacquera Multi-Board Construction is a genuine bonded-board counterpart; the pictured constructions may use two or more boards rather than exactly two cotton sheets."
+    },
+    "diecut": {
+      "label": "Die Cut",
+      "images": [
+        {
+          "alt": "A precision die-cut shape cut clean through a premium card.",
+          "path": "/reference-finishes/home-diecut.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "alt": "Linen Utopia business card with foil and a custom die-cut outline.",
+          "path": "/reference-finishes/diecut-utopia.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "alt": "Business card with a custom-cut shape.",
+          "path": "/reference-finishes/diecut-shape.webp",
+          "width": 1500,
+          "height": 820
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "raiseduv": {
+      "label": "Raised Spot UV",
+      "images": [
+        {
+          "alt": "Raised spot UV gloss with tactile relief under the light.",
+          "path": "/reference-finishes/home-raiseduv.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "alt": "Bliss creative marketing card on 32pt silk with clear raised spot UV detail.",
+          "path": "/reference-finishes/raiseduv-bliss.jpg",
+          "width": 1680,
+          "height": 1120
+        },
+        {
+          "alt": "The Art of Strategy card with clear raised UV motifs on 32pt suede.",
+          "path": "/reference-finishes/raiseduv-strategy.jpg",
+          "width": 1680,
+          "height": 1120
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "flatuv": {
+      "label": "Spot UV",
+      "images": [
+        {
+          "alt": "Custom-shaped card with photographic greenhouse artwork, used by Lacquera for its Spot UV homepage card.",
+          "path": "/reference-finishes/home-flatuv.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "alt": "Black Creative Agencies cards with spot UV gloss, a silver and copper foil starburst and colored edges.",
+          "path": "/reference-finishes/spotuv-creative.webp",
+          "width": 2120,
+          "height": 1120
+        },
+        {
+          "alt": "Dark Food and Drink card with an orange foil script logo, spot UV gloss and colored edges.",
+          "path": "/reference-finishes/spotuv-food.webp",
+          "width": 1920,
+          "height": 1014
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "coldfoil": {
+      "label": "Cold Foil",
+      "images": [
+        {
+          "alt": "Stack of blue Perfect Pool cold-foil business cards with gloss detail.",
+          "path": "/reference-finishes/coldfoil-gallery-one.jpg",
+          "width": 1680,
+          "height": 1120
+        },
+        {
+          "alt": "Fanned rounded Taste the Feeling cold-foil cards with colorful dots.",
+          "path": "/reference-finishes/coldfoil-gallery-two.jpg",
+          "width": 1671,
+          "height": 1120
+        },
+        {
+          "alt": "Cold-foil business card combining a metallic base with selective spot UV gloss.",
+          "path": "/reference-finishes/coldfoil-spotuv.webp",
+          "width": 1500,
+          "height": 820
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "laser": {
+      "label": "Laser Cut",
+      "images": [
+        {
+          "alt": "Multi-board Oracle business card with a gold laser face cut visible through the middle board.",
+          "path": "/reference-finishes/laser-oracle.webp",
+          "width": 1600,
+          "height": 893
+        },
+        {
+          "alt": "Gold Circle Techno metal card with laser-cut geometric openings and printed blue detail.",
+          "path": "/reference-finishes/laser-founders.webp",
+          "width": 1650,
+          "height": 929
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "engraving": {
+      "label": "Laser Engraving",
+      "images": [
+        {
+          "alt": "Gold Noodle House metal business card with laser engraving, printed PMS ink and die-cut detail.",
+          "path": "/reference-finishes/engraving-noodle-house.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "alt": "Rose-gold 3D MLS Listings metal card with laser-cut and engraved detail.",
+          "path": "/reference-finishes/engraving-real-estate.webp",
+          "width": 1650,
+          "height": 1100
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "etching": {
+      "label": "Etched Metal",
+      "images": [
+        {
+          "alt": "Etched detail on a metal business card.",
+          "path": "/reference-finishes/metal-etching.webp",
+          "width": 1600,
+          "height": 900
+        }
+      ],
+      "matchType": "source-labeled-process"
+    },
+    "metalprint": {
+      "label": "PMS Ink on Metal",
+      "images": [
+        {
+          "alt": "Gold Circle Techno metal card with PMS-printed detail, texture and a cut-out design.",
+          "notes": "Source identifies PMS ink printing; it does not establish screen printing as the application method.",
+          "path": "/reference-finishes/metal-print-gold.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "alt": "Black Arrow Advisor metal business card with PMS-printed text and a cut-out arrow.",
+          "notes": "Source identifies PMS ink printing; do not relabel as screen printing.",
+          "path": "/reference-finishes/metal-print-black.jpg",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "matchType": "source-labeled-process"
+    }
+  },
+  "homepageCards": [
+    {
+      "id": "foil",
+      "label": "Foil",
+      "detailPage": "https://Lacquera.com/print/Foil-Business-Cards",
+      "targetFinishIds": [
+        "foil"
+      ],
+      "images": [
+        {
+          "alt": "Gold foil stamping across a card surface, mirror-bright.",
+          "path": "/reference-finishes/home-foil.webp",
+          "width": 640,
+          "height": 427
+        }
+      ]
+    },
+    {
+      "id": "raisedfoil",
+      "label": "Raised Foil",
+      "detailPage": "https://Lacquera.com/print/Raised-Foil-Business-Cards",
+      "targetFinishIds": [],
+      "images": [
+        {
+          "alt": "Raised foil rising off the card with visible height and texture.",
+          "path": "/reference-finishes/home-raisedfoil.webp",
+          "width": 600,
+          "height": 240
+        }
+      ]
+    },
+    {
+      "id": "flatuv",
+      "label": "Spot UV",
+      "detailPage": "https://Lacquera.com/print/Spot-UV-Business-Cards",
+      "targetFinishIds": [
+        "flatuv"
+      ],
+      "images": [
+        {
+          "alt": "Custom-shaped card with photographic greenhouse artwork, used by Lacquera for its Spot UV homepage card.",
+          "path": "/reference-finishes/home-flatuv.webp",
+          "width": 640,
+          "height": 427
+        }
+      ]
+    },
+    {
+      "id": "raiseduv",
+      "label": "Raised Spot UV",
+      "detailPage": "https://Lacquera.com/print/Raised-Spot-UV-Business-Cards",
+      "targetFinishIds": [
+        "raiseduv"
+      ],
+      "images": [
+        {
+          "alt": "Raised spot UV gloss with tactile relief under the light.",
+          "path": "/reference-finishes/home-raiseduv.webp",
+          "width": 640,
+          "height": 427
+        }
+      ]
+    },
+    {
+      "id": "emboss-deboss",
+      "label": "Emboss / Deboss",
+      "detailPage": "https://Lacquera.com/print/Embossed-Business-Cards",
+      "targetFinishIds": [
+        "emboss",
+        "deboss"
+      ],
+      "images": [
+        {
+          "alt": "An embossed design pressed into the card, creating tactile depth.",
+          "path": "/reference-finishes/home-emboss-deboss.webp",
+          "width": 640,
+          "height": 427
+        }
+      ]
+    },
+    {
+      "id": "diecut",
+      "label": "Die-Cut",
+      "detailPage": "https://Lacquera.com/print/Die-Cut-Business-Cards",
+      "targetFinishIds": [
+        "diecut"
+      ],
+      "images": [
+        {
+          "alt": "A precision die-cut shape cut clean through a premium card.",
+          "path": "/reference-finishes/home-diecut.webp",
+          "width": 640,
+          "height": 427
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "Edge Finishes",
+      "detailPage": "https://Lacquera.com/print/Colored-Edge-Business-Cards",
+      "targetFinishIds": [
+        "edge"
+      ],
+      "images": [
+        {
+          "alt": "Black card beside fanned card stacks showing gold, silver and rainbow foil edges.",
+          "notes": "This exact homepage Edge Finishes image demonstrates foil edges; the Painted Edges mapping uses separately verified colored-edge photos.",
+          "path": "/reference-finishes/home-edge.webp",
+          "width": 640,
+          "height": 361
+        }
+      ]
+    },
+    {
+      "id": "duplex",
+      "label": "Multi-Board Construction",
+      "detailPage": "https://Lacquera.com/print/Thick-Business-Cards",
+      "targetFinishIds": [],
+      "images": [
+        {
+          "alt": "Clear card with a cut-out stylized head profile and a red heart detail.",
+          "notes": "Source homepage places this photograph under Multi-Board Construction, but visual inspection shows a clear plastic cut-out card. Retained as the exact homepage reference only; excluded from the duplex finish mapping.",
+          "path": "/reference-finishes/home-duplex.webp",
+          "width": 640,
+          "height": 427
+        }
+      ],
+      "mappingWarning": "Source uses a clear plastic cut-out photo in this Multi-Board slot; do not use this image as a duplexing example."
+    }
+  ],
+  "unmatched": [
+    "doming",
+    "nfc",
+    "screen",
+    "inkcoat",
+    "lasernumber",
+    "numbering"
+  ],
+  "unmatchedDetails": {
+    "doming": "No source-labeled domed resin or clear doming photo found. Raised UV and raised foil are different processes and were not substituted.",
+    "nfc": "No source-labeled NFC-integrated card photo found. QR codes were not substituted for NFC.",
+    "screen": "Metal examples identify PMS ink printing, without specifying screen printing. Those are mapped only to metalprint.",
+    "inkcoat": "No source-labeled ink-coating process photo found. Black metal stock is not sufficient evidence of a coating method.",
+    "lasernumber": "The source mentions engraved variable data as an option, but no verified laser-numbering image was found.",
+    "numbering": "No verified photograph of individual printed card numbering was found; static card text and QR codes were not substituted."
+  },
+  "notes": [
+    "All downloaded assets preserve the original public image bytes, including any branding or embedded labels.",
+    "Homepage Raised Foil is included in homepageCards but has no corresponding existing Lacquera finish ID; it must not be relabeled as cold foil, hot foil, doming or raised spot UV.",
+    "The homepage Emboss / Deboss card combines two processes; accurate separate detail images are mapped under emboss and deboss.",
+    "Visual QA rejected three misleading source assignments: the Multi-Board homepage slot shows a clear plastic cut-out card; the source Intelliante gallery image actually reads Social Justice; the Raised Spot UV height-advantage image shows a laser-cut / Spot UV spec card. The latter two were excluded and the exact homepage image was retained with a warning only.",
+    "Edge Finishes on the homepage includes both painted and foiled edges. The edge finish mapping leads with a specifically colored-edge example."
+  ],
+  "summary": {
+    "uniqueImages": 34,
+    "matchedFinishIds": 14,
+    "unmatchedFinishIds": 6,
+    "totalBytes": 4921840
+  }
+}

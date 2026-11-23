@@ -5968,6 +5968,114 @@
    }
   ]
  },
+ "sleeves": {
+  "name": "Card Sleeves, Envelopes & Invitations",
+  "zh": "卡套信封邀请函",
+  "products": [
+   {
+    "id": "card-sleeves",
+    "name": "Card Sleeves",
+    "zh": "卡套",
+    "blurb": "Custom card sleeves and pocket folders with custom shape or arched notch.",
+    "image": "card-sleeves.png",
+    "minimum": "To confirm",
+    "lead": "To confirm",
+    "options": [
+     "Custom size",
+     "Custom shape",
+     "Paper stock",
+     "Print sides",
+     "Finishes"
+    ],
+    "priceNote": "Priced at proof / 校样时报价."
+   },
+   {
+    "id": "pocket-folders",
+    "name": "Pocket Folders",
+    "zh": "口袋文件夹",
+    "blurb": "Presentation and pocket folders with custom pockets and die-cut shapes.",
+    "image": "pocket-folders.png",
+    "minimum": "To confirm",
+    "lead": "To confirm",
+    "options": [
+     "Custom size",
+     "Custom shape",
+     "Paper stock",
+     "Print sides",
+     "Finishes"
+    ],
+    "priceNote": "Priced at proof / 校样时报价."
+   },
+   {
+    "id": "custom-envelopes",
+    "name": "Custom Envelopes",
+    "zh": "定制信封",
+    "blurb": "Custom envelopes with printed or plain liners and optional seal details.",
+    "image": "custom-envelopes.png",
+    "minimum": "To confirm",
+    "lead": "To confirm",
+    "options": [
+     "Custom size",
+     "Custom shape",
+     "Paper stock",
+     "Print sides",
+     "Finishes"
+    ],
+    "priceNote": "Priced at proof / 校样时报价."
+   },
+   {
+    "id": "invitation-suites",
+    "name": "Invitation Suites",
+    "zh": "邀请函套装",
+    "blurb": "Coordinated invitation card, sleeve, envelope and seal sets.",
+    "image": "invitation-suites.png",
+    "minimum": "To confirm",
+    "lead": "To confirm",
+    "options": [
+     "Custom size",
+     "Custom shape",
+     "Paper stock",
+     "Print sides",
+     "Finishes"
+    ],
+    "priceNote": "Priced at proof / 校样时报价."
+   },
+   {
+    "id": "embossed-foil-sleeves",
+    "name": "Embossed & Foil Sleeves",
+    "zh": "压凹凸与烫金卡套",
+    "blurb": "Premium sleeves with embossed, debossed or foil details.",
+    "image": "embossed-foil-sleeves.png",
+    "minimum": "To confirm",
+    "lead": "To confirm",
+    "options": [
+     "Custom size",
+     "Custom shape",
+     "Paper stock",
+     "Print sides",
+     "Finishes"
+    ],
+    "priceNote": "Priced at proof / 校样时报价."
+   },
+   {
+    "id": "gift-card-sleeves",
+    "name": "Gift Card Sleeves",
+    "zh": "礼品卡套",
+    "blurb": "Gift card sleeves with optional ribbon closure and custom finishing.",
+    "image": "gift-card-sleeves.png",
+    "minimum": "To confirm",
+    "lead": "To confirm",
+    "options": [
+     "Custom size",
+     "Custom shape",
+     "Paper stock",
+     "Print sides",
+     "Finishes"
+    ],
+    "priceNote": "Priced at proof / 校样时报价."
+   }
+  ]
+ },
  "finishText": {
   "hotFoil": {
    "name": "Hot foil",

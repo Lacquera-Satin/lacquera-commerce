@@ -178,9 +178,14 @@ async function initConfigurator() {
       h += field('Number of designs', `<input type="number" name="designs" min="1" max="50" value="${sel.designs}" style="max-width:120px">`, 'price uses the total across all designs');
       if (o.laminations.length > 1) h += `<details class="lqx-more"${sel.lamination !== 'none' ? ' open' : ''}><summary>Lamination (optional)</summary>${field('', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l, {none: 'None', gloss: 'Gloss', matte: 'Matte', sparkle: 'Sparkle'}[l], sel.lamination === l)).join('')}</div>`)}<p class="lqx-note">Lamination is priced by the studio with your proof.</p></details>`;
     }
+    if (prod.engine === 'sleeve') {
+      h += field('Project details', `<div class="lqx-pills">${o.variants.map(v => pill('option', v, esc(v), sel.option === v)).join('')}</div>`, 'Custom dimensions, paper and finishing are confirmed with the proof');
+      h += qtyBlock(o);
+    }
     const q = P.quote(c, id, sel);
     const lead = q.lead ? `Ready in <b>${esc(q.lead)}</b> after proof approval` : '';
-    h += `<div class="lqx-price" aria-live="polite"><div><div class="lqx-price-total">${q.ok || q.total ? money(q.total) : '—'}</div><div class="lqx-note">${q.qty ? `${money(q.total / q.qty)} each · ` : ''}USD, tax and shipping shown at checkout</div></div><div class="lqx-price-meta">${lead}</div></div>`;
+    const quotedPrice = prod.engine === 'sleeve' || q.quoted?.length;
+    h += `<div class="lqx-price" aria-live="polite"><div><div class="lqx-price-total">${quotedPrice ? 'Priced at proof / 校样时报价' : (q.ok || q.total ? money(q.total) : '—')}</div><div class="lqx-note">${quotedPrice ? 'Dimensions, materials, quantity and finishing are confirmed before production.' : `${q.qty ? `${money(q.total / q.qty)} each · ` : ''}USD, tax and shipping shown at checkout`}</div></div><div class="lqx-price-meta">${lead}</div></div>`;
     if (q.lines?.length > 1 || q.quoted?.length) h += `<ul class="lqx-lines">${q.lines.map(l => `<li><span>${esc(l.label)}</span><span>${l.amount == null ? 'priced at proof' : money(l.amount)}</span></li>`).join('')}</ul>`;
     for (const e of q.errors || []) h += `<p class="lqx-msg is-err">${esc(e)}</p>`;
     for (const w of (q.warnings || []).slice(0, 2)) h += `<p class="lqx-msg is-warn">${esc(w)}</p>`;

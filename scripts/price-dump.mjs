@@ -12,6 +12,11 @@ const t = (id, s) => { const q = P.quote(c, id, s); return q.ok && !q.quoted.len
 for (const [id, p] of Object.entries(P.PRODUCTS)) {
   const d = P.defaults(c, id), o = P.options(c, id, d), q = P.quote(c, id, d), min = P.minPrice(c, id);
   const r = {id, ...p, defaults: d, default: {total: q.total, qty: q.qty, lines: q.lines, lead: q.lead, warnings: q.warnings}, min, tables: []};
+  if (p.engine === 'sleeve') {
+    r.options = o.variants || [];
+    r.priceNote = o.priceNote;
+    r.tables.push({title: 'Custom specification', note: 'Priced at proof / 校样时报价.', cols: ['Specification'], rows: [['All quantities and finishes', null]]});
+  }
   if (p.engine === 'bc') {
     const line = c.businessCards[p.line];
     r.variants = line.variants.map(v => ({id: v.id, name: P.variantName(p.line, v), thickness: v.thickness, method: v.method, minimum: v.minimum, quantities: v.quantities, lead: P.cleanLead(v.leadTime), note: v.note, surfaces: P.options(c, id, {...d, variant: v.id}).surfaces}));

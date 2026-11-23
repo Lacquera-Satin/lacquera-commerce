@@ -552,6 +552,28 @@ def norm_stickers(st):
     st['products'] = out
 
 
+def build_sleeves():
+    """Quoted-to-proof products without invented prices, kept in generator source."""
+    products = [
+        ('card-sleeves', 'Card Sleeves', '卡套', 'Custom card sleeves and pocket folders with custom shape or arched notch.', 'card-sleeves.png'),
+        ('pocket-folders', 'Pocket Folders', '口袋文件夹', 'Presentation and pocket folders with custom pockets and die-cut shapes.', 'pocket-folders.png'),
+        ('custom-envelopes', 'Custom Envelopes', '定制信封', 'Custom envelopes with printed or plain liners and optional seal details.', 'custom-envelopes.png'),
+        ('invitation-suites', 'Invitation Suites', '邀请函套装', 'Coordinated invitation card, sleeve, envelope and seal sets.', 'invitation-suites.png'),
+        ('embossed-foil-sleeves', 'Embossed & Foil Sleeves', '压凹凸与烫金卡套', 'Premium sleeves with embossed, debossed or foil details.', 'embossed-foil-sleeves.png'),
+        ('gift-card-sleeves', 'Gift Card Sleeves', '礼品卡套', 'Gift card sleeves with optional ribbon closure and custom finishing.', 'gift-card-sleeves.png'),
+    ]
+    return {
+        'name': 'Card Sleeves, Envelopes & Invitations',
+        'zh': '卡套信封邀请函',
+        'products': [{
+            'id': pid, 'name': name, 'zh': zh, 'blurb': blurb, 'image': image,
+            'minimum': 'To confirm', 'lead': 'To confirm',
+            'options': ['Custom size', 'Custom shape', 'Paper stock', 'Print sides', 'Finishes'],
+            'priceNote': 'Priced at proof / 校样时报价.'
+        } for pid, name, zh, blurb, image in products]
+    }
+
+
 def main():
     catalog = {
         'generated': datetime.date.today().isoformat(),
@@ -561,6 +583,7 @@ def main():
         'cards': build_cards(),
         'flyers': build_flyers(),
         'stickers': build_stickers(),
+        'sleeves': build_sleeves(),
         'finishText': {k: {'name': v[0], 'text': v[1], 'perSide': k in PER_SIDE} for k, v in FINISH_EN.items()},
     }
     norm_cards(catalog['cards']); norm_flyers(catalog['flyers']); norm_stickers(catalog['stickers'])

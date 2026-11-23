@@ -6,7 +6,7 @@ export const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
 const money = n => '$' + n.toFixed(2);
 
 // ---------------------------------------------------------------- product registry
-// engine: bc | card | flyer | sticker. For cards/flyers/stickers `preset` is the
+// engine: bc | card | flyer | sticker | sleeve. For cards/flyers/stickers `preset` is the
 // product name used in catalog[...].products.
 export const PRODUCTS = {
   'bc-laminated': {engine: 'bc', line: 'laminated', name: 'Laminated Paper Business Cards', short: 'Laminated Paper', category: 'business-cards', path: '/business-cards/laminated-paper/'},
@@ -40,6 +40,12 @@ export const PRODUCTS = {
   'envelope-seals': {engine: 'sticker', preset: 'Envelope Seals', name: 'Envelope Seal Stickers', short: 'Envelope Seals', category: 'stickers-and-labels', path: '/stickers-and-labels/envelope-seals/'},
   'candle-wine-labels': {engine: 'sticker', preset: 'Candle & Wine Labels', name: 'Candle & Wine Labels', short: 'Candle & Wine Labels', category: 'stickers-and-labels', path: '/stickers-and-labels/candle-wine-labels/'},
   'waterproof-labels': {engine: 'sticker', preset: 'Waterproof Labels', name: 'Waterproof Labels', short: 'Waterproof Labels', category: 'stickers-and-labels', path: '/stickers-and-labels/waterproof-labels/'},
+  'card-sleeves': {engine: 'sleeve', name: 'Card Sleeves', short: 'Card Sleeves', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/card-sleeves/'},
+  'pocket-folders': {engine: 'sleeve', name: 'Pocket Folders', short: 'Pocket Folders', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/pocket-folders/'},
+  'custom-envelopes': {engine: 'sleeve', name: 'Custom Envelopes', short: 'Custom Envelopes', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/custom-envelopes/'},
+  'invitation-suites': {engine: 'sleeve', name: 'Invitation Suites', short: 'Invitation Suites', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/invitation-suites/'},
+  'embossed-foil-sleeves': {engine: 'sleeve', name: 'Embossed & Foil Sleeves', short: 'Embossed & Foil Sleeves', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/embossed-foil-sleeves/'},
+  'gift-card-sleeves': {engine: 'sleeve', name: 'Gift Card Sleeves', short: 'Gift Card Sleeves', category: 'sleeves-envelopes-invitations', path: '/sleeves-envelopes-invitations/gift-card-sleeves/'},
 };
 
 // Business-card product shape (no preset sheet in Excel: defined here).
@@ -70,6 +76,7 @@ export const BC_SIZES = {
 
 export function defaults(catalog, id) {
   const p = PRODUCTS[id];
+  if (p.engine === 'sleeve') return {qty: 100, option: 'Custom size'};
   if (p.engine === 'bc') {
     const d = structuredClone(BC_DEFAULTS[p.line]);
     d.finishes = d.finishes || {}; d.ink = d.ink || {front: 0, back: 0}; d.designs = 1;
@@ -92,6 +99,7 @@ export function preset(catalog, p) {
 // ---------------------------------------------------------------- options (what the UI may show)
 export function options(catalog, id, sel) {
   const p = PRODUCTS[id];
+  if (p.engine === 'sleeve') return sleeveOptions(catalog, p, sel);
   if (p.engine === 'bc') return bcOptions(catalog, p, sel);
   if (p.engine === 'card') return cardOptions(catalog, p, sel);
   if (p.engine === 'flyer') return flyerOptions(catalog, p, sel);
@@ -179,12 +187,17 @@ function stickerOptions(c, p, sel) {
   };
 }
 
+function sleeveOptions(c, p) {
+  const product = c.sleeves.products.find(x => x.name === p.name);
+  return {variants: product?.options || [], quantities: [50, 100, 200, 500, 1000], priceNote: product?.priceNote || 'Priced at proof / 校样时报价.'};
+}
+
 // ---------------------------------------------------------------- quote
 export function quote(catalog, id, sel) {
   const p = PRODUCTS[id];
   if (!p) return {ok: false, errors: ['Unknown product.']};
   try {
-    const r = {bc: quoteBC, card: quoteCard, flyer: quoteFlyer, sticker: quoteSticker}[p.engine](catalog, p, sel || {});
+    const r = {bc: quoteBC, card: quoteCard, flyer: quoteFlyer, sticker: quoteSticker, sleeve: quoteSleeve}[p.engine](catalog, p, sel || {});
     r.total = round2(r.lines.reduce((s, l) => s + (l.amount || 0), 0));
     r.quoted = r.lines.filter(l => l.amount == null).map(l => l.label);
     r.ok = !r.errors.length;
@@ -348,6 +361,7 @@ function quoteSticker(c, p, sel) {
     w = z.w; h = z.h; label = z.label; sheet = z.sheet;
     if (sel.shape === 'circle' && w !== h) errors.push('Circles need a square size.');
   }
+
   const area = (w * h) / 1e6, total = qty * designs;
   const tiers = Object.keys(s.coef).map(Number).sort((a, b) => a - b);
   const tier = tiers.filter(t => t <= total).pop() || tiers[0];
@@ -363,6 +377,16 @@ function quoteSticker(c, p, sel) {
   return {lines, errors, warnings, qty: total, lead: '3–4 business days'};
 }
 
+function quoteSleeve(c, p, sel) {
+  const product = c.sleeves.products.find(x => x.name === p.name);
+  const qty = Number(sel.qty) || 100;
+  const errors = product ? [] : ['This product is not available.'];
+  return {
+    lines: product ? [{label: `${qty} × ${product.name} — priced at proof / 校样时报价`, amount: null}] : [],
+    errors, warnings: [], qty, lead: 'To confirm with proof'
+  };
+}
+
 // ---------------------------------------------------------------- helpers for pages
 export function fromPrice(catalog, id) {
   const q = quote(catalog, id, defaults(catalog, id));
@@ -374,6 +398,7 @@ export function minPrice(catalog, id) {
   const p = PRODUCTS[id];
   const d = defaults(catalog, id);
   const o = options(catalog, id, d);
+  if (p.engine === 'sleeve') return {total: null, qty: d.qty, sel: d};
   let best = null;
   const tryQ = s => { const q = quote(catalog, id, s); if (q.ok && !q.quoted.length && (best == null || q.total < best.total)) best = {total: q.total, qty: q.qty, sel: s}; };
   if (p.engine === 'bc') {
@@ -382,7 +407,7 @@ export function minPrice(catalog, id) {
     for (const v of o.variants) for (const s of o.sizes) { const vv = catalog.cards.variants.find(x => x.id === v.id); const lam = catalog.cards.products.find(x => x.name === p.preset).laminations.allow.find(l => catalog.cards.laminationVariants[l].includes(v.id)); tryQ({...d, variant: v.id, size: s.id, qty: vv.quantities[0], lamination: lam, corners: 'square', finishes: {}}); }
   } else if (p.engine === 'flyer') {
     for (const pp of o.papers) for (const s of o.sizes) tryQ({...d, paper: pp.id, size: s.id, qty: o.quantities[0], lamination: pp.lamIds.includes(d.lamination) ? d.lamination : pp.lamIds[0], fold: pp.foldIds.includes(d.fold) ? d.fold : (o.folds[0] || {}).id});
-  } else {
+  } else if (p.engine === 'sticker') {
     for (const s of o.sizes) tryQ({...d, size: s.id, qty: o.quantities[0]});
   }
   return best;

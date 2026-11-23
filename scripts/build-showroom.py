@@ -11,21 +11,22 @@ raw=(P/'library-data.js').read_text(); photos,_=json.JSONDecoder().raw_decode(ra
 photos=json.loads((P/'library/library.json').read_text());photo_map={p['id']:p for p in photos}
 curation=json.loads((ROOT/'image-curation.json').read_text());safe_ids=set(curation['safePhotoIds'])
 image_sizes=json.loads((ROOT/'image-dimensions.json').read_text())
-finish_refs=json.loads((ROOT/'silkcards-finish-references.json').read_text())['finishes']
+finish_refs=json.loads((ROOT/'finish-references.json').read_text())['finishes']
 reference_images={im['path']:im for finish in finish_refs.values() for im in finish['images']}
 for path,im in reference_images.items():image_sizes[path]=[im['width'],im['height']]
 image_sizes['/brand/sample-kit-presentation.svg']=[1000,800]
 for name in ['lacquera-wordmark','lacquera-wordmark-light','lacquera-wordmark-paper']:image_sizes['/brand/'+name+'.svg']=[1969,351]
 replacement={p['id']:curation['replacementIds'].get(p['id'],'quiet-relief') for p in photos if p['id'] not in safe_ids}
 def safe_id(id):return replacement.get(id,id)
-def image(pic,alt=None,cls='',eager=False):
+def image(pic,alt=None,cls='',eager=False,srcset=None):
     pic=safe_id(pic)
     if pic in photo_map:
         p=photo_map[pic];src='/library/'+p['filename'];alt=alt or p['description']
     else:
         src=pic
         if pic in reference_images:alt=alt or reference_images[pic]['alt']
-    return f'<img src="{src}" alt="{E(alt or "Lacquera cotton cardstock material visualization")}" class="{cls}" loading="{"eager" if eager else "lazy"}" decoding="async"'+(' fetchpriority="high"' if eager else '')+'>'
+    srcset_attr=f' srcset="{E(srcset)}"' if srcset else ''
+    return f'<img src="{src}"{srcset_attr} alt="{E(alt or "Lacquera cotton cardstock material visualization")}" class="{cls}" loading="{"eager" if eager else "lazy"}" decoding="async"'+(' fetchpriority="high"' if eager else '')+'>'
 def button(url,label,secondary=False):return f'<a class="sc-button'+(' secondary' if secondary else '')+f'" href="{url}">{label}<span aria-hidden="true">↗</span></a>'
 def head(eyebrow,title,desc=''):
     return f'<div class="sc-heading"><p class="sc-eyebrow">{eyebrow}</p><h2>{title}</h2>'+('<p>'+desc+'</p>' if desc else '')+'</div>'
@@ -70,7 +71,7 @@ def finish_grid(ids=None):
             cards.append(item)
         else:
             cards.append('<a class="sc-card" href="/finishes/'+id+'/"><div class="sc-card-photo">'+finish_placeholder(name)+'</div><div class="sc-card-copy"><h3>'+name+'</h3><p>'+desc+'</p><span class="sc-card-link">Explore ↗</span></div></a>')
-    return '<div class="sc-grid sc-four sc-finish-grid">'+''.join(cards)+'</div><p class="sc-reference-credit">Finishing photograph references: <a href="https://silkcards.com/" target="_blank" rel="noopener noreferrer">Silkcards</a>. Your specification is confirmed by Lacquera.</p>'
+    return '<div class="sc-grid sc-four sc-finish-grid">'+''.join(cards)+'</div>'
 
 NAV=[
  ('cotton','Cotton Cardstock',[
@@ -136,11 +137,15 @@ def final_paths():
     return section('start',head('YOUR NEXT STEP','Choose where to begin.','Build a specification, compare existing samples, or talk through your design.')+'<div class="sc-grid sc-three sc-paths">'+''.join(f'<a href="{url}"><span class="sc-eyebrow">{label}</span><h3>{title}</h3><p>{text}</p><span aria-hidden="true">↗</span></a>' for label,title,text,url in [('CONFIGURE','Build your cotton card.','Paper, colour and finishing, in one quote request.','/configure/?material=cotton'),('FREE SAMPLE KIT','Feel the possibilities.','The kit is free. Shipping is confirmed for your address.','/sample-kit/'),('DESIGN HELP / $49.99','Make the idea clearer.','Business card design assistance, with the print in mind.','/design/')])+'</div>','sc-warm')
 def home():
     old=(P/'index.html').read_text();intro=(ROOT/'snippets/opening-crane.html').read_text()
-    hero='<section class="sc-hero" id="top" data-hero-carousel><div class="sc-hero-slides">'+''.join(image(p,cls='is-active' if i==0 else '',eager=i==0) for i,p in enumerate(['gold-crest-pair','copper-edge-columns','quiet-relief']))+'</div><div class="sc-wrap"><div class="sc-hero-copy"><p class="sc-eyebrow">COTTON CARDSTOCK / LACQUERA</p><h1 id="hero-title">Soft cotton.<br>Precise colour.<br><em>A lasting impression.</em></h1><p>Custom cotton business cards, printed one colour at a time. Discover tactile paper, hand-mixed ink and finishing that brings your design into focus.</p><div class="sc-actions">'+button('/materials/cotton/','Explore Cotton Cardstock')+button('/design/','Design help',True)+'</div><div class="sc-hero-facts"><span>300–700 gsm cotton range</span><span>Hand-mixed ink</span><span>Since 2021</span></div></div></div><div class="sc-hero-dots" role="group" aria-label="Homepage photographs">'+''.join(f'<button type="button" data-hero-slide="{i}" aria-label="Show photograph {i+1}" aria-pressed="{str(i==0).lower()}"></button>' for i in range(3))+'<button type="button" data-carousel-toggle aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div></section>'
+    hero_images=[
+        image('gold-crest-pair',cls='is-active',eager=True),
+        image('/hero-embossed-green.jpg','Green cotton business card with blind-embossed lettering',cls='hero-embossed-green',srcset='/hero-embossed-green.jpg 564w'),
+        image('quiet-relief')
+    ]
+    hero='<section class="sc-hero" id="top" data-hero-carousel><div class="sc-hero-slides">'+''.join(hero_images)+'</div><div class="sc-wrap"><div class="sc-hero-copy"><p class="sc-eyebrow">COTTON CARDSTOCK / LACQUERA</p><h1 id="hero-title">Soft cotton.<br>Precise colour.<br><em>A lasting impression.</em></h1><p>Custom cotton business cards, printed one colour at a time. Discover tactile paper, hand-mixed ink and finishing that brings your design into focus.</p><div class="sc-actions">'+button('/materials/cotton/','Explore Cotton Cardstock')+button('/design/','Design help',True)+'</div><div class="sc-hero-facts"><span>300–700 gsm cotton range</span><span>Hand-mixed ink</span><span>Since 2021</span></div></div></div><div class="sc-hero-dots" role="group" aria-label="Homepage photographs">'+''.join(f'<button type="button" data-hero-slide="{i}" aria-label="Show photograph {i+1}" aria-pressed="{str(i==0).lower()}"></button>' for i in range(3))+'<button type="button" data-carousel-toggle aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div></section>'
     products=[('quiet-relief','Cotton Cardstock','Our core collection. Compare five cotton weights and a naturally tactile surface.','/materials/cotton/'),('blue-print-stack','Cotton + Letterpress','Individually mixed ink. Each colour printed in its own pass.','/business-cards/letterpress/'),('gold-crest-closeup','Cotton + Foil','A metallic detail against the quiet texture of cotton.','/business-cards/foil/'),('white-relief-symbols','Cotton + Blind Deboss','An uninked mark, shaped by pressure and revealed by light.','/business-cards/blind-deboss/'),('warm-ivory','Cotton Sample Collection','Start with paper, weight and finishing references you can compare.','/samples/paper-and-impression/'),('editorial-type','Other Materials','Uncoated fine paper, laminated cards, PVC and metal.','/other-materials/')]
     product=section('products',head('THE CORE COLLECTION','Cotton comes first.','Choose your foundation, then build the impression around your design.')+'<div class="sc-grid sc-three">'+''.join(card(*x) for x in products)+'</div><div class="sc-centered">'+button('/business-cards/','Explore all cotton combinations',True)+'</div>')
-    theatre=(ROOT/'snippets/reference-theatre.html').read_text().replace('<h1 id="hero-title">','<h3>').replace('</h1>','</h3>').replace('src="photos/','src="/photos/')
-    build=section('build',head('MATERIAL / STRUCTURE / FINISHING','A closer look<br>at how a card is built.','A temporary Silkcards reference film showing premium card construction and finishing.')+theatre+'<div class="sc-build-notes"><article><h3>The paper.</h3><p>Start with the named cotton stock and the weight that suits your design.</p></article><article><h3>The impression.</h3><p>Each spot colour is mixed and printed separately.</p></article><article><h3>The finishing.</h3><p>Add an appropriate foil, edge or layer, with the whole specification considered together.</p></article></div><div class="sc-centered">'+button('/craft/','Explore finishing options',True)+'</div>','sc-dark')
+    build=''
     finishes=section('finishes',head('COTTON FIRST. EACH FINISH IN ITS PLACE.','Explore the finishing details.','Choose a quiet impression, a change in light or a considered edge. Stock compatibility is shown on each finish page.')+finish_grid()+'<div class="sc-material-panel"><div><p class="sc-eyebrow">OTHER MATERIALS</p><h3>A different surface<br>for a different brief.</h3><p>When cotton is not the right fit, compare natural paper, laminated surfaces, PVC and metal in one place.</p>'+button('/other-materials/','Explore Other Materials',True)+'</div><div class="sc-material-strip">'+''.join(f'<a href="/materials/{id}/">'+image(pic)+f'<span>{label}</span></a>' for id,label,pic in [('uncoated','Fine paper','citron-fibre'),('laminated','Laminated','editorial-type'),('pvc','PVC cards','rounded-black'),('metal','Metal cards','silver-on-charcoal')])+'</div></div>')
     moments=section('moments',head('MADE FOR YOUR NEXT INTRODUCTION','The card has a place in the story.','Explore photographed directions for different identities and ways of presenting your work.')+'<div class="sc-grid sc-three sc-moment-grid">'+''.join(card(*x) for x in [('fine-black-identity','The personal introduction','Typography and a tactile surface, made for a direct handover.','/business-cards/letterpress/'),('gold-line-emblem','The boutique identity','A focused emblem, considered spacing and a small reflective detail.','/business-cards/foil/'),('navy-linework','The design practice','Linework, paper tone and proportion bring an identity together.','/cases/'),('ivory-sleeve-monogram','The complete presentation','Pair a cotton card with a carefully fitted paper sleeve.','/print/paper-sleeves/'),('natural-green-pair','The natural palette','Let paper texture and a limited colour palette carry the design.','/materials/cotton/'),('copper-edge-overlap','The lasting detail','A side profile with colour gives the card another surface to explore.','/business-cards/painted-edge/')])+'</div>')
     steps=[('Choose the paper.','Compare the cotton range and the available paper tones.'),('Select the details.','Choose size, print colours and compatible finishes.'),('Share your artwork.','Send a ready file or tell us what design help you need.'),('Confirm the specification.','Agree the artwork, price, production and delivery details.'),('Print & deliver.','We print to the agreed specification and prepare your order for delivery.')]
@@ -208,7 +213,7 @@ def finish_pages():
         ref=finish_refs.get(id)
         if ref:
             detail_images=sorted(ref['images'],key=lambda im:im['width']*im['height'],reverse=True)
-            caption='Finishing photograph reference: <a href="'+E(detail_images[0]['sourcePage'])+'" target="_blank" rel="noopener noreferrer">Silkcards</a>. Stock and process confirmed by Lacquera.'
+            caption=''
             if id=='letterpress':caption+=' Source photograph shows a cotton debossed impression; it is not a photograph of our letterpress production.'
             if id=='duplex':caption+=' Multi-board construction reference; the final cotton sheet pairing is confirmed separately.'
             b=detail_hero(name+' Business Cards',desc,[x['path'] for x in detail_images],mat,caption)

@@ -65,6 +65,15 @@ CATS = {
         'lead': 'Flat flyers and folded brochures on six papers, from 4 × 6 in to 11 × 17 in or a size of your own. Full colour on both sides at the price of one.',
         'products': ['flyers', 'tri-fold-brochures', 'bi-fold-brochures', 'brochures', 'menu-printing', 'rack-cards', 'real-estate-flyers', 'wedding-programs', 'fine-paper-flyers'],
     },
+    'sleeves-envelopes-invitations': {
+        'name': 'Card Sleeves, Envelopes & Invitations', 'name_zh': '卡套信封邀请函',
+        'path': '/sleeves-envelopes-invitations/', 'img': 'sleeves-category',
+        'title': 'Card Sleeves, Envelopes & Invitations | Lacquera',
+        'desc': 'Custom card sleeves, pocket folders, envelopes and invitation suites with custom shapes, liners, embossing and foil.',
+        'h1': 'Card sleeves, envelopes & invitations',
+        'lead': 'Custom presentation pieces made to your dimensions: card sleeves, pocket folders, envelopes, invitation suites and gift card sleeves. Every project is priced at proof / 校样时报价.',
+        'products': ['card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'],
+    },
 }
 
 COPY = {
@@ -287,6 +296,17 @@ COPY = {
         use='Bath and body, drinks, sauces and chilled products.'),
 }
 
+for _pid, _title, _intro, _use, _keys in [
+    ('card-sleeves', 'Custom Card Sleeves & Pocket Folders', 'Card sleeves and pocket folders cut to your card dimensions, with custom shapes or an arched notch and your choice of stock and finish.', 'Business cards, product cards, membership cards and presentation pieces.', 'card sleeves pocket folders custom shape arched notch'),
+    ('pocket-folders', 'Custom Pocket Folders', 'Presentation folders with one or more pockets, custom die-cut shapes and a considered paper stock for proposals, cards and inserts.', 'Proposals, press kits, welcome packs and premium stationery.', 'pocket folders presentation folders custom die cut'),
+    ('custom-envelopes', 'Custom Envelopes with Liners', 'Custom envelopes made to your dimensions, with printed or plain liners, custom flaps and optional seal details.', 'Invitations, stationery, announcements and premium mailers.', 'custom envelopes envelope liners printed envelopes'),
+    ('invitation-suites', 'Invitation Suites: Card, Sleeve, Envelope & Seal', 'A coordinated invitation suite combining the invitation card, sleeve, envelope and seal, matched across paper and finish.', 'Weddings, launches, celebrations and formal events.', 'invitation suite card sleeve envelope seal'),
+    ('embossed-foil-sleeves', 'Embossed & Foil Sleeves', 'Presentation sleeves with embossing, debossing or foil details for a tactile first impression.', 'Luxury stationery, product launches, gift packaging and premium cards.', 'embossed foil sleeves debossed presentation'),
+    ('gift-card-sleeves', 'Gift Card Sleeves with Optional Ribbon', 'Gift card sleeves with a custom fit, printed detail and optional ribbon closure, finished to match your brand.', 'Gift cards, vouchers, hospitality and retail packaging.', 'gift card sleeves ribbon closure custom'),
+]:
+    COPY[_pid] = dict(title=f'{_title} | Lacquera', desc=_intro, h1=_title, intro=_intro, keys=_keys,
+                      use=_use)
+
 FAQ_COMMON = [
     ('Do I need an account to order?', 'No. Choose your options, enter your email and delivery address on one page, and place the order. You can create an account later if you want to reorder faster.'),
     ('Will I see a proof before printing?', 'Yes. Every order gets a free digital proof by email, usually within one business day. Nothing is printed until you approve it.'),
@@ -298,9 +318,12 @@ FAQ_COMMON = [
 def product_faq(pid, r):
     p = D[pid]; d = p['default']; out = []
     q = d['qty']
-    out.append((f'How much do {q:,} {p["short"].lower()} cost?' if p['engine'] != 'bc' else f'How much do {q} {p["short"].lower()} business cards cost?',
-                f'{q:,} {p["name"].lower()} with our default options cost {money(d["total"])} ({each(d["total"], q)} each), before shipping. '
-                + (f'Prices start at {money(p["min"]["total"])} for {p["min"]["qty"]:,}.' if p.get('min') else '')))
+    if p['engine'] == 'sleeve':
+        out.append((f'How much do {q:,} {p["short"].lower()} cost?', 'This product is priced at proof / 校样时报价 after we confirm the dimensions, materials, quantity and finishing.'))
+    else:
+        out.append((f'How much do {q:,} {p["short"].lower()} cost?' if p['engine'] != 'bc' else f'How much do {q} {p["short"].lower()} business cards cost?',
+                    f'{q:,} {p["name"].lower()} with our default options cost {money(d["total"])} ({each(d["total"], q)} each), before shipping. '
+                    + (f'Prices start at {money(p["min"]["total"])} for {p["min"]["qty"]:,}.' if p.get('min') else '')))
     out.append(('How long does it take?', f'Production takes {d["lead"]} after you approve the proof. Shipping time is added on top and shown at checkout.'))
     e = p['engine']
     if e == 'bc':
@@ -358,13 +381,19 @@ MENU = [
         ('Brochures', [('All brochures & folds', '/flyers-and-brochures/brochures/', '6 folds'), ('Tri-fold brochures', '/flyers-and-brochures/tri-fold-brochures/', ''), ('Bi-fold brochures', '/flyers-and-brochures/bi-fold-brochures/', ''), ('Menus', '/flyers-and-brochures/menu-printing/', ''), ('Wedding programs', '/flyers-and-brochures/wedding-programs/', '')]),
         ('Plan', [('Brochure fold guide', '/guides/brochure-folds/', ''), ('Flyer size guide', '/guides/flyer-sizes/', ''), ('Paper weight chart', '/guides/paper-weight-gsm-lb/', '')]),
     ], ('Tri-fold brochures', '8.5 × 11 in, letter-folded', '/flyers-and-brochures/tri-fold-brochures/', 'tri-fold-brochures')),
+    ('sleeves-envelopes-invitations', 'Card Sleeves, Envelopes & Invitations', [
+        ('Sleeves', [('Card sleeves', '/sleeves-envelopes-invitations/card-sleeves/', 'Custom shape, arched notch'), ('Pocket folders', '/sleeves-envelopes-invitations/pocket-folders/', 'Custom pockets')]),
+        ('Envelopes & suites', [('Custom envelopes', '/sleeves-envelopes-invitations/custom-envelopes/', 'Liners optional'), ('Invitation suites', '/sleeves-envelopes-invitations/invitation-suites/', 'Card + sleeve + envelope + seal'), ('Gift card sleeves', '/sleeves-envelopes-invitations/gift-card-sleeves/', 'Ribbon optional')]),
+        ('Finishing', [('Embossed & foil sleeves', '/sleeves-envelopes-invitations/embossed-foil-sleeves/', 'Tactile premium finish')]),
+    ], ('Invitation suites', 'Card, sleeve, envelope and seal', '/sleeves-envelopes-invitations/invitation-suites/', 'invitation-suites')),
 ]
 LINKS = [('Showcase', '/cases/'), ('Guides', '/guides/'), ('Help & FAQ', '/help/')]
 CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>'
 
 
 def img(slug):
-    return f'/shop/img/{slug}.jpg'
+    ext = 'png' if slug in {'sleeves-category', 'card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'} else 'jpg'
+    return f'/shop/img/{slug}.{ext}'
 
 
 def header():
@@ -396,6 +425,7 @@ def footer():
     cols = [('Business cards', [(t, u) for t, u, s in MENU[0][2][0][1]]),
             ('Cards & stickers', [('Postcards', '/cards-and-postcards/postcards/'), ('Invitations', '/cards-and-postcards/invitations/'), ('Thank-you cards', '/cards-and-postcards/thank-you-cards/'), ('Logo stickers', '/stickers-and-labels/logo-stickers/'), ('Labels', '/stickers-and-labels/')]),
             ('Flyers & brochures', [('Flyers', '/flyers-and-brochures/flyers/'), ('Tri-fold brochures', '/flyers-and-brochures/tri-fold-brochures/'), ('Menus', '/flyers-and-brochures/menu-printing/'), ('Rack cards', '/flyers-and-brochures/rack-cards/'), ('All prices', '/prices/')]),
+            ('Sleeves & invitations', [('Card sleeves', '/sleeves-envelopes-invitations/card-sleeves/'), ('Custom envelopes', '/sleeves-envelopes-invitations/custom-envelopes/'), ('Invitation suites', '/sleeves-envelopes-invitations/invitation-suites/'), ('Gift card sleeves', '/sleeves-envelopes-invitations/gift-card-sleeves/')]),
             ('Help', [('Help & FAQ', '/help/'), ('How ordering works', '/help/#ordering'), ('Artwork setup', '/guides/artwork-setup/'), ('Delivery', '/delivery/'), ('Contact', '/contact/')])]
     c = ''.join(f'<div><h3>{E(h)}</h3><ul>' + ''.join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in items) + '</ul></div>' for h, items in cols)
     return f'''<footer class="lqx-footer"><div class="lqx-wrap"><div class="lqx-foot-grid"><div><img src="/brand/lacquera-lockup-light.svg?v=41" alt="Lacquera" width="185" height="34" style="height:30px;width:auto;margin-bottom:14px"><p style="max-width:32ch;font-size:14px;color:#b7b3c6">Paper, printing and finishing for business cards, cards, stickers and brochures, since 2021.</p><p style="font-size:14px"><a href="mailto:lacqueras@gmail.com">lacqueras@gmail.com</a></p></div>{c}</div>
@@ -485,6 +515,12 @@ def facts(pid):
         rows.append(('Printing', 'Full colour (CMYK) on the front. No white ink.'))
         rows.append(('Minimum order', '50 per design'))
         rows.append(('Production time', '3–4 business days'))
+    if e == 'sleeve':
+        rows.extend([('Format', 'Custom dimensions and custom shape, including arched notch options'),
+                     ('Paper and finish', 'Paper stock, printing, embossing, debossing, foil, liners and optional ribbon are selected with the proof'),
+                     ('Minimum order', 'Confirmed with the proof'),
+                     ('Price', 'Priced at proof / 校样时报价'),
+                     ('Production time', 'Confirmed with the proof')])
     return rows
 
 
@@ -504,15 +540,19 @@ def product_page(pid):
     cr, crld = crumbs([('Home', '/'), (cat['name'], cat['path']), (p['name'], None)])
     faqs = product_faq(pid, p)
     fh, fld = faq_html(faqs)
-    answer = (f'<strong>{q:,} {E(p["name"].lower())} cost {money(d["total"])}</strong> ({each(d["total"], q)} each) with the options shown. '
+    quoted_product = p['engine'] == 'sleeve'
+    answer = (f'<strong>{q:,} {E(p["name"].lower())} are priced at proof / 校样时报价</strong> with the options shown. ' if quoted_product else f'<strong>{q:,} {E(p["name"].lower())} cost {money(d["total"])}</strong> ({each(d["total"], q)} each) with the options shown. '
               + (f'Orders start at {money(p["min"]["total"])} for {p["min"]["qty"]:,}. ' if p.get('min') else '')
               + f'Production takes {E(d["lead"])} after you approve a free digital proof.')
-    tables = ''.join(table_html(t) for t in p['tables'])
+    tables = ('<p class="lqx-answer">Priced at proof / 校样时报价. Send your dimensions, quantity, paper and finishing requirements for a confirmed quote.</p>'
+              if quoted_product else ''.join(table_html(t) for t in p['tables']))
     if p.get('finishTable') and p['finishTable']['rows']:
         tables += table_html({**p['finishTable'], 'note': 'Added to the card price. Foil and per-side finishes are per colour, per side.'}, 'Finish')
     fact_rows = ''.join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in facts(pid))
     opts = ''
-    if p['engine'] == 'bc':
+    if p['engine'] == 'sleeve':
+        opts = '<h3>Choose with the studio</h3><ul>' + ''.join(f'<li>{E(x)}</li>' for x in C['sleeves']['products'][next(i for i, x in enumerate(C['sleeves']['products']) if x['id'] == pid)]['options']) + '</ul><p class="lqx-note">Priced at proof / 校样时报报价. We confirm dimensions, materials, quantities and finishing before production.</p>'
+    elif p['engine'] == 'bc':
         opts = ''.join(f'<li><b>{E(v["name"])}</b>: {E(v["note"] or "")} Minimum {v["minimum"]}.</li>' for v in p['variants'])
         opts = f'<h3>Thickness options</h3><ul>{opts}</ul>'
         opts += '<h3>Finishes</h3><ul>' + ''.join(f'<li><b>{E(f["name"])}</b>: {E(f["text"])} Available on {E(", ".join(f["on"]) or "request")}.</li>' for f in p['finishes'] if f['id'] not in ('spot',)) + '</ul>'
@@ -529,7 +569,7 @@ def product_page(pid):
     body = f'''<div class="lqx-wrap">{cr}
 <div class="lqx-product"><div class="lqx-gallery"><img src="{img(pid)}" alt="{E(p['name'])} by Lacquera" width="1200" height="900" fetchpriority="high"></div>
 <div><h1>{E(cp['h1'])}</h1><p class="lqx-sum">{E(cp['intro'])}</p>
-<div class="lqx-config" id="lqx-config" data-product="{pid}" data-image="{img(pid)}"><p class="lqx-note">Loading prices… From {money(p['min']['total'] if p.get('min') else d['total'])}.</p></div></div></div></div>
+<div class="lqx-config" id="lqx-config" data-product="{pid}" data-image="{img(pid)}"><p class="lqx-note">{'Priced at proof / 校样时报价.' if quoted_product else 'Loading prices… From ' + money(p['min']['total'] if p.get('min') else d['total']) + '.'}</p></div></div></div></div>
 <section class="lqx-section" id="price"><div class="lqx-wrap"><h2>{E(p['name'])} prices</h2><div class="lqx-answer"><p>{answer}</p></div><div style="margin-top:28px">{tables}</div></div></section>
 <section class="lqx-section" id="specs"><div class="lqx-wrap lqx-facts"><div><h2>Quick facts</h2><p>{E(cp['use'])}</p><p class="lqx-note">Last updated {TODAY}.</p></div><dl class="lqx-dl">{fact_rows}</dl></div></section>
 <section class="lqx-section" id="options"><div class="lqx-wrap"><h2>Options explained</h2>{opts}</div></section>
@@ -538,27 +578,32 @@ def product_page(pid):
 <section class="lqx-section"><div class="lqx-wrap"><h2>Related products</h2><div class="lqx-grid">{rel}</div></div></section>'''
     prod_ld = {"@type": "Product", "@id": url + "#product", "name": p['name'], "description": cp['desc'], "image": SITE + img(pid), "sku": pid,
                "brand": {"@type": "Brand", "name": "Lacquera"}, "manufacturer": {"@id": SITE + "/#organization"}, "category": cat['name'],
-               "offers": offer_ld(pid, url),
+               "offers": ({"@type": "Offer", "priceCurrency": "USD", "description": "Priced at proof / 校样时报价", "url": url} if quoted_product else offer_ld(pid, url)),
                "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in facts(pid)]}
     how = {"@type": "HowTo", "name": f"How to order {p['name'].lower()}", "step": [
         {"@type": "HowToStep", "name": "Choose options", "text": "Pick size, paper and quantity; the price updates instantly."},
         {"@type": "HowToStep", "name": "Check out", "text": "Enter email and delivery address on one page. No account needed."},
         {"@type": "HowToStep", "name": "Approve the proof", "text": "Approve the free digital proof emailed within one business day; printing starts after approval."}]}
     page(path, cp['title'], cp['desc'], body, [crld, prod_ld, fld, how], image=SITE + img(pid))
-    INDEX.append({'t': p['name'], 'u': path, 'c': cat['name'] + (f' · from {money(p["min"]["total"])}' if p.get('min') else ''), 'k': cp['keys']})
+    INDEX.append({'t': p['name'], 'u': path, 'c': cat['name'] + (' · priced at proof / 校样时报价' if quoted_product else f' · from {money(p["min"]["total"])}'), 'k': cp['keys']})
 
 
 def tile(pid):
     p = D[pid]
     return (f'<a class="lqx-tile" href="{p["path"]}"><img src="{img(pid)}" alt="" loading="lazy" width="600" height="450"><h3>{E(p["name"])}</h3>'
-            f'<p>{E(COPY[pid]["intro"].split(". ")[0])}.</p><p class="lqx-from">From {money(p["min"]["total"] if p.get("min") else p["default"]["total"])}</p></a>')
+            f'<p>{E(COPY[pid]["intro"].split(". ")[0])}.</p><p class="lqx-from">{("Priced at proof / 校样时报价" if p["engine"] == "sleeve" else "From " + money(p["min"]["total"] if p.get("min") else p["default"]["total"]))}</p></a>')
 
 
 def category_page(key):
     cat = CATS[key]
     cr, crld = crumbs([('Home', '/'), (cat['name'], None)])
     tiles = ''.join(tile(x) for x in cat['products'])
-    rows = ''.join(f'<tr><th scope="row"><a href="{D[x]["path"]}">{E(D[x]["name"])}</a></th><td>{E(COPY[x]["use"])}</td><td class="n">{money(D[x]["min"]["total"])}</td><td class="n">{D[x]["min"]["qty"]:,}</td><td>{E(D[x]["default"]["lead"])}</td></tr>' for x in cat['products'] if D[x].get('min'))
+    def row(x):
+        p = D[x]; quoted = p['engine'] == 'sleeve'
+        price_label = 'Priced at proof / 校样时报价' if quoted else money(p['min']['total'])
+        qty_label = 'To confirm' if quoted else f'{p["min"]["qty"]:,}'
+        return f'<tr><th scope="row"><a href="{p["path"]}">{E(p["name"])}</a></th><td>{E(COPY[x]["use"])}</td><td class="n">{price_label}</td><td class="n">{qty_label}</td><td>{E(p["default"]["lead"])}</td></tr>'
+    rows = ''.join(row(x) for x in cat['products'] if D[x].get('min') or D[x]['engine'] == 'sleeve')
     cmp = f'<div class="lqx-scroll"><table class="lqx-table"><thead><tr><th>Product</th><th>Best for</th><th class="n">From</th><th class="n">Min. qty</th><th>Production</th></tr></thead><tbody>{rows}</tbody></table></div>'
     faqs = []
     if key == 'business-cards':
@@ -571,6 +616,9 @@ def category_page(key):
     elif key == 'stickers-and-labels':
         faqs = [('How are stickers priced?', 'By area, material band and the total quantity across all your designs. Every shape costs the same. A 2 in circle on coated paper costs $18.06 for 100.'),
                 ('Are your stickers vinyl?', 'No. We use coated and fine papers and PP plastic film. White waterproof PP resists water and tearing; clear and matte silver are thin films printed without white ink.')]
+    elif key == 'sleeves-envelopes-invitations':
+        faqs = [('How are these products priced?', 'Every sleeve, envelope and invitation suite is priced at proof / 校样时报价 after we confirm the dimensions, materials, quantity and finishing.'),
+                ('Can you make custom shapes?', 'Yes. Custom shapes, arched notches, liners, embossing, foil and optional ribbon closures are reviewed with the proof.')]
     else:
         faqs = [('What is the minimum order?', '200 pieces for every flyer and brochure.'),
                 ('Which fold should I choose?', 'Tri-fold (letter fold) is the classic brochure. Half fold makes a simple four-panel booklet. Z-fold opens like a map, gate fold opens like doors, and accordions give 4 or 5 panels in a row.')]
