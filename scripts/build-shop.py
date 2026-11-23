@@ -392,8 +392,16 @@ CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.
 
 
 def img(slug):
-    ext = 'png' if slug in {'sleeves-category', 'card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'} else 'jpg'
+    ext = 'png' if slug in {'sleeves-category', 'card-sleeves', 'pocket-folders', 'custom-envelopes', 'invitation-suites', 'embossed-foil-sleeves', 'gift-card-sleeves'} else 'webp' if slug in {'bc-cotton', 'bc-pvc', 'bc-metal'} else 'jpg'
     return f'/shop/img/{slug}.{ext}'
+
+
+def image_alt(pid):
+    return {
+        'bc-cotton': 'White cotton letterpress business card stack with a blind embossed Marlena Schreckengost Visual Design mark.',
+        'bc-pvc': 'Black PVC business card stack with Project M Technical Experts branding.',
+        'bc-metal': 'Brushed gold metal business cards with engraved lettering and printed contact details.',
+    }.get(pid, f'{D[pid]["name"]} by Lacquera')
 
 
 def header():
@@ -405,7 +413,7 @@ def header():
             for h, items in cols)
         cats += (f'<li><button class="lqx-cat" aria-expanded="false" aria-controls="lqx-p-{key}">{E(label)}{CHEV}</button>'
                  f'<div class="lqx-panel" id="lqx-p-{key}" hidden><div class="lqx-panel-in"><a class="lqx-all" href="/{key}/">All {E(label.lower())} &rarr;</a>{colhtml}'
-                 f'<a class="lqx-feature" href="{feat[2]}"><b>{E(feat[0])}</b><span>{E(feat[1])}</span><img src="{img(feat[3])}" alt="" loading="lazy" width="600" height="450"></a></div></div></li>')
+                 f'<a class="lqx-feature" href="{feat[2]}"><b>{E(feat[0])}</b><span>{E(feat[1])}</span><img src="{img(feat[3])}" alt="{E(image_alt(feat[3])) if feat[3] in D else ""}" loading="lazy" width="600" height="450"></a></div></div></li>')
     cats += ''.join(f'<li><a class="lqx-cat" href="{u}">{E(t)}</a></li>' for t, u in LINKS)
     drawer = ''.join(f'<details><summary>{E(label)}</summary><a href="/{key}/">All {E(label.lower())}</a>' + ''.join(
         f'<h4>{E(h)}</h4>' + ''.join(f'<a href="{u}">{E(t)}</a>' for t, u, s in items) for h, items in cols) + '</details>'
@@ -413,7 +421,7 @@ def header():
     drawer += '<div>' + ''.join(f'<a href="{u}">{E(t)}</a>' for t, u in LINKS + [('Free sample kit', '/sample-kit/'), ('Your account', '/account/'), ('Contact the studio', '/contact/')]) + '</div>'
     return f'''<a class="lqx-skip" href="#main">Skip to content</a>
 <header class="lqx-header"><div class="lqx-wrap lqx-top">
-<a class="lqx-brand" href="/" aria-label="Lacquera home"><img src="/brand/lacquera-lockup.svg?v=41" alt="Lacquera" width="185" height="34"></a>
+<a class="lqx-brand" href="/" aria-label="Lacquera home"><img src="/brand/lacquera-lockup.svg?v=42" alt="Lacquera" width="139" height="26"></a>
 <div class="lqx-search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search business cards, stickers, brochures…" aria-label="Search products" autocomplete="off"><div class="lqx-results" role="listbox"></div></div>
 <div class="lqx-actions"><a class="lqx-text" href="/help/">Help</a><a class="lqx-icon" href="/account/" aria-label="Your account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a><a class="lqx-icon" href="/checkout/" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h11.3L21 7H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><span class="lqx-count"></span></a><a class="lqx-kit" href="/sample-kit/">Free sample kit</a><button class="lqx-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="lqx-drawer"><span></span><span></span><span></span></button></div>
 </div><nav class="lqx-cats" aria-label="Products"><ul>{cats}</ul></nav></header>
@@ -428,7 +436,7 @@ def footer():
             ('Sleeves & invitations', [('Card sleeves', '/sleeves-envelopes-invitations/card-sleeves/'), ('Custom envelopes', '/sleeves-envelopes-invitations/custom-envelopes/'), ('Invitation suites', '/sleeves-envelopes-invitations/invitation-suites/'), ('Gift card sleeves', '/sleeves-envelopes-invitations/gift-card-sleeves/')]),
             ('Help', [('Help & FAQ', '/help/'), ('How ordering works', '/help/#ordering'), ('Artwork setup', '/guides/artwork-setup/'), ('Delivery', '/delivery/'), ('Contact', '/contact/')])]
     c = ''.join(f'<div><h3>{E(h)}</h3><ul>' + ''.join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in items) + '</ul></div>' for h, items in cols)
-    return f'''<footer class="lqx-footer"><div class="lqx-wrap"><div class="lqx-foot-grid"><div><img src="/brand/lacquera-lockup-light.svg?v=41" alt="Lacquera" width="185" height="34" style="height:30px;width:auto;margin-bottom:14px"><p style="max-width:32ch;font-size:14px;color:#b7b3c6">Paper, printing and finishing for business cards, cards, stickers and brochures, since 2021.</p><p style="font-size:14px"><a href="mailto:lacqueras@gmail.com">lacqueras@gmail.com</a></p></div>{c}</div>
+    return f'''<footer class="lqx-footer"><div class="lqx-wrap"><div class="lqx-foot-grid"><div><img src="/brand/lacquera-lockup-light.svg?v=42" alt="Lacquera" width="139" height="26" style="height:23px;width:auto;margin-bottom:14px"><p style="max-width:32ch;font-size:14px;color:#b7b3c6">Paper, printing and finishing for business cards, cards, stickers and brochures, since 2021.</p><p style="font-size:14px"><a href="mailto:lacqueras@gmail.com">lacqueras@gmail.com</a></p></div>{c}</div>
 <div class="lqx-foot-bottom"><span>&copy; {datetime.date.today().year} Lacquera. Prices in USD.</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></span></div></div></footer>'''
 
 
@@ -567,7 +575,7 @@ def product_page(pid):
     related = [x for x in cat['products'] if x != pid][:4]
     rel = ''.join(tile(x) for x in related)
     body = f'''<div class="lqx-wrap">{cr}
-<div class="lqx-product"><div class="lqx-gallery"><img src="{img(pid)}" alt="{E(p['name'])} by Lacquera" width="1200" height="900" fetchpriority="high"></div>
+<div class="lqx-product"><div class="lqx-gallery"><img src="{img(pid)}" alt="{E(image_alt(pid))}" width="1200" height="900" fetchpriority="high"></div>
 <div><h1>{E(cp['h1'])}</h1><p class="lqx-sum">{E(cp['intro'])}</p>
 <div class="lqx-config" id="lqx-config" data-product="{pid}" data-image="{img(pid)}"><p class="lqx-note">{'Priced at proof / 校样时报价.' if quoted_product else 'Loading prices… From ' + money(p['min']['total'] if p.get('min') else d['total']) + '.'}</p></div></div></div></div>
 <section class="lqx-section" id="price"><div class="lqx-wrap"><h2>{E(p['name'])} prices</h2><div class="lqx-answer"><p>{answer}</p></div><div style="margin-top:28px">{tables}</div></div></section>
@@ -585,12 +593,12 @@ def product_page(pid):
         {"@type": "HowToStep", "name": "Check out", "text": "Enter email and delivery address on one page. No account needed."},
         {"@type": "HowToStep", "name": "Approve the proof", "text": "Approve the free digital proof emailed within one business day; printing starts after approval."}]}
     page(path, cp['title'], cp['desc'], body, [crld, prod_ld, fld, how], image=SITE + img(pid))
-    INDEX.append({'t': p['name'], 'u': path, 'c': cat['name'] + (' · priced at proof / 校样时报价' if quoted_product else f' · from {money(p["min"]["total"])}'), 'k': cp['keys']})
+    INDEX.append({'t': p['name'], 'u': path, 'c': cat['name'] + (' · priced at proof / 校样时报价' if quoted_product else f' · from {money(p["min"]["total"])}'), 'k': cp['keys'], 'image': img(pid), 'alt': image_alt(pid)})
 
 
 def tile(pid):
     p = D[pid]
-    return (f'<a class="lqx-tile" href="{p["path"]}"><img src="{img(pid)}" alt="" loading="lazy" width="600" height="450"><h3>{E(p["name"])}</h3>'
+    return (f'<a class="lqx-tile" href="{p["path"]}"><img src="{img(pid)}" alt="{E(image_alt(pid))}" loading="lazy" width="600" height="450"><h3>{E(p["name"])}</h3>'
             f'<p>{E(COPY[pid]["intro"].split(". ")[0])}.</p><p class="lqx-from">{("Priced at proof / 校样时报价" if p["engine"] == "sleeve" else "From " + money(p["min"]["total"] if p.get("min") else p["default"]["total"]))}</p></a>')
 
 
