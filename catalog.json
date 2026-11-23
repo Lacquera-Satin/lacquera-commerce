@@ -750,7 +750,7 @@
       "name": "Cotton Letterpress",
       "line": "Words with depth.",
       "description": "A crisp letterpress impression brings type and linework into the surface of cotton paper. Build your card around a name, a mark, or a carefully chosen colour.",
-      "image": "letterpress.jpg",
+      "image": "shop/img/bc-cotton.webp",
       "category": "quiet",
       "finish": [],
       "ink": "1",
@@ -1030,6 +1030,7 @@
       "line": "Choose the way it feels.",
       "description": "A printed card with a protective surface. Explore a quiet matte, a reflective gloss or a soft-touch direction.",
       "photo": "editorial-type",
+      "image": "/shop/img/bc-laminated.webp",
       "features": [
         "Full-colour printing",
         "Matte, gloss & soft touch",
@@ -1047,6 +1048,7 @@
       "line": "Made for repeat encounters.",
       "description": "A durable plastic format for a card that is handled again and again. Compare three thicknesses and a matte, gloss or frosted surface.",
       "photo": null,
+      "image": "/shop/img/bc-pvc.webp",
       "features": [
         "85.5 × 54 mm format",
         "Rounded corners",
@@ -1065,6 +1067,7 @@
       "line": "A different kind of weight.",
       "description": "Explore a rigid metal card, a brushed or reflective surface, and a mark engraved, etched or printed into the design.",
       "photo": null,
+      "image": "/shop/img/bc-metal.webp",
       "features": [
         "0.3–1.0 mm thickness",
         "Brushed, matte & mirror",

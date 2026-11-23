@@ -17,6 +17,7 @@ def intro(kicker,title,description):return f'<section class="page-intro wrap"><p
 def img(id,cls='',lazy=True):
  p=photoMap[id];return f'<img class="{cls}" src="/library/{p["filename"]}" alt="{e(p["description"])}"'+(' loading="lazy"' if lazy else '')+'>'
 def materialVisual(f):
+ if f.get('image'):return f'<img src="{e(f["image"])}" alt="{e(f["name"])} product reference" loading="lazy">'
  if f['photo']:return img(f['photo'])
  return f'<div class="material-illustration material-{f["id"]}"><div><span>Lacquera</span><small>ANOTHER KIND OF IMPRESSION</small></div><div><span>漆域</span></div><small>ILLUSTRATIVE MATERIAL STUDY</small></div>'
 def write(slug,title,body,active=''):
@@ -37,7 +38,7 @@ for f in data['families']:
 # Preserve the earlier paper-library address as a rich cotton landing page.
 (public/'papers/index.html').write_text((public/'materials/cotton/index.html').read_text())
 # Business card collection with both material and craft entries.
-craftCards=''.join(f'<article class="direction-card"><a href="/business-cards/{p["id"]}/"><img src="/photos/{p["image"]}" alt="{e(p["name"])} print reference" loading="lazy"><span>{p["name"]}<i>↗</i></span></a></article>' for p in data['products'])
+craftCards=''.join(f'<article class="direction-card"><a href="/business-cards/{p["id"]}/"><img src="{("/" if p["image"].startswith("shop/") else "/photos/")}{p["image"]}" alt="{e(p["name"])} print reference" loading="lazy"><span>{p["name"]}<i>↗</i></span></a></article>' for p in data['products'])
 write('business-cards','Business cards',intro('THE CARD COLLECTION','Small format.<br><em>Endless character.</em>','Choose a material first, or follow a detail that speaks to you. Each direction can be shaped around your own design.')+'<section class="material-grid wrap">'+materialCards+'</section><section class="direction-section wrap"><span class="kicker">OR BEGIN WITH A FINISH</span><h2>Follow the <em>detail.</em></h2><div class="direction-grid">'+craftCards+'</div></section><section class="two-paths wrap"><div><h2>Have the artwork?</h2><p>Choose your format, printing and finishes, then send a complete request to the studio.</p>'+link('/configure/','Build your card')+'</div><div><h2>Have an idea?</h2><p>Explore typography, layout and a material direction with design assistance.</p>'+link('/design/','Explore design assistance')+'</div></section>','business-cards')
 # Craft catalogue, grouped by the material they belong to.
 mainfinishes=[f for f in data['finishes'] if f['id'] in ['foil','deboss','emboss','edge','duplex','diecut','coldfoil','raiseduv','flatuv','doming','laser','nfc','engraving','etching','lasernumber','numbering']]

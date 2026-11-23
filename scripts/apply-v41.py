@@ -33,8 +33,8 @@ def add_link(html, href):
 def lockup(html):
     def sub(m):
         light = '-light' if m.group(2) == 'light' else ''
-        return (f'{m.group(1)}<span class="brand-lockup"><img src="/brand/lacquera-lockup{light}.svg?v={V}" '
-                f'alt="Lacquera" width="2347" height="432"></span></a>')
+        return (        f'{m.group(1)}<span class="brand-lockup"><img src="/brand/lacquera-lockup{light}.svg?v=42" '
+        f'alt="Lacquera" width="139" height="26"></span></a>')
     new, n = LOCKUP.subn(sub, html)
     if n or 'brand-lockup' in new:
         new = add_link(new, '/brand-lockup.css')

@@ -2,8 +2,8 @@
 body[data-redesign]{--lc-display:Georgia,'Times New Roman',serif}
 body[data-redesign].studio-shell .sc-header,body[data-redesign].showroom-home .sc-header,body[data-redesign].showroom-home .sc-header.is-scrolled{background:rgba(245,242,236,.83)!important;-webkit-backdrop-filter:blur(18px) saturate(110%);backdrop-filter:blur(18px) saturate(110%);border-bottom-color:rgba(23,36,59,.13);height:76px;min-height:76px}
 body[data-redesign] .sc-header .inner-brand,body[data-redesign] .sc-footer .inner-brand{display:inline-flex!important;align-items:center!important;gap:9px!important;width:auto;flex:none;line-height:1}
-body[data-redesign].studio-shell .sc-header .inner-brand>img:first-child,body[data-redesign] .sc-footer .inner-brand>img:first-child{width:26px!important;height:18px!important;object-fit:contain;flex:none;filter:none!important}
-body[data-redesign].studio-shell .sc-header .inner-brand img.sc-wordmark,body[data-redesign] .sc-footer .inner-brand img.sc-wordmark{width:100px!important;height:auto!important;aspect-ratio:1969/351;object-fit:contain;flex:none;filter:none!important}
+body[data-redesign].studio-shell .sc-header .inner-brand .brand-lockup{height:27px!important;width:auto!important;object-fit:contain;flex:none;filter:none!important}
+body[data-redesign] .sc-footer .inner-brand .brand-lockup{height:32px!important;width:auto!important;object-fit:contain;flex:none;filter:none!important}
 body[data-redesign] .sc-header .header-actions{display:flex;align-items:center;gap:14px;flex:none}
 body[data-redesign] .account-entry{width:40px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--lc-navy);transition:background .2s}
 body[data-redesign] .account-entry:hover{background:#17243b0c}
