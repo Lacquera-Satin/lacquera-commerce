@@ -55,7 +55,7 @@ def configurator(html):
     if 'configure-simplify' in html:
         return html, False
     html = add_link(html, '/configure-simplify.css')
-    html, n = re.subn(r'(<script src="/configure\.js[^"]*"[^>]*></script>)', rf'\1<script src="/configure-simplify.js?v={V}" defer></script>', html, count=1)
+    html, n = re.subn(r'(<script src="/configure\.js[^"]*"[^>]*></script>)', rf'\1<script src="/configure-simplify.js?v={V}" defer></script><script src="/configure-pay.js?v={V}" defer></script>', html, count=1)
     return html, bool(n)
 
 

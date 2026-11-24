@@ -241,3 +241,4 @@
 /* Legacy pages that keep their own CSS: hide the old header if both are present. */
 body.lqx-legacy .inner-header,body.lqx-legacy #site-menu{display:none!important}
 body.lqx-legacy .lqx-header{font-family:var(--sans)}
+#lqx-co-paypal[hidden]{display:none!important}

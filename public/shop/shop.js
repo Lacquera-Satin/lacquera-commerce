@@ -226,7 +226,7 @@ async function initConfigurator() {
 // ---------------------------------------------------------------- checkout
 async function initCheckout() {
   const root = $('#lqx-checkout'); if (!root) return;
-  const [c, settings] = await Promise.all([catalog(), fetch('/shop/settings.json?v=42').then(r => r.json())]);
+  const [c, settings, pays] = await Promise.all([catalog(), fetch('/shop/settings.json?v=42').then(r => r.json()), fetch('/api/shop/payments').then(r => r.json()).catch(() => ({}))]);
   const form = $('#lqx-co-form');
   const list = $('#lqx-co-items');
   const countrySel = form.elements.country;
@@ -234,7 +234,9 @@ async function initCheckout() {
   try { const saved = JSON.parse(localStorage.getItem('lqx-buyer') || '{}'); for (const [k, v] of Object.entries(saved)) if (form.elements[k] && v && form.elements[k].type !== 'radio') form.elements[k].value = v; } catch {}
 
   function lines() {
-    return cart.get().map(it => ({it, q: P.quote(c, it.id, it.sel)}));
+    return cart.get().map(it => ({it, q: it.id === 'card-config'
+      ? {ok: true, errors: [], total: it.total, quoted: it.pending || [], lines: (it.lines || []).map(label => ({label}))}
+      : P.quote(c, it.id, it.sel)}));
   }
   function shipping(subtotal) {
     const s = settings.shipping; if (!s.enabled) return null;
@@ -248,39 +250,43 @@ async function initCheckout() {
   function render() {
     const L = lines();
     if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
-    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3><p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${P.PRODUCTS[it.id]?.path || '/shop/'}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${money(q.total)}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
+    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3><p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${money(q.total)}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
     const sub = L.reduce((s, x) => s + x.q.total, 0);
     const ship = shipping(sub);
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
-    const payNow = settings.payments.stripe && settings.shipping.enabled && ship != null && !quoted;
-    $('#lqx-co-totals').innerHTML = `<div><span>Products</span><span>${money(sub)}</span></div><div><span>Shipping</span><span>${ship == null ? 'confirmed with your proof' : ship === 0 ? 'Free' : money(ship)}</span></div><div><span>Sales tax / VAT</span><span>${esc(settings.taxNote)}</span></div><div class="is-grand"><span>${ship == null || quoted ? 'Estimated total' : 'Total'}</span><span>${money(total)}</span></div>`;
-    const btn = $('#lqx-co-submit');
-    btn.textContent = payNow ? `Pay securely · ${money(total)}` : 'Place order (pay after proof)';
-    btn.dataset.mode = payNow ? 'pay' : 'proof';
-    $('#lqx-co-how').textContent = payNow ? 'You’ll pay on Stripe’s secure page. We email a free digital proof before anything is printed.' : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
+    const online = (pays.stripe || pays.paypal) && total > 0 && L.every(x => x.q.ok);
+    const mark = {pay: online, card: online && pays.stripe, paypal: online && pays.paypal};
+    const btn = $('#lqx-co-submit'), pp = $('#lqx-co-paypal');
+    btn.textContent = mark.card ? `Pay by card · ${money(total)}` : mark.paypal ? `Pay with PayPal · ${money(total)}` : 'Place order (pay after proof)';
+    btn.dataset.mode = online ? 'pay' : 'proof';
+    btn.dataset.provider = mark.card ? 'stripe' : mark.paypal ? 'paypal' : '';
+    pp.hidden = !(mark.card && mark.paypal);
+    if (!pp.hidden) pp.textContent = `Pay with PayPal · ${money(total)}`;
+    $('#lqx-co-how').textContent = online ? `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
     $('#lqx-speed').hidden = !settings.shipping.enabled;
     root.hidden = false;
   }
   list.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { cart.remove(b.dataset.remove); render(); } });
   form.addEventListener('change', e => { if (['country', 'speed', 'artwork'].includes(e.target.name)) render(); $('#lqx-link').hidden = form.elements.artwork.value !== 'link'; });
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = $('#lqx-co-submit'), err = $('#lqx-co-error'); err.hidden = true;
+  $('#lqx-co-paypal').addEventListener('click', () => submitOrder($('#lqx-co-paypal'), 'paypal'));
+  form.addEventListener('submit', e => { e.preventDefault(); submitOrder($('#lqx-co-submit'), $('#lqx-co-submit').dataset.provider); });
+  async function submitOrder(btn, provider) {
+    const err = $('#lqx-co-error'); err.hidden = true;
     if (!form.reportValidity()) return;
     const fd = Object.fromEntries(new FormData(form));
     try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}
     btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
     try {
       const res = await fetch('/api/shop/order', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
-        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: btn.dataset.mode, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd})});
+        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: $('#lqx-co-submit').dataset.mode, provider, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd})});
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'The order could not be sent. Please try again, or email the studio.');
       if (window.gtag) gtag('event', 'begin_checkout', {currency: 'USD', value: data.total});
       cart.set([]); delete sessionStorage.lqxOrderKey;
       location.href = data.payUrl || `/order/thanks/?order=${encodeURIComponent(data.order)}`;
     } catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; btn.textContent = label; }
-  });
+  }
   render();
 }
 

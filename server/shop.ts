@@ -9,8 +9,9 @@ import settings from '../public/shop/settings.json';
 import {quote, PRODUCTS as PRODUCTS_} from '../public/shop/pricing.mjs';
 const PRODUCTS = PRODUCTS_ as Record<string, {name: string; engine: string; path: string}>;
 import {notifyOwner, type NotifyEnv} from './notify';
+import {priceConfig, CONFIG_ID} from './config-price';
 
-export type ShopEnv = NotifyEnv & {DB?: D1Database; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string};
+export type ShopEnv = NotifyEnv & {DB?: D1Database; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYPAL_ENV?: string};
 type Json = Record<string, unknown>;
 
 class HttpError extends Error { constructor(public status: number, message: string) { super(message); } }
@@ -105,6 +106,11 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
 
   // Recompute every line from the catalog.
   const priced = items.map((it: any) => {
+    if (it && it.id === CONFIG_ID) {
+      const cq = priceConfig(it.sel);
+      if (!cq.ok) throw new HttpError(400, cq.errors[0]);
+      return {id: CONFIG_ID, sel: it.sel, name: cq.name, q: cq};
+    }
     if (!it || typeof it.id !== 'string' || !PRODUCTS[it.id]) throw new HttpError(400, 'A product in your cart is no longer available.');
     const q = quote(catalog, it.id, it.sel || {});
     if (!q.ok) throw new HttpError(400, `${PRODUCTS[it.id].name}: ${q.errors[0]}`);
@@ -128,8 +134,8 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     `Order ${orderNo}`,
     ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}`, ...p.q.lines.map((l: any) => `   - ${l.label}: ${l.amount == null ? 'price at proof' : money(l.amount)}`)]),
     `Products: ${money(subtotal)}`,
-    `Shipping (${customer.speed}): ${ship == null ? 'to confirm with proof' : money(ship)}`,
-    `Total: ${money(total)}${quoted || ship == null ? ' (estimate)' : ''}`,
+    `Shipping (${customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
+    `Total due now: ${money(total)}${quoted || ship == null ? ' (known items only; the rest is billed after proof)' : ''}`,
     '',
     `Ship to: ${customer.name}, ${customer.address}, ${customer.city} ${customer.postcode}, ${customer.country}${customer.phone ? ' · ' + customer.phone : ''}`,
     `Artwork: ${customer.artwork === 'link' ? customer.artworkLink : customer.artwork === 'design' ? 'needs design help' : 'will send after ordering'}`,
@@ -146,13 +152,20 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const alert = notifyOwner(env, {kind: 'inquiry', name: customer.name, email: customer.email, subject: `New order ${orderNo} · ${money(total)}`, message, context: summary}).catch(() => undefined);
   if (ctx) ctx.waitUntil(alert); else await alert;
 
-  // Pay now, only when everything is known and Stripe is switched on.
+  // Pay now: the known amount is charged; anything still priced at proof is billed later.
   let payUrl: string | undefined;
-  if (b.mode === 'pay' && (settings as any).payments?.stripe && env.STRIPE_SECRET_KEY && ship != null && !quoted) {
+  const provider = b.provider === 'paypal' ? 'paypal' : 'stripe';
+  if (b.mode === 'pay' && total > 0) {
     const lines = priced.map(p => ({name: `${p.name}: ${p.q.lines[0]?.label || ''}`, amount: p.q.total}));
     if (ship) lines.push({name: `Shipping (${customer.speed})`, amount: ship});
-    const s = await stripeSession(env, url.origin, orderNo, customer.email, lines);
-    if (s?.url) { payUrl = s.url; await db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind(s.id || '', orderNo).run(); }
+    if (provider === 'paypal' && env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET) {
+      const pp = await paypalCreate(env, url.origin, orderNo, total);
+      if (pp) { payUrl = pp.url; await db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind('pp:' + pp.id, orderNo).run(); }
+    } else if (provider === 'stripe' && env.STRIPE_SECRET_KEY) {
+      const s = await stripeSession(env, url.origin, orderNo, customer.email, lines);
+      if (s?.url) { payUrl = s.url; await db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind(s.id || '', orderNo).run(); }
+    }
+    if (!payUrl) throw new HttpError(502, 'Online payment is not available right now. Your order is saved; the studio will email you a payment link.');
   }
   return json({order: orderNo, total, payUrl}, 201, v.cookie ? {'Set-Cookie': v.cookie} : {});
 }
@@ -170,24 +183,65 @@ async function stripeWebhook(request: Request, env: ShopEnv, ctx?: ExecutionCont
   if (event.type === 'checkout.session.completed') {
     const s = event.data.object, orderNo = s.metadata?.order || s.client_reference_id;
     const o = await env.DB!.prepare('SELECT thread_id,name,email,total FROM shop_orders WHERE order_no=?').bind(orderNo).first<{thread_id: string; name: string; email: string; total: number}>();
-    if (o) {
-      const now = Date.now();
-      await env.DB!.batch([
-        env.DB!.prepare("UPDATE shop_orders SET status='paid', updated_at=? WHERE order_no=?").bind(now, orderNo),
-        env.DB!.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'studio',?,?,?)").bind(o.thread_id, `Payment received for ${orderNo}: ${money((s.amount_total || 0) / 100)}. We’ll send your proof shortly.`, now, 'stripe-' + s.id),
-        env.DB!.prepare("UPDATE chat_threads SET updated_at=? WHERE id=?").bind(now, o.thread_id),
-      ]);
-      const a = notifyOwner(env, {kind: 'message', name: o.name, email: o.email, subject: `PAID ${orderNo}`, message: `Stripe payment received: ${money((s.amount_total || 0) / 100)}`}).catch(() => undefined);
-      if (ctx) ctx.waitUntil(a); else await a;
-    }
+    if (o) await markPaid(env, ctx, orderNo, (s.amount_total || 0) / 100, 'Stripe');
   }
   return json({received: true});
+}
+
+const ppBase = (env: ShopEnv) => env.PAYPAL_ENV === 'sandbox' ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
+async function ppToken(env: ShopEnv) {
+  const r = await fetch(ppBase(env) + '/v1/oauth2/token', {method: 'POST', body: 'grant_type=client_credentials', signal: AbortSignal.timeout(10000),
+    headers: {Authorization: 'Basic ' + btoa(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`), 'Content-Type': 'application/x-www-form-urlencoded'}});
+  if (!r.ok) { console.error('PayPal auth failed', r.status); return null; }
+  return (await r.json() as {access_token: string}).access_token;
+}
+async function paypalCreate(env: ShopEnv, origin: string, orderNo: string, total: number) {
+  const t = await ppToken(env); if (!t) return null;
+  const r = await fetch(ppBase(env) + '/v2/checkout/orders', {method: 'POST', signal: AbortSignal.timeout(10000),
+    headers: {Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', 'PayPal-Request-Id': 'lq-' + orderNo},
+    body: JSON.stringify({intent: 'CAPTURE', purchase_units: [{reference_id: orderNo, custom_id: orderNo, invoice_id: orderNo, description: `Lacquera order ${orderNo}`, amount: {currency_code: 'USD', value: total.toFixed(2)}}],
+      payment_source: {paypal: {experience_context: {brand_name: 'Lacquera', user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING',
+        return_url: `${origin}/api/shop/paypal-return?order=${encodeURIComponent(orderNo)}`, cancel_url: `${origin}/order/thanks/?order=${encodeURIComponent(orderNo)}&paid=0`}}}})});
+  if (!r.ok) { console.error('PayPal order failed', r.status); return null; }
+  const d = await r.json() as {id: string; links?: {rel: string; href: string}[]};
+  const href = d.links?.find(l => l.rel === 'payer-action' || l.rel === 'approve')?.href;
+  return href ? {id: d.id, url: href} : null;
+}
+async function markPaid(env: ShopEnv, ctx: ExecutionContext | undefined, orderNo: string, amount: number, via: string) {
+  const o = await env.DB!.prepare('SELECT thread_id,name,email,total,paid_at FROM shop_orders WHERE order_no=?').bind(orderNo).first<{thread_id: string; name: string; email: string; total: number; paid_at: number | null}>();
+  if (!o || o.paid_at) return;
+  const now = Date.now();
+  await env.DB!.batch([
+    env.DB!.prepare("UPDATE shop_orders SET status='paid', paid_at=?, paid_by=?, updated_at=? WHERE order_no=? AND paid_at IS NULL").bind(now, via, now, orderNo),
+    env.DB!.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'studio',?,?,?)").bind(o.thread_id, `Payment received for ${orderNo}: ${money(amount)} via ${via}. We’ll send your proof shortly.`, now, 'paid-' + orderNo),
+    env.DB!.prepare("UPDATE chat_threads SET updated_at=? WHERE id=?").bind(now, o.thread_id),
+  ]);
+  const a = notifyOwner(env, {kind: 'message', name: o.name, email: o.email, subject: `PAID ${orderNo}`, message: `${via} payment received: ${money(amount)}`}).catch(() => undefined);
+  if (ctx) ctx.waitUntil(a); else await a;
+}
+async function paypalReturn(request: Request, env: ShopEnv, ctx?: ExecutionContext) {
+  const u = new URL(request.url), orderNo = u.searchParams.get('order') || '', ppId = u.searchParams.get('token') || '';
+  const back = (paid: number) => Response.redirect(`${u.origin}/order/thanks/?order=${encodeURIComponent(orderNo)}&paid=${paid}`, 302);
+  const o = await env.DB!.prepare('SELECT total,stripe_session FROM shop_orders WHERE order_no=?').bind(orderNo).first<{total: number; stripe_session: string | null}>();
+  if (!o || o.stripe_session !== 'pp:' + ppId) return back(0);
+  const t = await ppToken(env); if (!t) return back(0);
+  const r = await fetch(`${ppBase(env)}/v2/checkout/orders/${encodeURIComponent(ppId)}/capture`, {method: 'POST', signal: AbortSignal.timeout(15000),
+    headers: {Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', 'PayPal-Request-Id': 'cap-' + orderNo}, body: '{}'});
+  const d = await r.json().catch(() => ({})) as any;
+  const cap = d?.purchase_units?.[0]?.payments?.captures?.[0];
+  if (d?.status === 'COMPLETED' && cap?.status === 'COMPLETED' && Math.abs(Number(cap.amount?.value) - o.total) < 0.005 && cap.amount?.currency_code === 'USD') {
+    await markPaid(env, ctx, orderNo, o.total, 'PayPal');
+    return back(1);
+  }
+  return back(0);
 }
 
 export async function handleShop(request: Request, env: ShopEnv, ctx?: ExecutionContext): Promise<Response> {
   try {
     if (!env.DB) throw new HttpError(503, 'Ordering is temporarily unavailable. Please email lacqueras@gmail.com.');
     const path = new URL(request.url).pathname.replace(/\/$/, '');
+    if (request.method === 'GET' && path === '/api/shop/payments') return json({stripe: !!env.STRIPE_SECRET_KEY, paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET)});
+    if (request.method === 'GET' && path === '/api/shop/paypal-return') return await paypalReturn(request, env, ctx);
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);
     if (path === '/api/shop/stripe-webhook') return await stripeWebhook(request, env, ctx);

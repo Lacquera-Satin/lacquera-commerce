@@ -24,7 +24,7 @@ bs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bs)  # module import only; main() is not run
 HEADER = bs.header()
 MARK = '<!-- lqx-v42 -->'
-HEAD_ADD = ('<link rel="stylesheet" href="/shop/shop.css?v=42">'
+HEAD_ADD = ('<link rel="stylesheet" href="/shop/shop.css?v=43">'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600;700&display=swap">')
 SCRIPT = '<script type="module" src="/shop/shop.js?v=42"></script>'
 

@@ -506,7 +506,7 @@ def page(path, title, desc, body, ld=(), image=None, extra_head='', robots='inde
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/shop/shop.css?v={V}">{extra_head}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
-</head><body class="lqx">{header()}<main id="main">{body}</main>{footer()}<script type="module" src="/shop/shop.js?v={V}"></script></body></html>'''
+</head><body class="lqx">{header()}<main id="main">{body}</main>{footer()}<script type="module" src="/shop/shop.js?v=43"></script></body></html>'''
     f = PUB / path.strip('/') / 'index.html'
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(out)
@@ -922,6 +922,7 @@ def checkout_page():
 </div>
 <div class="lqx-sticky"><div class="lqx-co-block"><h2>Summary</h2><div class="lqx-totals" id="lqx-co-totals"></div>
 <button class="lqx-btn is-foil" id="lqx-co-submit" type="submit" style="width:100%;margin-top:16px">Place order</button>
+<button class="lqx-btn" id="lqx-co-paypal" type="button" style="width:100%;margin-top:10px" hidden>Pay with PayPal</button>
 <p class="lqx-msg is-err" id="lqx-co-error" hidden></p><p class="lqx-note" id="lqx-co-how" style="margin-top:12px"></p>
 <ul class="lqx-trust" style="flex-direction:column"><li>Free digital proof before printing</li><li>No account needed</li><li>Reprint if we make a mistake</li><li>Questions? <a href="/contact/">Message the studio</a></li></ul></div></div>
 </form></div></div>'''
