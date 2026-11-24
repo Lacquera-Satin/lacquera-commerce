@@ -1,0 +1,5 @@
+.lang-switch{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:flex-end;padding:6px 20px;font:600 12px/1.4 system-ui,-apple-system,sans-serif;background:#f4f1ea;color:#121831;letter-spacing:.04em}
+.lang-switch a{color:inherit;text-decoration:none;padding:2px 4px;border-bottom:1px solid transparent}
+.lang-switch a:hover,.lang-switch a[aria-current]{border-bottom-color:currentColor}
+.lang-switch .lang-note{margin-right:auto;font-weight:400;letter-spacing:0;opacity:.75}
+@media(max-width:600px){.lang-switch{padding:6px 12px}.lang-switch .lang-note{flex-basis:100%;order:2}}

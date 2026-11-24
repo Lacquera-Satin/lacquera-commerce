@@ -2,7 +2,15 @@
 import * as P from '/shop/pricing.mjs?v=42';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const money = n => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const REG = document.documentElement.dataset, REGSYM = {GBP: '£', AUD: 'A$', CAD: 'C$'};
+const money = n => {
+  if (REG.cur) {
+    const v = n * Number(REG.rate);
+    if (REG.cur === 'EUR') return v.toLocaleString('fr-FR', {style: 'currency', currency: 'EUR'});
+    return (REGSYM[REG.cur] || '$') + (Math.round(v * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  }
+  return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 let catalogP;
 const catalog = () => catalogP ||= fetch('/shop/catalog.json?v=42').then(r => r.json());

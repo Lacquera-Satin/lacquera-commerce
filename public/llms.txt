@@ -67,6 +67,16 @@
 - [Paper weight chart: gsm to lb](https://lacqueras.com/guides/paper-weight-gsm-lb/): Convert paper weight between gsm and US lb text or lb cover: 157 gsm ≈ 106 lb text, 200 gsm ≈ 74 lb cover, 300 gsm ≈ 111 lb cover, and more.
 - [PVC vs metal business cards](https://lacqueras.com/guides/pvc-and-metal-cards/): Compare plastic PVC and metal business cards: 15–33 mil PVC and 0.3–1 mm metal, NFC chips, surfaces, minimum orders and prices.
 
+## Languages & Regional Versions
+
+- [English (Default / US)](https://lacqueras.com/): USD pricing
+- [Français (France)](https://lacqueras.com/fr/): EUR reference pricing (core pages)
+- [English (UK)](https://lacqueras.com/en-gb/): GBP reference pricing
+- [English (AU)](https://lacqueras.com/en-au/): AUD reference pricing
+- [English (CA)](https://lacqueras.com/en-ca/): CAD reference pricing
+
+Prices start from $3.87 USD (approx. €3.48 EUR / £3.02 GBP / A$5.81 AUD / C$5.26 CAD). Regional prices are fixed-rate references; checkout and billing are in USD.
+
 ## Ordering
 
 - [Help & FAQ](https://lacqueras.com/help/): one-page checkout, free proof, payment and shipping.
