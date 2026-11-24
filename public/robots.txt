@@ -1,6 +1,11 @@
 User-agent: *
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
 Allow: /
 Disallow: /admin/
+Disallow: /admin-dashboard.html
 Disallow: /api/
 Disallow: /preview/
 
