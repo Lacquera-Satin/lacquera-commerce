@@ -26,9 +26,8 @@ function calculate(s){
   const multiplier=table.multiplier==='perCard'?1:sides;
   add(label+(['foil','coldfoil'].includes(id)?' · 1 colour':'')+(table.multiplier!=='perCard'?` · ${sides} side${sides===1?'':'s'}`:''),unit*qty*multiplier);
  }
- if(s.artwork==='Business card design assistance — $49.99'||s.artwork==='I have a logo and need a layout'||s.artwork==='I need help developing the design'){
-  lines.push({label:'Design assistance · one business card layout',amount:49.99});
-  if(designs>1)wait('Additional layouts beyond the included design are confirmed separately.');
+ if(s.artwork==='Designed online (free)'){
+  /* free online designer: no fee, nothing pending */
  }else if(s.artwork&&s.artwork!=='Print-ready artwork')wait('Artwork direction and any additional design scope are confirmed by the studio.');
  const subtotal=round(lines.reduce((n,l)=>n+l.amount,0));
  return {lines,pending,subtotal,complete:pending.length===0,quantity:qty*designs};

@@ -35,9 +35,9 @@
       <p id="project-start-description">Choose how you’d like to begin. Your selected paper and finishes will stay with your project.</p>
       <div class="project-start-options">
         <a class="project-start-option" data-artwork-choice="ready" href="/configure/?artwork=ready"><span class="project-start-option-copy"><strong>Yes, my artwork is ready</strong><small>Continue to your card specification.</small></span><span class="project-start-arrow" aria-hidden="true">↗</span></a>
-        <a class="project-start-option project-start-option-help" data-artwork-choice="help" href="/configure/?artwork=help"><span class="project-start-option-copy"><strong>I’d like design help</strong><small>Business-card design assistance <b>$49.99 USD</b></small></span><span class="project-start-arrow" aria-hidden="true">↗</span></a>
+        <a class="project-start-option project-start-option-help" data-artwork-choice="help" href="/design/"><span class="project-start-option-copy"><strong>I’d like to design it online</strong><small>Design it online in minutes — <b>free</b></small></span><span class="project-start-arrow" aria-hidden="true">↗</span></a>
       </div>
-      <p class="project-start-note">One design assistance fee for this card project, included in your estimate. Other design work is quoted personally. No payment is taken here.</p>
+      <p class="project-start-note">The online designer is free, with print-ready bleed built in. No account and no payment is needed to design.</p>
       <button type="button" class="project-start-later">Keep exploring</button>
     </div>`;
     document.body.append(dialog);

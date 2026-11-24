@@ -2,12 +2,13 @@
   'use strict';
   function resolveArtwork(initial,query){
     const next={...initial},request=query.get('request'),decision=query.get('artwork');
+    if(/^[a-f0-9]{24}$/.test(query.get('design')||'')){try{localStorage.setItem('lqx-design-id',query.get('design'))}catch{}next.request='cards';next.artwork='Designed online (free)';return next;}
     if(['cards','design','samples'].includes(request))next.request=request;
     if(request!=='samples'&&['ready','help'].includes(decision)){
       next.request=decision==='help'&&request==='design'?'design':'cards';
-      next.artwork=decision==='help'?'Business card design assistance — $49.99':'Print-ready artwork';
+      next.artwork=decision==='help'?'Designed online (free)':'Print-ready artwork';
     }else{
-      if(['I have a logo and need a layout','I need help developing the design'].includes(next.artwork)||next.request==='design')next.artwork='Business card design assistance — $49.99';
+      if(['I have a logo and need a layout','I need help developing the design'].includes(next.artwork)||next.request==='design')next.artwork='Designed online (free)';
       if(next.request==='samples')next.artwork='I am exploring materials first';
     }
     return next;
@@ -109,7 +110,7 @@
     if(f.includes('foil')||f.includes('coldfoil'))craft.push(['Foil',value('foil')]);if(f.includes('edge'))craft.push(['Edge colour',value('edge')]);if(!$('#finish-side-field').hidden)craft.push(['Finish placement',{front:'Front',back:'Reverse',both:'Both sides'}[value('finishSide')]]);
     const project=[['Request',field('request').selectedOptions[0].textContent]];
     if(value('request')!=='samples'){const qty=value('quantity')==='custom'?value('customQuantity'):value('quantity');project.push(['Quantity',`${qty} per design × ${value('designs')} design(s) = ${Number(qty)*Number(value('designs'))} cards`]);}
-    project.push(['Artwork',value('artwork')],['Name',value('name').trim()],['Email',value('email').trim()||'Reply in this conversation / chosen messaging app'],['Brand',value('company').trim()||'To discuss'],['Destination',value('country').trim()],['Required by',value('deadline')||'Flexible / to discuss']);
+    project.push(['Artwork',value('artwork')],...(value('artwork')==='Designed online (free)'&&localStorage.getItem('lqx-design-id')?[['Online design',location.origin+'/api/shop/design/'+localStorage.getItem('lqx-design-id')+'/front.jpg']]:[]),['Name',value('name').trim()],['Email',value('email').trim()||'Reply in this conversation / chosen messaging app'],['Brand',value('company').trim()||'To discuss'],['Destination',value('country').trim()],['Required by',value('deadline')||'Flexible / to discuss']);
     if(value('artworkLink').trim())project.push(['Reference link',value('artworkLink').trim()]);if(value('notes').trim())project.push(['Notes',value('notes').trim()]);
     const g=[{title:'Material & format',step:0,rows:[['Family',family().name],['Stock',stockLabel(p)],['Surface',title(value('surface'))],['Colour preference',tone.name],['Size',`${w} × ${h} mm (${value('size')})`],['Corners',value('corners')==='rounded'?'Rounded':'Square']]},{title:'Print & craft',step:1,rows:craft},{title:'Your project',step:2,rows:project}];
     if(window.LacqueraPricing)g.push({title:'Pricing in USD',step:2,rows:window.LacqueraPricing.summary(window.LacqueraPricing.calculate(window.LacqueraPricing.snapshot(form)))});

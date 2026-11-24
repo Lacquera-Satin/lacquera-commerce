@@ -20,6 +20,8 @@ send.className = 'outline-link';
 send.innerHTML = 'Ask the studio first <span>↗</span>';
 pay.addEventListener('click', () => {
   const sel = P.snapshot(form), r = P.calculate(sel);
+  let did = ''; try { did = localStorage.getItem('lqx-design-id') || ''; } catch {}
+  if (sel.artwork === 'Designed online (free)' && /^[a-f0-9]{24}$/.test(did)) sel.designId = did;
   if (sel.request === 'samples') { if (status) status.textContent = 'Sample kits are free: use “Ask the studio first” to request one.'; return; }
   if (!r.lines.length || !(r.subtotal > 0)) { if (status) status.textContent = 'This selection needs a quotation first. Use “Ask the studio first” and we will reply with a price.'; return; }
   let items = []; try { items = JSON.parse(localStorage.getItem(CART)) || []; } catch {}

@@ -138,6 +138,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     `Total due now: ${money(total)}${quoted || ship == null ? ' (known items only; the rest is billed after proof)' : ''}`,
     '',
     `Ship to: ${customer.name}, ${customer.address}, ${customer.city} ${customer.postcode}, ${customer.country}${customer.phone ? ' · ' + customer.phone : ''}`,
+    ...priced.filter(p => /^[a-f0-9]{24}$/.test(String(p.sel?.designId))).map(p => `Online design: ${url.origin}/api/shop/design/${p.sel.designId}/front.jpg · back.jpg`),
     `Artwork: ${customer.artwork === 'link' ? customer.artworkLink : customer.artwork === 'design' ? 'needs design help' : 'will send after ordering'}`,
   ].join('\n');
   const message = customer.notes || 'New order placed on the website.';
@@ -236,13 +237,39 @@ async function paypalReturn(request: Request, env: ShopEnv, ctx?: ExecutionConte
   return back(0);
 }
 
+const B64 = /^[A-Za-z0-9+/]+=*$/;
+async function saveDesign(request: Request, env: ShopEnv) {
+  const db = env.DB!, url = new URL(request.url);
+  if (request.headers.get('origin') !== url.origin) throw new HttpError(403, 'Please use the Lacquera website.');
+  if (!request.headers.get('content-type')?.includes('application/json')) throw new HttpError(415, 'Please send JSON.');
+  const text = await request.text();
+  if (text.length > 1900000) throw new HttpError(413, 'This design is too large. Try a smaller logo image.');
+  let b: any; try { b = JSON.parse(text); } catch { throw new HttpError(400, 'Invalid request.'); }
+  await rate(db, 'design:ip:' + await sha(request.headers.get('cf-connecting-ip') || 'local'), 30, 3600000);
+  const orient = b?.orient === 'portrait' ? 'portrait' : 'landscape';
+  for (const k of ['front', 'back']) if (typeof b?.[k] !== 'string' || b[k].length > 900000 || !b[k].startsWith('/9j/') || !B64.test(b[k])) throw new HttpError(400, 'The design image was not valid.');
+  const id = hex(crypto.getRandomValues(new Uint8Array(12)).buffer);
+  await db.prepare('INSERT INTO shop_designs (id,orient,front,back,created_at) VALUES (?,?,?,?,?)').bind(id, orient, b.front, b.back, Date.now()).run();
+  return json({id}, 201);
+}
+async function designImage(env: ShopEnv, id: string, side: string) {
+  const r = await env.DB!.prepare(`SELECT ${side === 'back' ? 'back' : 'front'} AS img FROM shop_designs WHERE id=?`).bind(id).first<{img: string}>();
+  if (!r) throw new HttpError(404, 'Not found.');
+  const bin = atob(r.img), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Response(bytes, {headers: {'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600', 'X-Robots-Tag': 'noindex'}});
+}
+
 export async function handleShop(request: Request, env: ShopEnv, ctx?: ExecutionContext): Promise<Response> {
   try {
     if (!env.DB) throw new HttpError(503, 'Ordering is temporarily unavailable. Please email lacqueras@gmail.com.');
     const path = new URL(request.url).pathname.replace(/\/$/, '');
+    const dm = path.match(/^\/api\/shop\/design\/([a-f0-9]{24})\/(front|back)\.jpg$/);
+    if (request.method === 'GET' && dm) return await designImage(env, dm[1], dm[2]);
     if (request.method === 'GET' && path === '/api/shop/payments') return json({stripe: !!env.STRIPE_SECRET_KEY, paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET)});
     if (request.method === 'GET' && path === '/api/shop/paypal-return') return await paypalReturn(request, env, ctx);
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
+    if (path === '/api/shop/design') return await saveDesign(request, env);
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);
     if (path === '/api/shop/stripe-webhook') return await stripeWebhook(request, env, ctx);
     throw new HttpError(404, 'Not found.');
