@@ -203,10 +203,23 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  // ===== ORDERS API =====
  if(path.match(/^admin\/orders/)){
    if(path==='admin/orders'&&request.method==='GET'){
-     const status=url.searchParams.get('status')||'all';
      const before=Number(url.searchParams.get('before')||Number.MAX_SAFE_INTEGER);
-     const rows=await db.prepare("SELECT o.*,(SELECT sum(production_days) FROM finishes WHERE id IN (SELECT json_each.value FROM json_each(o.finish_ids))) production_days FROM orders o WHERE (?='all' OR status=?) AND created_at<? ORDER BY created_at DESC LIMIT 50").bind(status,status,before).all();
+     const rows=await db.prepare("SELECT order_no,name customer_name,email customer_email,items,total,status,paid_at,paid_by,created_at FROM shop_orders WHERE created_at<? ORDER BY created_at DESC LIMIT 100").bind(before).all();
      return json({orders:rows.results});
+   }
+   const paidMatch=path.match(/^admin\/orders\/([\w-]+)\/paid$/);
+   if(paidMatch&&request.method==='POST'){
+     const orderNo=paidMatch[1];
+     const o=await db.prepare('SELECT order_no,thread_id,name,email,total,paid_at FROM shop_orders WHERE order_no=?').bind(orderNo).first<{order_no:string;thread_id:string;name:string;email:string;total:number;paid_at:number|null}>();
+     if(!o)throw new ApiError(404,'Order not found.');
+     if(o.paid_at)return json({ok:true,already:true,paid_at:o.paid_at});
+     const now=Date.now();
+     await db.batch([
+       db.prepare("UPDATE shop_orders SET status='paid',paid_at=?,paid_by=?,updated_at=? WHERE order_no=? AND paid_at IS NULL").bind(now,user?.email||'admin',now,orderNo),
+       db.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) VALUES(?,'studio',?,?,?)").bind(o.thread_id,`Payment confirmed for ${orderNo}. We will send your proof shortly.`,now,'paid-'+orderNo),
+       db.prepare('UPDATE chat_threads SET updated_at=? WHERE id=?').bind(now,o.thread_id),
+     ]);
+     return json({ok:true,paid_at:now});
    }
    if(path==='admin/orders'&&request.method==='POST'){
      const b=await body(request);
