@@ -33,7 +33,8 @@ homepage intact and avoids the unrelated full showroom generation failure.
 Then run `python3 scripts/bundle-css.py` and
 `python3 scripts/build-regions.py`. Existing hashed bundles are not refreshed by
 the bundler: restore the affected page's ordered source stylesheet links before
-rebundling changed CSS. Keep `public/lang.css` chat overrides intact.
+rebundling changed CSS. Chat launcher styling belongs to
+`public/chat-motion.css`, independently of the language stylesheet.
 
 The two batches of supplied product photographs replace all six homepage grid
 images: Cotton Cardstock, Cotton + Letterpress, Cotton + Foil, Cotton + Blind
@@ -78,3 +79,28 @@ has its own homepage-only versioned script. French labels use the existing
 translation map. The navigation audit checks desktop/mobile parity, local
 destinations and reachability of all 82 current product, material and finish
 routes through at most two further content links from the navigation.
+
+## Shared chat bubble
+
+The compact 62x54px, single-crane bubble is now owned by `chat-motion.css`,
+not `lang.css`. Every page that already loads both `studio-chat.js` and
+`chat-motion.js` loads the component stylesheet separately from archived CSS
+bundles. This includes `/account/`, `/account/login/`, `/configure/` and
+`/preview/cotton-letterpress/`, which do not load the regional stylesheet.
+Pages without visitor chat do not gain it.
+
+The bubble itself supports pointer/touch dragging, arrow-key movement and Home
+to reset; a short click or tap still opens the existing chat window. There is
+no separate drag handle or duplicate lockup. Light/dark backgrounds retain
+the homepage's 450ms colour transition, disabled for reduced motion.
+The dragged bubble and its window stay above sticky navigation so the close
+control remains usable near the top of the viewport.
+Account forms, navigation and chat message handling are unchanged.
+
+Use `python3 scripts/build-showroom.py --chat-only` to synchronize only existing
+chat consumers, followed by `python3 scripts/build-regions.py`. The scoped
+refresh is idempotent and avoids the full generator. Chat CSS/JS use version 37;
+language CSS uses version 9 after removing its chat rules. The CSS bundler
+preserves the separate component stylesheet so future builds cannot lose it.
+Run `node scripts/verify-chat-motion.mjs` for geometry, drag/tap, keyboard and
+shared-asset coverage regressions.

@@ -9,7 +9,7 @@ LINK = re.compile(r'<link rel="stylesheet" href="(/?[a-z][^"]*\.css)(\?[^"]*)?">
 HOME_STYLES = (
     'styles', 'experience', 'interiors', 'expansion', 'studio-chat', 'commerce',
     'showroom', 'brand-lockup', 'intro-v41', 'editorial', 'studio-refinement',
-    'reference-film', 'project-start', 'brand-journey', 'chat-motion',
+    'reference-film', 'project-start', 'brand-journey',
     'redesign', 'brand-refinement',
 )
 (P / 'bundles').mkdir(exist_ok=True)
@@ -27,7 +27,8 @@ for f in files:
         if count != 1:
             raise ValueError('Expected one existing homepage stylesheet bundle')
     head_end = s.find('</head>')
-    links = [m for m in LINK.finditer(s) if m.start() < head_end and not m.group(1).startswith('/bundles/')]
+    links = [m for m in LINK.finditer(s) if m.start() < head_end
+             and not m.group(1).startswith('/bundles/') and m.group(1) != '/chat-motion.css']
     links = [m for m in links if (P / m.group(1).lstrip('/')).exists()]
     if len(links) < 4:
         continue

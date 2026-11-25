@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const chatSource = readFileSync(new URL('../public/chat-motion.js', import.meta.url), 'utf8');
@@ -7,11 +7,11 @@ const exports = { exports: {} };
 vm.runInNewContext(chatSource, { module: exports });
 const { clampPosition, normalizePosition, restorePosition, panelPosition } = exports.exports;
 const plain = value => JSON.parse(JSON.stringify(value));
-const desktop = { left: 0, top: 0, width: 1440, height: 900 }, dockSize = { width: 208, height: 46 };
-assert.deepEqual(plain(clampPosition({ x: -500, y: 9000 }, desktop, dockSize)), { x: 12, y: 842 });
-assert.deepEqual(plain(restorePosition(null, desktop, dockSize)), { x: 1220, y: 842 });
-assert.deepEqual(plain(restorePosition({ x: -40, y: 15 }, desktop, dockSize)), { x: 12, y: 842 });
-assert.deepEqual(plain(restorePosition({ x: NaN, y: 1 }, desktop, dockSize)), { x: 1220, y: 842 });
+const desktop = { left: 0, top: 0, width: 1440, height: 900 }, dockSize = { width: 62, height: 54 };
+assert.deepEqual(plain(clampPosition({ x: -500, y: 9000 }, desktop, dockSize)), { x: 12, y: 834 });
+assert.deepEqual(plain(restorePosition(null, desktop, dockSize)), { x: 1366, y: 834 });
+assert.deepEqual(plain(restorePosition({ x: -40, y: 15 }, desktop, dockSize)), { x: 12, y: 834 });
+assert.deepEqual(plain(restorePosition({ x: NaN, y: 1 }, desktop, dockSize)), { x: 1366, y: 834 });
 const mobile = { left: 0, top: 0, width: 375, height: 667 };
 const saved = normalizePosition({ x: 900, y: 500 }, desktop, dockSize);
 const restored = restorePosition(saved, mobile, dockSize);
@@ -36,7 +36,7 @@ function harness(kind, options = {}) {
   const rafs = new Map(), timers = new Map(), observers = [], animations = [], events = [];
   let nextId = 1, now = 0;
   const nodes = new Map(), storage = new Map();
-  const document = { hidden: false, activeElement: null, getElementById: id => nodes.get(id) || null, querySelector: selector => nodes.get(selector) || null, addEventListener(type, fn) { this.listeners[type] = fn; }, listeners: {} };
+  const document = { hidden: false, activeElement: null, elementsFromPoint: () => [], getElementById: id => nodes.get(id) || null, querySelector: selector => nodes.get(selector) || null, addEventListener(type, fn) { this.listeners[type] = fn; }, listeners: {} };
   class Element {
     constructor(tag = 'div', cls = '') {
       this.tagName = tag.toUpperCase(); this.className = cls; this.children = []; this.listeners = {}; this.attributes = new Map(); this.queries = new Map(); this.dataset = {}; this.hidden = false; this.disabled = false;
@@ -49,7 +49,7 @@ function harness(kind, options = {}) {
     }
     get firstElementChild() { return this.children[0]; }
     get offsetWidth() { return this.className === 'chat-dock' ? dockSize.width : parseFloat(this.style.width) || (this.className === 'chat-panel' ? 385 : 174); }
-    get offsetHeight() { return this.className === 'chat-dock' ? 46 : parseFloat(this.style.height) || (this.className === 'chat-panel' ? 690 : 46); }
+    get offsetHeight() { return this.className === 'chat-dock' ? dockSize.height : parseFloat(this.style.height) || (this.className === 'chat-panel' ? 690 : 54); }
     append(...elements) { elements.forEach(element => { element.parent = this; this.children.push(element); }); }
     prepend(...elements) { elements.forEach(element => { element.parent = this; }); this.children.unshift(...elements); }
     before(element) { this.parent?.append(element); }
@@ -61,7 +61,11 @@ function harness(kind, options = {}) {
     querySelector(selector) { return this.queries.get(selector) || null; }
     querySelectorAll(selector) { return this.queries.get(selector) || []; }
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
-    emit(type, info = {}) { const event = { key: '', button: 0, isPrimary: true, pointerId: 1, clientX: 10, clientY: 10, preventDefault() { this.prevented = true; }, stopPropagation() { this.stopped = true; }, ...info }; (this.listeners[type] || []).forEach(fn => fn(event)); return event; }
+    emit(type, info = {}) {
+      const event = { key: '', button: 0, isPrimary: true, pointerId: 1, clientX: 10, clientY: 10, preventDefault() { this.prevented = true; }, stopPropagation() { this.stopped = true; }, stopImmediatePropagation() { this.immediateStopped = true; }, ...info };
+      for (const fn of this.listeners[type] || []) { fn(event); if (event.immediateStopped) break; }
+      return event;
+    }
     focus() { document.activeElement = this; }
     contains(element) { return element === this || this.children.some(child => child.contains(element)); }
     setPointerCapture(id) { this.capture = id; }
@@ -88,25 +92,47 @@ function harness(kind, options = {}) {
 
 const chat = harness('chat'), { studio, launch, panel, toolbar } = chat.parts;
 assert.equal(chat.events.filter(event => event === 'lacquera:chat-ready').length, 1);
-const dock = studio.children.find(child => child.className === 'chat-dock'), handle = dock.children.find(child => child.className === 'chat-drag-handle');
+const dock = studio.children.find(child => child.className === 'chat-dock');
+assert.equal(dock.children.some(child => child.className === 'chat-drag-handle'), false, 'no independent or invisible drag handle');
+assert.equal(launch.attributes.get('aria-label'), 'Ask the studio');
 let opened = 0; launch.addEventListener('click', () => opened++);
 const originalTransform = dock.style.transform;
-handle.emit('pointerdown'); handle.emit('pointermove', { clientX: -9000, clientY: -9000 }); handle.emit('pointerup');
-assert.equal(opened, 0, 'a handle drag must never invoke the established launcher click');
+launch.emit('pointerdown'); launch.emit('pointermove', { clientX: -9000, clientY: -9000 }); launch.emit('pointerup');
+launch.emit('click');
+assert.equal(opened, 0, 'dragging the bubble must suppress the following click');
 assert.match(dock.style.transform, /translate3d\(12\.00px,12\.00px,0\)/);
 assert(chat.storage.has('lacquera.chat-position.v1'));
 assert.equal(launch.attributes.get('aria-expanded'), undefined, 'the position layer must leave open state to studio-chat');
-handle.emit('keydown', { key: 'ArrowRight' });
+launch.emit('keydown', { key: 'ArrowRight' });
 assert.match(dock.style.transform, /translate3d\(20\.00px,12\.00px,0\)/);
-handle.emit('keydown', { key: 'Home' }); assert.equal(dock.style.transform, originalTransform); assert.equal(chat.storage.size, 0);
-handle.emit('pointerdown'); handle.emit('pointermove', { clientX: 10.5 }); handle.emit('pointerup');
+launch.emit('keydown', { key: 'Home' }); assert.equal(dock.style.transform, originalTransform); assert.equal(chat.storage.size, 0);
+for (const timer of chat.timers.values()) timer();
+chat.timers.clear();
+launch.emit('pointerdown'); launch.emit('pointermove', { clientX: 10.5 }); launch.emit('pointerup');
 assert.equal(dock.style.transform, originalTransform, 'a tap must not move the dock');
-handle.emit('pointerdown'); handle.emit('pointermove', { clientX: 8000 }); handle.emit('pointercancel');
-assert.match(dock.style.transform, /translate3d\(1220\.00px,842\.00px,0\)/);
+launch.emit('click'); assert.equal(opened, 1, 'a short tap keeps the original chat click');
+launch.emit('pointerdown'); launch.emit('pointermove', { clientX: 8000 }); launch.emit('pointercancel');
+assert.match(dock.style.transform, /translate3d\(1366\.00px,834\.00px,0\)/);
 panel.hidden = false; launch.focus(); chat.observers[0].fn();
 assert.equal(chat.document.activeElement, chat.parts.close, 'keyboard launcher activation exposes a usable close control');
 assert(panel.style['--chat-panel-x'] && panel.style['--chat-panel-y']);
 assert(toolbar.children.some(child => child.className === 'chat-reset-position'));
-launch.emit('click'); assert.equal(opened, 1, 'the original launcher click remains intact');
+for (const timer of chat.timers.values()) timer();
+launch.emit('click'); assert.equal(opened, 2, 'the original launcher click remains intact');
 
-console.log('Chat motion checks passed:500 viewport/round-trip/panel cases, drag/tap/cancel/keyboard reset and original launcher behavior.');
+const publicRoot = new URL('../public/', import.meta.url);
+let enabled = 0;
+for (const file of readdirSync(publicRoot, {recursive: true}).filter(file => file.endsWith('.html'))) {
+  const text = readFileSync(new URL(file, publicRoot), 'utf8');
+  if (!text.includes('/studio-chat.js') || !text.includes('/chat-motion.js')) continue;
+  enabled++;
+  assert.equal((text.match(/href="\/chat-motion\.css\?v=37"/g) || []).length, 1, file+' has one component-owned stylesheet');
+  assert.match(text, /src="\/chat-motion\.js\?v=37"/, file+' uses the matching script version');
+}
+for (const file of ['products.html', 'admin-dashboard.html']) {
+  const text = readFileSync(new URL(file, publicRoot), 'utf8');
+  assert(!text.includes('/studio-chat.js'), file+' must not gain visitor chat');
+  assert(!text.includes('/chat-motion.css?v=37'), file+' does not opt into the shared bubble');
+}
+assert(!readFileSync(new URL('lang.css', publicRoot), 'utf8').includes('.chat-launch'), 'the bubble does not depend on region styles');
+console.log(`Chat motion checks passed: 500 viewport/round-trip/panel cases, bubble drag/tap/cancel/keyboard reset, original launcher behavior and ${enabled} shared asset consumers.`);

@@ -6,6 +6,7 @@ import html, json, re, sys
 
 ROOT=Path(__file__).resolve().parent.parent
 P=ROOT/'public'; E=html.escape; ORIGIN='https://lacqueras.com'; VERSION='36'
+CHAT_VERSION='37'
 catalog=json.loads((ROOT/'catalog.json').read_text())
 raw=(P/'library-data.js').read_text(); photos,_=json.JSONDecoder().raw_decode(raw[raw.index('=')+1:]); photo_map={p['id']:p for p in photos}
 photos=json.loads((P/'library/library.json').read_text());photo_map={p['id']:p for p in photos}
@@ -246,7 +247,7 @@ def home():
     if '/intro-v41.css' not in s:
         s=s.replace('</head>',f'<link rel="stylesheet" href="/intro-v41.css?v={VERSION}"></head>',1)
     if 'family=Cormorant+Garamond' not in s:s=s.replace('</head>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;display=swap"></head>')
-    (P/'index.html').write_text(compact_home_header(s))
+    (P/'index.html').write_text(refresh_chat_assets(compact_home_header(s)))
 
 def put(slug,body,title,cls=''):
     if '<h1' not in body:body=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',body,count=1,flags=re.S)
@@ -384,6 +385,18 @@ def curate_photos(text):
     by_collection={c['id']:c for c in collections}
     text=re.sub(r'(<button\b[^>]*data-add-collection="([^"]+)"[^>]*>).*?(</button>)',lambda m:m[1]+'Add all '+str(len(by_collection[m[2]]['photos']))+' references ＋'+m[3] if m[2] in by_collection else m[0],text,flags=re.S)
     return text
+def refresh_chat_assets(s):
+    if not all(re.search(r'<script\b[^>]*src="/'+name+r'\.js(?:\?[^"]*)?"',s) for name in ('studio-chat','chat-motion')):
+        return s
+    s=re.sub(r'(/chat-motion\.js)(?:\?[^"]*)?(?=")',r'\1?v='+CHAT_VERSION,s)
+    stylesheet=f'<link rel="stylesheet" href="/chat-motion.css?v={CHAT_VERSION}">'
+    pattern=r'<link rel="stylesheet" href="/chat-motion\.css(?:\?[^"]*)?">'
+    if re.search(pattern,s):
+        s=re.sub(pattern,stylesheet,s)
+    else:
+        s=s.replace('</head>',stylesheet+'</head>',1)
+    return s
+
 def shared_shell(s,home_page=False):
     # Replace the existing header + mobile nav as one unit, preserving every main page.
     a=s.find('<div class="sc-announcement"')
@@ -423,7 +436,7 @@ def shared_shell(s,home_page=False):
     for name in ['lacquera-wordmark','lacquera-wordmark-light','lacquera-wordmark-paper']:
         s=re.sub(r'(src="/brand/'+name+r'\.svg)(?:\?v=\d+)?(")',r'\1?v='+VERSION+r'\2',s)
     if home_page:s=compact_home_header(s)
-    return curate_photos(english(s))
+    return refresh_chat_assets(curate_photos(english(s)))
 
 DESCRIPTIONS={
  '/':'Custom cotton cardstock business cards by Lacquera. Explore 300–700 gsm stocks, hand-mixed letterpress, foil, debossing and painted edges. Configure a quote.',
@@ -520,6 +533,17 @@ if '--home-products-only' in sys.argv:
     path=P/'index.html'
     path.write_text(home_product_photographs(path.read_text()))
     print('Updated the six homepage product photographs only.')
+    raise SystemExit
+
+if '--chat-only' in sys.argv:
+    count=0
+    for path in P.rglob('*.html'):
+        original=path.read_text()
+        updated=refresh_chat_assets(original)
+        if updated!=original:
+            path.write_text(updated)
+            count+=1
+    print(f'Updated shared chat assets on {count} existing chat pages only.')
     raise SystemExit
 
 if '--home-nav-only' in sys.argv:

@@ -45,28 +45,23 @@
     dock.className = 'chat-dock';
     launch.before(dock);
     dock.append(launch);
-    const oldIcon = launch.querySelector('.chat-crane');
+    const oldIcon = launch.querySelector('.chat-crane') || launch.querySelector('.chat-lockup');
     const icon = document.createElement('span');
     icon.className = 'chat-crane-art';
     icon.setAttribute('aria-hidden', 'true');
     icon.innerHTML = '<svg viewBox="0 0 666 456" focusable="false"><g class="chat-crane-wing"><path d="M138 40 291 257 207 289Z"/><path d="M48 290 265 290 400 416 252 405Z"/></g><path d="m276 286 30-34 92 162Z"/><path d="m316 259 29 20 57 137Z"/><path d="m349 272 72-134 35-7-53 285Z"/><path d="m466 132 55 64-65-28Z"/><path d="m430 289 188-17-212 144Z"/></svg>';
     if (oldIcon) oldIcon.replaceWith(icon); else launch.prepend(icon);
-    const handle = document.createElement('button');
-    handle.type = 'button';
-    handle.className = 'chat-drag-handle';
-    handle.setAttribute('aria-label', 'Move chat. Use arrow keys to move; Home to reset.');
-    handle.setAttribute('aria-describedby', 'chat-move-instructions');
-    handle.title = 'Drag to move · arrow keys to adjust · Home to reset';
-    handle.innerHTML = '<svg viewBox="0 0 12 18" aria-hidden="true"><circle cx="3" cy="4" r="1"/><circle cx="9" cy="4" r="1"/><circle cx="3" cy="9" r="1"/><circle cx="9" cy="9" r="1"/><circle cx="3" cy="14" r="1"/><circle cx="9" cy="14" r="1"/></svg>';
+    launch.setAttribute('aria-label', 'Ask the studio');
+    launch.setAttribute('aria-describedby', 'chat-move-instructions');
     const instructions = document.createElement('span');
     instructions.id = 'chat-move-instructions';
     instructions.className = 'sr-only';
-    instructions.textContent = 'Drag this handle or use the arrow keys. Hold Shift for a larger step. Press Home to reset the chat position.';
+    instructions.textContent = 'Drag this bubble or use the arrow keys to move it. Hold Shift for a larger step. Press Home to reset its position. Click, tap or press Enter to open chat.';
     const announcement = document.createElement('span');
     announcement.className = 'sr-only';
     announcement.setAttribute('role', 'status');
     announcement.setAttribute('aria-live', 'polite');
-    dock.append(handle, instructions, announcement);
+    dock.append(instructions, announcement);
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'chat-reset-position';
@@ -85,7 +80,7 @@
       const v = window.visualViewport;
       return { left: v?.offsetLeft || 0, top: v?.offsetTop || 0, width: v?.width || innerWidth, height: v?.height || innerHeight };
     }
-    function dockSize() { return { width: dock.offsetWidth || 208, height: dock.offsetHeight || 46 }; }
+    function dockSize() { return { width: dock.offsetWidth || 62, height: dock.offsetHeight || 54 }; }
     function save() {
       normalized = normalizePosition(position, viewport(), dockSize());
       try { localStorage.setItem(storageKey, JSON.stringify({ version: 1, x: normalized.x, y: normalized.y })); } catch (_) { /* Position still works for this visit. */ }
@@ -180,8 +175,7 @@
     launch.addEventListener('pointercancel', () => endDrag());
     launch.addEventListener('lostpointercapture', () => endDrag());
     launch.addEventListener('click', event => { if (justDragged) { event.preventDefault(); event.stopImmediatePropagation(); } }, true);
-    handle.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); });
-    handle.addEventListener('keydown', event => {
+    launch.addEventListener('keydown', event => {
       if (event.key === 'Home') { event.preventDefault(); resetPosition(); return; }
       const vectors = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, vector = vectors[event.key];
       if (!vector) return;
