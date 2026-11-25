@@ -25,6 +25,8 @@ Cloudflare Worker 名称：`lacquera-studio`；D1 数据库：`lacquera-studio-d
 
 客户账户与管理员账户独立，默认关闭。启用前须先备份并确认 D1 迁移 `0045_customer_accounts.sql` 已安全应用，配置经 Resend 验证的 `CUSTOMER_EMAIL_FROM` 和 `RESEND_API_KEY`，并用实际收件箱验证注册和密码重置邮件的投递及链接。只有验证通过后才设置 `CUSTOMER_ACCOUNTS_ENABLED=true`；不要仅凭模拟邮件测试启用生产账户。客户登录后创建的订单和请求会关联到账号；旧记录须由客户使用原浏览器显式关联，不能凭邮箱自动认领。账户页面可用 `python3 scripts/build-customer-account.py` 单独生成。
 
+客户密码保持 PBKDF2-SHA256 的 310000 次迭代，使用标准实现避开生产 Web Crypto 的 100000 次上限。此实现需要 Workers 付费计算方案及配置的 CPU 预算；Free 方案会拒绝 CPU 预算配置，不能通过降低密码强度来绕过。部署前必须确认方案支持，并在生产实际验证密码设置和登录；本地成功不能替代生产验证。
+
 ## 后台首次启用
 
 打开 `https://lacqueras.com/admin/login/`，输入网站所有者邮箱、单独提供的一次性启用码和自设密码（至少 16 个字符）。成功后启用码立即失效。此操作必须由网站所有者本人完成。启用后可在 `/studio/` 查看询价、回复客户消息与管理联系方式。

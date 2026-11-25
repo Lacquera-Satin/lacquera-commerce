@@ -6,6 +6,9 @@
   "account_id": "f430efd2d002a203ed51bfee88dfab32",
   "workers_dev": true,
   "preview_urls": false,
+  "limits": {
+    "cpu_ms": 30000
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

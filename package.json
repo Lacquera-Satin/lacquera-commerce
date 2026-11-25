@@ -16,6 +16,9 @@
     "audit:catalog": "python3 scripts/audit-price-books.py",
     "test": "node scripts/verify.mjs"
   },
+  "dependencies": {
+    "@noble/hashes": "2.0.1"
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "4.20260515.1",
     "typescript": "5.9.3",
