@@ -59,7 +59,7 @@ def inject(s, url, current, fr_set, pageset):
             continue
         tags.append(f'<link rel="alternate" hreflang="{hl}" href="{ORIGIN}/{d}{url}" {MARK}>')
     tags.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}{url}" {MARK}>')
-    tags.append(f'<link rel="stylesheet" href="/lang.css?v=3" {MARK}>')
+    tags.append(f'<link rel="stylesheet" href="/lang.css?v=6" {MARK}>')
     s = s.replace('</head>', '\n'.join(tags) + '\n</head>', 1)
 
     def a(label, href, hl, key):
