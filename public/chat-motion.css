@@ -1,4 +1,18 @@
 /* Loaded last: intentionally outranks the older commerce launcher declarations. */
+.studio-chat .chat-welcome{background:#e8e1d4;padding:20px;border-radius:4px}
+.studio-chat .chat-eyebrow{font-size:10px;letter-spacing:.11em;color:#71654f}
+.studio-chat .chat-welcome h2{font:600 24px/1.2 'DM Sans',sans-serif!important;letter-spacing:-.02em!important;margin:10px 0!important;color:#192842}
+.studio-chat .chat-welcome .chat-intro{font:13px/1.6 'DM Sans',sans-serif!important;margin:0!important;color:#525c69}
+.studio-chat .chat-start{display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-radius:3px}
+.studio-chat .chat-history{margin-top:24px}
+.studio-chat .chat-history h3{font:600 14px/1.4 'DM Sans',sans-serif!important;letter-spacing:0!important;margin:0!important}
+.studio-chat .chat-history-note,.studio-chat .chat-empty{font:12px/1.5 'DM Sans',sans-serif;color:#72706b;margin:4px 0 12px!important}
+.studio-chat .chat-empty{padding:14px;background:#fffaf2;border:1px solid #e4dccf;border-radius:3px}
+.studio-chat .chat-thread{border-radius:3px;background:#fffaf2}
+.studio-chat .chat-thread-preview{display:block;color:#656b72;font-size:12px;line-height:1.45;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-chat .chat-help{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding:13px 0;border-top:1px solid #d8d1c4;color:#34465e;font-size:12px;text-decoration:none}
+.studio-chat .chat-help:hover{text-decoration:underline}
+.studio-chat :is(button,a):focus-visible{outline:2px solid #ae8960;outline-offset:3px}
 .studio-chat.has-chat-motion{--chat-navy:#192842;--chat-blue:#7186a7;--chat-ivory:#f8f5ee}
 .studio-chat.has-chat-motion .chat-dock{position:fixed;inset:0 auto auto 0;display:flex;align-items:center;width:max-content;max-width:calc(100vw - 24px);height:46px;z-index:101;isolation:isolate;will-change:transform;filter:drop-shadow(0 4px 12px #111b2b13)}
 .studio-chat.has-chat-motion .chat-launch{position:relative!important;inset:auto!important;display:flex;align-items:center;justify-content:center;height:46px;min-height:46px;min-width:0;max-width:calc(100vw - 58px);overflow:hidden;isolation:isolate;border:1px solid transparent;border-radius:999px!important;background:linear-gradient(var(--chat-ivory),var(--chat-ivory)) padding-box,linear-gradient(115deg,#253752,#8192ae) border-box;color:var(--chat-navy);box-shadow:none;gap:9px!important;padding:0 17px!important;font:500 12px/1.2 'DM Sans',Arial,sans-serif!important;letter-spacing:.015em;white-space:nowrap;transition:color .24s,box-shadow .24s}

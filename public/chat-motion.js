@@ -38,6 +38,8 @@
   function initialize() {
     const studio = document.querySelector('.studio-chat'), launch = studio?.querySelector('.chat-launch'), panel = document.getElementById('studio-chat-panel');
     if (!studio || !launch || !panel || studio.classList.contains('has-chat-motion')) return false;
+    const french = document.documentElement.lang.toLowerCase().startsWith('fr');
+    const tr = (en, fr) => french ? fr : en;
     studio.classList.add('has-chat-motion');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const storageKey = 'lacquera.chat-position.v1';
@@ -51,12 +53,12 @@
     icon.setAttribute('aria-hidden', 'true');
     icon.innerHTML = '<svg viewBox="0 0 666 456" focusable="false"><g class="chat-crane-wing"><path d="M138 40 291 257 207 289Z"/><path d="M48 290 265 290 400 416 252 405Z"/></g><path d="m276 286 30-34 92 162Z"/><path d="m316 259 29 20 57 137Z"/><path d="m349 272 72-134 35-7-53 285Z"/><path d="m466 132 55 64-65-28Z"/><path d="m430 289 188-17-212 144Z"/></svg>';
     if (oldIcon) oldIcon.replaceWith(icon); else launch.prepend(icon);
-    launch.setAttribute('aria-label', 'Ask the studio');
+    launch.setAttribute('aria-label', tr('Ask the studio', 'Contacter le studio'));
     launch.setAttribute('aria-describedby', 'chat-move-instructions');
     const instructions = document.createElement('span');
     instructions.id = 'chat-move-instructions';
     instructions.className = 'sr-only';
-    instructions.textContent = 'Drag this bubble or use the arrow keys to move it. Hold Shift for a larger step. Press Home to reset its position. Click, tap or press Enter to open chat.';
+    instructions.textContent = tr('Drag this bubble or use the arrow keys to move it. Hold Shift for a larger step. Press Home to reset its position. Click, tap or press Enter to open chat.', 'Faites glisser cette bulle ou utilisez les flèches pour la déplacer. Maintenez Maj pour un plus grand déplacement. Appuyez sur Début pour réinitialiser sa position. Cliquez ou appuyez sur Entrée pour ouvrir la conversation.');
     const announcement = document.createElement('span');
     announcement.className = 'sr-only';
     announcement.setAttribute('role', 'status');
@@ -65,8 +67,8 @@
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'chat-reset-position';
-    reset.textContent = 'Reset position';
-    reset.title = 'Return chat to the lower corner';
+    reset.textContent = tr('Reset position', 'Réinitialiser la position');
+    reset.title = tr('Return chat to the lower corner', 'Replacer la conversation dans le coin inférieur');
     const toolbar = panel.querySelector('.chat-toolbar');
     if (toolbar) toolbar.prepend(reset);
 
@@ -135,7 +137,7 @@
       if (drag) endDrag(false);
       layout();
       try { localStorage.removeItem(storageKey); } catch (_) {}
-      announcement.textContent = 'Chat position reset.';
+      announcement.textContent = tr('Chat position reset.', 'Position de la conversation réinitialisée.');
     }
     function pulse() {
       clearTimeout(pulseTimer);
@@ -154,7 +156,7 @@
       dock.classList.remove('is-dragging');
       try { if (launch.hasPointerCapture(pointerId)) launch.releasePointerCapture(pointerId); } catch (_) {}
       if (moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 60); }
-      if (commit && moved) { save(); announcement.textContent = 'Chat position saved.'; }
+      if (commit && moved) { save(); announcement.textContent = tr('Chat position saved.', 'Position de la conversation enregistrée.'); }
     }
     launch.addEventListener('pointerdown', event => {
       if (event.button !== 0 || !event.isPrimary) return;

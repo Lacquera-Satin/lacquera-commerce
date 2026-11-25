@@ -52,6 +52,10 @@ const created=await req('/api/studio/threads',{method:'POST',body:inquiry,cookie
 assert.equal(created.status,201); const id=created.data.id;
 const repeat=await req('/api/studio/threads',{method:'POST',body:inquiry,cookie:a.cookie});
 assert.equal(repeat.data.id,id); ok('Inquiry saved exactly once on retry');
+const listA=await req('/api/studio/threads',{cookie:a.cookie});
+assert.equal(listA.data.threads.find(t=>t.id===id)?.last_message,inquiry.message);
+const listB=await req('/api/studio/threads',{cookie:b.cookie});
+assert(!listB.data.threads.some(t=>t.id===id)); ok('Conversation summaries remain visitor-isolated');
 assert.equal((await req('/api/studio/threads/'+id,{cookie:b.cookie})).status,404); ok('Other visitor cannot read inquiry');
 const inbox=await req('/api/studio/admin/threads',{cookie:admin.cookie});
 assert.equal(inbox.status,200); assert(inbox.data.threads.some(t=>t.id===id)); ok('Inquiry appears in administrator inbox');

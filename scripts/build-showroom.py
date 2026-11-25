@@ -8,7 +8,7 @@ import html, json, re, sys
 
 ROOT=Path(__file__).resolve().parent.parent
 P=ROOT/'public'; E=html.escape; ORIGIN='https://lacqueras.com'; VERSION='37'
-CHAT_VERSION='37'
+CHAT_VERSION='38'
 catalog=json.loads((ROOT/'catalog.json').read_text())
 raw=(P/'library-data.js').read_text(); photos,_=json.JSONDecoder().raw_decode(raw[raw.index('=')+1:]); photo_map={p['id']:p for p in photos}
 photos=json.loads((P/'library/library.json').read_text());photo_map={p['id']:p for p in photos}
@@ -343,6 +343,7 @@ def refresh_chat_assets(s):
     if not all(re.search(r'<script\b[^>]*src="/'+name+r'\.js(?:\?[^"]*)?"',s) for name in ('studio-chat','chat-motion')):
         return s
     s=re.sub(r'(/chat-motion\.js)(?:\?[^"]*)?(?=")',r'\1?v='+CHAT_VERSION,s)
+    s=re.sub(r'(/studio-chat\.js)(?:\?[^"]*)?(?=")',r'\1?v='+CHAT_VERSION,s)
     stylesheet=f'<link rel="stylesheet" href="/chat-motion.css?v={CHAT_VERSION}">'
     pattern=r'<link rel="stylesheet" href="/chat-motion\.css(?:\?[^"]*)?">'
     if re.search(pattern,s):

@@ -65,7 +65,7 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  if(path==='threads'&&request.method==='GET'){
    const v=await visitor(request,db);if(!v)return json({threads:[]});
-   const rows=await db.prepare("SELECT t.id,t.name,t.subject,t.status,t.updated_at,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='studio' AND m.id>t.visitor_seen_id) unread FROM chat_threads t WHERE visitor_id=? ORDER BY updated_at DESC LIMIT 30").bind(v.id).all();return json({threads:rows.results});
+   const rows=await db.prepare("SELECT t.id,t.name,t.subject,t.status,t.updated_at,(SELECT body FROM chat_messages m WHERE m.thread_id=t.id ORDER BY m.id DESC LIMIT 1) last_message,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='studio' AND m.id>t.visitor_seen_id) unread FROM chat_threads t WHERE visitor_id=? ORDER BY updated_at DESC LIMIT 30").bind(v.id).all();return json({threads:rows.results});
  }
  if(path==='threads'&&request.method==='POST'){
    const v=await requireVisitor(request,db),b=await body(request),name=str(b.name,100,true),address=email(b.email),subject=str(b.subject,120)||'A new project',context=str(b.context,12000),message=str(b.message,2000,true),clientId=ident(b.clientId);
