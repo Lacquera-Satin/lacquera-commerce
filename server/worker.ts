@@ -2,7 +2,8 @@ import {handleStudio} from './studio';
 import {handleAuth, identity, type AuthEnv} from './auth';
 import type {NotifyEnv} from './notify';
 import {handleShop, REDIRECTS, type ShopEnv} from './shop';
-type Env = AuthEnv & NotifyEnv & ShopEnv & {ASSETS: Fetcher};
+import {handleCustomer, type CustomerEnv} from './customer-account';
+type Env = AuthEnv & NotifyEnv & ShopEnv & CustomerEnv & {ASSETS: Fetcher};
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -15,7 +16,9 @@ export default {
     if (moved && request.method === 'GET') return Response.redirect(new URL(moved + url.search, url.origin).href, 301);
     try {
       let response: Response;
-      if (url.pathname.startsWith('/api/shop/')) {
+      if (url.pathname.startsWith('/api/customer/')) {
+        response = await handleCustomer(request, env);
+      } else if (url.pathname.startsWith('/api/shop/')) {
         response = await handleShop(request, env as Env & {DB?: D1Database}, ctx);
       } else if (url.pathname === '/admin/login/submit' && request.method === 'POST') {
         const form = await request.formData();

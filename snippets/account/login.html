@@ -1,13 +1,17 @@
 <main id="main" class="account-main account-login">
-  <div class="account-preview-note"><span class="account-preview-dot" aria-hidden="true"></span> Interface preview. No account is created and no email is sent.</div>
   <div class="account-login-grid">
     <figure class="account-cover"><img src="/library/gold-arc.jpg" alt="Cotton business cards with a fine gold foil line"><figcaption><img src="/icons/crane-light.svg" alt=""><span>Cotton paper.<br>Your card starts here.</span><small>Lacquera · Since 2021</small></figcaption></figure>
     <section class="account-signin" aria-labelledby="account-login-title">
       <p class="account-overline">Your Lacquera account</p><h1 id="account-login-title" class="account-title">A space for<br>your projects.</h1>
-      <p>Keep your paper references and project details together.</p>
-      <form id="account-login-form"><fieldset disabled class="account-fieldset"><label for="account-email">Email address</label><input id="account-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" aria-describedby="account-email-hint"><p id="account-email-hint" class="account-hint">Preview the email sign-in flow. Your email is not saved or sent.</p><button type="submit" class="sc-button">Preview sign-in <span aria-hidden="true">↗</span></button></fieldset><noscript><p class="account-hint">Enable JavaScript to use this interface preview. No information has been submitted.</p></noscript></form>
-      <div class="account-login-divider"></div><p class="account-hint">The finished account will use email verification. This preview lets you explore the layout first.</p>
-      <a class="account-back" href="/materials/cotton/">← Continue exploring cotton paper</a>
+      <p>Sign in to see your linked orders, requests and saved references.</p>
+      <nav class="account-auth-tabs" aria-label="Account options"><button type="button" data-auth-view="login">Sign in</button><button type="button" data-auth-view="register">Create account</button></nav>
+      <form data-auth-form="login" method="post" action="/api/customer/login"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button type="submit" class="sc-button">Sign in ↗</button><button type="button" class="account-text-button" data-auth-view="forgot">Forgot password?</button></form>
+      <form data-auth-form="register" method="post" action="/api/customer/register" hidden><label for="register-email">Email address</label><input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254"><p class="account-hint">We will email a verification link. Set your password after opening it.</p><button type="submit" class="sc-button">Send verification link ↗</button></form>
+      <form data-auth-form="forgot" method="post" action="/api/customer/forgot" hidden><label for="forgot-email">Email address</label><input id="forgot-email" name="email" type="email" autocomplete="email" required maxlength="254"><p class="account-hint">If the address is eligible, we will send a password reset link.</p><button type="submit" class="sc-button">Send reset link ↗</button><button type="button" class="account-text-button" data-auth-view="login">Back to sign in</button></form>
+      <form data-auth-form="password" method="post" action="/api/customer/verify" hidden><p id="account-token-intro"></p><label for="new-password">New password</label><input id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required><label for="confirm-password">Confirm password</label><input id="confirm-password" name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="256" required><p class="account-hint">Use at least 12 characters. The link can only be used once.</p><button type="submit" class="sc-button">Save password ↗</button></form>
+      <p id="account-auth-status" class="account-hint" role="status" aria-live="polite"></p>
+      <noscript><p class="account-hint">JavaScript is required to sign in.</p></noscript>
+      <div class="account-login-divider"></div><a class="account-back" href="/materials/cotton/">← Continue exploring cotton paper</a>
     </section>
   </div>
 </main>

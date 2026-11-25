@@ -41,6 +41,12 @@ class CustomerSchemaTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO customer_order_links VALUES('missing','a',1)")
 
+    def test_reference_limit_is_enforced_without_blocking_existing_items(self):
+        self.db.executemany("INSERT INTO customer_saved_photos VALUES('a',?,1)", [(str(i),) for i in range(50)])
+        self.db.execute("INSERT OR IGNORE INTO customer_saved_photos VALUES('a','1',1)")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("INSERT INTO customer_saved_photos VALUES('a','new',1)")
+
 
 if __name__ == '__main__':
     unittest.main()

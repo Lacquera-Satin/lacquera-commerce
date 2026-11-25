@@ -90,18 +90,19 @@ for name,replacements in copy.get('clientPhrases',{}).items():
 unique={json.dumps(x,sort_keys=True):x for x in changes}
 print(f'Applied Lacquera customer design v{VERSION}: {len(coverage)} routes, {len(unique)} copy replacements in this run; policies retain original text apart from descriptive headings.')
 
-# Preview pages intentionally stay out of sitemap and have no authentication backend.
+# Customer account pages intentionally stay out of the sitemap.
 base=(PUBLIC/'contact/index.html').read_text()
-for route,template,title in [('account/login','login','Sign in preview'),('account','dashboard','Your account preview')]:
+for route,template,title in [('account/login','login','Sign in'),('account','dashboard','Your account')]:
     page=base
     page=re.sub(r'(<main\b[^>]*>).*?(</main>)',(ROOT/'snippets/account'/f'{template}.html').read_text(),page,count=1,flags=re.S)
     page=re.sub(r'<title>.*?</title>',f'<title>{title} | Lacquera</title>',page,count=1)
     page=re.sub(r'(<meta name="robots" content=")[^"]*',r'\1noindex,nofollow',page,count=1)
-    page=re.sub(r'(<meta name="description" content=")[^"]*',r'\1Interactive preview of the Lacquera customer account interface. No account is created.',page,count=1)
+    page=re.sub(r'(<meta name="description" content=")[^"]*',r'\1Manage your Lacquera orders, requests and saved references.',page,count=1)
     page=re.sub(r'<script type="application/ld\+json">.*?</script>','',page,flags=re.S)
     page=page.replace('https://lacqueras.com/contact/',f'https://lacqueras.com/{route}/')
     page=page.replace('data-page-family="service-form"','data-page-family="account-preview"')
     page=page.replace('</head>','<link rel="stylesheet" href="/account-preview.css?v=36"></head>')
-    page=page.replace('</body>','<script src="/account-preview.js?v=36" defer></script></body>')
+    page=page.replace('</head>','<link rel="stylesheet" href="/customer-account.css?v=1"></head>')
+    page=page.replace('</body>','<script src="/customer-account.js?v=1" defer></script></body>')
     target=PUBLIC/route/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(page)
-print('Built two noindex customer account interface previews; no real identity or customer data integration.')
+print('Built two noindex customer account pages.')

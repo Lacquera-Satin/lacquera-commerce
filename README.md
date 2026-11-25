@@ -23,6 +23,8 @@ Cloudflare Worker 名称：`lacquera-studio`；D1 数据库：`lacquera-studio-d
 
 `ADMIN_EMAIL` 在 `wrangler.jsonc` 中设为网站所有者邮箱。`ADMIN_SETUP_HASH` 与 `ADMIN_SETUP_EXPIRES` 是一次性后台启用信息，必须作为 Cloudflare Secret 保存。正式网站已经配置好这两项。不要将启用码、后台密码、客户询价记录、`.dev.vars` 或 `private/` 提交到 GitHub。
 
+客户账户与管理员账户独立，默认关闭。启用前须先备份并确认 D1 迁移 `0045_customer_accounts.sql` 已安全应用，配置经 Resend 验证的 `CUSTOMER_EMAIL_FROM` 和 `RESEND_API_KEY`，并用实际收件箱验证注册和密码重置邮件的投递及链接。只有验证通过后才设置 `CUSTOMER_ACCOUNTS_ENABLED=true`；不要仅凭模拟邮件测试启用生产账户。客户登录后创建的订单和请求会关联到账号；旧记录须由客户使用原浏览器显式关联，不能凭邮箱自动认领。账户页面可用 `python3 scripts/build-customer-account.py` 单独生成。
+
 ## 后台首次启用
 
 打开 `https://lacqueras.com/admin/login/`，输入网站所有者邮箱、单独提供的一次性启用码和自设密码（至少 16 个字符）。成功后启用码立即失效。此操作必须由网站所有者本人完成。启用后可在 `/studio/` 查看询价、回复客户消息与管理联系方式。

@@ -54,3 +54,9 @@ CREATE TABLE customer_saved_photos (
   created_at INTEGER NOT NULL,
   PRIMARY KEY(customer_id, photo_id)
 );
+CREATE TRIGGER customer_saved_photos_limit BEFORE INSERT ON customer_saved_photos
+WHEN (SELECT COUNT(*) FROM customer_saved_photos WHERE customer_id=NEW.customer_id) >= 50
+  AND NOT EXISTS (SELECT 1 FROM customer_saved_photos WHERE customer_id=NEW.customer_id AND photo_id=NEW.photo_id)
+BEGIN
+  SELECT RAISE(ABORT, 'customer photo limit exceeded');
+END;

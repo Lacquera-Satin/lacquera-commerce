@@ -1,5 +1,6 @@
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
-type Env=NotifyEnv&{DB?:D1Database;ADMIN_EMAIL?:string};
+import {customerIdentity} from './customer-account';
+type Env=NotifyEnv&{DB?:D1Database;ADMIN_EMAIL?:string;CUSTOMER_ACCOUNTS_ENABLED?:string;CUSTOMER_EMAIL_FROM?:string};
 // Alert the owner's phone without delaying or breaking the customer's request.
 async function alertOwner(env:Env,ctx:ExecutionContext|undefined,alert:Alert){const job=notifyOwner(env,alert).catch(()=>undefined);if(ctx)ctx.waitUntil(job);else await job;}
 type Visitor={id:string};
@@ -71,7 +72,8 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    const v=await requireVisitor(request,db),b=await body(request),name=str(b.name,100,true),address=email(b.email),subject=str(b.subject,120)||'A new project',context=str(b.context,12000),message=str(b.message,2000,true),clientId=ident(b.clientId);
    const existing=await db.prepare('SELECT id FROM chat_threads WHERE visitor_id=? AND request_key=?').bind(v.id,clientId).first<{id:string}>();if(existing)return json({id:existing.id});
    await rate(db,'threads:'+v.id,10,86400000);const id=crypto.randomUUID(),now=Date.now();
-   await db.batch([db.prepare('INSERT INTO chat_threads (id,visitor_id,name,email,subject,context,status,created_at,updated_at,request_key) VALUES (?,?,?,?,?,?,\'open\',?,?,?)').bind(id,v.id,name,address,subject,context,now,now,clientId),db.prepare('INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,\'visitor\',?,?,?)').bind(id,message,now,clientId)]);
+   const customer=env.CUSTOMER_ACCOUNTS_ENABLED==='true'&&env.CUSTOMER_EMAIL_FROM&&env.RESEND_API_KEY?await customerIdentity(request,db):null;
+   await db.batch([db.prepare('INSERT INTO chat_threads (id,visitor_id,name,email,subject,context,status,created_at,updated_at,request_key) VALUES (?,?,?,?,?,?,\'open\',?,?,?)').bind(id,v.id,name,address,subject,context,now,now,clientId),db.prepare('INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,\'visitor\',?,?,?)').bind(id,message,now,clientId),...(customer?[db.prepare('INSERT INTO customer_request_links(thread_id,customer_id,linked_at) VALUES(?,?,?)').bind(id,customer.id,now)]:[])]);
    await alertOwner(env,ctx,{kind:'inquiry',name,email:address,subject,message,context});
    return json({id},201);
  }

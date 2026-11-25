@@ -10,8 +10,9 @@ import {quote, PRODUCTS as PRODUCTS_} from '../public/shop/pricing.mjs';
 const PRODUCTS = PRODUCTS_ as Record<string, {name: string; engine: string; path: string}>;
 import {notifyOwner, type NotifyEnv} from './notify';
 import {priceConfig, CONFIG_ID} from './config-price';
+import {customerIdentity} from './customer-account';
 
-export type ShopEnv = NotifyEnv & {DB?: D1Database; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYPAL_ENV?: string};
+export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYPAL_ENV?: string};
 type Json = Record<string, unknown>;
 
 class HttpError extends Error { constructor(public status: number, message: string) { super(message); } }
@@ -143,12 +144,17 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   ].join('\n');
   const message = customer.notes || 'New order placed on the website.';
   const threadId = crypto.randomUUID(), now = Date.now();
+  const account = env.CUSTOMER_ACCOUNTS_ENABLED === 'true' && env.CUSTOMER_EMAIL_FROM && env.RESEND_API_KEY ? await customerIdentity(request, db) : null;
   await db.batch([
     db.prepare("INSERT INTO chat_threads (id,visitor_id,name,email,subject,context,status,created_at,updated_at,request_key) VALUES (?,?,?,?,?,?,'open',?,?,?)")
       .bind(threadId, v.id, customer.name, customer.email, `Order ${orderNo} · ${money(total)}`, summary.slice(0, 12000), now, now, 'order:' + clientId),
     db.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'visitor',?,?,?)").bind(threadId, message.slice(0, 2000), now, clientId),
     db.prepare("INSERT INTO shop_orders (order_no,thread_id,email,name,country,items,subtotal,shipping,total,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
       .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map(p => ({id: p.id, sel: p.sel, total: p.q.total}))), subtotal, ship, total, 'awaiting_proof', now, now),
+    ...(account ? [
+      db.prepare('INSERT INTO customer_request_links(thread_id,customer_id,linked_at) VALUES(?,?,?)').bind(threadId, account.id, now),
+      db.prepare('INSERT INTO customer_order_links(order_no,customer_id,linked_at) VALUES(?,?,?)').bind(orderNo, account.id, now),
+    ] : []),
   ]);
   const alert = notifyOwner(env, {kind: 'inquiry', name: customer.name, email: customer.email, subject: `New order ${orderNo} · ${money(total)}`, message, context: summary}).catch(() => undefined);
   if (ctx) ctx.waitUntil(alert); else await alert;
