@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Verify the compact homepage navigation without running the full generator."""
-import ast
 import html
 import re
 import unittest
@@ -46,9 +45,12 @@ class HomeNavigationTest(unittest.TestCase):
                 mobile = fragment(text, r'<nav id="home-menu".*?</nav>')
                 sample = links(fragment(text, r'<a class="header-quote".*?</a>'))
                 self.assertEqual(links(mobile), links(desktop) | sample)
-                self.assertEqual(desktop.count('class="compact-category-title"'), 5)
+                self.assertEqual(desktop.count('class="compact-category-title"'), 15)
                 self.assertEqual(mobile.count('class="compact-product-category"'), 5)
-                self.assertNotIn('<img', desktop)
+                self.assertEqual(desktop.count('class="compact-product-image"'),5)
+                for src in re.findall(r'<img src="([^"]+)"',desktop):
+                    self.assertTrue((PUBLIC/src.lstrip('/')).is_file(),src)
+                self.assertGreaterEqual(len(links(desktop)),45)
                 for url in links(desktop + mobile):
                     target = destination(url)
                     self.assertTrue(target.is_file(), f'{region}: {url}')
@@ -83,6 +85,8 @@ class HomeNavigationTest(unittest.TestCase):
             if 'compact-shop-tools' in text:
                 self.assertEqual(text.count('class="lqx-search"'),1)
                 self.assertIn('class="lqx-count"',text)
+            for footer in re.findall(r'<footer\b.*?</footer>',text,re.S):
+                self.assertNotRegex(footer,r'href="/(?:en-us/|en-gb/|en-au/|en-ca/)?craft/">(?:Finishes|Print finishes)</a>')
             for url in links(fragment(text,r'<nav class="desktop-nav".*?</nav>')):
                 self.assertTrue(destination(url).is_file(),f'{path}: {url}')
         self.assertGreater(count,680)

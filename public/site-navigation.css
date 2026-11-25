@@ -23,16 +23,16 @@
 [data-home-navigation] .compact-category-tab{min-height:48px;padding:10px 12px;background:transparent;border:1px solid transparent;border-radius:3px;color:var(--lc-navy);font:600 14.3px/1.5 var(--sc-font);text-align:left;cursor:pointer;transition:none}
 [data-home-navigation] .compact-category-tab[aria-selected=true]{background:var(--lc-navy);color:var(--lc-paper);border-bottom:3px solid #b59a6b}
 [data-home-navigation] .compact-category-tab:hover:not([aria-selected=true]){background:#e9e5dc}
-[data-home-navigation] .compact-product-group{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding-top:24px}
-[data-home-navigation] .compact-category-intro{padding:8px 24px 0 0;border-right:1px solid var(--lc-line)}
-.compact-category-note{margin:0 0 16px;color:var(--lc-muted);font:400 13px/1.7 var(--sc-font)}
-[data-home-navigation] .compact-category-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;align-content:start}
+[data-home-navigation] .compact-product-group{display:grid;grid-template-columns:minmax(0,3fr) minmax(200px,1fr);gap:36px;padding-top:24px}
+[data-home-navigation] .compact-category-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+[data-home-navigation] .compact-product-column{min-width:0}
 [data-home-navigation] .compact-product-group h2{margin:0 0 12px;line-height:1.5}
-[data-home-navigation] .compact-category-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:var(--lc-navy);font:600 14.3px/1.5 var(--sc-font);letter-spacing:0;text-decoration:none}
-[data-home-navigation] .compact-category-title>span{font-size:12px}
-[data-home-navigation] .compact-category-links>a,[data-home-navigation] .compact-help-panel>a{display:block;min-height:44px;padding:10px 12px;color:var(--lc-navy);font:500 14px/1.5 var(--sc-font);text-decoration:none;border-radius:3px}
-[data-home-navigation] .compact-category-links>a:hover{background:#e9e5dc}
-[data-home-navigation] .compact-category-links small{display:block;margin-top:3px;font:400 12px/1.6 var(--sc-font);color:var(--lc-muted)}
+[data-home-navigation] .compact-category-title{color:var(--lc-navy);font:600 14.3px/1.5 var(--sc-font);font-size:14.3px!important;line-height:1.5!important;letter-spacing:0}
+[data-home-navigation] .compact-product-column>a,[data-home-navigation] .compact-help-panel>a{display:block;min-height:36px;padding:8px 0;color:var(--lc-navy);font:400 14px/1.45 var(--sc-font);text-decoration:none}
+[data-home-navigation] .compact-product-column>a:hover{text-decoration:underline;text-underline-offset:4px}
+[data-home-navigation] .compact-product-image{display:block;color:var(--lc-navy);font:600 13px/1.5 var(--sc-font);text-decoration:none}
+[data-home-navigation] .compact-product-image img{display:block;width:100%;height:160px;object-fit:cover;border-radius:3px;margin-bottom:12px}
+[data-home-navigation] .compact-product-image:hover span{text-decoration:underline;text-underline-offset:4px}
 [data-home-navigation] .compact-help-panel{position:absolute;right:0;top:100%;width:240px;padding:14px 22px;max-height:calc(100dvh - var(--home-nav-bottom,154px) - 12px);overflow-y:auto}
 [data-home-navigation] :is(a,button):focus-visible,.compact-mobile-menu :is(a,summary):focus-visible{outline:2px solid var(--lc-navy);outline-offset:3px}
 [data-home-navigation] :is(.compact-nav-link,.compact-category-title,.compact-product-group>a,.compact-help-panel>a):hover{text-decoration:underline;text-underline-offset:4px}
@@ -46,6 +46,7 @@
 .compact-mobile-menu details[open]>summary>span{transform:rotate(45deg)}
 .compact-mobile-menu .compact-product-category[open]>summary{color:var(--lc-navy);border-left:3px solid #b59a6b;padding-left:10px;background:#e9e5dc}
 .compact-mobile-menu details>div{padding:0 0 12px 12px}
+.compact-mobile-menu .compact-mobile-subheading{margin:14px 0 4px;color:var(--lc-muted);font:600 13px/1.5 var(--sc-font);font-size:13px!important;line-height:1.5!important}
 .compact-mobile-menu a{display:block;min-height:44px;padding:11px 0;color:inherit;font:400 14px/1.5 var(--sc-font);text-decoration:none}
 .compact-mobile-menu a:hover{text-decoration:underline}
 .compact-mobile-menu .compact-mobile-utilities{padding:12px 0}

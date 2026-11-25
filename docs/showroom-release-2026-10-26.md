@@ -47,15 +47,13 @@ images from the generator, then rebuild regions.
 
 The homepage now groups Products into Business cards, Cards & invitations,
 Flyers & brochures, Stickers & labels, and Sleeves & envelopes. Each category
-title opens its complete product index; independent print products also have
-direct links. Catalog variants stay in those indexes rather than becoming
-separate top-level menus. Printing techniques and Design online remain direct links;
+title reveals grouped links to existing products, materials and techniques,
+alongside a relevant product photograph. Printing techniques and Design online remain direct links;
 Studio & help holds supporting information. The account and sample-kit controls
-are unchanged. Decorative menu photographs and repeated promotional rows are
-removed. This shared navigation also covers existing visitor headers on interior
+are unchanged. Repeated promotional rows are omitted. This shared navigation also covers existing visitor headers on interior
 and shop pages, preserving shop search and cart controls. Dedicated checkout and
-order flows keep their existing headers. Category tabs have concise descriptions;
-the language and region selector lives in the header or mobile menu.
+order flows keep their existing headers. The language and region selector
+lives in the header or mobile menu.
 
 Product category headings change from the previous 13px to 14.3px (+10%) on
 desktop and mobile. The desktop Products trigger receives the same increase;

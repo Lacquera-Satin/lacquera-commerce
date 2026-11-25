@@ -3,22 +3,35 @@ from pathlib import Path
 import html, re
 
 E=html.escape
-NAV_VERSION='2'
+NAV_VERSION='4'
 REGION_DIRS={'en-us','en-gb','en-au','en-ca','fr'}
 
 HOME_PRODUCT_NAV=[
     ('Business cards','/business-cards/',[
-        ('Cotton cardstock','/materials/cotton/'),('Fine paper','/materials/uncoated/'),
-        ('Laminated paper','/materials/laminated/'),('PVC cards','/materials/pvc/'),('Metal cards','/materials/metal/')]),
+        ('By material',[('Cotton cardstock','/materials/cotton/'),('Fine paper','/materials/uncoated/'),('Laminated paper','/materials/laminated/'),('PVC cards','/materials/pvc/'),('Metal cards','/materials/metal/')]),
+        ('Cotton techniques',[('Letterpress cards','/business-cards/letterpress/'),('Foil cards','/business-cards/foil/'),('Blind deboss cards','/business-cards/blind-deboss/'),('Painted edge cards','/business-cards/painted-edge/'),('Duplex cards','/business-cards/duplex/')]),
+        ('Explore',[('All business cards','/business-cards/'),('Printing techniques','/craft/'),('Sample collections','/samples/')]),
+    ],'/images/home-cotton-cardstock.jpg','White business card with black and debossed lettering.'),
     ('Cards & invitations','/cards-and-postcards/',[
-        ('Postcards','/print/postcards/'),('Invitations','/print/invitations/'),('Thank-you cards','/print/thank-you-cards/')]),
+        ('Cards',[('Postcards','/cards-and-postcards/postcards/'),('Thank-you cards','/cards-and-postcards/thank-you-cards/'),('Fine paper cards','/cards-and-postcards/fine-paper/'),('Laminated cards','/cards-and-postcards/laminated-paper/')]),
+        ('Invitations',[('Invitations','/cards-and-postcards/invitations/'),('Wedding invitations','/sleeves-envelopes-invitations/wedding-invitations/'),('Invitation suites','/sleeves-envelopes-invitations/invitation-suites/'),('Wedding programs','/flyers-and-brochures/wedding-programs/')]),
+        ('Explore',[('All cards & invitations','/cards-and-postcards/'),('Custom envelopes','/sleeves-envelopes-invitations/custom-envelopes/'),('Paper sleeves','/print/paper-sleeves/')]),
+    ],'/shop/img/postcards.webp','A stack of printed postcards.'),
     ('Flyers & brochures','/flyers-and-brochures/',[
-        ('Flyers','/print/flyers/'),('Brochures','/print/brochures/')]),
+        ('Flyers',[('Flyers','/flyers-and-brochures/flyers/'),('Fine paper flyers','/flyers-and-brochures/fine-paper-flyers/'),('Real estate flyers','/flyers-and-brochures/real-estate-flyers/'),('Rack cards','/flyers-and-brochures/rack-cards/')]),
+        ('Brochures',[('Brochures','/flyers-and-brochures/brochures/'),('Bi-fold brochures','/flyers-and-brochures/bi-fold-brochures/'),('Tri-fold brochures','/flyers-and-brochures/tri-fold-brochures/')]),
+        ('More formats',[('Menus','/flyers-and-brochures/menu-printing/'),('Wedding programs','/flyers-and-brochures/wedding-programs/'),('All flyers & brochures','/flyers-and-brochures/')]),
+    ],'/shop/img/flyers.webp','Printed flyers arranged in a flat lay.'),
     ('Stickers & labels','/stickers-and-labels/',[
-        ('Sticker printing','/print/stickers/')]),
+        ('By material',[('Paper stickers','/stickers-and-labels/paper/'),('Fine paper stickers','/stickers-and-labels/fine-paper/'),('Clear waterproof stickers','/stickers-and-labels/clear-waterproof/'),('Waterproof labels','/stickers-and-labels/waterproof-labels/'),('Clear labels','/stickers-and-labels/clear-labels/')]),
+        ('By format',[('Circle stickers','/stickers-and-labels/circle-stickers/'),('Custom sticker sheets','/stickers-and-labels/custom-sticker-sheets/'),('Envelope seals','/stickers-and-labels/envelope-seals/')]),
+        ('By use',[('Logo stickers','/stickers-and-labels/logo-stickers/'),('Thank-you stickers','/stickers-and-labels/thank-you-stickers/'),('Return address labels','/stickers-and-labels/return-address-labels/'),('Candle & wine labels','/stickers-and-labels/candle-wine-labels/'),('All stickers & labels','/stickers-and-labels/')]),
+    ],'/shop/img/logo-stickers.jpg','Printed logo stickers.'),
     ('Sleeves & envelopes','/sleeves-envelopes-invitations/',[
-        ('Paper sleeves','/print/paper-sleeves/'),('Custom envelopes','/sleeves-envelopes-invitations/custom-envelopes/'),
-        ('Pocket folders','/sleeves-envelopes-invitations/pocket-folders/')]),
+        ('Sleeves',[('Card sleeves','/sleeves-envelopes-invitations/card-sleeves/'),('Gift card sleeves','/sleeves-envelopes-invitations/gift-card-sleeves/'),('Embossed foil sleeves','/sleeves-envelopes-invitations/embossed-foil-sleeves/'),('Paper sleeves','/print/paper-sleeves/')]),
+        ('Envelopes & folders',[('Custom envelopes','/sleeves-envelopes-invitations/custom-envelopes/'),('Pocket folders','/sleeves-envelopes-invitations/pocket-folders/')]),
+        ('Invitation sets',[('Invitation suites','/sleeves-envelopes-invitations/invitation-suites/'),('Wedding invitations','/sleeves-envelopes-invitations/wedding-invitations/'),('All sleeves & envelopes','/sleeves-envelopes-invitations/')]),
+    ],'/shop/img/card-sleeves.png','Printed card sleeves.'),
 ]
 
 HOME_HELP_NAV=[
@@ -26,33 +39,19 @@ HOME_HELP_NAV=[
     ('Sample collections','/samples/'),('Artwork & FAQs','/guide/'),('Prices','/pricing/'),
     ('Delivery','/delivery/'),('Contact','/contact/'),
 ]
-HOME_PRODUCT_NOTES={
-    'Business cards':'Start with a material, then choose the print and tactile details.',
-    'Cards & invitations':'Printed pieces for correspondence, celebrations and a personal thank-you.',
-    'Flyers & brochures':'From a single sheet to folded pages, find the right format for your message.',
-    'Stickers & labels':'Explore paper, clear and waterproof options, with shapes and sheets in the full collection.',
-    'Sleeves & envelopes':'Bring cards and printed pieces together with a considered presentation.',
-}
-HOME_LINK_NOTES={
-    '/materials/cotton/':'Cotton paper with a tactile surface',
-    '/materials/uncoated/':'Natural, uncoated paper stocks',
-    '/materials/laminated/':'Smooth surfaces with protective lamination',
-    '/materials/pvc/':'Plastic stocks for a different feel',
-    '/materials/metal/':'Metal stocks and precision detail',
-}
 def compact_home_header(s):
-    def links(items,notes=False):
-        return ''.join(f'<a href="{E(url)}">{E(label)}'+(f'<small>{E(HOME_LINK_NOTES[url])}</small>' if notes and url in HOME_LINK_NOTES else '')+'</a>' for label,url in items)
-    tabs=''.join(f'<button class="compact-category-tab" id="product-tab-{i}" type="button" role="tab" aria-selected="{str(i==0).lower()}" aria-controls="product-category-{i}" tabindex="{0 if i==0 else -1}">{E(label)}</button>' for i,(label,_,_) in enumerate(HOME_PRODUCT_NAV))
+    def links(items):
+        return ''.join(f'<a href="{E(url)}">{E(label)}</a>' for label,url in items)
+    tabs=''.join(f'<button class="compact-category-tab" id="product-tab-{i}" type="button" role="tab" aria-selected="{str(i==0).lower()}" aria-controls="product-category-{i}" tabindex="{0 if i==0 else -1}">{E(label)}</button>' for i,(label,_,_,_,_) in enumerate(HOME_PRODUCT_NAV))
     groups=''.join(
-        f'<section class="compact-product-group" id="product-category-{i}" role="tabpanel" aria-labelledby="product-tab-{i}"'+(' hidden' if i else '')+'><div class="compact-category-intro"><p class="compact-category-note">'+E(HOME_PRODUCT_NOTES[label])+f'</p><h2><a class="compact-category-title" href="{hub}">{E("View all "+label.lower())}<span aria-hidden="true">↗</span></a></h2></div><div class="compact-category-links">'+links(items,True)+'</div></section>'
-        for i,(label,hub,items) in enumerate(HOME_PRODUCT_NAV))
+        f'<section class="compact-product-group" id="product-category-{i}" role="tabpanel" aria-labelledby="product-tab-{i}"'+(' hidden' if i else '')+'><div class="compact-category-columns">'+''.join(f'<div class="compact-product-column"><h2 class="compact-category-title">{E(heading)}</h2>'+links(items)+'</div>' for heading,items in sections)+f'</div><a class="compact-product-image" href="{hub}"><img src="{E(image)}" alt="{E(alt)}" loading="lazy"><span>{E("View all "+label.lower())} <span aria-hidden="true">↗</span></span></a></section>'
+        for i,(label,hub,sections,image,alt) in enumerate(HOME_PRODUCT_NAV))
     desktop='<nav class="desktop-nav" aria-label="Main navigation"><div class="compact-nav-group"><button class="compact-nav-trigger compact-products-trigger" type="button" aria-expanded="false" aria-controls="home-products">Products<span aria-hidden="true">⌄</span></button><div id="home-products" class="compact-nav-panel compact-products-panel" hidden><div class="compact-products-grid"><div class="compact-category-tabs" role="tablist" aria-label="Product categories">'+tabs+'</div>'+groups+'</div></div></div><a class="compact-nav-link" href="/craft/">Printing techniques</a><a class="compact-nav-link" href="/design/">Design online</a><div class="compact-nav-group"><button class="compact-nav-trigger" type="button" aria-expanded="false" aria-controls="home-help">Studio &amp; help<span aria-hidden="true">⌄</span></button><div id="home-help" class="compact-nav-panel compact-help-panel" hidden>'+links(HOME_HELP_NAV)+'</div></div></nav>'
     s,count=re.subn(r'<nav class="desktop-nav"[^>]*>.*?</nav>',lambda _:desktop,s,count=1,flags=re.S)
     if count!=1:raise ValueError('Expected one homepage desktop navigation')
     mobile='<nav id="home-menu" class="compact-mobile-menu" aria-label="Mobile navigation" hidden><p class="compact-mobile-label">Products</p>'
-    for label,hub,items in HOME_PRODUCT_NAV:
-        mobile+=f'<details class="compact-product-category" name="home-navigation"><summary>{E(label)}<span aria-hidden="true">+</span></summary><div><p class="compact-category-note">{E(HOME_PRODUCT_NOTES[label])}</p>'+links([('View all '+label.lower(),hub)]+items)+'</div></details>'
+    for label,hub,sections,_,_ in HOME_PRODUCT_NAV:
+        mobile+=f'<details class="compact-product-category" name="home-navigation"><summary>{E(label)}<span aria-hidden="true">+</span></summary><div>'+''.join(f'<h3 class="compact-mobile-subheading">{E(heading)}</h3>'+links(items) for heading,items in sections)+links([('View all '+label.lower(),hub)])+'</div></details>'
     mobile+='<div class="compact-mobile-utilities">'+links([('Printing techniques','/craft/'),('Design online','/design/'),('Free sample kit','/sample-kit/')])+'</div><details class="compact-mobile-help" name="home-navigation"><summary>Studio &amp; help<span aria-hidden="true">+</span></summary><div>'+links(HOME_HELP_NAV)+'</div></details></nav>'
     s,count=re.subn(r'<nav id="(?:site-menu|home-menu)"[^>]*>.*?</nav>',lambda _:mobile,s,count=1,flags=re.S)
     if count!=1:raise ValueError('Expected one homepage mobile navigation')
@@ -85,6 +84,9 @@ def refresh_navigation(text,path='/'):
     path='/'+str(path).lstrip('/')
     if path.startswith(('/admin','/checkout/','/order/')):
         return text
+    text=re.sub(r'(<footer\b.*?</footer>)',lambda m:re.sub(
+        r'(<a\b[^>]*href="/craft/"[^>]*>)(?:Finishes|Print finishes)(</a>)',
+        r'\1Printing techniques\2',m[0]),text,flags=re.S)
     if '<header class="lqx-header">' in text:
         start=text.index('<header class="lqx-header">')
         content=re.search(r'<main\b|<div class="main">',text[start:])
