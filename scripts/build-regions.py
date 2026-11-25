@@ -165,6 +165,43 @@ def translate(s, fr):
     return ''.join(parts)
 
 
+GEO_PAGES = {
+    '/materials/cotton/': '1', '/business-cards/letterpress/': '2', '/business-cards/foil/': '3',
+    '/business-cards/blind-deboss/': '4', '/business-cards/painted-edge/': '6', '/business-cards/duplex/': '7',
+    '/materials/uncoated/': '10', '/materials/laminated/': '11', '/materials/pvc/': '12',
+    '/materials/metal/': '13', '/print/paper-sleeves/': '14', '/design/': '15', '/sample-kit/': '16',
+}
+
+
+def geo(s, url, code, data):
+    """Apply the multi-market GEO copy pack (scripts/geo-copy.json): title, meta, answer-first summary."""
+    k = GEO_PAGES.get(url)
+    if not k or k not in data:
+        return s
+    e = data[k]
+    fr = code == 'fr'
+    region = 'us' if code == 'en' else code
+    title = e['titles'].get(region)
+    summ = e['sum_fr' if fr else 'sum_en']
+    meta = e['meta_fr' if fr else 'meta_en']
+    if region == 'us':
+        us = lambda t: t.replace('colour', 'color').replace('Colour', 'Color').replace('fibre', 'fiber')
+        summ, meta = us(summ), us(meta)
+    esc = lambda t: html.escape(t, quote=True)
+    s = re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{esc(title)}</title>', s, count=1)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + esc(title) + m.group(2), s)
+    s = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")', lambda m: m.group(1) + esc(title) + m.group(2), s)
+    s = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")',
+               lambda m: m.group(1) + esc(meta) + m.group(2), s)
+    s = re.sub(r'<p class="geo-summary">[\s\S]*?</p>', '', s)
+    tag = f'<p class="geo-summary">{html.escape(summ, quote=False)}</p>'
+    if '<div class="sc-product-intro">' in s:
+        s = s.replace('<div class="sc-product-intro">', '<div class="sc-product-intro">' + tag, 1)
+    else:
+        s = re.sub(r'(</h1>)', lambda m: m.group(1) + tag, s, count=1)
+    return s
+
+
 def regionalize(s, url, code, pageset, fr_set):
     d, lang, _hl, cur, rate, _sym, _lab = REGIONS[code]
     avail = fr_set if code == 'fr' else pageset
@@ -201,6 +238,10 @@ def main():
     pageset = set(base)
     fr_set &= pageset
 
+    geo_data = json.loads((ROOT / 'scripts' / 'geo-copy.json').read_text())
+    for u in list(base):
+        base[u] = geo(base[u], u, 'en', geo_data)
+
     for u, s in base.items():
         src(u).write_text(inject(s, u, 'en', fr_set, pageset))
 
@@ -211,6 +252,8 @@ def main():
             if code == 'fr':
                 s = translate(s, fr)
             s = regionalize(s, u, code, pageset, fr_set)
+            if code != 'fr':
+                s = geo(s, u, code, geo_data)
             s = inject(s, u, code, fr_set, pageset)
             out = src(f'/{d}{u}')
             out.parent.mkdir(parents=True, exist_ok=True)
