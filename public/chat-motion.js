@@ -75,7 +75,7 @@
     const toolbar = panel.querySelector('.chat-toolbar');
     if (toolbar) toolbar.prepend(reset);
 
-    let normalized = null, position = { x: 0, y: 0 }, drag = null, layoutFrame = 0, dragFrame = 0, pulseTimer = 0, lastOpen = !panel.hidden;
+    let justDragged = false, normalized = null, position = { x: 0, y: 0 }, drag = null, layoutFrame = 0, dragFrame = 0, pulseTimer = 0, lastOpen = !panel.hidden;
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (saved?.version === 1 && finite(saved.x) && finite(saved.y)) normalized = { x: limit(saved.x, 0, 1), y: limit(saved.y, 0, 1) };
@@ -106,10 +106,27 @@
       // Keep the launcher beside the panel where possible, but the panel takes priority
       // when a phone keyboard reduces the viewport.
     }
+    let toneFrame = 0;
+    function tone() {
+      toneFrame = 0;
+      const r = dock.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (el.closest('.studio-chat')) continue;
+        const c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (!c || (c.length > 3 && +c[3] < 0.5)) continue;
+        const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+        dock.classList.toggle('on-dark', lum < 0.45);
+        return;
+      }
+    }
+    function scheduleTone() { if (!toneFrame) toneFrame = requestAnimationFrame(tone); }
+    addEventListener('scroll', scheduleTone, { passive: true });
     function apply(point) {
       position = clampPosition(point, viewport(), dockSize());
       dock.style.transform = `translate3d(${position.x.toFixed(2)}px,${position.y.toFixed(2)}px,0)`;
       placePanel();
+      scheduleTone();
     }
     function layout() {
       layoutFrame = 0;
@@ -140,30 +157,29 @@
       if (dragFrame) { cancelAnimationFrame(dragFrame); dragFrame = 0; apply(drag.next); }
       drag = null;
       dock.classList.remove('is-dragging');
-      try { if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId); } catch (_) {}
+      try { if (launch.hasPointerCapture(pointerId)) launch.releasePointerCapture(pointerId); } catch (_) {}
+      if (moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 60); }
       if (commit && moved) { save(); announcement.textContent = 'Chat position saved.'; }
     }
-    handle.addEventListener('pointerdown', event => {
+    launch.addEventListener('pointerdown', event => {
       if (event.button !== 0 || !event.isPrimary) return;
-      event.preventDefault();
-      event.stopPropagation();
-      handle.focus({ preventScroll: true });
       drag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, x: position.x, y: position.y, next: position, moved: false };
-      handle.setPointerCapture(event.pointerId);
+      launch.setPointerCapture(event.pointerId);
     });
-    handle.addEventListener('pointermove', event => {
+    launch.addEventListener('pointermove', event => {
       if (!drag || drag.pointerId !== event.pointerId) return;
-      event.preventDefault();
       const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
-      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+      event.preventDefault();
       drag.moved = true;
       drag.next = { x: drag.x + dx, y: drag.y + dy };
       dock.classList.add('is-dragging');
       if (!dragFrame) dragFrame = requestAnimationFrame(() => { dragFrame = 0; if (drag) apply(drag.next); });
     });
-    handle.addEventListener('pointerup', event => { if (drag?.pointerId === event.pointerId) endDrag(); });
-    handle.addEventListener('pointercancel', () => endDrag());
-    handle.addEventListener('lostpointercapture', () => endDrag());
+    launch.addEventListener('pointerup', event => { if (drag?.pointerId === event.pointerId) endDrag(); });
+    launch.addEventListener('pointercancel', () => endDrag());
+    launch.addEventListener('lostpointercapture', () => endDrag());
+    launch.addEventListener('click', event => { if (justDragged) { event.preventDefault(); event.stopImmediatePropagation(); } }, true);
     handle.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); });
     handle.addEventListener('keydown', event => {
       if (event.key === 'Home') { event.preventDefault(); resetPosition(); return; }
