@@ -11,18 +11,14 @@
   $$('[data-hero-carousel]').forEach(async root=>{
     const images=[...root.querySelectorAll('.sc-hero-slides img')],buttons=[...root.querySelectorAll('[data-hero-slide]')];
     const {createCarousel}=await import('/hero-carousel.mjs?v=34');
-    const toggle=root.querySelector('[data-carousel-toggle]');
     const controller=createCarousel({count:images.length,load:async i=>{try{await images[i].decode();return images[i].naturalWidth>0;}catch{return false;}},show:i=>{
       images.forEach((x,j)=>x.classList.toggle('is-active',i===j));buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
     }});
-    let paused=reduced.matches;
-    function syncToggle(){toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');toggle.setAttribute('aria-pressed',String(paused));toggle.querySelector('span').textContent=paused?'▶':'Ⅱ';}
-    function setUserPause(value){paused=value;if(paused)controller.pause('user');else controller.play();syncToggle();}
-    setUserPause(paused);
+    function motionPreference(){controller[reduced.matches?'pause':'resume']('reduced-motion');}
+    motionPreference();
     if(!document.body.classList.contains('intro-active'))controller.resume('opening');
     addEventListener('lacquera:entered',()=>controller.resume('opening'));
     addEventListener('lacquera:opening',()=>controller.pause('opening'));
-    toggle.addEventListener('click',()=>setUserPause(!paused));
     buttons.forEach((b,i)=>b.addEventListener('click',()=>controller.select(i)));
     const controls=root.querySelector('.sc-hero-dots');
     controls.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')controller.pause('hover');});
@@ -31,7 +27,7 @@
     controls.addEventListener('focusout',e=>{if(!controls.contains(e.relatedTarget))controller.resume('focus');});
     function visibility(){controller[document.hidden?'pause':'resume']('hidden');}document.addEventListener('visibilitychange',visibility);visibility();
     if('IntersectionObserver'in window)new IntersectionObserver(entries=>controller[entries[0].isIntersecting?'resume':'pause']('offscreen'),{threshold:.1}).observe(root);
-    reduced.addEventListener('change',()=>setUserPause(reduced.matches));
+    reduced.addEventListener('change',motionPreference);
   });
   const paperStage=$('.theatre-stage');
   if(paperStage){let loaded=false;function loadPaper(){if(loaded)return;loaded=true;const script=document.createElement('script');script.src='/paper-engine.js?v=34';script.onload=()=>dispatchEvent(new Event('lacquera:paper-ready'));script.onerror=()=>paperStage.classList.add('no-webgl');document.head.append(script);}

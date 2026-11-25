@@ -2,10 +2,10 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-import html, json, re
+import html, json, re, sys
 
 ROOT=Path(__file__).resolve().parent.parent
-P=ROOT/'public'; E=html.escape; ORIGIN='https://lacqueras.com'; VERSION='35'
+P=ROOT/'public'; E=html.escape; ORIGIN='https://lacqueras.com'; VERSION='36'
 catalog=json.loads((ROOT/'catalog.json').read_text())
 raw=(P/'library-data.js').read_text(); photos,_=json.JSONDecoder().raw_decode(raw[raw.index('=')+1:]); photo_map={p['id']:p for p in photos}
 photos=json.loads((P/'library/library.json').read_text());photo_map={p['id']:p for p in photos}
@@ -135,18 +135,40 @@ def design_section():
     return section('design-help','<div class="sc-split"><div><p class="sc-eyebrow">DESIGN ASSISTANCE</p><h2>A logo is<br>a good beginning.</h2><p>Have a logo or an idea, but need a card layout? Design it yourself in our free online designer, then send it straight to print. No account and no design fee.</p>'+button('/design/','Open the designer')+'</div><div class="sc-design-steps"><article><h3>Share the direction.</h3><p>A logo, a reference, a rough layout or a simple brief.</p></article><article><h3>Shape the details.</h3><p>Choose the stock, spacing, colours and finish placement.</p></article><article><h3>Confirm the artwork.</h3><p>Review wording, layout and separate process layers before production.</p></article></div></div>')
 def final_paths():
     return section('start',head('YOUR NEXT STEP','Choose where to begin.','Build a specification, compare existing samples, or talk through your design.')+'<div class="sc-grid sc-three sc-paths">'+''.join(f'<a href="{url}"><span class="sc-eyebrow">{label}</span><h3>{title}</h3><p>{text}</p><span aria-hidden="true">↗</span></a>' for label,title,text,url in [('CONFIGURE','Build your cotton card.','Paper, colour and finishing, in one quote request.','/configure/?material=cotton'),('FREE SAMPLE KIT','Feel the possibilities.','The kit is free. Shipping is confirmed for your address.','/sample-kit/'),('ONLINE DESIGNER / FREE','Make the idea clearer.','Design your own business card online, with the print in mind.','/design/')])+'</div>','sc-warm')
+def hero_photographs():
+    pictures=[
+        ('/hero-grey-deboss.jpg','Grey business cards with large blind-debossed lettering on a textured surface.','hero-grey-deboss',1200,1499),
+        ('/hero-embossed-green.jpg','Green cotton business card with blind-embossed lettering','hero-embossed-green',564,564),
+        ('/library/quiet-relief.jpg','A close view of pale cards with a recessed letterform and a softly textured surface.','',1600,1066),
+        ('/library/gold-arc.jpg','A light card pair with a thin gold arc and quiet typographic composition.','',1600,1066),
+        ('/library/copper-edge-overlap.jpg','Overlapping business cards showing copper-coloured edges.','',1600,1068),
+        ('/library/peach-surface.jpg','Peach-coloured cards with a visible irregular surface and fine pale lettering.','',1600,1066),
+    ]
+    images=[]
+    for i,(src,alt,cls,width,height) in enumerate(pictures):
+        tag=image(src,alt,cls=('is-active '+cls).strip() if i==0 else cls,eager=i==0)
+        images.append(tag[:-1]+f' width="{width}" height="{height}">')
+    dots=''.join(f'<button type="button" data-hero-slide="{i}" aria-label="Show photograph {i+1}" aria-pressed="{str(i==0).lower()}"></button>' for i in range(len(pictures)))
+    return '<div class="sc-hero-slides">'+''.join(images)+'</div>', '<div class="sc-hero-dots" role="group" aria-label="Homepage photographs">'+dots+'</div>'
+
+def refresh_home_hero():
+    path=P/'index.html'
+    s=path.read_text()
+    slides,dots=hero_photographs()
+    for cls,markup in [('sc-hero-slides',slides),('sc-hero-dots',dots)]:
+        s,count=re.subn(r'<div class="'+cls+r'"[^>]*>.*?</div>',lambda _:markup,s,count=1,flags=re.S)
+        if count!=1:raise ValueError('Expected one homepage '+cls)
+    s=re.sub(r'/showroom.js\?v=\d+','/showroom.js?v=36',s)
+    path.write_text(s)
+
 def home():
     old=(P/'index.html').read_text()
     intro=(ROOT/'snippets/intro-v41.html').read_text().strip()
     pending=("<script>try{if(sessionStorage.getItem('lacquera-intro-seen')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)"
              "document.documentElement.classList.add('intro-pending')}catch(e){document.documentElement.classList.add('intro-pending')}</script>"
              "<noscript><style>.intro-v41{display:none!important}</style></noscript>")
-    hero_images=[
-        image('gold-crest-pair',cls='is-active',eager=True),
-        image('/hero-embossed-green.jpg','Green cotton business card with blind-embossed lettering',cls='hero-embossed-green',srcset='/hero-embossed-green.jpg 564w'),
-        image('quiet-relief')
-    ]
-    hero='<section class="sc-hero" id="top" data-hero-carousel><div class="sc-hero-slides">'+''.join(hero_images)+'</div><div class="sc-wrap"><div class="sc-hero-copy"><p class="sc-eyebrow">COTTON CARDSTOCK / LACQUERA</p><h1 id="hero-title">Soft cotton.<br>Precise colour.<br><em>A lasting impression.</em></h1><p>Custom cotton business cards, printed one colour at a time. Discover tactile paper, hand-mixed ink and finishing that brings your design into focus.</p><div class="sc-actions">'+button('/materials/cotton/','Explore Cotton Cardstock')+button('/design/','Design help',True)+'</div><div class="sc-hero-facts"><span>300–700 gsm cotton range</span><span>Hand-mixed ink</span><span>Since 2021</span></div></div></div><div class="sc-hero-dots" role="group" aria-label="Homepage photographs">'+''.join(f'<button type="button" data-hero-slide="{i}" aria-label="Show photograph {i+1}" aria-pressed="{str(i==0).lower()}"></button>' for i in range(3))+'<button type="button" data-carousel-toggle aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div></section>'
+    slides,dots=hero_photographs()
+    hero='<section class="sc-hero" id="top" data-hero-carousel>'+slides+'<div class="sc-wrap"><div class="sc-hero-copy"><p class="sc-eyebrow">COTTON CARDSTOCK / LACQUERA</p><h1 id="hero-title">Soft cotton.<br>Precise colour.<br><em>A lasting impression.</em></h1><p>Custom cotton business cards, printed one colour at a time. Discover tactile paper, hand-mixed ink and finishing that brings your design into focus.</p><div class="sc-actions">'+button('/materials/cotton/','Explore Cotton Cardstock')+button('/design/','Design help',True)+'</div><div class="sc-hero-facts"><span>300–700 gsm cotton range</span><span>Hand-mixed ink</span><span>Since 2021</span></div></div></div>'+dots+'</section>'
     products=[('quiet-relief','Cotton Cardstock','Our core collection. Compare five cotton weights and a naturally tactile surface.','/materials/cotton/'),('blue-print-stack','Cotton + Letterpress','Individually mixed ink. Each colour printed in its own pass.','/business-cards/letterpress/'),('gold-crest-closeup','Cotton + Foil','A metallic detail against the quiet texture of cotton.','/business-cards/foil/'),('white-relief-symbols','Cotton + Blind Deboss','An uninked mark, shaped by pressure and revealed by light.','/business-cards/blind-deboss/'),('warm-ivory','Cotton Sample Collection','Start with paper, weight and finishing references you can compare.','/samples/paper-and-impression/'),('editorial-type','Other Materials','Uncoated fine paper, laminated cards, PVC and metal.','/other-materials/')]
     product=section('products',head('THE CORE COLLECTION','Cotton comes first.','Choose your foundation, then build the impression around your design.')+'<div class="sc-grid sc-three">'+''.join(card(*x) for x in products)+'</div><div class="sc-centered">'+button('/business-cards/','Explore all cotton combinations',True)+'</div>')
     build=''
@@ -424,6 +446,11 @@ def seo(path,s):
     if slug=='/design/':graph.append({'@type':'WebApplication','name':'Lacquera online business card designer','applicationCategory':'DesignApplication','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
     metadata=f'<meta name="description" content="{E(desc,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Lacquera"><meta property="og:locale" content="en_US"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{E(title,quote=True)}"><meta property="og:description" content="{E(desc,quote=True)}"><meta property="og:image" content="{ORIGIN+hero}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title,quote=True)}"><meta name="twitter:description" content="{E(desc,quote=True)}"><meta name="twitter:image" content="{ORIGIN+hero}"><script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':'))+'</script>'
     return s.replace('</head>',metadata+'</head>')
+
+if '--home-hero-only' in sys.argv:
+    refresh_home_hero()
+    print('Updated homepage photographs and controls only.')
+    raise SystemExit
 
 home();cotton_page();other_materials();finish_pages();case_pages();commercial_pages()
 # Keep the archive interactive while publishing only the English-facing photograph selection.

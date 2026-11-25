@@ -11,3 +11,24 @@ Photographs with Chinese print were removed from active presentation by a review
 SEO: 79 canonical indexable routes; unique titles/descriptions; English language declarations; canonical, OG and Twitter metadata; image alt and dimensions; Organization/WebSite/WebPage/BreadcrumbList/FAQPage and quoted printing Service schema; XML sitemap and robots directives. Quote-only pages do not invent product prices, availability or ratings. Admin, API and preview routes are excluded from indexing. Search Console submission and actual Google indexing are not claimed.
 
 Verification: complete content pipeline; 82-page content/link/English/schema audit; TypeScript and JavaScript syntax checks; existing 20 local auth/quote/chat checks; desktop/mobile browser checks for opening, paper controls, photo galleries, inspection lens, menus, responsive grids and finish-to-quote mapping. Production assets are compared after publishing.
+
+## Homepage carousel update
+
+The homepage now uses six photographs, starting with the supplied grey debossed
+business-card photograph. Six pale dots replace the playback button and its
+rectangular control background. Slides advance every 5.5 seconds; reduced-motion,
+hidden-page, offscreen and focused/hovered-control states pause automatic rotation.
+Manual photograph selection remains available. The homepage announcement is at
+least 44px tall and remains visible on mobile.
+The gallery choices retain the existing English-facing curation: gold-arc and
+peach-surface are used instead of the excluded gold-crest-pair and blush-pair.
+On narrow screens the photograph precedes the copy so the first image is visible
+without scrolling.
+
+For photograph/control-only updates, run
+`python3 scripts/build-showroom.py --home-hero-only`. This leaves the rest of the
+homepage intact and avoids the unrelated full showroom generation failure.
+Then run `python3 scripts/bundle-css.py` and
+`python3 scripts/build-regions.py`. Existing hashed bundles are not refreshed by
+the bundler: restore the affected page's ordered source stylesheet links before
+rebundling changed CSS. Keep `public/lang.css` chat overrides intact.

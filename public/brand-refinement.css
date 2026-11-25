@@ -32,3 +32,24 @@ body[data-redesign] .sc-footer .footer-small a:hover,body[data-redesign] .sc-foo
 @media(max-width:760px){body[data-redesign].studio-shell .sc-header{height:68px;min-height:68px}body[data-redesign] .sc-hero{gap:32px;padding-top:32px;padding-bottom:40px}body[data-redesign] .sc-section{padding-block:56px}body[data-redesign] .sc-hero h1{font-size:40px!important}body[data-redesign] .sc-header .header-actions{gap:6px}}
 @media(max-width:600px){body[data-redesign] .sc-header .header-quote{display:none!important}body[data-redesign].studio-shell .sc-header .inner-brand img.sc-wordmark{width:90px!important}body[data-redesign].studio-shell .sc-header .inner-brand>img:first-child{width:24px!important;height:17px!important}body[data-redesign] .sc-header .inner-brand{gap:8px!important}}
 @media(prefers-reduced-motion:reduce){body[data-redesign] .account-entry{transition:none}}
+
+/* Home photographs keep their own controls, clear of the printed artwork. */
+body[data-redesign].showroom-home .sc-announcement{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:10px 24px;font-size:12px;line-height:20px}
+body[data-redesign].showroom-home .sc-hero{column-gap:clamp(32px,5vw,64px);row-gap:28px;padding-block:40px 52px}
+body[data-redesign].showroom-home .sc-hero-slides{height:auto;aspect-ratio:1/1;overflow:hidden;background:#484a4b}
+body[data-redesign].showroom-home .sc-hero-slides .hero-grey-deboss{object-fit:contain;object-position:center}
+body[data-redesign].showroom-home .sc-hero-dots{position:relative;inset:auto;grid-column:2;grid-row:1;align-self:end;width:100%;margin:0 0 12px;justify-content:center;gap:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+body[data-redesign].showroom-home .sc-hero-dots button{display:grid;place-items:center;width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none}
+body[data-redesign].showroom-home .sc-hero-dots button:after{position:static;inset:auto;box-sizing:border-box;width:7px;height:7px;border:1px solid #f5f2ec99;border-radius:50%;background:#f5f2ec99;box-shadow:0 1px 3px #17243b66;transition:background .2s,transform .2s}
+body[data-redesign].showroom-home .sc-hero-dots button[aria-pressed=true]:after{background:#fff;border-color:#fff;transform:scale(1.25)}
+body[data-redesign].showroom-home .sc-hero-dots button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:760px){
+  body[data-redesign].showroom-home .sc-announcement{padding:10px 20px;font-size:11px}
+  body[data-redesign].showroom-home .sc-hero{display:grid;grid-template-columns:minmax(0,1fr);padding-block:24px 36px;gap:28px}
+  body[data-redesign].showroom-home .sc-hero>.sc-wrap{grid-column:1;grid-row:2}
+  body[data-redesign].showroom-home .sc-hero-slides{grid-column:1;grid-row:1;aspect-ratio:4/5}
+  body[data-redesign].showroom-home .sc-hero-dots{grid-column:1;grid-row:1}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-redesign].showroom-home .sc-hero-slides img,body[data-redesign].showroom-home .sc-hero-dots button:after{transition:none}
+}
