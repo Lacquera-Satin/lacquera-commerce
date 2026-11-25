@@ -64,7 +64,7 @@
       const destination = flow.configurationDestination(href, location.href);
       if (!destination || destination.searchParams.get('request') === 'samples') return false;
       ready.href = flow.withArtwork(destination.href, 'ready', location.href);
-      help.href = flow.withArtwork(destination.href, 'help', location.href);
+      help.href = '/design/';
       if (opened) return true;
       returnFocus = trigger || document.activeElement;
       opened = true;

@@ -3,3 +3,5 @@
 .lang-switch a:hover,.lang-switch a[aria-current]{border-bottom-color:currentColor}
 .lang-switch .lang-note{margin-right:auto;font-weight:400;letter-spacing:0;opacity:.75}
 @media(max-width:600px){.lang-switch{padding:6px 12px}.lang-switch .lang-note{flex-basis:100%;order:2}}
+.studio-chat .chat-launch .chat-crane-art{display:none!important}
+#replay-intro,.opening-replay-row{display:none!important}
