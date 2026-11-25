@@ -9,7 +9,7 @@ class CustomerSchemaTests(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(':memory:')
         self.db.execute('PRAGMA foreign_keys = ON')
-        for name in ('0001_chat.sql', '0042_shop_orders.sql', '0045_customer_accounts.sql'):
+        for name in ('0001_chat.sql', '0042_shop_orders.sql', '0045_customer_accounts.sql', '0046_customer_password_algorithm.sql'):
             self.db.executescript((ROOT / 'migrations' / name).read_text())
         self.db.execute(
             "INSERT INTO customer_accounts(id,email,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
@@ -25,6 +25,11 @@ class CustomerSchemaTests(unittest.TestCase):
                 "INSERT INTO customer_accounts(id,email,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
                 ('b', 'PERSON@example.com', 'hash', 'salt', 310000, 1, 1),
             )
+
+    def test_algorithm_metadata_preserves_legacy_work_factor(self):
+        self.assertEqual(self.db.execute("SELECT password_algorithm,password_iterations FROM customer_accounts WHERE id='a'").fetchone(), ('pbkdf2-sha256', 310000))
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE customer_accounts SET password_algorithm='unknown' WHERE id='a'")
 
     def test_session_requires_account_and_is_removed_with_owner(self):
         with self.assertRaises(sqlite3.IntegrityError):

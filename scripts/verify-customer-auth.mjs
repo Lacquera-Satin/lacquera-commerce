@@ -99,11 +99,12 @@ assert((await request('summary', {cookie: login.cookie})).data.requests.some(ite
 assert((await request('summary', {cookie: login.cookie})).data.orders.some(item => item.order_no === guestOrderNo));
 assert.equal((await request('forgot', {data: {email}})).status, 200);
 const reset = await tokenFor('reset');
-assert.equal((await request('reset', {data: {token: reset, password: 'another password'}})).status, 200);
+assert.equal((await request('reset', {data: {token: reset, password: '1234567'}})).status, 400);
+assert.equal((await request('reset', {data: {token: reset, password: '12345678'}})).status, 200);
 assert.equal((await request('reset', {data: {token: reset, password: 'a third password'}})).status, 400);
 assert.equal((await request('session', {cookie: login.cookie})).data.signedIn, false);
 assert.equal((await request('login', {data: {email, password: 'a strong password'}})).status, 401);
-const second = await request('login', {data: {email, password: 'another password'}});
+const second = await request('login', {data: {email, password: '12345678'}});
 assert.equal(second.status, 200);
 assert.equal((await request('logout', {data: {}, cookie: second.cookie})).status, 200);
 assert.equal((await request('session', {cookie: second.cookie})).data.signedIn, false);

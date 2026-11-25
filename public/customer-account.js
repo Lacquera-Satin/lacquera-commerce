@@ -19,7 +19,7 @@ if(french){
     'Sign in ↗':'Se connecter ↗','Forgot password?':'Mot de passe oublié ?','We will email a verification link. Set your password after opening it.':'Nous vous enverrons un lien de vérification. Choisissez votre mot de passe après l’avoir ouvert.',
     'Send verification link ↗':'Envoyer le lien de vérification ↗','If the address is eligible, we will send a password reset link.':'Si cette adresse est admissible, nous enverrons un lien de réinitialisation.',
     'Send reset link ↗':'Envoyer le lien de réinitialisation ↗','Back to sign in':'Retour à la connexion',
-    'New password':'Nouveau mot de passe','Confirm password':'Confirmer le mot de passe','Use at least 12 characters. The link can only be used once.':'Utilisez au moins 12 caractères. Le lien ne peut être utilisé qu’une seule fois.',
+    'New password':'Nouveau mot de passe','Confirm password':'Confirmer le mot de passe','Use at least 8 characters. Longer passwords are welcome. The link can only be used once.':'Utilisez au moins 8 caractères. Vous pouvez en utiliser davantage. Le lien ne peut être utilisé qu’une seule fois.',
     'Save password ↗':'Enregistrer le mot de passe ↗','← Continue exploring cotton paper':'← Continuer à découvrir le papier coton',
     'Loading your account…':'Chargement de votre compte…','Overview':'Aperçu','Orders':'Commandes','Requests':'Demandes','Saved references':'Références enregistrées','Personal details':'Informations personnelles',
     'Sign out ↗':'Déconnexion ↗','Your studio space':'Votre espace studio','Your projects,':'Vos projets,','in one place.':'au même endroit.',
@@ -49,6 +49,7 @@ if(login){
     const type=form.dataset.authForm,button=form.querySelector('button[type=submit]');
     run(button,status,async()=>{
       if(type==='password'){
+        if([...form.elements.password.value].length<8)throw Error(tr('Use at least 8 characters.','Utilisez au moins 8 caractères.'));
         if(form.elements.password.value!==form.elements.confirm.value)throw Error(tr('Passwords do not match.','Les mots de passe ne correspondent pas.'));
         const result=await api(purpose,{token,password:form.elements.password.value});
         form.reset();purpose='';token='';show('login');status.textContent=tr(result.message,'Votre mot de passe est prêt. Vous pouvez vous connecter.');return;

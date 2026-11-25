@@ -5,10 +5,11 @@ const encoder = new TextEncoder();
 const hex = (bytes: Uint8Array) => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
 const decodeHex = (value: string) => Uint8Array.from(value.match(/../g) || [], byte => parseInt(byte, 16));
 
-export const CUSTOMER_PASSWORD_ITERATIONS = 310000;
+export const CUSTOMER_PASSWORD_ITERATIONS = 100000;
+export const CUSTOMER_PASSWORD_ALGORITHM = 'pbkdf2-sha256';
 
 export function validCustomerPassword(password: string): boolean {
-  return password.length >= 12 && encoder.encode(password).length <= 256;
+  return [...password].length >= 8 && encoder.encode(password).length <= 256;
 }
 
 export function customerRandomToken(): string {
@@ -23,8 +24,11 @@ export async function customerPasswordHash(password: string, salt: string, itera
   if (!/^[a-f0-9]{64}$/.test(salt) || !Number.isSafeInteger(iterations) || iterations < 100000 || iterations > 2000000) {
     throw new Error('Invalid customer password parameters');
   }
-  // Workers production Web Crypto caps PBKDF2 at 100,000 iterations.
-  // Preserve the existing hash format and work factor with the standard implementation.
+  if (iterations <= 100000) {
+    const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
+    return hex(new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: decodeHex(salt), iterations}, key, 256)));
+  }
+  // Preserve hashes created with the earlier work factor; do not rewrite them.
   return hex(await pbkdf2Async(sha256, encoder.encode(password), decodeHex(salt), {c: iterations, dkLen: 32}));
 }
 

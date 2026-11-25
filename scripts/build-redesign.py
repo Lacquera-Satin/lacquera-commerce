@@ -103,6 +103,6 @@ for route,template,title in [('account/login','login','Sign in'),('account','das
     page=page.replace('data-page-family="service-form"','data-page-family="account-preview"')
     page=page.replace('</head>','<link rel="stylesheet" href="/account-preview.css?v=36"></head>')
     page=page.replace('</head>','<link rel="stylesheet" href="/customer-account.css?v=1"></head>')
-    page=page.replace('</body>','<script src="/customer-account.js?v=2" defer></script></body>')
+    page=page.replace('</body>','<script src="/customer-account.js?v=3" defer></script></body>')
     target=PUBLIC/route/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(page)
 print('Built two noindex customer account pages.')

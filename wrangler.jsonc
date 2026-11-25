@@ -15,7 +15,7 @@
   },
   "vars": {
     "ADMIN_EMAIL": "wanggan1028@gmail.com",
-    "CUSTOMER_ACCOUNTS_ENABLED": "false",
+    "CUSTOMER_ACCOUNTS_ENABLED": "true",
     "CUSTOMER_EMAIL_FROM": "Lacquera <noreply@lacqueras.com>"
   },
   "d1_databases": [

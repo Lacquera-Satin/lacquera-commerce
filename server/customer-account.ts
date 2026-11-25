@@ -1,4 +1,4 @@
-import {CUSTOMER_PASSWORD_ITERATIONS, customerPasswordHash, customerRandomToken, customerTokenHash, validCustomerPassword, verifyCustomerPassword} from './customer-credentials';
+import {CUSTOMER_PASSWORD_ALGORITHM, CUSTOMER_PASSWORD_ITERATIONS, customerPasswordHash, customerRandomToken, customerTokenHash, validCustomerPassword, verifyCustomerPassword} from './customer-credentials';
 
 export type CustomerEnv = {
   DB: D1Database;
@@ -8,7 +8,7 @@ export type CustomerEnv = {
 };
 type Mail = {to: string; subject: string; text: string};
 type SendMail = (env: CustomerEnv, mail: Mail) => Promise<void>;
-type Account = {id: string; email: string; password_hash: string; password_salt: string; password_iterations: number; email_verified_at: number | null};
+type Account = {id: string; email: string; password_hash: string; password_salt: string; password_iterations: number; password_algorithm: string; email_verified_at: number | null};
 const COOKIE = 'lacquera_customer';
 const SESSION_MS = 14 * 86400000;
 const TOKEN_MS = 30 * 60000;
@@ -48,7 +48,7 @@ function emailValue(value: unknown): string {
   return email;
 }
 function passwordValue(value: unknown): string {
-  if (typeof value !== 'string' || !validCustomerPassword(value)) throw new CustomerError(400, 'Use a password of at least 12 characters and no more than 256 UTF-8 bytes.');
+  if (typeof value !== 'string' || !validCustomerPassword(value)) throw new CustomerError(400, 'Use a password of at least 8 characters and no more than 256 UTF-8 bytes.');
   return value;
 }
 async function limit(db: D1Database, key: string, maximum: number) {
@@ -167,11 +167,11 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     if (action === 'register' || action === 'forgot') {
       const email = emailValue(data.email);
       await limit(db, `customer:mail:${await customerTokenHash(email)}`, 4);
-      let account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
+      let account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,password_algorithm,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
       const now = Date.now();
       if (action === 'register' && !account) {
         await db.prepare('INSERT OR IGNORE INTO customer_accounts(id,email,password_hash,password_salt,password_iterations,created_at,updated_at) VALUES(?,?,?,?,?,?,?)').bind(crypto.randomUUID(), email, customerRandomToken(), customerRandomToken(), CUSTOMER_PASSWORD_ITERATIONS, now, now).run();
-        account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
+        account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,password_algorithm,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
       }
       const eligible = action === 'register' ? account && !account.email_verified_at : account && account.email_verified_at;
       const french = data.language === 'fr';
@@ -190,7 +190,8 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     if (action === 'login') {
       const email = emailValue(data.email), password = typeof data.password === 'string' && encoder.encode(data.password).length <= 256 ? data.password : '';
       await limit(db, `customer:login:email:${await customerTokenHash(email)}`, 12);
-      const account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
+      const account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,password_algorithm,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
+      if (account && account.password_algorithm !== CUSTOMER_PASSWORD_ALGORITHM) throw new Error('Unsupported customer password algorithm');
       const valid = await verifyCustomerPassword(password, account?.password_salt || '0'.repeat(64), account?.password_iterations || CUSTOMER_PASSWORD_ITERATIONS, account?.password_hash || '0'.repeat(64));
       if (!account || !account.email_verified_at || !valid) throw new CustomerError(401, 'The email or password is incorrect, or the email has not been verified.');
       return await createSession(request, db, account);
@@ -202,7 +203,7 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
       const hash = await customerPasswordHash(password, salt, CUSTOMER_PASSWORD_ITERATIONS);
       const eligible = 'SELECT customer_id FROM customer_email_tokens WHERE token_hash=? AND purpose=? AND used_at IS NULL AND expires_at>?';
       const results = await db.batch([
-        db.prepare(`UPDATE customer_accounts SET password_hash=?,password_salt=?,password_iterations=?,email_verified_at=COALESCE(email_verified_at,?),updated_at=? WHERE id=(${eligible}) AND ${action === 'verify' ? 'email_verified_at IS NULL' : 'email_verified_at IS NOT NULL'}`).bind(hash, salt, CUSTOMER_PASSWORD_ITERATIONS, now, now, tokenHash, action, now),
+        db.prepare(`UPDATE customer_accounts SET password_hash=?,password_salt=?,password_iterations=?,password_algorithm=?,email_verified_at=COALESCE(email_verified_at,?),updated_at=? WHERE id=(${eligible}) AND ${action === 'verify' ? 'email_verified_at IS NULL' : 'email_verified_at IS NOT NULL'}`).bind(hash, salt, CUSTOMER_PASSWORD_ITERATIONS, CUSTOMER_PASSWORD_ALGORITHM, now, now, tokenHash, action, now),
         db.prepare('DELETE FROM customer_sessions WHERE customer_id=(SELECT id FROM customer_accounts WHERE password_hash=? AND password_salt=?)').bind(hash, salt),
         db.prepare('UPDATE customer_email_tokens SET used_at=? WHERE customer_id=(SELECT id FROM customer_accounts WHERE password_hash=? AND password_salt=?) AND used_at IS NULL').bind(now, hash, salt),
       ]);
