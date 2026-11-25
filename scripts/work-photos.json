@@ -1,0 +1,9 @@
+[
+  {"id":"supplied-grey-deboss","title":"Grey debossed cards","category":"impression","tags":["grey","blind deboss","texture"],"src":"/hero-grey-deboss.jpg","description":"Grey cards with recessed lettering on a textured surface."},
+  {"id":"supplied-cotton-cardstock","title":"Cotton and black type","category":"impression","tags":["cotton","white","blind deboss"],"src":"/images/home-cotton-cardstock.jpg","description":"White cards with black typography and recessed lettering."},
+  {"id":"supplied-orange-edge","title":"Orange edge and type","category":"edges","tags":["grey","orange edge","letterpress"],"src":"/images/home-letterpress.jpg","description":"Grey cards with black typography and orange edges."},
+  {"id":"supplied-gold-crest","title":"Gold crest on grey","category":"foil","tags":["grey","gold","foil"],"src":"/images/home-foil.jpg","description":"Grey card with reflective gold lettering and an ornamental crest."},
+  {"id":"supplied-mountain-deboss","title":"Mountain impression","category":"impression","tags":["cotton","mountain","blind deboss"],"src":"/images/home-blind-deboss.jpg","description":"Pale cards with a recessed mountain illustration."},
+  {"id":"supplied-cotton-stack","title":"Cotton card stack","category":"impression","tags":["cotton","black","blind deboss"],"src":"/images/home-cotton-samples.jpg","description":"Stacked white cards with black typography and recessed lettering."},
+  {"id":"supplied-textured-card","title":"Textured white cards","category":"texture","tags":["white","texture","black"],"src":"/images/home-other-materials.jpg","description":"Textured white cards with a black wordmark on a stone surface."}
+]

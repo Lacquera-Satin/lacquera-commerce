@@ -1,4 +1,5 @@
 from pathlib import Path
+from work_library import refresh_assets, refresh_work
 import json,html,re,runpy
 root=Path(__file__).resolve().parents[1];public=root/'public'
 # Retain the established pages, then replace their shared shell and expanded sections.
@@ -53,6 +54,8 @@ write('craft','Print finishes',intro('THE CRAFT LIBRARY','Light. Depth.<br><em>A
 # Fifty-image browsing and sample selection.
 filters='<div class="library-toolbar wrap"><div class="library-filter-tabs">'+''.join(f'<button data-library-filter="{id}" aria-pressed="{str(id=="all").lower()}">{name}</button>' for id,name in [('all','All work'),('impression','Impression'),('foil','Foil & light'),('colour','Colour'),('edge','Edges'),('shape','Shape'),('texture','Texture'),('print','Print')])+'</div><input id="library-search" type="search" placeholder="Search a colour, shape or detail…" aria-label="Search photographs"><span id="library-count">50 REFERENCES</span></div>'
 write('work','Selected work & sample references',intro('THE PRINT ARCHIVE / 50 STUDIES','Look closer.<br><em>Find your direction.</em>','A larger collection of photographed print work. Filter by the detail that interests you, enlarge an image, or save it to your sample request.')+filters+'<section class="photo-library-grid wrap">'+''.join(photoCard(p) for p in photos)+'</section><p id="library-empty" class="wrap" hidden>No references match your search. Try another colour or detail.</p>'+libraryDialog()+tray(),'work')
+work=public/'work/index.html'
+work.write_text(refresh_work(work.read_text()))
 collectionCards=''.join(f'<article class="sample-collection"><a href="/samples/{c["id"]}/">{img(c["hero"])}<span>EXPLORE COLLECTION ↗</span></a><div><span class="kicker">0{i+1} / MATERIAL STUDY</span><h2>{c["title"]}</h2><p>{c["description"]}</p>{link("/samples/"+c["id"]+"/","Choose your references")}</div></article>' for i,c in enumerate(collections))
 write('samples','Sample collections',intro('THE SAMPLE LIBRARY','Before the card,<br><em>the feeling.</em>','Build a selection around the papers and details you want to understand. Start with one of seven studies or choose individual photographs from the archive.')+'<section class="sample-intro-strip wrap"><div><b>01</b><span>Explore a collection</span></div><div><b>02</b><span>Save your references</span></div><div><b>03</b><span>Request physical samples</span></div></section><section class="sample-collection-grid wrap">'+collectionCards+'</section><section class="sample-pack-note wrap"><div>'+img('warm-ivory')+'</div><div><span class="kicker">A FIRST INTRODUCTION</span><h2>One material<br><em>study set.</em></h2><p>For a broad introduction, request a mix of cotton, uncoated paper and laminated cards. You can also ask to include PVC or metal references in your enquiry.</p><p class="small-note">The photographs are reference work, not a fixed pack. We confirm available pieces, sample charges and shipping before preparing your selection.</p>'+link('/configure/?request=samples','Request a material study set','solid-link')+'</div></section>'+tray(),'samples')
 for c in collections:
@@ -96,7 +99,7 @@ for p in public.rglob('index.html'):
  for script in ['library-data.js','expansion.js','studio-chat.js']:
   if script not in s:s=s.replace('</body>',f'<script src="/{script}?v=12" defer></script></body>')
  if 'catalog.js' not in s:s=s.replace('</body>','<script src="/catalog.js?v=12" defer></script></body>')
- s=s.replace('href="/papers/"','href="/materials/"');p.write_text(s)
+ s=s.replace('href="/papers/"','href="/materials/"');p.write_text(refresh_assets(s))
 # Expand the home after the existing experience without changing its opening.
 p=public/'index.html';s=p.read_text();marker='<section class="home-config-cta">'
 if 'home-library-preview' not in s:s=s.replace(marker,'''<section class="home-library-preview"><div class="wrap"><span class="kicker">BEYOND THE FIRST IMPRESSION</span><h2>A whole world<br><em>of material.</em></h2><div class="home-library-grid">'''+''.join(f'<a href="/samples/{c["id"]}/">{img(c["hero"])}<span>{c["title"]}<i>↗</i></span></a>' for c in collections[:3])+'''</div>'''+link('/materials/','Explore five material families')+link('/work/','Browse 50 print studies')+'''</div></section>'''+marker)

@@ -28,7 +28,8 @@ for f in files:
             raise ValueError('Expected one existing homepage stylesheet bundle')
     head_end = s.find('</head>')
     links = [m for m in LINK.finditer(s) if m.start() < head_end
-             and not m.group(1).startswith('/bundles/') and m.group(1) != '/chat-motion.css']
+             and not m.group(1).startswith('/bundles/')
+             and m.group(1) not in ('/chat-motion.css','/site-navigation.css')]
     links = [m for m in links if (P / m.group(1).lstrip('/')).exists()]
     if len(links) < 4:
         continue

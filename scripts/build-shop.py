@@ -7,6 +7,7 @@ Needs Node 22 (used to run the same pricing engine as the cart).
 """
 import json, subprocess, html, datetime, re
 from pathlib import Path
+from site_navigation import refresh_navigation
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / 'public'
@@ -509,7 +510,7 @@ def page(path, title, desc, body, ld=(), image=None, extra_head='', robots='inde
 </head><body class="lqx">{header()}<main id="main">{body}</main>{footer()}<script type="module" src="/shop/shop.js?v=44"></script></body></html>'''
     f = PUB / path.strip('/') / 'index.html'
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(out)
+    f.write_text(refresh_navigation(out,path))
     SITEMAP.append(path)
 
 

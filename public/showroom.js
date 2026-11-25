@@ -35,7 +35,13 @@
   }
   $$('[data-gallery]').forEach(root=>{
     const buttons=[...root.querySelectorAll('[data-gallery-image]')],main=root.querySelector('.sc-gallery-stage>img');let current=0;
-    function select(i){current=(i+buttons.length)%buttons.length;const b=buttons[current];main.src=b.dataset.galleryImage;main.alt=b.dataset.galleryAlt;buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===current)));root.querySelector('[data-inspect]').classList.remove('is-inspecting');}
+    function select(i){current=(i+buttons.length)%buttons.length;const b=buttons[current];main.src=b.dataset.galleryImage;main.alt=b.dataset.galleryAlt;buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===current)));root.querySelector('[data-inspect]').classList.remove('is-inspecting');
+      if(root.hasAttribute('data-gallery-track')){
+        const strip=root.querySelector('.sc-gallery-thumbs'),target=b.getBoundingClientRect(),bounds=strip.getBoundingClientRect();
+        if(target.left<bounds.left)strip.scrollLeft+=target.left-bounds.left-2;
+        else if(target.right>bounds.right)strip.scrollLeft+=target.right-bounds.right+2;
+      }
+    }
     buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
     root.querySelector('[data-gallery-prev]').addEventListener('click',()=>select(current-1));root.querySelector('[data-gallery-next]').addEventListener('click',()=>select(current+1));
     root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(current+(e.key==='ArrowRight'?1:-1));buttons[current].focus();}});

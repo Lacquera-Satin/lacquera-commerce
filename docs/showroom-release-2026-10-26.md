@@ -49,11 +49,13 @@ The homepage now groups Products into Business cards, Cards & invitations,
 Flyers & brochures, Stickers & labels, and Sleeves & envelopes. Each category
 title opens its complete product index; independent print products also have
 direct links. Catalog variants stay in those indexes rather than becoming
-separate top-level menus. Finishes and Design online remain direct links;
+separate top-level menus. Printing techniques and Design online remain direct links;
 Studio & help holds supporting information. The account and sample-kit controls
 are unchanged. Decorative menu photographs and repeated promotional rows are
-removed. This change applies to the homepage and its five regional versions,
-not the interior-page navigation.
+removed. This shared navigation also covers existing visitor headers on interior
+and shop pages, preserving shop search and cart controls. Dedicated checkout and
+order flows keep their existing headers. Category tabs have concise descriptions;
+the language and region selector lives in the header or mobile menu.
 
 Product category headings change from the previous 13px to 14.3px (+10%) on
 desktop and mobile. The desktop Products trigger receives the same increase;
@@ -64,10 +66,10 @@ Both layouts close on outside interaction and reset at the shared 1100px
 breakpoint without leaving focus in hidden navigation.
 
 Desktop and mobile links share `HOME_PRODUCT_NAV` and `HOME_HELP_NAV` in
-`scripts/build-showroom.py`. To refresh only the homepage navigation:
+`scripts/site_navigation.py`. To refresh existing canonical visitor navigation:
 
 ```sh
-python3 scripts/build-showroom.py --home-nav-only
+python3 scripts/site_navigation.py
 python3 scripts/bundle-css.py --refresh-home
 python3 scripts/build-regions.py
 python3 scripts/verify-home-navigation.py
@@ -75,10 +77,24 @@ python3 scripts/verify-home-navigation.py
 
 The opt-in bundle refresh rebuilds the existing homepage bundle from its
 ordered source stylesheets, without rebundling other pages. Navigation behavior
-has its own homepage-only versioned script. French labels use the existing
+uses the shared versioned script. French labels use the existing
 translation map. The navigation audit checks desktop/mobile parity, local
 destinations and reachability of all 82 current product, material and finish
 routes through at most two further content links from the navigation.
+
+## Cotton gallery and photo archive
+
+The cotton detail interleaves its five existing photographs with five supplied
+cotton-related photographs. Use `python3 scripts/build-showroom.py
+--cotton-gallery-only` and then rebuild regions.
+
+The public `/work/` archive keeps its original references and adds the seven
+traceable supplied product photographs as visual references, without asserting
+their production provenance. It displays 12 per numbered page, in four desktop
+columns and two on typical phones. Search, category filters, lightbox navigation
+and sample selection remain available. `python3 scripts/work_library.py` refreshes
+the archive and shared photo data; follow it with `python3 scripts/build-regions.py`
+and `python3 scripts/verify-work-library.py`.
 
 ## Shared chat bubble
 

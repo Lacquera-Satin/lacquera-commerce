@@ -1,11 +1,13 @@
 """English, cotton-first showroom. Run after the existing content generators."""
 from pathlib import Path
+from site_navigation import compact_home_header, refresh_navigation, visitor_header
+from work_library import refresh_assets, refresh_data, refresh_work
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import html, json, re, sys
 
 ROOT=Path(__file__).resolve().parent.parent
-P=ROOT/'public'; E=html.escape; ORIGIN='https://lacqueras.com'; VERSION='36'
+P=ROOT/'public'; E=html.escape; ORIGIN='https://lacqueras.com'; VERSION='37'
 CHAT_VERSION='37'
 catalog=json.loads((ROOT/'catalog.json').read_text())
 raw=(P/'library-data.js').read_text(); photos,_=json.JSONDecoder().raw_decode(raw[raw.index('=')+1:]); photo_map={p['id']:p for p in photos}
@@ -74,80 +76,10 @@ def finish_grid(ids=None):
             cards.append('<a class="sc-card" href="/finishes/'+id+'/"><div class="sc-card-photo">'+finish_placeholder(name)+'</div><div class="sc-card-copy"><h3>'+name+'</h3><p>'+desc+'</p><span class="sc-card-link">Explore ↗</span></div></a>')
     return '<div class="sc-grid sc-four sc-finish-grid">'+''.join(cards)+'</div>'
 
-NAV=[
- ('cotton','Cotton Cardstock',[
-  ('COTTON CARDSTOCK',[('Explore cotton cardstock','/materials/cotton/'),('300–700 gsm paper range','/materials/cotton/#paper-range'),('Letterpress cotton cards','/business-cards/letterpress/')]),
-  ('COTTON COMBINATIONS',[('Cotton + hot foil','/business-cards/foil/'),('Cotton + blind deboss','/business-cards/blind-deboss/'),('Cotton + painted edges','/business-cards/painted-edge/'),('Layered cotton','/business-cards/duplex/')]),
-  ('GET STARTED',[('Configure your cotton card','/configure/?material=cotton'),('Cotton sample references','/samples/paper-and-impression/'),('Cotton card prices','/pricing/')])],'quiet-relief','/materials/cotton/'),
- ('other','Other Materials',[
-  ('OTHER MATERIALS',[('Explore other materials','/other-materials/'),('Uncoated fine paper','/materials/uncoated/'),('Coated & laminated','/materials/laminated/'),('PVC cards','/materials/pvc/'),('Metal cards','/materials/metal/')]),
-  ('OTHER PRINT',[('Postcards & invitations','/print/postcards/'),('Stickers & labels','/print/stickers/'),('Brochures & flyers','/print/brochures/'),('Paper sleeves','/print/paper-sleeves/')]),
-  ('COMPARE & CHOOSE',[('Material comparison','/materials/'),('Paper finder','/paper-finder/'),('Prices & quotations','/pricing/')])],'editorial-type','/other-materials/'),
- ('finishes','Finishes',[
-  ('FOR COTTON',[(fm[x][1],'/finishes/'+x+'/') for x in ['letterpress','foil','deboss','emboss']]),
-  ('SHAPE & STRUCTURE',[(fm[x][1],'/finishes/'+x+'/') for x in ['edge','duplex','diecut','laser']]),
-  ('MORE FINISHES',[('All finishing options','/craft/'),('Raised spot UV','/finishes/raiseduv/'),('Flat spot UV','/finishes/flatuv/'),('Cold foil','/finishes/coldfoil/')])],'gold-crest-closeup','/craft/'),
- ('work','Samples & Work',[
-  ('FEEL & COMPARE',[('Free Sample Kit','/sample-kit/'),('Sample collections','/samples/'),('Cotton impressions','/samples/paper-and-impression/'),('Saved sample selection','/configure/?request=samples')]),
-  ('PHOTOGRAPHED WORK',[('Selected cases','/cases/'),('Full photo archive','/work/'),('Foil & metallic details','/samples/dark-metallic-gallery/')]),
-  ('MAKE IT YOURS',[('Prepare your artwork','/guide/'),('Online designer','/design/'),('Discuss a project','/contact/')])],'gold-crest-pair','/cases/'),
- ('studio','Studio',[
-  ('LACQUERA',[('Our story','/studio/'),('Letterpress in motion','/process/'),('Design help','/design/'),('Contact','/contact/')]),
-  ('USEFUL INFORMATION',[('Artwork & FAQs','/guide/'),('Delivery & ordering','/delivery/'),('Pricing guide','/pricing/')]),
-  ('YOUR PROJECT',[('Request a quote','/configure/'),('Free Sample Kit','/sample-kit/'),('Talk to the studio','/contact/')])],'navy-linework','/studio/')]
 def navlinks(items):return ''.join(f'<a href="{url}">{label}<span aria-hidden="true">↗</span></a>' for label,url in items)
-HOME_PRODUCT_NAV=[
-    ('Business cards','/business-cards/',[
-        ('Cotton cardstock','/materials/cotton/'),('Fine paper','/materials/uncoated/'),
-        ('Laminated paper','/materials/laminated/'),('PVC cards','/materials/pvc/'),('Metal cards','/materials/metal/')]),
-    ('Cards & invitations','/cards-and-postcards/',[
-        ('Postcards','/print/postcards/'),('Invitations','/print/invitations/'),('Thank-you cards','/print/thank-you-cards/')]),
-    ('Flyers & brochures','/flyers-and-brochures/',[
-        ('Flyers','/print/flyers/'),('Brochures','/print/brochures/')]),
-    ('Stickers & labels','/stickers-and-labels/',[
-        ('Sticker printing','/print/stickers/')]),
-    ('Sleeves & envelopes','/sleeves-envelopes-invitations/',[
-        ('Paper sleeves','/print/paper-sleeves/'),('Custom envelopes','/sleeves-envelopes-invitations/custom-envelopes/'),
-        ('Pocket folders','/sleeves-envelopes-invitations/pocket-folders/')]),
-]
-HOME_HELP_NAV=[
-    ('Our studio','/studio/'),('Selected work','/cases/'),('Photo archive','/work/'),
-    ('Sample collections','/samples/'),('Artwork & FAQs','/guide/'),('Prices','/pricing/'),
-    ('Delivery','/delivery/'),('Contact','/contact/'),
-]
-def compact_home_header(s):
-    def links(items):
-        return ''.join(f'<a href="{E(url)}">{E(label)}</a>' for label,url in items)
-    groups=''.join(
-        f'<section class="compact-product-group"><h2><a class="compact-category-title" href="{hub}">{E(label)}<span aria-hidden="true">↗</span></a></h2>'+links(items)+'</section>'
-        for label,hub,items in HOME_PRODUCT_NAV)
-    desktop='<nav class="desktop-nav" aria-label="Main navigation"><div class="compact-nav-group"><button class="compact-nav-trigger compact-products-trigger" type="button" aria-expanded="false" aria-controls="home-products">Products<span aria-hidden="true">⌄</span></button><div id="home-products" class="compact-nav-panel compact-products-panel" hidden><div class="compact-products-grid">'+groups+'</div></div></div><a class="compact-nav-link" href="/craft/">Finishes</a><a class="compact-nav-link" href="/design/">Design online</a><div class="compact-nav-group"><button class="compact-nav-trigger" type="button" aria-expanded="false" aria-controls="home-help">Studio &amp; help<span aria-hidden="true">⌄</span></button><div id="home-help" class="compact-nav-panel compact-help-panel" hidden>'+links(HOME_HELP_NAV)+'</div></div></nav>'
-    s,count=re.subn(r'<nav class="desktop-nav"[^>]*>.*?</nav>',lambda _:desktop,s,count=1,flags=re.S)
-    if count!=1:raise ValueError('Expected one homepage desktop navigation')
-    mobile='<nav id="home-menu" class="compact-mobile-menu" aria-label="Mobile navigation" hidden><p class="compact-mobile-label">Products</p>'
-    for label,hub,items in HOME_PRODUCT_NAV:
-        mobile+=f'<details class="compact-product-category" name="home-navigation"><summary>{E(label)}<span aria-hidden="true">+</span></summary><div>'+links([('View all '+label.lower(),hub)]+items)+'</div></details>'
-    mobile+='<div class="compact-mobile-utilities">'+links([('Finishes','/craft/'),('Design online','/design/'),('Free sample kit','/sample-kit/')])+'</div><details class="compact-mobile-help" name="home-navigation"><summary>Studio &amp; help<span aria-hidden="true">+</span></summary><div>'+links(HOME_HELP_NAV)+'</div></details></nav>'
-    s,count=re.subn(r'<nav id="(?:site-menu|home-menu)"[^>]*>.*?</nav>',lambda _:mobile,s,count=1,flags=re.S)
-    if count!=1:raise ValueError('Expected one homepage mobile navigation')
-    s,count=re.subn(r'<button class="(?:menu-toggle|compact-menu-toggle)"[^>]*>.*?</button>',
-        '<button class="compact-menu-toggle" type="button" aria-expanded="false" aria-controls="home-menu">Menu<span aria-hidden="true">+</span></button>',s,count=1,flags=re.S)
-    if count!=1:raise ValueError('Expected one homepage menu toggle')
-    if 'data-home-navigation' not in s:s=s.replace('<header ', '<header data-home-navigation ',1)
-    if 'class="account-entry"' not in s:
-        s=s.replace('<div class="header-actions">','<div class="header-actions"><a class="account-entry" href="/account/" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>',1)
-    if '/home-navigation.js' not in s:s=s.replace('</body>','<script src="/home-navigation.js?v=1" defer></script></body>',1)
-    return s
 
 def header(home=False):
-    s='<div class="sc-announcement">Cotton cardstock. Hand-mixed ink. Letterpress, one colour at a time.</div><a class="skip-link" href="#main">Skip to content</a><header class="inner-header commerce-header sc-header'+(' site-header home-header' if home else '')+'"><a class="inner-brand" href="/" aria-label="Lacquera home"><span class="brand-lockup"><img src="/brand/lacquera-lockup.svg?v=42" alt="Lacquera" width="139" height="26"></span></a><nav class="desktop-nav" aria-label="Main navigation">'
-    for id,label,cols,pic,url in NAV:
-        s+=f'<div class="nav-group"><button class="nav-trigger" aria-expanded="false" aria-controls="mega-{id}">{label}<span aria-hidden="true">⌄</span></button><section class="mega-panel" id="mega-{id}" aria-label="{label}" hidden><div class="mega-inner">'
-        s+=''.join('<div class="mega-column"><span class="kicker">'+title+'</span>'+navlinks(items)+'</div>' for title,items in cols)
-        s+=f'<a class="mega-feature" href="{url}">'+image(pic)+'<span>Explore '+label+' ↗</span></a></div><div class="mega-bottom"><span>CHOOSE THE PAPER. MAKE IT YOURS.</span><a href="/configure/?material=cotton">Configure & quote ↗</a><a href="/sample-kit/">Free sample kit ↗</a></div></section></div>'
-    s+='</nav><div class="header-actions"><a class="header-quote" href="/sample-kit/">Free sample kit ↗</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span>＋</span></button></div></header><nav id="site-menu" class="site-menu commerce-mobile" aria-label="All pages" hidden>'
-    for _,label,cols,_,_ in NAV:s+='<details><summary>'+label+'<span>＋</span></summary>'+''.join('<div><span class="kicker">'+title+'</span>'+navlinks(items)+'</div>' for title,items in cols)+'</details>'
-    return s+'<a class="solid-link" href="/configure/?material=cotton">Configure & request a quote ↗</a></nav>'
+    return '<div class="sc-announcement">Cotton cardstock. Hand-mixed ink. Letterpress, one colour at a time.</div><a class="skip-link" href="#main">Skip to content</a>'+visitor_header(home)
 def footer(home=False):
     cols=[('COTTON CARDSTOCK',[('Cotton paper range','/materials/cotton/'),('Letterpress cotton cards','/business-cards/letterpress/'),('Cotton + foil','/business-cards/foil/'),('Cotton + blind deboss','/business-cards/blind-deboss/'),('Cotton sample collection','/samples/paper-and-impression/')]),('EXPLORE',[('Other Materials','/other-materials/'),('Finishes','/craft/'),('Photo archive','/work/'),('Other printed pieces','/print/')]),('GET STARTED',[('Configure & quote','/configure/?material=cotton'),('Free Sample Kit','/sample-kit/'),('Online designer','/design/'),('Artwork guide','/guide/')]),('THE STUDIO',[('About Lacquera','/studio/'),('Making & ordering','/process/'),('Delivery','/delivery/'),('Contact','/contact/')])]
     socials={'instagram':'Instagram','facebook':'Facebook','xiaohongshu':'RED','x':'X','telegram':'Telegram'}
@@ -205,24 +137,46 @@ def refresh_home_hero():
     s=re.sub(r'/showroom.js\?v=\d+','/showroom.js?v=36',s)
     path.write_text(s)
 
+HOME_PRODUCT_PHOTOGRAPHS=[
+    ('/materials/cotton/','/images/home-cotton-cardstock.jpg','White cotton business card with black typography and large blind-debossed lettering.',1200,1200),
+    ('/business-cards/letterpress/','/images/home-letterpress.jpg','Grey business cards with black typography and orange painted edges.',1080,1080),
+    ('/business-cards/foil/','/images/home-foil.jpg','Grey business card with reflective gold lettering and a recessed ornamental crest.',1200,900),
+    ('/business-cards/blind-deboss/','/images/home-blind-deboss.jpg','Pale cotton cards with a recessed mountain illustration and small printed lettering.',564,564),
+    ('/samples/paper-and-impression/','/images/home-cotton-samples.jpg','Stacked white cards with bold black typography, blind-debossed lettering and visible layered edges.',1199,795),
+    ('/other-materials/','/images/home-other-materials.jpg','Textured white business cards with a black wordmark resting on a stone surface.',736,981),
+]
+
 def home_product_photographs(text):
     section=re.search(r'<section id="products"[^>]*>.*?</section>',text,re.S)
     if not section:raise ValueError('Expected the homepage products section')
     content=section[0]
-    pictures=[
-        ('/materials/cotton/','/images/home-cotton-cardstock.jpg','White cotton business card with black typography and large blind-debossed lettering.',1200,1200),
-        ('/business-cards/letterpress/','/images/home-letterpress.jpg','Grey business cards with black typography and orange painted edges.',1080,1080),
-        ('/business-cards/foil/','/images/home-foil.jpg','Grey business card with reflective gold lettering and a recessed ornamental crest.',1200,900),
-        ('/business-cards/blind-deboss/','/images/home-blind-deboss.jpg','Pale cotton cards with a recessed mountain illustration and small printed lettering.',564,564),
-        ('/samples/paper-and-impression/','/images/home-cotton-samples.jpg','Stacked white cards with bold black typography, blind-debossed lettering and visible layered edges.',1199,795),
-        ('/other-materials/','/images/home-other-materials.jpg','Textured white business cards with a black wordmark resting on a stone surface.',736,981),
-    ]
+    pictures=HOME_PRODUCT_PHOTOGRAPHS
     for url,src,alt,width,height in pictures:
         tag=image(src,alt)[:-1]+f' width="{width}" height="{height}">'
         pattern=r'(<a class="sc-card[^"]*" href="'+re.escape(url)+r'"><div class="sc-card-photo">)<img\b[^>]*>'
         content,count=re.subn(pattern,lambda m:m[1]+tag,content)
         if count!=1:raise ValueError('Expected one homepage product card for '+url)
     return text[:section.start()]+content+text[section.end():]
+
+def cotton_gallery_photographs(text):
+    match=re.search(r'(<div class="sc-gallery-thumbs"[^>]*>)(.*?)(</div>)',text,re.S)
+    if not match:raise ValueError('Expected the cotton product gallery')
+    pictures=HOME_PRODUCT_PHOTOGRAPHS[:5]
+    sources={p[1] for p in pictures}
+    original=[tag for tag in re.findall(r'<button\b.*?</button>',match[2],re.S)
+              if re.search(r'data-gallery-image="([^"]+)"',tag)[1] not in sources]
+    if not original:raise ValueError('Expected existing cotton photographs to preserve')
+    additions=[]
+    for _,src,alt,width,height in pictures:
+        additions.append(f'<button type="button" data-gallery-image="{src}" data-gallery-alt="{E(alt)}" aria-label="View photograph" aria-pressed="false"><img src="{src}" alt="{E(alt)}" loading="lazy" decoding="async" width="{width}" height="{height}"></button>')
+    ordered=[]
+    for i in range(max(len(original),len(additions))):
+        if i<len(original):ordered.append(original[i])
+        if i<len(additions):ordered.append(additions[i])
+    thumbnails=''.join(re.sub(r'aria-label="View photograph[^"]*"',f'aria-label="View photograph {i+1}"',tag) for i,tag in enumerate(ordered))
+    text=text[:match.start()]+match[1]+thumbnails+match[3]+text[match.end():]
+    text=text.replace('class="sc-product-gallery" data-gallery>','class="sc-product-gallery" data-gallery data-gallery-track>',1)
+    return re.sub(r'/showroom\.js\?v=\d+',f'/showroom.js?v={VERSION}',text)
 
 def home():
     old=(P/'index.html').read_text()
@@ -282,7 +236,7 @@ def cotton_page():
     body+=section('quick-answers',head('AT A GLANCE','The essentials, before you choose.')+'<div class="sc-grid sc-four sc-benefits">'+''.join('<article><h3>'+a+'</h3><p>'+b+'</p></article>' for a,b in [('Paper weights','300, 360, 450, 530 and 700 gsm in the current cotton range.'),('Printing','Spot colours mixed by hand, printed one colour at a time.'),('Your artwork','Custom size and separate ink or finishing layers to discuss.'),('Quotation','Based on stock, quantity, size, colours, sides and finishing.')])+'</div>','sc-soft')
     body+=section('faq',head('COTTON CARDSTOCK FAQ','Useful answers before your order.')+faq(COMMON_FAQ))
     body+=section('worth-knowing',head('KEEP LEARNING','Plan the details together.')+'<div class="sc-grid sc-three sc-paths">'+''.join(f'<a href="{u}"><h3>{a}</h3><p>{b}</p><span aria-hidden="true">↗</span></a>' for a,b,u in [('Letterpress in motion','Watch the working press and understand one-colour printing.','/process/'),('Prepare your artwork','Bleed, spacing and separate finishing layers.','/guide/'),('Choose a paper','Compare the surface and compatible details.','/paper-finder/')])+'</div>')
-    put('materials/cotton',body,'Cotton Cardstock Business Cards & Letterpress','sc-cotton-product')
+    put('materials/cotton',cotton_gallery_photographs(body),'Cotton Cardstock Business Cards & Letterpress','sc-cotton-product')
 def other_materials():
     rows=[('uncoated','Uncoated Fine Paper','citron-fibre','A natural surface for expressive typography, full-colour printing and selected paper textures.'),('laminated','Coated & Laminated Cards','editorial-type','A smooth printed card with gloss, matte or selected soft-touch surfaces.'),('pvc','PVC Cards','rounded-black','A durable plastic format with selected matte, gloss or frosted surfaces.'),('metal','Metal Cards','silver-on-charcoal','A rigid card with selected brushed, matte, mirror or sandblasted surfaces.')]
     body=section('other-materials-intro',head('OTHER MATERIALS','Another surface for your brief.','Cotton cardstock leads our collection. When your design needs a different surface, explore the alternatives below.')+'<div class="sc-grid sc-two">'+''.join(card(pic,title,desc,'/materials/'+id+'/') for id,title,pic,desc in rows)+'</div><div class="sc-centered">'+button('/materials/cotton/','Return to Cotton Cardstock',True)+'</div>')
@@ -435,8 +389,7 @@ def shared_shell(s,home_page=False):
     s=s.replace('Sample contents, costs and shipping are confirmed personally.','The standard sample kit is free. Contents depend on availability; shipping is confirmed personally.')
     for name in ['lacquera-wordmark','lacquera-wordmark-light','lacquera-wordmark-paper']:
         s=re.sub(r'(src="/brand/'+name+r'\.svg)(?:\?v=\d+)?(")',r'\1?v='+VERSION+r'\2',s)
-    if home_page:s=compact_home_header(s)
-    return refresh_chat_assets(curate_photos(english(s)))
+    return refresh_assets(refresh_chat_assets(refresh_navigation(curate_photos(english(s)))))
 
 DESCRIPTIONS={
  '/':'Custom cotton cardstock business cards by Lacquera. Explore 300–700 gsm stocks, hand-mixed letterpress, foil, debossing and painted edges. Configure a quote.',
@@ -524,6 +477,12 @@ def seo(path,s):
     metadata=f'<meta name="description" content="{E(desc,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Lacquera"><meta property="og:locale" content="en_US"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{E(title,quote=True)}"><meta property="og:description" content="{E(desc,quote=True)}"><meta property="og:image" content="{ORIGIN+hero}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title,quote=True)}"><meta name="twitter:description" content="{E(desc,quote=True)}"><meta name="twitter:image" content="{ORIGIN+hero}"><script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':'))+'</script>'
     return s.replace('</head>',metadata+'</head>')
 
+if '--cotton-gallery-only' in sys.argv:
+    path=P/'materials/cotton/index.html'
+    path.write_text(cotton_gallery_photographs(path.read_text()))
+    print('Interleaved five supplied cotton photographs with the existing cotton gallery.')
+    raise SystemExit
+
 if '--home-hero-only' in sys.argv:
     refresh_home_hero()
     print('Updated homepage photographs and controls only.')
@@ -557,7 +516,7 @@ home();cotton_page();other_materials();finish_pages();case_pages();commercial_pa
 public_photos=[p for p in photos if p['id'] in safe_ids]
 collections=json.loads((P/'library/collections.json').read_text())
 for c in collections:c['photos']=list(dict.fromkeys(safe_id(id) for id in c['photos']))
-(P/'library-data.js').write_text('window.LacqueraPhotos='+json.dumps(public_photos,separators=(',',':'))+';\nwindow.LacqueraCollections='+json.dumps(collections,separators=(',',':'))+';\n')
+(P/'library-data.js').write_text(refresh_data('window.LacqueraPhotos='+json.dumps(public_photos,separators=(',',':'))+';\nwindow.LacqueraCollections='+json.dumps(collections,separators=(',',':'))+';\n'))
 urls=[]
 for path in P.rglob('*.html'):
     s=path.read_text()
@@ -569,6 +528,8 @@ for path in P.rglob('*.html'):
     path.write_text(s)
     url='/'+path.relative_to(P).as_posix().removesuffix('index.html')
     if not url.startswith(('/admin/','/preview/','/account/')) and url not in ('/404.html','/admin-dashboard.html','/checkout/'):urls.append(ORIGIN+url)
+work=P/'work/index.html'
+work.write_text(refresh_work(work.read_text()))
 (P/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in sorted(urls))+'</urlset>\n')
 (P/'robots.txt').write_text('User-agent: *\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nAllow: /\nDisallow: /admin/\nDisallow: /admin-dashboard.html\nDisallow: /api/\nDisallow: /preview/\n\nSitemap: /sitemap.xml\nSitemap: /sitemap-regions.xml\n'.replace('Sitemap: ','Sitemap: '+ORIGIN))
 print(f'Built cotton-first showroom, {len(FINISHES)} finish pages, English shell and SEO for {len(urls)} indexable pages.')

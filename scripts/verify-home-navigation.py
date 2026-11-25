@@ -4,6 +4,7 @@ import ast
 import html
 import re
 import unittest
+from site_navigation import compact_home_header, refresh_navigation, NAV_VERSION
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -33,14 +34,7 @@ def destination(url):
 
 
 def home_generator():
-    tree = ast.parse((ROOT / 'scripts/build-showroom.py').read_text())
-    names = {'HOME_PRODUCT_NAV', 'HOME_HELP_NAV'}
-    nodes = [node for node in tree.body
-             if isinstance(node, ast.FunctionDef) and node.name == 'compact_home_header'
-             or isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in names for t in node.targets)]
-    namespace = {'E': html.escape, 're': re}
-    exec(compile(ast.Module(body=nodes, type_ignores=[]), 'home-navigation-generator', 'exec'), namespace)
-    return namespace['compact_home_header']
+    return compact_home_header
 
 
 class HomeNavigationTest(unittest.TestCase):
@@ -63,7 +57,41 @@ class HomeNavigationTest(unittest.TestCase):
                         self.assertIn(f'id="{anchor}"', target.read_text())
                 for control in re.findall(r'aria-controls="([^"]+)"', desktop):
                     self.assertIn(f'id="{control}"', desktop)
-                self.assertIn('src="/home-navigation.js?v=1"', text)
+                self.assertIn(f'src="/home-navigation.js?v={NAV_VERSION}"', text)
+
+    def test_shared_headers_and_language_placement(self):
+        count=0
+        for path in PUBLIC.rglob('*.html'):
+            text=path.read_text()
+            if 'data-home-navigation' not in text:
+                relative=path.relative_to(PUBLIC).as_posix()
+                if '<header class="lqx-header">' in text:
+                    self.assertTrue(relative.startswith(('checkout/','order/')),relative)
+                self.assertNotRegex(text,r'<header\b[^>]*\bsc-header\b')
+                continue
+            count+=1
+            self.assertNotIn('class="sc-mega',text,str(path))
+            self.assertNotIn('id="lqx-drawer"',text,str(path))
+            self.assertEqual(text.count('id="home-menu"'),1)
+            self.assertEqual(fragment(text,r'<nav class="desktop-nav".*?</nav>').count('role="tabpanel"'),5)
+            self.assertIn(f'/site-navigation.css?v={NAV_VERSION}',text)
+            if 'class="lang-switch"' in text:
+                header=fragment(text,r'<header\b.*?</header>')
+                self.assertIn('class="lang-switch"',header)
+                self.assertEqual(header.count('id="navigation-locale"'),1)
+                self.assertEqual(len(links(fragment(header,r'<div class="lang-switch".*?</div>'))),5)
+            if 'compact-shop-tools' in text:
+                self.assertEqual(text.count('class="lqx-search"'),1)
+                self.assertIn('class="lqx-count"',text)
+            for url in links(fragment(text,r'<nav class="desktop-nav".*?</nav>')):
+                self.assertTrue(destination(url).is_file(),f'{path}: {url}')
+        self.assertGreater(count,680)
+
+    def test_excluded_flows_are_not_changed(self):
+        for route in ('admin/index.html','checkout/index.html','order/thanks/index.html'):
+            path=PUBLIC/route
+            original=path.read_text()
+            self.assertEqual(refresh_navigation(original,route),original)
 
     def test_all_product_routes_reachable_from_navigation(self):
         text = (PUBLIC / 'index.html').read_text()

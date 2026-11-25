@@ -1,14 +1,22 @@
 (() => {
   'use strict';
   const header=document.querySelector('[data-home-navigation]');
-  if(!header)return;
+  if(!header||header.dataset.navigationReady)return;
+  header.dataset.navigationReady='true';
   const triggers=[...header.querySelectorAll('.compact-nav-trigger')];
   const toggle=header.querySelector('.compact-menu-toggle');
   const menu=document.getElementById(toggle.getAttribute('aria-controls'));
   const desktop=matchMedia('(min-width:1101px)');
+  const locale=header.querySelector('.compact-locale');
+  function positionLocale(){
+    if(!locale)return;
+    if(desktop.matches)header.querySelector('.header-actions').insertBefore(locale,header.querySelector('.header-quote'));
+    else menu.append(locale);
+  }
+  positionLocale();
   let active=null;
   let navigationFocus=null;
-  const inNavigation=element=>header.querySelector('.desktop-nav').contains(element)||menu.contains(element)||toggle.contains(element);
+  const inNavigation=element=>header.querySelector('.desktop-nav').contains(element)||menu.contains(element)||toggle.contains(element)||Boolean(locale?.contains(element));
   const panel=button=>document.getElementById(button.getAttribute('aria-controls'));
   const updatePosition=()=>document.documentElement.style.setProperty('--home-nav-bottom',header.getBoundingClientRect().bottom+'px');
   const sizes=new ResizeObserver(updatePosition);
@@ -32,6 +40,7 @@
     button.setAttribute('aria-expanded','true');
   }
   function closeMenu(restoreFocus=false){
+    if(active&&menu.contains(active))closePanel();
     menu.hidden=true;
     toggle.setAttribute('aria-expanded','false');
     if(restoreFocus)toggle.focus({preventScroll:true});
@@ -42,7 +51,7 @@
       if(event.key!=='ArrowDown'&&event.key!=='ArrowUp')return;
       event.preventDefault();
       openPanel(button);
-      const links=[...panel(button).querySelectorAll('a')];
+      const links=[...panel(button).querySelectorAll('[role="tab"],a')].filter(element=>element.getClientRects().length);
       (event.key==='ArrowDown'?links[0]:links.at(-1))?.focus({preventScroll:true});
     });
     button.closest('.compact-nav-group').addEventListener('focusout',()=>{
@@ -51,6 +60,29 @@
       });
     });
   });
+    const tabs=[...header.querySelectorAll('.compact-category-tab')];
+    function selectCategory(tab,focus=false){
+      tabs.forEach(item=>{
+        const selected=item===tab;
+        item.setAttribute('aria-selected',String(selected));
+        item.tabIndex=selected?0:-1;
+        panel(item).hidden=!selected;
+      });
+      if(focus)tab.focus({preventScroll:true});
+    }
+    tabs.forEach((tab,index)=>{
+      tab.addEventListener('click',()=>selectCategory(tab));
+      tab.addEventListener('keydown',event=>{
+        let next;
+        if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+        else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
+        else if(event.key==='Home')next=0;
+        else if(event.key==='End')next=tabs.length-1;
+        else return;
+        event.preventDefault();
+        selectCategory(tabs[next],true);
+      });
+    });
   toggle.addEventListener('click',()=>{
     if(!menu.hidden){closeMenu();return;}
     closePanel();
@@ -84,10 +116,11 @@
   desktop.addEventListener('change',()=>{
     // A breakpoint can hide and blur a link before the media-query event fires.
     const focused=document.activeElement===document.body?navigationFocus:document.activeElement;
-    const desktopHadFocus=header.querySelector('.desktop-nav').contains(focused);
+    const desktopHadFocus=header.querySelector('.desktop-nav').contains(focused)||Boolean(locale?.contains(focused));
     const menuHadFocus=menu.contains(focused)||focused===toggle;
     closePanel();
     closeMenu();
+    positionLocale();
     if(desktop.matches&&menuHadFocus)triggers[0].focus({preventScroll:true});
     if(!desktop.matches&&desktopHadFocus)toggle.focus({preventScroll:true});
   });

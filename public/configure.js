@@ -99,7 +99,7 @@
     $('#selection-name').textContent=p.family==='cotton'?(f.includes('foil')?'Foil on cotton':f.includes('deboss')?'A blind impression':f.includes('edge')?'Colour at the edge':f.includes('duplex')?'Layered cotton':'Cotton letterpress'):family().name;
     $('#selection-spec').textContent=`${stockLabel(p)} · ${w||'—'} × ${h||'—'} mm`;
     $('#selection-tags').replaceChildren(...[tone.name,title(value('surface')),...data.finishes.filter(x=>f.includes(x.id)).map(x=>x.name)].map(t=>node('span',t)));
-    const chosen=samples();$('#config-samples').hidden=!chosen.length;$('#config-sample-list').replaceChildren(...chosen.map(photo=>{const e=node('figure'),img=document.createElement('img'),label=node('figcaption',photo.title);img.src='/library/thumbs/'+photo.id+'.jpg';img.alt='';e.append(img,label);return e;}));
+    const chosen=samples();$('#config-samples').hidden=!chosen.length;$('#config-sample-list').replaceChildren(...chosen.map(photo=>{const e=node('figure'),img=document.createElement('img'),label=node('figcaption',photo.title);img.src=photo.src||'/library/'+photo.thumbnail;img.alt='';e.append(img,label);return e;}));
     if(persist)try{localStorage.setItem(key,JSON.stringify(Object.fromEntries([...savedFields.map(n=>[n,value(n)]),['finishes',f]])));}catch(_){}
     window.LacqueraPricing?.render(form);
     if(step===3)renderReview();

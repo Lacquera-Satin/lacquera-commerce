@@ -7,6 +7,8 @@ French text comes from scripts/fr-map.json (English string -> French).
 """
 import html, json, re, shutil
 from pathlib import Path
+from site_navigation import refresh_navigation, place_locale_switcher
+from work_library import refresh_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 P = ROOT / 'public'
@@ -39,6 +41,7 @@ def src(url):
 
 def clean(s):
     """Remove anything this script injected earlier."""
+    s = re.sub(r'<div class="compact-locale compact-nav-group">.*?</div></div></div>', '', s, flags=re.S)
     s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*" ' + MARK + r'>\n?', '', s)
     s = re.sub(r'<link rel="stylesheet" href="/lang\.css[^"]*" ' + MARK + r'>', '', s)
     s = re.sub(r'<div class="lang-switch" ' + MARK + r'[\s\S]*?</div>\s*', '', s)
@@ -76,7 +79,7 @@ def inject(s, url, current, fr_set, pageset):
     elif current in ('gb', 'au', 'ca'):
         note = '<span class="lang-note">' + EN_NOTE.format(cur=REGIONS[current][3]) + '</span>'
     bar = f'<div class="lang-switch" {MARK} role="navigation" aria-label="Language and region">{"".join(items)}{note}</div>\n'
-    return re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + bar, s, count=1)
+    return place_locale_switcher(re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + bar, s, count=1),current)
 
 
 def fmt(v, code):
@@ -240,7 +243,7 @@ def main():
 
     geo_data = json.loads((ROOT / 'scripts' / 'geo-copy.json').read_text())
     for u in list(base):
-        base[u] = geo(base[u], u, 'en', geo_data)
+        base[u] = refresh_assets(refresh_navigation(geo(base[u], u, 'en', geo_data),u))
 
     for u, s in base.items():
         src(u).write_text(inject(s, u, 'en', fr_set, pageset))
