@@ -59,7 +59,11 @@ if(login){
       status.textContent=tr(result.message,'Si l’adresse est admissible, un e-mail contenant la prochaine étape a été envoyé.');
     });
   }));
-  api('session').then(result=>{if(result.signedIn&&!token)location.replace('/account/'+suffix);}).catch(e=>{status.textContent=e.message;});
+  api('session').then(result=>{if(result.signedIn&&!token)location.replace('/account/'+suffix);}).catch(e=>{
+    status.textContent=tr('Customer registration and sign-in are temporarily unavailable. Please contact the studio for help.','L’inscription et la connexion sont temporairement indisponibles. Contactez le studio pour obtenir de l’aide.');
+    login.querySelectorAll('form input, form button, [data-auth-view]').forEach(control=>control.disabled=true);
+    console.error('Customer account availability check failed',e.message);
+  });
 }
 if(dashboard){
   const status=$('#account-load-status'),workspace=$('.account-workspace'),photosById=new Map((window.LacqueraPhotos||[]).map(photo=>[photo.id,photo]));

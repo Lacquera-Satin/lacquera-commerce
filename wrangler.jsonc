@@ -6,9 +6,6 @@
   "account_id": "f430efd2d002a203ed51bfee88dfab32",
   "workers_dev": true,
   "preview_urls": false,
-  "limits": {
-    "cpu_ms": 30000
-  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -18,7 +15,7 @@
   },
   "vars": {
     "ADMIN_EMAIL": "wanggan1028@gmail.com",
-    "CUSTOMER_ACCOUNTS_ENABLED": "true",
+    "CUSTOMER_ACCOUNTS_ENABLED": "false",
     "CUSTOMER_EMAIL_FROM": "Lacquera <noreply@lacqueras.com>"
   },
   "d1_databases": [
