@@ -161,6 +161,25 @@ def refresh_home_hero():
     s=re.sub(r'/showroom.js\?v=\d+','/showroom.js?v=36',s)
     path.write_text(s)
 
+def home_product_photographs(text):
+    section=re.search(r'<section id="products"[^>]*>.*?</section>',text,re.S)
+    if not section:raise ValueError('Expected the homepage products section')
+    content=section[0]
+    pictures=[
+        ('/materials/cotton/','/images/home-cotton-cardstock.jpg','White cotton business card with black typography and large blind-debossed lettering.',1200,1200),
+        ('/business-cards/letterpress/','/images/home-letterpress.jpg','Grey business cards with black typography and orange painted edges.',1080,1080),
+        ('/business-cards/foil/','/images/home-foil.jpg','Grey business card with reflective gold lettering and a recessed ornamental crest.',1200,900),
+        ('/business-cards/blind-deboss/','/images/home-blind-deboss.jpg','Pale cotton cards with a recessed mountain illustration and small printed lettering.',564,564),
+        ('/samples/paper-and-impression/','/images/home-cotton-samples.jpg','Stacked white cards with bold black typography, blind-debossed lettering and visible layered edges.',1199,795),
+        ('/other-materials/','/images/home-other-materials.jpg','Textured white business cards with a black wordmark resting on a stone surface.',736,981),
+    ]
+    for url,src,alt,width,height in pictures:
+        tag=image(src,alt)[:-1]+f' width="{width}" height="{height}">'
+        pattern=r'(<a class="sc-card[^"]*" href="'+re.escape(url)+r'"><div class="sc-card-photo">)<img\b[^>]*>'
+        content,count=re.subn(pattern,lambda m:m[1]+tag,content)
+        if count!=1:raise ValueError('Expected one homepage product card for '+url)
+    return text[:section.start()]+content+text[section.end():]
+
 def home():
     old=(P/'index.html').read_text()
     intro=(ROOT/'snippets/intro-v41.html').read_text().strip()
@@ -178,6 +197,7 @@ def home():
     journey=section('how-it-works',head('HOW IT WORKS','From your idea to a cotton card.','A clear specification keeps the artwork, material and quotation together.')+'<div class="sc-journey">'+''.join('<article><span class="sc-step-dot" aria-hidden="true"></span><h3>'+a+'</h3><p>'+b+'</p></article>' for a,b in steps)+'</div>','sc-soft')
     trust=section('trust','<div class="sc-split"><div><p class="sc-eyebrow">LACQUERA / SINCE 2021</p><h2>The craft behind<br>the first impression.</h2><p>Lacquera began in 2021 with a focus on considered paper goods. Cotton letterpress brings that focus into the hand: ink adjusted by hand, each colour printed separately, and finishing chosen around the design.</p>'+button('/process/','Watch the making',True)+'</div><div class="sc-fact-grid"><article><strong>2021</strong><span>The beginning of Lacquera</span></article><article><strong>5 stocks</strong><span>Current cotton paper options</span></article><article><strong>One colour</strong><span>Printed in each letterpress pass</span></article><article><strong>Your design</strong><span>A specification prepared around your artwork</span></article></div></div>','sc-dark')
     body=hero+product+build+proof_section()+finishes+sample_section()+design_section()+moments+journey+trust+section('learn',head('BEFORE YOU CHOOSE','A few useful answers.','Understand the paper and process before you build your quotation.')+faq(COMMON_FAQ))+final_paths()
+    body=home_product_photographs(body)
     scripts=['/catalog.js','/library-data.js','/interiors.js','/expansion.js','/studio-chat.js','/chat-motion.js','/project-start.js','/commerce.js','/reference-film.js','/intro-v41.js','/showroom.js']
     s=re.sub(r'<body\b.*',lambda _:'<body class="studio-shell showroom-page showroom-home">'+pending+intro+'<div id="site-content" class="site-content">'+header(True)+'<main id="main">'+body+'</main>'+footer(True)+'</div>'+''.join(f'<script src="{x}?v={VERSION}" defer></script>' for x in scripts)+'</body></html>',old,flags=re.S)
     if '/intro-v41.css' not in s:
@@ -450,6 +470,12 @@ def seo(path,s):
 if '--home-hero-only' in sys.argv:
     refresh_home_hero()
     print('Updated homepage photographs and controls only.')
+    raise SystemExit
+
+if '--home-products-only' in sys.argv:
+    path=P/'index.html'
+    path.write_text(home_product_photographs(path.read_text()))
+    print('Updated the six homepage product photographs only.')
     raise SystemExit
 
 home();cotton_page();other_materials();finish_pages();case_pages();commercial_pages()

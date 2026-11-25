@@ -34,3 +34,10 @@ Then run `python3 scripts/bundle-css.py` and
 `python3 scripts/build-regions.py`. Existing hashed bundles are not refreshed by
 the bundler: restore the affected page's ordered source stylesheet links before
 rebundling changed CSS. Keep `public/lang.css` chat overrides intact.
+
+The two batches of supplied product photographs replace all six homepage grid
+images: Cotton Cardstock, Cotton + Letterpress, Cotton + Foil, Cotton + Blind
+Deboss, Cotton Sample Collection and Other Materials. The section's copy, links
+and layout stay unchanged. Use
+`python3 scripts/build-showroom.py --home-products-only` to refresh just these
+images from the generator, then rebuild regions.
