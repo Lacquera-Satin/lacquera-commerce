@@ -86,7 +86,7 @@ class HomeNavigationTest(unittest.TestCase):
                 self.assertEqual(text.count('class="lqx-search"'),1)
                 self.assertIn('class="lqx-count"',text)
             for footer in re.findall(r'<footer\b.*?</footer>',text,re.S):
-                self.assertNotRegex(footer,r'href="/(?:en-us/|en-gb/|en-au/|en-ca/)?craft/">(?:Finishes|Print finishes)</a>')
+                self.assertNotRegex(footer,r'href="/(?:en-us/|en-gb/|en-au/|en-ca/)?craft/">(?:Finishes|Print finishes)(?=<)')
             for url in links(fragment(text,r'<nav class="desktop-nav".*?</nav>')):
                 self.assertTrue(destination(url).is_file(),f'{path}: {url}')
         self.assertGreater(count,680)

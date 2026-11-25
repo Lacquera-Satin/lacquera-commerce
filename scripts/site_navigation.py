@@ -85,8 +85,8 @@ def refresh_navigation(text,path='/'):
     if path.startswith(('/admin','/checkout/','/order/')):
         return text
     text=re.sub(r'(<footer\b.*?</footer>)',lambda m:re.sub(
-        r'(<a\b[^>]*href="/craft/"[^>]*>)(?:Finishes|Print finishes)(</a>)',
-        r'\1Printing techniques\2',m[0]),text,flags=re.S)
+        r'(<a\b[^>]*href="/craft/"[^>]*>)(?:Finishes|Print finishes)(?=<|$)',
+        r'\1Printing techniques',m[0]),text,flags=re.S)
     if '<header class="lqx-header">' in text:
         start=text.index('<header class="lqx-header">')
         content=re.search(r'<main\b|<div class="main">',text[start:])
