@@ -16,7 +16,9 @@ Verification: complete content pipeline; 82-page content/link/English/schema aud
 
 The homepage now uses six photographs, starting with the supplied grey debossed
 business-card photograph. Six pale dots replace the playback button and its
-rectangular control background. Slides advance every 5.5 seconds; reduced-motion,
+rectangular control background. The grey photograph fills the unchanged frame
+with centered, proportional cropping, without side bars or image extension.
+Slides advance every 5.5 seconds; reduced-motion,
 hidden-page, offscreen and focused/hovered-control states pause automatic rotation.
 Manual photograph selection remains available. The homepage announcement is at
 least 44px tall and remains visible on mobile.

@@ -37,7 +37,7 @@ body[data-redesign] .sc-footer .footer-small a:hover,body[data-redesign] .sc-foo
 body[data-redesign].showroom-home .sc-announcement{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:10px 24px;font-size:12px;line-height:20px}
 body[data-redesign].showroom-home .sc-hero{column-gap:clamp(32px,5vw,64px);row-gap:28px;padding-block:40px 52px}
 body[data-redesign].showroom-home .sc-hero-slides{height:auto;aspect-ratio:1/1;overflow:hidden;background:#484a4b}
-body[data-redesign].showroom-home .sc-hero-slides .hero-grey-deboss{object-fit:contain;object-position:center}
+body[data-redesign].showroom-home .sc-hero-slides .hero-grey-deboss{object-fit:cover;object-position:center}
 body[data-redesign].showroom-home .sc-hero-dots{position:relative;inset:auto;grid-column:2;grid-row:1;align-self:end;width:100%;margin:0 0 12px;justify-content:center;gap:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 body[data-redesign].showroom-home .sc-hero-dots button{display:grid;place-items:center;width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none}
 body[data-redesign].showroom-home .sc-hero-dots button:after{position:static;inset:auto;box-sizing:border-box;width:7px;height:7px;border:1px solid #f5f2ec99;border-radius:50%;background:#f5f2ec99;box-shadow:0 1px 3px #17243b66;transition:background .2s,transform .2s}
