@@ -95,6 +95,49 @@ NAV=[
   ('USEFUL INFORMATION',[('Artwork & FAQs','/guide/'),('Delivery & ordering','/delivery/'),('Pricing guide','/pricing/')]),
   ('YOUR PROJECT',[('Request a quote','/configure/'),('Free Sample Kit','/sample-kit/'),('Talk to the studio','/contact/')])],'navy-linework','/studio/')]
 def navlinks(items):return ''.join(f'<a href="{url}">{label}<span aria-hidden="true">↗</span></a>' for label,url in items)
+HOME_PRODUCT_NAV=[
+    ('Business cards','/business-cards/',[
+        ('Cotton cardstock','/materials/cotton/'),('Fine paper','/materials/uncoated/'),
+        ('Laminated paper','/materials/laminated/'),('PVC cards','/materials/pvc/'),('Metal cards','/materials/metal/')]),
+    ('Cards & invitations','/cards-and-postcards/',[
+        ('Postcards','/print/postcards/'),('Invitations','/print/invitations/'),('Thank-you cards','/print/thank-you-cards/')]),
+    ('Flyers & brochures','/flyers-and-brochures/',[
+        ('Flyers','/print/flyers/'),('Brochures','/print/brochures/')]),
+    ('Stickers & labels','/stickers-and-labels/',[
+        ('Sticker printing','/print/stickers/')]),
+    ('Sleeves & envelopes','/sleeves-envelopes-invitations/',[
+        ('Paper sleeves','/print/paper-sleeves/'),('Custom envelopes','/sleeves-envelopes-invitations/custom-envelopes/'),
+        ('Pocket folders','/sleeves-envelopes-invitations/pocket-folders/')]),
+]
+HOME_HELP_NAV=[
+    ('Our studio','/studio/'),('Selected work','/cases/'),('Photo archive','/work/'),
+    ('Sample collections','/samples/'),('Artwork & FAQs','/guide/'),('Prices','/pricing/'),
+    ('Delivery','/delivery/'),('Contact','/contact/'),
+]
+def compact_home_header(s):
+    def links(items):
+        return ''.join(f'<a href="{E(url)}">{E(label)}</a>' for label,url in items)
+    groups=''.join(
+        f'<section class="compact-product-group"><h2><a class="compact-category-title" href="{hub}">{E(label)}<span aria-hidden="true">↗</span></a></h2>'+links(items)+'</section>'
+        for label,hub,items in HOME_PRODUCT_NAV)
+    desktop='<nav class="desktop-nav" aria-label="Main navigation"><div class="compact-nav-group"><button class="compact-nav-trigger compact-products-trigger" type="button" aria-expanded="false" aria-controls="home-products">Products<span aria-hidden="true">⌄</span></button><div id="home-products" class="compact-nav-panel compact-products-panel" hidden><div class="compact-products-grid">'+groups+'</div></div></div><a class="compact-nav-link" href="/craft/">Finishes</a><a class="compact-nav-link" href="/design/">Design online</a><div class="compact-nav-group"><button class="compact-nav-trigger" type="button" aria-expanded="false" aria-controls="home-help">Studio &amp; help<span aria-hidden="true">⌄</span></button><div id="home-help" class="compact-nav-panel compact-help-panel" hidden>'+links(HOME_HELP_NAV)+'</div></div></nav>'
+    s,count=re.subn(r'<nav class="desktop-nav"[^>]*>.*?</nav>',lambda _:desktop,s,count=1,flags=re.S)
+    if count!=1:raise ValueError('Expected one homepage desktop navigation')
+    mobile='<nav id="home-menu" class="compact-mobile-menu" aria-label="Mobile navigation" hidden><p class="compact-mobile-label">Products</p>'
+    for label,hub,items in HOME_PRODUCT_NAV:
+        mobile+=f'<details class="compact-product-category" name="home-navigation"><summary>{E(label)}<span aria-hidden="true">+</span></summary><div>'+links([('View all '+label.lower(),hub)]+items)+'</div></details>'
+    mobile+='<div class="compact-mobile-utilities">'+links([('Finishes','/craft/'),('Design online','/design/'),('Free sample kit','/sample-kit/')])+'</div><details class="compact-mobile-help" name="home-navigation"><summary>Studio &amp; help<span aria-hidden="true">+</span></summary><div>'+links(HOME_HELP_NAV)+'</div></details></nav>'
+    s,count=re.subn(r'<nav id="(?:site-menu|home-menu)"[^>]*>.*?</nav>',lambda _:mobile,s,count=1,flags=re.S)
+    if count!=1:raise ValueError('Expected one homepage mobile navigation')
+    s,count=re.subn(r'<button class="(?:menu-toggle|compact-menu-toggle)"[^>]*>.*?</button>',
+        '<button class="compact-menu-toggle" type="button" aria-expanded="false" aria-controls="home-menu">Menu<span aria-hidden="true">+</span></button>',s,count=1,flags=re.S)
+    if count!=1:raise ValueError('Expected one homepage menu toggle')
+    if 'data-home-navigation' not in s:s=s.replace('<header ', '<header data-home-navigation ',1)
+    if 'class="account-entry"' not in s:
+        s=s.replace('<div class="header-actions">','<div class="header-actions"><a class="account-entry" href="/account/" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></a>',1)
+    if '/home-navigation.js' not in s:s=s.replace('</body>','<script src="/home-navigation.js?v=1" defer></script></body>',1)
+    return s
+
 def header(home=False):
     s='<div class="sc-announcement">Cotton cardstock. Hand-mixed ink. Letterpress, one colour at a time.</div><a class="skip-link" href="#main">Skip to content</a><header class="inner-header commerce-header sc-header'+(' site-header home-header' if home else '')+'"><a class="inner-brand" href="/" aria-label="Lacquera home"><span class="brand-lockup"><img src="/brand/lacquera-lockup.svg?v=42" alt="Lacquera" width="139" height="26"></span></a><nav class="desktop-nav" aria-label="Main navigation">'
     for id,label,cols,pic,url in NAV:
@@ -203,7 +246,7 @@ def home():
     if '/intro-v41.css' not in s:
         s=s.replace('</head>',f'<link rel="stylesheet" href="/intro-v41.css?v={VERSION}"></head>',1)
     if 'family=Cormorant+Garamond' not in s:s=s.replace('</head>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;display=swap"></head>')
-    (P/'index.html').write_text(s)
+    (P/'index.html').write_text(compact_home_header(s))
 
 def put(slug,body,title,cls=''):
     if '<h1' not in body:body=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',body,count=1,flags=re.S)
@@ -379,6 +422,7 @@ def shared_shell(s,home_page=False):
     s=s.replace('Sample contents, costs and shipping are confirmed personally.','The standard sample kit is free. Contents depend on availability; shipping is confirmed personally.')
     for name in ['lacquera-wordmark','lacquera-wordmark-light','lacquera-wordmark-paper']:
         s=re.sub(r'(src="/brand/'+name+r'\.svg)(?:\?v=\d+)?(")',r'\1?v='+VERSION+r'\2',s)
+    if home_page:s=compact_home_header(s)
     return curate_photos(english(s))
 
 DESCRIPTIONS={
@@ -476,6 +520,12 @@ if '--home-products-only' in sys.argv:
     path=P/'index.html'
     path.write_text(home_product_photographs(path.read_text()))
     print('Updated the six homepage product photographs only.')
+    raise SystemExit
+
+if '--home-nav-only' in sys.argv:
+    path=P/'index.html'
+    path.write_text(compact_home_header(path.read_text()))
+    print('Updated homepage desktop and mobile navigation only.')
     raise SystemExit
 
 home();cotton_page();other_materials();finish_pages();case_pages();commercial_pages()

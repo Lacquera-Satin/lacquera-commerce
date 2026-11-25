@@ -53,3 +53,38 @@ body[data-redesign].showroom-home .sc-hero-dots button:focus-visible{outline:2px
 @media(prefers-reduced-motion:reduce){
   body[data-redesign].showroom-home .sc-hero-slides img,body[data-redesign].showroom-home .sc-hero-dots button:after{transition:none}
 }
+
+/* Product categories replace the repeated material/finish promotion panels. */
+body[data-redesign] .sc-header[data-home-navigation] .desktop-nav{position:static;display:flex;gap:24px}
+[data-home-navigation] .compact-nav-group{position:relative}
+[data-home-navigation] .compact-nav-group:first-child{position:static}
+[data-home-navigation] :is(.compact-nav-trigger,.compact-nav-link){display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:12px 0;border:0;background:none;color:var(--lc-navy);font:500 13px/1.5 var(--sc-font);text-decoration:none;cursor:pointer;white-space:nowrap}
+[data-home-navigation] .compact-products-trigger{font-size:14.3px}
+[data-home-navigation] .compact-nav-trigger>span{font-size:11px}
+[data-home-navigation] .compact-nav-trigger[aria-expanded=true]{text-decoration:underline;text-underline-offset:7px}
+[data-home-navigation] .compact-nav-panel{color:var(--lc-navy);background:var(--lc-paper);border:1px solid var(--lc-line);box-shadow:0 12px 24px #17243b0d}
+[data-home-navigation] .compact-products-panel{position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - var(--home-nav-bottom,154px) - 12px);overflow-y:auto;overscroll-behavior:contain}
+[data-home-navigation] .compact-products-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;width:min(1160px,calc(100% - 88px));margin:auto;padding:28px 0 32px}
+[data-home-navigation] .compact-product-group h2{margin:0 0 12px;line-height:1.5}
+[data-home-navigation] .compact-category-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:var(--lc-navy);font:600 14.3px/1.5 var(--sc-font);letter-spacing:0;text-decoration:none}
+[data-home-navigation] .compact-category-title>span{font-size:12px}
+[data-home-navigation] .compact-product-group>a,[data-home-navigation] .compact-help-panel>a{display:block;min-height:36px;padding:8px 0;color:var(--lc-navy);font:400 14px/1.5 var(--sc-font);text-decoration:none}
+[data-home-navigation] .compact-help-panel{position:absolute;right:0;top:100%;width:240px;padding:14px 22px;max-height:calc(100dvh - var(--home-nav-bottom,154px) - 12px);overflow-y:auto}
+[data-home-navigation] :is(a,button):focus-visible,.compact-mobile-menu :is(a,summary):focus-visible{outline:2px solid var(--lc-navy);outline-offset:3px}
+[data-home-navigation] :is(.compact-nav-link,.compact-category-title,.compact-product-group>a,.compact-help-panel>a):hover{text-decoration:underline;text-underline-offset:4px}
+[data-home-navigation] .compact-menu-toggle{display:none;align-items:center;gap:10px;min-width:64px;min-height:44px;padding:8px 0;border:0;background:transparent;color:var(--lc-navy);font:500 13px/1.5 var(--sc-font);cursor:pointer}
+.compact-mobile-menu{position:fixed;z-index:99;left:0;right:0;top:var(--home-nav-bottom,146px);max-height:calc(100dvh - var(--home-nav-bottom,146px));overflow-y:auto;overscroll-behavior:contain;padding:16px 24px 28px;background:var(--lc-paper);color:var(--lc-navy);border-bottom:1px solid var(--lc-line);box-shadow:0 12px 24px #17243b0d}
+.compact-mobile-menu .compact-mobile-label{margin:0 0 8px;font:500 13px/1.5 var(--sc-font);color:var(--lc-muted)}
+.compact-mobile-menu details{border-bottom:1px solid var(--lc-line)}
+.compact-mobile-menu summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 0;list-style:none;cursor:pointer;font:600 14px/1.5 var(--sc-font)}
+.compact-mobile-menu .compact-product-category summary{font-size:14.3px}
+.compact-mobile-menu summary::-webkit-details-marker{display:none}
+.compact-mobile-menu details[open]>summary>span{transform:rotate(45deg)}
+.compact-mobile-menu details>div{padding:0 0 12px 12px}
+.compact-mobile-menu a{display:block;min-height:44px;padding:11px 0;color:inherit;font:400 14px/1.5 var(--sc-font);text-decoration:none}
+.compact-mobile-menu a:hover{text-decoration:underline}
+.compact-mobile-menu .compact-mobile-utilities{padding:12px 0}
+@media(max-width:1100px){
+  body[data-redesign] .sc-header[data-home-navigation] .desktop-nav{display:none}
+  [data-home-navigation] .compact-menu-toggle{display:inline-flex}
+}

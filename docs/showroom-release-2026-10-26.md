@@ -41,3 +41,40 @@ Deboss, Cotton Sample Collection and Other Materials. The section's copy, links
 and layout stay unchanged. Use
 `python3 scripts/build-showroom.py --home-products-only` to refresh just these
 images from the generator, then rebuild regions.
+
+## Compact homepage navigation
+
+The homepage now groups Products into Business cards, Cards & invitations,
+Flyers & brochures, Stickers & labels, and Sleeves & envelopes. Each category
+title opens its complete product index; independent print products also have
+direct links. Catalog variants stay in those indexes rather than becoming
+separate top-level menus. Finishes and Design online remain direct links;
+Studio & help holds supporting information. The account and sample-kit controls
+are unchanged. Decorative menu photographs and repeated promotional rows are
+removed. This change applies to the homepage and its five regional versions,
+not the interior-page navigation.
+
+Product category headings change from the previous 13px to 14.3px (+10%) on
+desktop and mobile. The desktop Products trigger receives the same increase;
+other navigation and page typography is not globally scaled. Mobile categories
+use native disclosure controls, with one group open at a time. Desktop menus
+open by click, Enter, Space, or arrow keys; Escape restores the trigger's focus.
+Both layouts close on outside interaction and reset at the shared 1100px
+breakpoint without leaving focus in hidden navigation.
+
+Desktop and mobile links share `HOME_PRODUCT_NAV` and `HOME_HELP_NAV` in
+`scripts/build-showroom.py`. To refresh only the homepage navigation:
+
+```sh
+python3 scripts/build-showroom.py --home-nav-only
+python3 scripts/bundle-css.py --refresh-home
+python3 scripts/build-regions.py
+python3 scripts/verify-home-navigation.py
+```
+
+The opt-in bundle refresh rebuilds the existing homepage bundle from its
+ordered source stylesheets, without rebundling other pages. Navigation behavior
+has its own homepage-only versioned script. French labels use the existing
+translation map. The navigation audit checks desktop/mobile parity, local
+destinations and reachability of all 82 current product, material and finish
+routes through at most two further content links from the navigation.
