@@ -6,7 +6,7 @@
   const triggers=[...header.querySelectorAll('.compact-nav-trigger')];
   const toggle=header.querySelector('.compact-menu-toggle');
   const menu=document.getElementById(toggle.getAttribute('aria-controls'));
-  const desktop=matchMedia('(min-width:1101px)');
+  const desktop=matchMedia('(min-width:1601px)');
   const locale=header.querySelector('.compact-locale');
   function positionLocale(){
     if(!locale)return;
@@ -60,29 +60,6 @@
       });
     });
   });
-    const tabs=[...header.querySelectorAll('.compact-category-tab')];
-    function selectCategory(tab,focus=false){
-      tabs.forEach(item=>{
-        const selected=item===tab;
-        item.setAttribute('aria-selected',String(selected));
-        item.tabIndex=selected?0:-1;
-        panel(item).hidden=!selected;
-      });
-      if(focus)tab.focus({preventScroll:true});
-    }
-    tabs.forEach((tab,index)=>{
-      tab.addEventListener('click',()=>selectCategory(tab));
-      tab.addEventListener('keydown',event=>{
-        let next;
-        if(event.key==='ArrowRight')next=(index+1)%tabs.length;
-        else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
-        else if(event.key==='Home')next=0;
-        else if(event.key==='End')next=tabs.length-1;
-        else return;
-        event.preventDefault();
-        selectCategory(tabs[next],true);
-      });
-    });
   toggle.addEventListener('click',()=>{
     if(!menu.hidden){closeMenu();return;}
     closePanel();

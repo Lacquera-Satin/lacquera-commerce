@@ -3,12 +3,12 @@ from pathlib import Path
 import html, re
 
 E=html.escape
-NAV_VERSION='4'
+NAV_VERSION='5'
 REGION_DIRS={'en-us','en-gb','en-au','en-ca','fr'}
 
 HOME_PRODUCT_NAV=[
     ('Business cards','/business-cards/',[
-        ('By material',[('Cotton cardstock','/materials/cotton/'),('Fine paper','/materials/uncoated/'),('Laminated paper','/materials/laminated/'),('PVC cards','/materials/pvc/'),('Metal cards','/materials/metal/')]),
+        ('By material',[('Cotton cardstock','/materials/cotton/'),('Cotton letterpress cards','/business-cards/cotton-letterpress/'),('Fine paper','/business-cards/fine-paper/'),('Laminated paper','/business-cards/laminated-paper/'),('PVC cards','/business-cards/pvc/'),('Metal cards','/business-cards/metal/')]),
         ('Cotton techniques',[('Letterpress cards','/business-cards/letterpress/'),('Foil cards','/business-cards/foil/'),('Blind deboss cards','/business-cards/blind-deboss/'),('Painted edge cards','/business-cards/painted-edge/'),('Duplex cards','/business-cards/duplex/')]),
         ('Explore',[('All business cards','/business-cards/'),('Printing techniques','/craft/'),('Sample collections','/samples/')]),
     ],'/images/home-cotton-cardstock.jpg','White business card with black and debossed lettering.'),
@@ -35,6 +35,7 @@ HOME_PRODUCT_NAV=[
 ]
 
 HOME_HELP_NAV=[
+    ('Printing techniques','/craft/'),('Design online','/design/'),
     ('Our studio','/studio/'),('Selected work','/cases/'),('Photo archive','/work/'),
     ('Sample collections','/samples/'),('Artwork & FAQs','/guide/'),('Prices','/pricing/'),
     ('Delivery','/delivery/'),('Contact','/contact/'),
@@ -42,17 +43,16 @@ HOME_HELP_NAV=[
 def compact_home_header(s):
     def links(items):
         return ''.join(f'<a href="{E(url)}">{E(label)}</a>' for label,url in items)
-    tabs=''.join(f'<button class="compact-category-tab" id="product-tab-{i}" type="button" role="tab" aria-selected="{str(i==0).lower()}" aria-controls="product-category-{i}" tabindex="{0 if i==0 else -1}">{E(label)}</button>' for i,(label,_,_,_,_) in enumerate(HOME_PRODUCT_NAV))
     groups=''.join(
-        f'<section class="compact-product-group" id="product-category-{i}" role="tabpanel" aria-labelledby="product-tab-{i}"'+(' hidden' if i else '')+'><div class="compact-category-columns">'+''.join(f'<div class="compact-product-column"><h2 class="compact-category-title">{E(heading)}</h2>'+links(items)+'</div>' for heading,items in sections)+f'</div><a class="compact-product-image" href="{hub}"><img src="{E(image)}" alt="{E(alt)}" loading="lazy"><span>{E("View all "+label.lower())} <span aria-hidden="true">↗</span></span></a></section>'
+        f'<div class="compact-nav-group compact-category-nav"><button class="compact-nav-trigger compact-products-trigger" type="button" aria-expanded="false" aria-controls="product-category-{i}">{E(label)}<span aria-hidden="true">⌄</span></button><div id="product-category-{i}" class="compact-nav-panel compact-products-panel" hidden><div class="compact-products-grid"><section class="compact-product-group"><div class="compact-category-columns">'+''.join(f'<div class="compact-product-column"><h2 class="compact-category-title">{E(heading)}</h2>'+links(items)+'</div>' for heading,items in sections)+f'</div><a class="compact-product-image" href="{E(hub)}"><img src="{E(image)}" alt="{E(alt)}" loading="lazy"><span>{E("View all "+label.lower())} <span aria-hidden="true">↗</span></span></a></section></div></div></div>'
         for i,(label,hub,sections,image,alt) in enumerate(HOME_PRODUCT_NAV))
-    desktop='<nav class="desktop-nav" aria-label="Main navigation"><div class="compact-nav-group"><button class="compact-nav-trigger compact-products-trigger" type="button" aria-expanded="false" aria-controls="home-products">Products<span aria-hidden="true">⌄</span></button><div id="home-products" class="compact-nav-panel compact-products-panel" hidden><div class="compact-products-grid"><div class="compact-category-tabs" role="tablist" aria-label="Product categories">'+tabs+'</div>'+groups+'</div></div></div><a class="compact-nav-link" href="/craft/">Printing techniques</a><a class="compact-nav-link" href="/design/">Design online</a><div class="compact-nav-group"><button class="compact-nav-trigger" type="button" aria-expanded="false" aria-controls="home-help">Studio &amp; help<span aria-hidden="true">⌄</span></button><div id="home-help" class="compact-nav-panel compact-help-panel" hidden>'+links(HOME_HELP_NAV)+'</div></div></nav>'
+    desktop='<nav class="desktop-nav" aria-label="Main navigation">'+groups+'<div class="compact-nav-group"><button class="compact-nav-trigger" type="button" aria-expanded="false" aria-controls="home-help">Studio &amp; help<span aria-hidden="true">⌄</span></button><div id="home-help" class="compact-nav-panel compact-help-panel" hidden>'+links(HOME_HELP_NAV)+'</div></div></nav>'
     s,count=re.subn(r'<nav class="desktop-nav"[^>]*>.*?</nav>',lambda _:desktop,s,count=1,flags=re.S)
     if count!=1:raise ValueError('Expected one homepage desktop navigation')
     mobile='<nav id="home-menu" class="compact-mobile-menu" aria-label="Mobile navigation" hidden><p class="compact-mobile-label">Products</p>'
     for label,hub,sections,_,_ in HOME_PRODUCT_NAV:
         mobile+=f'<details class="compact-product-category" name="home-navigation"><summary>{E(label)}<span aria-hidden="true">+</span></summary><div>'+''.join(f'<h3 class="compact-mobile-subheading">{E(heading)}</h3>'+links(items) for heading,items in sections)+links([('View all '+label.lower(),hub)])+'</div></details>'
-    mobile+='<div class="compact-mobile-utilities">'+links([('Printing techniques','/craft/'),('Design online','/design/'),('Free sample kit','/sample-kit/')])+'</div><details class="compact-mobile-help" name="home-navigation"><summary>Studio &amp; help<span aria-hidden="true">+</span></summary><div>'+links(HOME_HELP_NAV)+'</div></details></nav>'
+    mobile+='<div class="compact-mobile-utilities">'+links([('Free sample kit','/sample-kit/')])+'</div><details class="compact-mobile-help" name="home-navigation"><summary>Studio &amp; help<span aria-hidden="true">+</span></summary><div>'+links(HOME_HELP_NAV)+'</div></details></nav>'
     s,count=re.subn(r'<nav id="(?:site-menu|home-menu)"[^>]*>.*?</nav>',lambda _:mobile,s,count=1,flags=re.S)
     if count!=1:raise ValueError('Expected one homepage mobile navigation')
     s,count=re.subn(r'<button class="(?:menu-toggle|compact-menu-toggle)"[^>]*>.*?</button>',

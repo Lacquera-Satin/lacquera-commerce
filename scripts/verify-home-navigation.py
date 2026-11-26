@@ -75,7 +75,7 @@ class HomeNavigationTest(unittest.TestCase):
             self.assertNotIn('class="sc-mega',text,str(path))
             self.assertNotIn('id="lqx-drawer"',text,str(path))
             self.assertEqual(text.count('id="home-menu"'),1)
-            self.assertEqual(fragment(text,r'<nav class="desktop-nav".*?</nav>').count('role="tabpanel"'),5)
+            self.assertEqual(fragment(text,r'<nav class="desktop-nav".*?</nav>').count('class="compact-nav-group compact-category-nav"'),5)
             self.assertIn(f'/site-navigation.css?v={NAV_VERSION}',text)
             if 'class="lang-switch"' in text:
                 header=fragment(text,r'<header\b.*?</header>')
@@ -115,6 +115,15 @@ class HomeNavigationTest(unittest.TestCase):
         expected = {'/' + str(path.relative_to(PUBLIC)).removesuffix('index.html')
                     for root in PRODUCT_ROOTS for path in (PUBLIC / root).rglob('index.html')}
         self.assertFalse(expected - reached, f'Unreachable products: {sorted(expected - reached)}')
+
+    def test_all_five_product_category_pages_are_directly_linked(self):
+        desktop = fragment((PUBLIC / 'index.html').read_text(), r'<nav class="desktop-nav".*?</nav>')
+        expected = {'/' + str(path.relative_to(PUBLIC)).removesuffix('index.html')
+                    for root in ('business-cards', 'cards-and-postcards', 'flyers-and-brochures', 'stickers-and-labels', 'sleeves-envelopes-invitations')
+                    for path in (PUBLIC / root).glob('*/index.html')}
+        self.assertFalse(expected - links(desktop), f'Missing direct product links: {sorted(expected - links(desktop))}')
+        help_panel = fragment(desktop, r'<div id="home-help".*?</div>')
+        self.assertTrue({'/craft/', '/design/'} <= links(help_panel))
 
     def test_safe_refresh_preserves_non_navigation_content(self):
         refresh = home_generator()
