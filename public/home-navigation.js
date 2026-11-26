@@ -6,7 +6,7 @@
   const triggers=[...header.querySelectorAll('.compact-nav-trigger')];
   const toggle=header.querySelector('.compact-menu-toggle');
   const menu=document.getElementById(toggle.getAttribute('aria-controls'));
-  const desktop=matchMedia('(min-width:1601px)');
+  const desktop=matchMedia('(min-width:1101px)');
   const locale=header.querySelector('.compact-locale');
   function positionLocale(){
     if(!locale)return;
@@ -93,12 +93,12 @@
   desktop.addEventListener('change',()=>{
     // A breakpoint can hide and blur a link before the media-query event fires.
     const focused=document.activeElement===document.body?navigationFocus:document.activeElement;
-    const desktopHadFocus=header.querySelector('.desktop-nav').contains(focused)||Boolean(locale?.contains(focused));
+    const hiddenHelpHadFocus=header.querySelector('[aria-controls="home-help"]').parentElement.contains(focused)||Boolean(locale?.contains(focused));
     const menuHadFocus=menu.contains(focused)||focused===toggle;
     closePanel();
     closeMenu();
     positionLocale();
     if(desktop.matches&&menuHadFocus)triggers[0].focus({preventScroll:true});
-    if(!desktop.matches&&desktopHadFocus)toggle.focus({preventScroll:true});
+    if(!desktop.matches&&hiddenHelpHadFocus)toggle.focus({preventScroll:true});
   });
 })();

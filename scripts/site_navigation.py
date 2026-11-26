@@ -3,7 +3,7 @@ from pathlib import Path
 import html, re
 
 E=html.escape
-NAV_VERSION='5'
+NAV_VERSION='6'
 REGION_DIRS={'en-us','en-gb','en-au','en-ca','fr'}
 
 HOME_PRODUCT_NAV=[
