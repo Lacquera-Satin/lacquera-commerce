@@ -15,8 +15,8 @@ for route, template, title in [('account/login', 'login', 'Sign in'), ('account'
     page = re.sub(r'<script src="/account-preview\.js(?:\?[^"]*)?" defer></script>', '', page)
     if '/customer-account.css' not in page:
         page = page.replace('</head>', '<link rel="stylesheet" href="/customer-account.css?v=2"></head>', 1)
-    page = re.sub(r'/customer-account\.css\?v=\d+', '/customer-account.css?v=2', page)
+    page = re.sub(r'/customer-account\.css\?v=\d+', '/customer-account.css?v=3', page)
     if '/customer-account.js' not in page:
         page = page.replace('</body>', '<script src="/customer-account.js?v=3" defer></script></body>', 1)
-    page = re.sub(r'/customer-account\.js\?v=\d+', '/customer-account.js?v=3', page)
+    page = re.sub(r'/customer-account\.js\?v=\d+', '/customer-account.js?v=4', page)
     path.write_text(page)

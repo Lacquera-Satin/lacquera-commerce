@@ -1,10 +1,14 @@
 import {CUSTOMER_PASSWORD_ALGORITHM, CUSTOMER_PASSWORD_ITERATIONS, customerPasswordHash, customerRandomToken, customerTokenHash, validCustomerPassword, verifyCustomerPassword} from './customer-credentials';
+import {handleCustomerGoogle} from './customer-google';
 
 export type CustomerEnv = {
   DB: D1Database;
   CUSTOMER_ACCOUNTS_ENABLED?: string;
   CUSTOMER_EMAIL_FROM?: string;
   RESEND_API_KEY?: string;
+  GOOGLE_OAUTH_ENABLED?: string;
+  GOOGLE_OAUTH_CLIENT_ID?: string;
+  GOOGLE_OAUTH_CLIENT_SECRET?: string;
 };
 type Mail = {to: string; subject: string; text: string};
 type SendMail = (env: CustomerEnv, mail: Mail) => Promise<void>;
@@ -19,7 +23,7 @@ function cookie(request: Request, token: string, seconds: number) {
   const secure = new URL(request.url).protocol === 'https:' ? '; Secure' : '';
   return `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${seconds}${secure}`;
 }
-async function body(request: Request): Promise<Record<string, unknown>> {
+export async function customerBody(request: Request): Promise<Record<string, unknown>> {
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) throw new CustomerError(415, 'Please send JSON.');
   const reader = request.body?.getReader();
   if (!reader) throw new CustomerError(400, 'Please check your details.');
@@ -51,7 +55,7 @@ function passwordValue(value: unknown): string {
   if (typeof value !== 'string' || !validCustomerPassword(value)) throw new CustomerError(400, 'Use a password of at least 8 characters and no more than 256 UTF-8 bytes.');
   return value;
 }
-async function limit(db: D1Database, key: string, maximum: number) {
+export async function customerLimit(db: D1Database, key: string, maximum: number) {
   const now = Date.now();
   const row = await db.prepare('INSERT INTO chat_rate_limits(key,count,reset_at) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN reset_at<=? THEN 1 ELSE count+1 END,reset_at=CASE WHEN reset_at<=? THEN excluded.reset_at ELSE reset_at END RETURNING count').bind(key, now + 900000, now, now).first<{count: number}>();
   if (!row || row.count > maximum) throw new CustomerError(429, 'Too many attempts. Please wait 15 minutes.');
@@ -69,7 +73,7 @@ export async function customerIdentity(request: Request, db: D1Database): Promis
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
   return db.prepare('SELECT a.id,a.email FROM customer_sessions s JOIN customer_accounts a ON a.id=s.customer_id WHERE s.token_hash=? AND s.expires_at>? AND a.email_verified_at IS NOT NULL').bind(await customerTokenHash(token), Date.now()).first<{id: string; email: string}>();
 }
-async function createSession(request: Request, db: D1Database, account: Account) {
+export async function createCustomerSession(request: Request, db: D1Database, account: Account) {
   const token = customerRandomToken(), now = Date.now();
   const results = await db.batch([
     db.prepare('DELETE FROM customer_sessions WHERE expires_at<=?').bind(now),
@@ -86,6 +90,7 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
   try {
     const url = new URL(request.url), action = url.pathname.slice('/api/customer/'.length).replace(/\/$/, ''), db = env.DB;
     if (env.CUSTOMER_ACCOUNTS_ENABLED !== 'true' || !env.CUSTOMER_EMAIL_FROM || !env.RESEND_API_KEY) return reply({error: 'Customer accounts are not available yet.'}, 503);
+    if (action.startsWith('google/')) return await handleCustomerGoogle(request, env, action.slice('google/'.length));
     if (action === 'session' && request.method === 'GET') {
       const user = await customerIdentity(request, db);
       return reply({signedIn: !!user, email: user?.email || ''});
@@ -120,8 +125,8 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     if (['profile', 'photo-add', 'photo-remove', 'claim-browser'].includes(action)) {
       const user = await customerIdentity(request, db);
       if (!user) throw new CustomerError(401, 'Please sign in.');
-      await limit(db, `customer:changes:${user.id}`, 120);
-      const data = await body(request);
+      await customerLimit(db, `customer:changes:${user.id}`, 120);
+      const data = await customerBody(request);
       if (action === 'profile') {
         const values = ['name', 'company', 'country'].map((key, index) => {
           const value = typeof data[key] === 'string' ? data[key].trim() : '';
@@ -162,11 +167,11 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     }
     if (!['register', 'forgot', 'login', 'verify', 'reset'].includes(action)) throw new CustomerError(404, 'Not found.');
     const ip = await customerTokenHash(request.headers.get('cf-connecting-ip') || 'local');
-    await limit(db, `customer:${action}:ip:${ip}`, action === 'login' ? 12 : 8);
-    const data = await body(request);
+    await customerLimit(db, `customer:${action}:ip:${ip}`, action === 'login' ? 12 : 8);
+    const data = await customerBody(request);
     if (action === 'register' || action === 'forgot') {
       const email = emailValue(data.email);
-      await limit(db, `customer:mail:${await customerTokenHash(email)}`, 4);
+      await customerLimit(db, `customer:mail:${await customerTokenHash(email)}`, 4);
       let account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,password_algorithm,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
       const now = Date.now();
       if (action === 'register' && !account) {
@@ -189,12 +194,12 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     }
     if (action === 'login') {
       const email = emailValue(data.email), password = typeof data.password === 'string' && encoder.encode(data.password).length <= 256 ? data.password : '';
-      await limit(db, `customer:login:email:${await customerTokenHash(email)}`, 12);
+      await customerLimit(db, `customer:login:email:${await customerTokenHash(email)}`, 12);
       const account = await db.prepare('SELECT id,email,password_hash,password_salt,password_iterations,password_algorithm,email_verified_at FROM customer_accounts WHERE email=?').bind(email).first<Account>();
       if (account && account.password_algorithm !== CUSTOMER_PASSWORD_ALGORITHM) throw new Error('Unsupported customer password algorithm');
       const valid = await verifyCustomerPassword(password, account?.password_salt || '0'.repeat(64), account?.password_iterations || CUSTOMER_PASSWORD_ITERATIONS, account?.password_hash || '0'.repeat(64));
       if (!account || !account.email_verified_at || !valid) throw new CustomerError(401, 'The email or password is incorrect, or the email has not been verified.');
-      return await createSession(request, db, account);
+      return await createCustomerSession(request, db, account);
     }
     if (action === 'verify' || action === 'reset') {
       const token = typeof data.token === 'string' ? data.token : '', password = passwordValue(data.password);

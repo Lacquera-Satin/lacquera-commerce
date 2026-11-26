@@ -21,3 +21,7 @@ body[data-redesign] .account-login .account-title{font-size:clamp(34px,3.5vw,43p
 .account-login .account-signin form .sc-button{margin-top:18px}
 .account-login .account-login-divider{margin:16px 0 16px}
 @media(max-width:760px){.account-login .account-cover{min-height:180px}.account-login .account-signin{padding:26px 24px}body[data-redesign] .account-login .account-title{font-size:34px!important}}
+.account-google:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 12px;margin-top:16px;border:1px solid #747775;border-radius:4px;background:#fff;color:#1f1f1f;font:500 14px "Google Sans",Arial,sans-serif;cursor:pointer}
+.account-google img{width:20px;height:20px;object-fit:contain}
+.account-google:focus-visible{outline:2px solid #1a73e8;outline-offset:3px}
+.account-google:disabled{opacity:.6;cursor:wait}

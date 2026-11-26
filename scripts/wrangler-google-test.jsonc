@@ -1,0 +1,19 @@
+{
+  "name": "lacquera-google-local-test",
+  "main": "./google-test-worker.ts",
+  "compatibility_date": "2026-05-22",
+  "vars": {
+    "CUSTOMER_ACCOUNTS_ENABLED": "true",
+    "CUSTOMER_EMAIL_FROM": "test@example.invalid",
+    "RESEND_API_KEY": "test",
+    "GOOGLE_OAUTH_ENABLED": "true",
+    "GOOGLE_OAUTH_CLIENT_ID": "local-test-client",
+    "GOOGLE_OAUTH_CLIENT_SECRET": "local-test-secret"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "lacquera-google-local-test",
+    "database_id": "google-local-test",
+    "migrations_dir": "../migrations"
+  }]
+}

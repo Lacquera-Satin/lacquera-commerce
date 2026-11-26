@@ -8,6 +8,18 @@ const errors={'Please sign in.':'Veuillez vous connecter.','Customer accounts ar
 async function api(path,data){const response=await fetch('/api/customer/'+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw Error(french?(errors[result.error]||'Impossible de terminer la demande. Veuillez réessayer.'):result.error||'Please try again.');return result;}
 async function run(button,status,work){button.disabled=true;status.textContent=tr('Please wait…','Veuillez patienter…');try{await work();}catch(e){status.textContent=e.message||tr('Unable to complete the request.','Impossible de terminer la demande.');}finally{button.disabled=false;}}
 const login=$('.account-login'),dashboard=$('.account-dashboard');
+let googleAvailable=false,authView='login';
+const googleButton=$('[data-google-flow]');
+function showGoogle(){if(googleButton)googleButton.hidden=!googleAvailable||(!!login&&!['login','register'].includes(authView));}
+if(googleButton){
+  if(french)googleButton.lastChild.textContent=login?' Continuer avec Google':' Associer Google';
+  api('google/status').then(result=>{googleAvailable=result.enabled===true;if(googleAvailable)googleButton.querySelector('img').src='https://developers.google.com/static/identity/images/g-logo.png';showGoogle();}).catch(error=>console.error('Google sign-in availability check failed',error.message));
+  googleButton.addEventListener('click',()=>run(googleButton,login?$('#account-auth-status'):$('#account-google-status'),async()=>{
+    const result=await api('google/start',{flow:googleButton.dataset.googleFlow,language:french?'fr':'en'});
+    const target=new URL(result.url);if(target.origin!=='https://accounts.google.com')throw Error(tr('Unable to start Google sign-in.','Impossible de démarrer la connexion Google.'));
+    location.assign(target.href);
+  }));
+}
 if(french){
   const root=login||dashboard;
   root.lang='fr';
@@ -39,10 +51,12 @@ if(french){
 }
 if(login){
   const status=$('#account-auth-status');let purpose='',token='';
-  function show(view){$$('[data-auth-form]').forEach(form=>form.hidden=form.dataset.authForm!==view);$$('.account-auth-tabs [data-auth-view]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.authView===view)));status.textContent='';}
+  function show(view){authView=view;showGoogle();$$('[data-auth-form]').forEach(form=>form.hidden=form.dataset.authForm!==view);$$('.account-auth-tabs [data-auth-view]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.authView===view)));status.textContent='';}
   function consumeHash(){const match=location.hash.match(/^#(verify|reset)=([a-f0-9]{64})$/);if(!match)return false;purpose=match[1];token=match[2];history.replaceState(null,'',location.pathname+location.search);$('#account-token-intro').textContent=purpose==='verify'?tr('Verify your email by choosing a password.','Vérifiez votre adresse en choisissant un mot de passe.'):tr('Choose a new password for your account.','Choisissez un nouveau mot de passe.');show('password');return true;}
   $$('[data-auth-view]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.authView)));
   if(!consumeHash())show('login');
+  const googleResult=new URLSearchParams(location.search).get('google');
+  if(googleResult){status.textContent=googleResult==='conflict'?tr('This Google account cannot be linked automatically. Sign in with your existing account and connect Google in Personal details.','Ce compte Google ne peut pas être associé automatiquement. Connectez-vous à votre compte existant et associez Google dans Informations personnelles.'):tr('Google sign-in could not be completed. Please try again.','La connexion Google n’a pas abouti. Veuillez réessayer.');history.replaceState(null,'',location.pathname+suffix+location.hash);}
   addEventListener('hashchange',consumeHash);
   $$('[data-auth-form]').forEach(form=>form.addEventListener('submit',event=>{
     event.preventDefault();if(!form.reportValidity())return;
@@ -68,6 +82,8 @@ if(login){
 }
 if(dashboard){
   const status=$('#account-load-status'),workspace=$('.account-workspace'),photosById=new Map((window.LacqueraPhotos||[]).map(photo=>[photo.id,photo]));
+  const googleResult=new URLSearchParams(location.search).get('google');
+  if(googleResult){$('#account-google-status').textContent=googleResult==='linked'?tr('Google connected.','Compte Google associé.'):tr('Google could not be connected. It may already be linked to another account.','Impossible d’associer Google. Il est peut-être déjà associé à un autre compte.');history.replaceState(null,'',location.pathname+suffix+location.hash);}
   let state;
   const date=value=>new Date(value).toLocaleDateString(french?'fr-FR':undefined,{year:'numeric',month:'short',day:'numeric'});
   const empty=(title,text)=>{const box=node('div',undefined,'account-empty');box.append(node('h2',title),node('p',text));return box;};
