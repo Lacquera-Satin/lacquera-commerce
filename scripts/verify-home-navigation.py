@@ -48,8 +48,17 @@ class HomeNavigationTest(unittest.TestCase):
                 self.assertEqual(desktop.count('class="compact-category-title"'), 15)
                 self.assertEqual(mobile.count('class="compact-product-category"'), 5)
                 self.assertEqual(desktop.count('class="compact-product-image"'),5)
-                self.assertEqual(desktop.count('class="compact-all-products"'), 5)
+                self.assertEqual(desktop.count('class="compact-all-products"'), 4)
                 self.assertEqual(mobile.count('View all products') if region != 'fr' else mobile.count('Voir tous les produits'), 5)
+                business = fragment(desktop, r'<div id="product-category-0".*?</section>')
+                image_link = fragment(business, r'<a class="compact-product-image".*?</a>')
+                all_products = f'/{region}/products/' if region else '/products/'
+                self.assertIn(f'href="{all_products}"', image_link)
+                self.assertIn('Voir tous les produits' if region == 'fr' else 'View all products', image_link)
+                self.assertNotIn('class="compact-all-products"', business)
+                business_mobile = fragment(mobile, r'<details class="compact-product-category".*?</details>')
+                self.assertEqual(business_mobile.count(f'href="{all_products}"'), 1)
+                self.assertIn('Toutes les cartes de visite' if region == 'fr' else 'All business cards', business_mobile)
                 for src in re.findall(r'<img src="([^"]+)"',desktop):
                     self.assertTrue((PUBLIC/src.lstrip('/')).is_file(),src)
                 self.assertGreaterEqual(len(links(desktop)),45)
