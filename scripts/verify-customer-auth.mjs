@@ -62,6 +62,16 @@ const orderNo = (await order.json()).order;
 assert((await request('summary', {cookie: login.cookie})).data.orders.some(item => item.order_no === orderNo));
 assert.equal((await request(`order/${orderNo}`, {cookie: login.cookie})).data.order.order_no, orderNo);
 assert.equal((await request(`order/${orderNo}`)).status, 401);
+const configured = {paper:'c320',size:'standard',tone:'white',surface:'matte',corners:'square',front:'full',back:'0',foil:'Warm gold',edge:'Navy blue',finishSide:'front',request:'cards',designs:'2',artwork:'Print-ready artwork',quantity:'100',finishes:[]};
+async function configOrder(sel) {
+  return fetch(`${base}/api/shop/order`, {method:'POST', headers:{'Content-Type':'application/json',Origin:base,Cookie:`${login.cookie}; ${visitorCookie}`,'x-test-ip':randomUUID()}, body:JSON.stringify({clientId:randomUUID(),customer:{email,name:'Local test',country:'US',address:'Local only',city:'Test'},items:[{id:'card-config',sel}]})});
+}
+const pricedConfig = await configOrder(configured);
+assert.equal(pricedConfig.status, 201, await pricedConfig.clone().text());
+assert.equal((await pricedConfig.json()).total, 36);
+for (const selection of [{...configured, surface:'invalid'}, {...configured, finishes:['nfc']}, {...configured, size:'custom'}, {...configured, foil:'invalid'}]) {
+  assert.equal((await configOrder(selection)).status, 400);
+}
 const otherEmail = `other-${randomUUID()}@example.invalid`;
 assert.equal((await request('register', {data: {email: otherEmail}})).status, 200);
 const outbox = (await (await fetch(`${base}/test/outbox`)).json()).results;

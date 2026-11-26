@@ -15,6 +15,7 @@ function calculate(s){
  else add(`${qty.toLocaleString('en-US')} cards × ${designs} design${designs===1?'':'s'} · stock & full-colour print`,base);
  if(qty<v.minimum)wait(`This stock starts at ${v.minimum} cards per design. Ask the studio about smaller runs.`);
  if(s.size==='custom')wait('Custom dimensions and any size-dependent finishing: price pending confirmation.');
+ if(s.request==='design')wait('Studio design assistance: price and scope pending confirmation.');
  const f=[...(s.finishes||[])];if(s.corners==='rounded'&&!v.roundedIncluded)f.push('rounded');
  const sides=s.finishSide==='both'?2:1;
  for(const id of f){
@@ -32,7 +33,7 @@ function calculate(s){
  const subtotal=round(lines.reduce((n,l)=>n+l.amount,0));
  return {lines,pending,subtotal,complete:pending.length===0,quantity:qty*designs};
 }
-function snapshot(form){const get=n=>form.elements.namedItem(n)?.value||'';return Object.fromEntries(['paper','size','surface','corners','front','back','foil','edge','finishSide','request','designs','artwork'].map(n=>[n,get(n)]).concat([['quantity',get('quantity')==='custom'?get('customQuantity'):get('quantity')],['finishes',[...form.querySelectorAll('[name=finishes]:checked')].map(x=>x.value)]]));}
+function snapshot(form){const get=n=>form.elements.namedItem(n)?.value||'';return Object.fromEntries(['paper','size','width','height','tone','surface','corners','front','back','foil','edge','finishSide','request','designs','artwork'].map(n=>[n,get(n)]).concat([['quantity',get('quantity')==='custom'?get('customQuantity'):get('quantity')],['finishes',[...form.querySelectorAll('[name=finishes]:checked')].map(x=>x.value)]]));}
 function summary(result){return [...result.lines.map(l=>[l.label,money(l.amount)]),[result.complete?'Configured price (USD)':'Known items subtotal (USD)',result.lines.length?money(result.subtotal):'Pending confirmation'],...result.pending.map(p=>['Pending',p]),['Exclusions','Tax and shipping are excluded. Artwork and production suitability are reviewed before confirmation.']];}
 function render(form){const box=document.querySelector('#live-price');if(!box)return;const r=calculate(snapshot(form));const select=box.querySelector('#price-quantity'),source=form.elements.namedItem('quantity');if(select&&source){select.replaceChildren(...[...source.options].map(o=>o.cloneNode(true)));select.value=source.value;select.disabled=form.elements.namedItem('request').value==='samples';}box.classList.toggle('price-pending',!r.complete);box.querySelector('[data-price-label]').textContent=r.complete?'YOUR CONFIGURED PRICE':'PRICE TO CONFIRM';box.querySelector('[data-price-total]').textContent=r.lines.length?money(r.subtotal):'Let’s confirm';box.querySelector('[data-price-caption]').textContent=r.complete?'USD · '+r.quantity.toLocaleString('en-US')+' cards total':r.lines.length?'Known items only · this is not the full quotation':'Your selected details will be reviewed by the studio.';const list=box.querySelector('[data-price-lines]');list.replaceChildren();summary(r).slice(0,-1).forEach(([label,value])=>{const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=label;b.textContent=value;row.append(a,b);list.append(row);});}
 window.LacqueraPricing={calculate,snapshot,summary,render,money};

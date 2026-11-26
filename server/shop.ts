@@ -110,6 +110,9 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     if (it && it.id === CONFIG_ID) {
       const cq = priceConfig(it.sel);
       if (!cq.ok) throw new HttpError(400, cq.errors[0]);
+      const artworkLink = str(it.sel?.artworkLink, 500);
+      if (artworkLink && !/^https:\/\//i.test(artworkLink)) throw new HttpError(400, 'Artwork links must start with https://');
+      str(it.sel?.notes, 2000);
       return {id: CONFIG_ID, sel: it.sel, name: cq.name, q: cq};
     }
     if (!it || typeof it.id !== 'string' || !PRODUCTS[it.id]) throw new HttpError(400, 'A product in your cart is no longer available.');
@@ -134,6 +137,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const summary = [
     `Order ${orderNo}`,
     ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}`, ...p.q.lines.map((l: any) => `   - ${l.label}: ${l.amount == null ? 'price at proof' : money(l.amount)}`)]),
+    ...priced.filter(p => p.id === CONFIG_ID).flatMap(p => [p.sel?.tone ? `Paper colour: ${str(p.sel.tone, 80)}` : '', p.sel?.artworkLink ? `Artwork link: ${str(p.sel.artworkLink, 500)}` : '', p.sel?.notes ? `Project notes: ${str(p.sel.notes, 2000)}` : ''].filter(Boolean)),
     `Products: ${money(subtotal)}`,
     `Shipping (${customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
     `Total due now: ${money(total)}${quoted || ship == null ? ' (known items only; the rest is billed after proof)' : ''}`,

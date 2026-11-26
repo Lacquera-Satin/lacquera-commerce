@@ -1,34 +1,35 @@
-(() => {
+(()=>{
 'use strict';
-const $ = s => document.querySelector(s);
-const form = $('#config-form') || document.querySelector('form[data-config]') || [...document.forms].find(f => f.elements.namedItem('paper'));
-const send = $('#send-studio');
-if (!form || !send || !window.LacqueraPricing) return;
-const P = window.LacqueraPricing, CART = 'lqx-cart-v1';
-const status = $('#request-status');
-const total = document.querySelector('.quote-total');
-if (total) {
-  const strong = total.querySelector('strong'), note = total.querySelector('p');
-  if (strong) strong.textContent = 'Pay now to start your order.';
-  if (note) note.textContent = 'You pay the confirmed amount at checkout. Items still priced at proof are billed after we confirm them. A free digital proof comes before printing.';
-}
-const pay = document.createElement('button');
-pay.type = 'button'; pay.id = 'pay-now'; pay.className = 'solid-link';
-pay.innerHTML = 'Pay now <span>→</span>';
-send.before(pay);
-send.className = 'outline-link';
-send.innerHTML = 'Ask the studio first <span>↗</span>';
-pay.addEventListener('click', () => {
-  const sel = P.snapshot(form), r = P.calculate(sel);
-  let did = ''; try { did = localStorage.getItem('lqx-design-id') || ''; } catch {}
-  if (sel.artwork === 'Designed online (free)' && /^[a-f0-9]{24}$/.test(did)) sel.designId = did;
-  if (sel.request === 'samples') { if (status) status.textContent = 'Sample kits are free: use “Ask the studio first” to request one.'; return; }
-  if (!r.lines.length || !(r.subtotal > 0)) { if (status) status.textContent = 'This selection needs a quotation first. Use “Ask the studio first” and we will reply with a price.'; return; }
-  let items = []; try { items = JSON.parse(localStorage.getItem(CART)) || []; } catch {}
-  items = items.filter(i => i.id !== 'card-config');
-  items.push({id: 'card-config', sel, name: 'Custom business cards', image: '/hero-embossed-green.jpg', total: r.subtotal,
-    lines: [...r.lines.map(l => l.label), ...r.pending], pending: r.pending, key: 'cfg' + Date.now().toString(36)});
-  try { localStorage.setItem(CART, JSON.stringify(items)); } catch {}
-  location.href = '/checkout/';
+const form=document.querySelector('#config-form'),price=document.querySelector('#live-price'),P=window.LacqueraPricing;
+if(!form||!price||!P)return;
+const status=document.createElement('p');status.className='cfg-action-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+const add=document.createElement('button');add.type='button';add.className='solid-link cfg-add';add.textContent='Add to cart';
+const ask=document.createElement('button');ask.type='button';ask.className='outline-link cfg-ask';ask.textContent='Ask the studio';
+price.append(add,ask,status);
+const bar=document.createElement('div');bar.className='cfg-mobile-bar';
+const barPrice=document.createElement('strong'),barButton=document.createElement('button'),barStatus=document.createElement('span');barStatus.className='cfg-mobile-status';barStatus.setAttribute('role','status');barButton.type='button';bar.append(barPrice,barButton,barStatus);document.body.append(bar);
+new MutationObserver(()=>{barStatus.replaceChildren(...[...status.childNodes].map(n=>n.cloneNode(true)));}).observe(status,{childList:true,subtree:true,characterData:true});
+function refreshBar(){const r=P.calculate(P.snapshot(form));const complete=r.complete&&r.lines.length&&r.subtotal>0;barPrice.textContent=complete?P.money(r.subtotal):'Price to confirm';barButton.textContent=complete?'Add to cart':'Ask the studio';barButton.dataset.quote=complete?'false':'true';}
+form.addEventListener('change',()=>setTimeout(refreshBar,0));form.addEventListener('input',()=>setTimeout(refreshBar,0));barButton.addEventListener('click',()=>barButton.dataset.quote==='true'?askStudio():add.click());refreshBar();
+function askStudio(){const group=document.querySelector('#cfg-project');group.open=true;document.querySelector('#cfg-review').open=true;group.scrollIntoView({block:'start'});group.querySelector('summary').focus({preventScroll:true});}
+ask.addEventListener('click',askStudio);
+add.addEventListener('click',()=>{
+ if(document.querySelector('#cfg-file')?.files.length){status.textContent='Your file has not been uploaded. Remove it and share a link or send it later.';return;}
+ const sel=P.snapshot(form),r=P.calculate(sel);
+ if(!r.complete||!r.lines.length||!(r.subtotal>0)){status.textContent='This selection needs a quotation. Ask the studio for the full price.';return;}
+ for(const name of ['width','height','designs','customQuantity']){const f=form.elements.namedItem(name);if(f&&!f.disabled&&!f.checkValidity()){for(let p=f.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;f.reportValidity();f.focus();return;}}
+ let did='';try{did=localStorage.getItem('lqx-design-id')||'';}catch{}
+ if(sel.artwork==='Designed online (free)'&&/^[a-f0-9]{24}$/.test(did))sel.designId=did;
+ const link=form.elements.namedItem('artworkLink'),notes=form.elements.namedItem('notes');
+ if(link.value&&!link.checkValidity()){document.querySelector('#cfg-project').open=true;link.reportValidity();link.focus();return;}
+ if(link.value&&!/^https:\/\//i.test(link.value)){document.querySelector('#cfg-project').open=true;status.textContent='Artwork links must start with https://.';link.focus();return;}
+ sel.artworkLink=link.value.trim();sel.notes=notes.value.trim();
+ try{
+  const raw=localStorage.getItem('lqx-cart-v1'),items=raw?JSON.parse(raw):[];
+  if(!Array.isArray(items))throw Error('Invalid cart');
+  items.push({id:'card-config',sel,name:'Custom business cards',image:'/hero-embossed-green.jpg',total:r.subtotal,lines:r.lines.map(l=>l.label),pending:[],key:'cfg'+crypto.randomUUID()});
+  localStorage.setItem('lqx-cart-v1',JSON.stringify(items));
+  status.replaceChildren(document.createTextNode('Added to cart. '));const link=document.createElement('a');link.href='/checkout/';link.textContent='View cart ↗';status.append(link);
+ }catch{status.textContent='Could not save your cart. Please check browser storage and try again.';}
 });
 })();

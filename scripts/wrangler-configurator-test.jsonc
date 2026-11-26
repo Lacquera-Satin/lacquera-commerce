@@ -1,0 +1,8 @@
+{
+  "name": "lacquera-configurator-local-test",
+  "main": "./configurator-test-worker.ts",
+  "compatibility_date": "2026-05-22",
+  "assets": {"directory": "../public", "binding": "ASSETS", "run_worker_first": true},
+  "vars": {"CUSTOMER_ACCOUNTS_ENABLED": "true", "CUSTOMER_EMAIL_FROM": "test@example.invalid", "RESEND_API_KEY": "local-test"},
+  "d1_databases": [{"binding": "DB", "database_name": "lacquera-configurator-local-test", "database_id": "configurator-local-test", "migrations_dir": "../migrations"}]
+}

@@ -235,6 +235,17 @@ async function initConfigurator() {
 async function initCheckout() {
   const root = $('#lqx-checkout'); if (!root) return;
   const [c, settings, pays] = await Promise.all([catalog(), fetch('/shop/settings.json?v=42').then(r => r.json()), fetch('/api/shop/payments').then(r => r.json()).catch(() => ({}))]);
+  let configPricing;
+  if (cart.get().some(it => it.id === 'card-config')) {
+    try {
+      await import('/catalog.js');
+      await import('/retail-prices.js');
+      await import('/pricing.js?v=36');
+      configPricing = window.LacqueraPricing;
+    } catch (error) {
+      console.error('Unable to load card pricing', error);
+    }
+  }
   const form = $('#lqx-co-form');
   const list = $('#lqx-co-items');
   const countrySel = form.elements.country;
@@ -242,9 +253,16 @@ async function initCheckout() {
   try { const saved = JSON.parse(localStorage.getItem('lqx-buyer') || '{}'); for (const [k, v] of Object.entries(saved)) if (form.elements[k] && v && form.elements[k].type !== 'radio') form.elements[k].value = v; } catch {}
 
   function lines() {
-    return cart.get().map(it => ({it, q: it.id === 'card-config'
-      ? {ok: true, errors: [], total: it.total, quoted: it.pending || [], lines: (it.lines || []).map(label => ({label}))}
-      : P.quote(c, it.id, it.sel)}));
+    return cart.get().map(it => {
+      if (it.id !== 'card-config') return {it, q: P.quote(c, it.id, it.sel)};
+      const error = !configPricing ? 'Card pricing could not be loaded. Please reload this page.'
+        : !it.sel?.tone ? 'This older cart item needs a paper colour. Remove it and configure it again.' : '';
+      if (error) return {it, q: {ok:false, errors:[error], total:0, quoted:[], lines:[]}};
+      const r = configPricing.calculate(it.sel);
+      return {it, q: {ok:r.complete && r.lines.length > 0 && r.subtotal > 0,
+        errors:['This selection needs a quotation. Remove it and ask the studio for the full price.'],
+        total:r.subtotal, quoted:r.pending, lines:r.lines}};
+    });
   }
   function shipping(subtotal) {
     const s = settings.shipping; if (!s.enabled) return null;
@@ -258,7 +276,7 @@ async function initCheckout() {
   function render() {
     const L = lines();
     if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
-    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3><p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${money(q.total)}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
+    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3><p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
     const sub = L.reduce((s, x) => s + x.q.total, 0);
     const ship = shipping(sub);
     const quoted = L.some(x => x.q.quoted.length);
@@ -266,6 +284,7 @@ async function initCheckout() {
     const online = (pays.stripe || pays.paypal) && total > 0 && L.every(x => x.q.ok);
     const mark = {pay: online, card: online && pays.stripe, paypal: online && pays.paypal};
     const btn = $('#lqx-co-submit'), pp = $('#lqx-co-paypal');
+    btn.disabled = L.some(x => !x.q.ok);
     btn.textContent = mark.card ? `Pay by card · ${money(total)}` : mark.paypal ? `Pay with PayPal · ${money(total)}` : 'Place order (pay after proof)';
     btn.dataset.mode = online ? 'pay' : 'proof';
     btn.dataset.provider = mark.card ? 'stripe' : mark.paypal ? 'paypal' : '';
@@ -281,6 +300,7 @@ async function initCheckout() {
   form.addEventListener('submit', e => { e.preventDefault(); submitOrder($('#lqx-co-submit'), $('#lqx-co-submit').dataset.provider); });
   async function submitOrder(btn, provider) {
     const err = $('#lqx-co-error'); err.hidden = true;
+    if (lines().some(x => !x.q.ok)) { err.textContent = 'Remove or update the items that need attention before continuing.'; err.hidden = false; return; }
     if (!form.reportValidity()) return;
     const fd = Object.fromEntries(new FormData(form));
     try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}

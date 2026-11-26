@@ -213,6 +213,11 @@ def regionalize(s, url, code, pageset, fr_set):
     def link(m):
         href = m.group(2)
         path, rest = re.match(r'([^#?]*)(.*)', href).groups()
+        if code == 'fr' and path == '/configure/':
+            query, sep, fragment = rest.partition('#')
+            if not re.search(r'(?:[?&]|&amp;)lang=', query):
+                query += ('&amp;' if query else '?') + 'lang=fr'
+            return f'{m.group(1)}"{path}{query}{sep}{fragment}"'
         if code == 'fr' and path in ('/account/', '/account/login/') and not rest:
             return f'{m.group(1)}"{path}?lang=fr"'
         if path in avail:

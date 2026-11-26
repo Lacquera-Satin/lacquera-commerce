@@ -1,0 +1,32 @@
+body[data-redesign] .config-layout{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;align-items:start}
+body[data-redesign] .config-preview{position:static;max-height:none;overflow:visible}
+@media(min-width:901px) and (min-height:1100px){body[data-redesign] .config-preview{position:sticky;top:90px}}
+body[data-redesign] .config-step{padding:0;min-height:0}
+body[data-redesign] .config-preview .preview-card{top:43%}
+body[data-redesign] .config-preview .preview-mark>strong{font-size:clamp(23px,2.4vw,36px)}
+body[data-redesign] .config-preview .preview-controls{z-index:2}
+body[data-redesign] .config-preview .preview-controls button{color:#17243f}
+body[data-redesign] .config-preview .preview-controls>span{color:#5d6377}
+.config-steps[hidden],.config-bottom[hidden]{display:none!important}
+.cfg-simple-group{border-top:1px solid #d5d0c6;border-bottom:1px solid #d5d0c6;margin-top:24px}
+.cfg-simple-group>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:20px 2px;color:#17243f}
+.cfg-simple-group>summary::-webkit-details-marker{display:none}
+.cfg-simple-group>summary:focus-visible{outline:2px solid #98774c;outline-offset:3px}
+.cfg-simple-group>summary strong{font-size:17px}
+.cfg-summary{flex:1;min-width:0;font-size:13px;color:#5d6377;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfg-symbol{font-size:25px;line-height:1}.cfg-simple-group[open]>.cfg-symbol,.cfg-simple-group[open]>summary .cfg-symbol{transform:rotate(45deg)}
+.cfg-simple-group>.config-step{padding:12px 0 24px!important}
+.cfg-simple-group>label,.cfg-simple-group>fieldset,.cfg-simple-group>p,.cfg-simple-group>a{margin:18px 0}
+.cfg-simple-group:not([open])>*:not(summary){display:none}
+.cfg-add,.cfg-ask{width:100%;margin-top:12px;justify-content:center;cursor:pointer}
+.cfg-action-status{margin:10px 0 0;font-size:13px}
+#config-form>label{display:block;margin:24px 0 12px;color:#17243f;font-weight:600}
+#config-form>label select,#config-form>label input:not([type=file]){display:block;width:100%;margin-top:8px;min-height:44px;padding:10px;border:1px solid #d5d0c6;background:#fff;color:#17243f;font:inherit}
+#config-form>label input[type=file]{display:block;max-width:100%;margin-top:8px;font:inherit;font-weight:400}
+.cfg-mobile-bar{display:none}
+@media(max-width:900px){body[data-redesign] .config-layout{grid-template-columns:1fr;gap:30px;padding-bottom:110px}body[data-redesign] .config-preview{position:static;max-height:none;overflow:visible}.cfg-summary{white-space:normal}
+.cfg-mobile-bar{display:flex;position:fixed;z-index:60;bottom:0;left:0;right:0;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d5d0c6}
+.cfg-mobile-bar strong{font:22px Georgia,serif;color:#17243f}.cfg-mobile-bar button{min-height:44px;padding:0 16px;background:#17243f;color:#fff;border:0}
+.cfg-mobile-status:not(:empty){flex-basis:100%;font-size:12px;color:#17243f}.cfg-mobile-status:empty{display:none}
+body:has(.config-form-area input:focus, .config-form-area textarea:focus, .chat-panel:not([hidden])) .cfg-mobile-bar{display:none}
+body:has(.cfg-mobile-bar) .chat-launch{bottom:88px}}

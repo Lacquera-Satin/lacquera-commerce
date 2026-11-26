@@ -1,104 +1,37 @@
-/* Simplifies the card configurator without touching its pricing/preview logic (configure.js).
-   Only moves existing form controls into collapsible groups, so every name, id and listener keeps working.
-   Runs after configure.js (both deferred). Safe to run twice. */
 (()=>{
- 'use strict';
- const form=document.querySelector('form');
- if(!form||form.dataset.simplified)return;
- form.dataset.simplified='1';
- const $=(s,r=form)=>r.querySelector(s),$$=(s,r=form)=>[...r.querySelectorAll(s)];
- const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
- const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const labelOf=name=>{const f=$(`[name="${name}"]`);return f&&f.closest('label');};
- function more(id,title,hint){
-  const d=el('details','cfg-more');d.id=id;
-  const s=el('summary','',`<span class="cfg-more-title">${esc(title)}</span><small class="cfg-more-hint">${esc(hint||'')}</small><i aria-hidden="true"></i>`);
-  d.append(s,el('div','cfg-more-body'));return d;
- }
- const body=d=>d.querySelector('.cfg-more-body');
-
- /* Step 1 (Material): texture, colour and corners fold into one "More options" group. */
- const step0=$('[data-step="0"]');
- if(step0){
-  const tones=$('#config-tones'),toneSet=tones&&tones.closest('fieldset');
-  const parts=[labelOf('surface'),toneSet,labelOf('corners')].filter(Boolean);
-  if(parts.length){
-   const d=more('cfg-more-material','More options','Texture, colour, corners');
-   parts.forEach(p=>body(d).append(p));step0.append(d);
-   const sum=()=>{
-    const pick=n=>{const f=$(`[name="${n}"]`);return f&&f.selectedOptions&&f.selectedOptions[0]?f.selectedOptions[0].textContent.trim():'';};
-    const tone=$('[name="tone"]:checked'),toneName=tone&&tone.closest('label')?tone.closest('label').textContent.trim():'';
-    d.querySelector('.cfg-more-hint').textContent=[pick('surface'),toneName,pick('corners')].filter(Boolean).join(' · ')||'Texture, colour, corners';
-   };
-   form.addEventListener('change',()=>setTimeout(sum,0));setTimeout(sum,0);
-  }
- }
-
- /* Step 2 (Craft): 19 finishes become five collapsed groups plus a one-line summary of what is selected. */
- const opts=$('.finish-options');
- if(opts){
-  const groups=[
-   ['Foil and metal',['foil','coldfoil','metalprint']],
-   ['Impression and texture',['deboss','emboss','engraving','etching']],
-   ['Edges and shape',['edge','duplex','diecut','laser']],
-   ['Colour and gloss',['screen','inkcoat','flatuv','raiseduv','doming']],
-   ['Numbering and digital',['numbering','lasernumber','nfc']]
-  ];
-  const byId=Object.fromEntries($$('[data-finish-option]',opts).map(l=>[l.dataset.finishOption,l]));
-  const wrap=el('div','finish-groups');
-  const summary=el('div','finish-summary');summary.setAttribute('aria-live','polite');
-  const built=groups.map(([title,ids])=>{
-   const labels=ids.map(i=>byId[i]).filter(Boolean);
-   const d=more('','' ,'');d.classList.add('finish-group');d.querySelector('.cfg-more-title').textContent=title;
-   const badge=d.querySelector('.cfg-more-hint');badge.classList.add('finish-count');
-   const grid=el('div','finish-options');labels.forEach(l=>grid.append(l));body(d).append(grid);
-   wrap.append(d);return {d,labels,badge};
-  });
-  opts.replaceWith(wrap);wrap.before(summary);
-  const refresh=()=>{
-   const chosen=$$('[name="finishes"]:checked');
-   summary.replaceChildren();
-   if(!chosen.length){summary.append(el('span','finish-none','No additional finishes selected. Open a group below to add one.'));}
-   else chosen.forEach(inp=>{
-    const name=inp.closest('label').querySelector('strong').textContent;
-    const chip=el('span','finish-chip',`${esc(name)} `);
-    const x=el('button','','<span aria-hidden="true">×</span>');x.type='button';x.setAttribute('aria-label','Remove '+name);
-    x.addEventListener('click',()=>{inp.checked=false;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));});
-    chip.append(x);summary.append(chip);
-   });
-   built.forEach(({d,labels,badge})=>{
-    const visible=labels.filter(l=>!l.hidden),n=labels.filter(l=>!l.hidden&&l.querySelector('input').checked).length;
-    const hide=!visible.length,label=n?`${n} selected`:`${visible.length} option${visible.length===1?'':'s'}`;
-    if(d.hidden!==hide)d.hidden=hide;
-    if(badge.textContent!==label)badge.textContent=label;
-    if(n&&!d.open)d.open=true;
-   });
-  };
-  form.addEventListener('change',()=>setTimeout(refresh,0));form.addEventListener('input',()=>setTimeout(refresh,0));
-  const watch=new MutationObserver(refresh);built.forEach(({labels})=>labels.forEach(l=>{watch.observe(l,{attributes:true,attributeFilter:['hidden']});watch.observe(l.querySelector('input'),{attributes:true,attributeFilter:['disabled']});}));
-  $('#reset-config')?.addEventListener('click',()=>setTimeout(refresh,50));
-  refresh();
- }
-
- /* Step 3 (Project): company, required-by date and artwork link are optional, so they fold away. */
- const notes=labelOf('notes');
- const optional=[labelOf('company'),labelOf('deadline'),labelOf('artworkLink')].filter(Boolean);
- if(notes&&optional.length){
-  const link=labelOf('artworkLink'),hint=link&&link.nextElementSibling&&link.nextElementSibling.classList.contains('field-hint')?link.nextElementSibling:null;
-  const d=more('cfg-more-project','More details','Company, required-by date, artwork link. All optional');
-  optional.forEach(l=>body(d).append(l));if(hint)body(d).append(hint);
-  notes.before(d);
-  $$('.field-pair').forEach(p=>{if(!p.children.length)p.remove();});
- }
-
- /* Step 4 (Review): one clear action, the other ways of sending tucked underneath. */
- const actions=$('.send-actions'),utilities=$('.brief-utilities');
- if(actions&&$('#send-studio')){
-  const d=more('cfg-more-send','Send another way','WhatsApp, email, copy or download');
-  const b=body(d);
-  ['#send-whatsapp','#send-email'].forEach(s=>{const n=$(s);if(n){n.className='outline-link';b.append(n);}});
-  const hint=actions.nextElementSibling;if(hint&&hint.classList.contains('field-hint'))b.append(hint);
-  if(utilities)b.append(utilities);
-  actions.after(d);
- }
+'use strict';
+const form=document.querySelector('#config-form');if(!form)return;
+const $=(s,r=document)=>r.querySelector(s),field=n=>form.elements.namedItem(n);
+const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e;};
+const section=n=>$(`[data-step="${n}"]`,form),first=section(0),craft=section(1),project=section(2),review=section(3);
+const details=(title,id)=>{const d=make('details','cfg-simple-group');d.id=id;const s=make('summary');s.append(make('strong','',title),make('span','cfg-summary'),make('span','cfg-symbol','+'));d.append(s);return d;};
+$('.config-steps').hidden=true;$('.config-bottom').hidden=true;
+const size=$('[name=size]',first).closest('fieldset'),custom=$('#custom-size');
+first.insertBefore(size,first.querySelector('label'));size.after(custom);
+const paper=details('Paper','cfg-paper');
+for(const node of [...first.children])if(!node.matches('.kicker,h2,fieldset,#custom-size'))paper.append(node);
+const tones=$('#config-tones').closest('fieldset');paper.append(tones);first.append(paper);
+const craftGroup=details('Print & finishes','cfg-craft');craft.before(craftGroup);craftGroup.append(craft);
+const projectGroup=details('More options & project details','cfg-project');project.before(projectGroup);projectGroup.append(project);
+const art=field('artwork').closest('label');projectGroup.before(art);
+const artHint=make('p','field-hint','Have artwork? Share a link or send it to the studio later. Online design is free.');art.after(artHint);
+const designer=make('a','mini-link','Open the free online designer ↗');designer.href='/design/';artHint.after(designer);
+const fileLabel=make('label','field-label','Upload artwork (currently unavailable)');const file=document.createElement('input');file.type='file';file.accept='.pdf,.ai,.png,.jpg,.jpeg,.svg';file.id='cfg-file';fileLabel.append(file);designer.after(fileLabel);
+const fileStatus=make('p','field-hint');fileStatus.setAttribute('role','status');fileLabel.after(fileStatus);const clear=make('button','account-text-button','Remove file');clear.type='button';clear.hidden=true;fileStatus.after(clear);file.addEventListener('change',()=>{clear.hidden=!file.files.length;fileStatus.textContent=file.files.length?'Your file has not been uploaded. Remove it and share a link or send it to the studio later.':'';});clear.addEventListener('click',()=>{file.value='';file.dispatchEvent(new Event('change',{bubbles:true}));});
+['send-studio','send-whatsapp','send-email'].forEach(id=>document.getElementById(id).addEventListener('click',event=>{if(file.files.length){event.stopImmediatePropagation();fileStatus.textContent='Your file has not been uploaded. Remove it and share a link or send it to the studio later.';file.focus();file.scrollIntoView({block:'center'});}},true));
+const reviewGroup=details('Ask the studio','cfg-review');review.before(reviewGroup);reviewGroup.append(review);
+reviewGroup.addEventListener('toggle',()=>{if(reviewGroup.open)document.querySelector('[data-step-go="3"]').click();});
+const quantity=field('designs').closest('label');art.before(quantity);
+const note=$('#quantity-note');quantity.after(note);
+const refresh=()=>{
+ const selected=name=>field(name)?.selectedOptions?.[0]?.textContent?.trim()||'';
+ const tone=$('[name=tone]:checked',form)?.closest('label')?.textContent.trim()||'';
+ paper.querySelector('.cfg-summary').textContent=[selected('paper'),selected('surface'),tone].filter(Boolean).join(' · ');
+ const finishes=[...form.querySelectorAll('[name=finishes]:checked')].map(e=>e.closest('label').querySelector('strong').textContent);
+ craftGroup.querySelector('.cfg-summary').textContent=[selected('front'),selected('back'),...finishes].join(' · ');
+ projectGroup.querySelector('.cfg-summary').textContent=field('designs').value+' design(s)';
+};
+form.addEventListener('change',()=>setTimeout(refresh,0));form.addEventListener('input',()=>setTimeout(refresh,0));
+$('#reset-config').addEventListener('click',()=>setTimeout(refresh,0));
+refresh();
 })();

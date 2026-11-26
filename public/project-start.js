@@ -109,7 +109,7 @@
     window.LacqueraProjectStart = { open: (href = location.href) => open(href, document.activeElement), close };
     const direct = flow.configurationDestination(location.href, location.href);
     const sampleMode = document.querySelector('#config-form [name="request"]')?.value === 'samples';
-    if (flow.needsArtworkDecision(direct, { sampleMode })) {
+    if (!document.querySelector('#config-form') && flow.needsArtworkDecision(direct, { sampleMode })) {
       const form = document.querySelector('#config-form');
       reminder = document.createElement('div');
       reminder.className = 'project-start-reminder';
