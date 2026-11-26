@@ -23,7 +23,7 @@ REGIONS = {
     'ca': ('en-ca', 'en-CA', 'en-ca', 'CAD', 1.36, 'C$', 'CA'),
     'fr': ('fr', 'fr-FR', 'fr', 'EUR', 0.90, '€', 'FR'),
 }
-FR_PAGES = ['/', '/prices/', '/delivery/', '/contact/', '/help/']
+FR_PAGES = ['/', '/products/', '/prices/', '/delivery/', '/contact/', '/help/']
 SKIP_PREFIX = ('/configure/', '/checkout/', '/account/', '/order/', '/admin', '/preview/', '/shop/', '/404')
 FR_NOTE = 'Les prix affichés en euros sont indicatifs ; le paiement se fait en USD.'
 EN_NOTE = 'Prices shown in {cur} are approximate. Checkout is in USD.'

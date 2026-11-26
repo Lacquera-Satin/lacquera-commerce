@@ -3,7 +3,7 @@ from pathlib import Path
 import html, re
 
 E=html.escape
-NAV_VERSION='6'
+NAV_VERSION='7'
 REGION_DIRS={'en-us','en-gb','en-au','en-ca','fr'}
 
 HOME_PRODUCT_NAV=[
@@ -44,14 +44,14 @@ def compact_home_header(s):
     def links(items):
         return ''.join(f'<a href="{E(url)}">{E(label)}</a>' for label,url in items)
     groups=''.join(
-        f'<div class="compact-nav-group compact-category-nav"><button class="compact-nav-trigger compact-products-trigger" type="button" aria-expanded="false" aria-controls="product-category-{i}">{E(label)}<span aria-hidden="true">⌄</span></button><div id="product-category-{i}" class="compact-nav-panel compact-products-panel" hidden><div class="compact-products-grid"><section class="compact-product-group"><div class="compact-category-columns">'+''.join(f'<div class="compact-product-column"><h2 class="compact-category-title">{E(heading)}</h2>'+links(items)+'</div>' for heading,items in sections)+f'</div><a class="compact-product-image" href="{E(hub)}"><img src="{E(image)}" alt="{E(alt)}" loading="lazy"><span>{E("View all "+label.lower())} <span aria-hidden="true">↗</span></span></a></section></div></div></div>'
+        f'<div class="compact-nav-group compact-category-nav"><button class="compact-nav-trigger compact-products-trigger" type="button" aria-expanded="false" aria-controls="product-category-{i}">{E(label)}<span aria-hidden="true">⌄</span></button><div id="product-category-{i}" class="compact-nav-panel compact-products-panel" hidden><div class="compact-products-grid"><section class="compact-product-group"><div class="compact-category-columns">'+''.join(f'<div class="compact-product-column"><h2 class="compact-category-title">{E(heading)}</h2>'+links(items)+'</div>' for heading,items in sections)+f'</div><a class="compact-product-image" href="{E(hub)}"><img src="{E(image)}" alt="{E(alt)}" loading="lazy"><span>{E("View all "+label.lower())} <span aria-hidden="true">↗</span></span></a><a class="compact-all-products" href="/products/">View all products <span aria-hidden="true">→</span></a></section></div></div></div>'
         for i,(label,hub,sections,image,alt) in enumerate(HOME_PRODUCT_NAV))
     desktop='<nav class="desktop-nav" aria-label="Main navigation">'+groups+'<div class="compact-nav-group"><button class="compact-nav-trigger" type="button" aria-expanded="false" aria-controls="home-help">Studio &amp; help<span aria-hidden="true">⌄</span></button><div id="home-help" class="compact-nav-panel compact-help-panel" hidden>'+links(HOME_HELP_NAV)+'</div></div></nav>'
     s,count=re.subn(r'<nav class="desktop-nav"[^>]*>.*?</nav>',lambda _:desktop,s,count=1,flags=re.S)
     if count!=1:raise ValueError('Expected one homepage desktop navigation')
     mobile='<nav id="home-menu" class="compact-mobile-menu" aria-label="Mobile navigation" hidden><p class="compact-mobile-label">Products</p>'
     for label,hub,sections,_,_ in HOME_PRODUCT_NAV:
-        mobile+=f'<details class="compact-product-category" name="home-navigation"><summary>{E(label)}<span aria-hidden="true">+</span></summary><div>'+''.join(f'<h3 class="compact-mobile-subheading">{E(heading)}</h3>'+links(items) for heading,items in sections)+links([('View all '+label.lower(),hub)])+'</div></details>'
+        mobile+=f'<details class="compact-product-category" name="home-navigation"><summary>{E(label)}<span aria-hidden="true">+</span></summary><div>'+''.join(f'<h3 class="compact-mobile-subheading">{E(heading)}</h3>'+links(items) for heading,items in sections)+links([('View all '+label.lower(),hub),('View all products','/products/')])+'</div></details>'
     mobile+='<div class="compact-mobile-utilities">'+links([('Free sample kit','/sample-kit/')])+'</div><details class="compact-mobile-help" name="home-navigation"><summary>Studio &amp; help<span aria-hidden="true">+</span></summary><div>'+links(HOME_HELP_NAV)+'</div></details></nav>'
     s,count=re.subn(r'<nav id="(?:site-menu|home-menu)"[^>]*>.*?</nav>',lambda _:mobile,s,count=1,flags=re.S)
     if count!=1:raise ValueError('Expected one homepage mobile navigation')

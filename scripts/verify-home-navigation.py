@@ -48,6 +48,8 @@ class HomeNavigationTest(unittest.TestCase):
                 self.assertEqual(desktop.count('class="compact-category-title"'), 15)
                 self.assertEqual(mobile.count('class="compact-product-category"'), 5)
                 self.assertEqual(desktop.count('class="compact-product-image"'),5)
+                self.assertEqual(desktop.count('class="compact-all-products"'), 5)
+                self.assertEqual(mobile.count('View all products') if region != 'fr' else mobile.count('Voir tous les produits'), 5)
                 for src in re.findall(r'<img src="([^"]+)"',desktop):
                     self.assertTrue((PUBLIC/src.lstrip('/')).is_file(),src)
                 self.assertGreaterEqual(len(links(desktop)),45)
@@ -124,6 +126,33 @@ class HomeNavigationTest(unittest.TestCase):
         self.assertFalse(expected - links(desktop), f'Missing direct product links: {sorted(expected - links(desktop))}')
         help_panel = fragment(desktop, r'<div id="home-help".*?</div>')
         self.assertTrue({'/craft/', '/design/'} <= links(help_panel))
+
+    def test_product_directory_covers_navigation_products(self):
+        from site_navigation import HOME_PRODUCT_NAV
+        for region in REGIONS:
+            path = PUBLIC / region / 'products' / 'index.html'
+            main = fragment(path.read_text(), r'<main\b.*?</main>')
+            self.assertEqual(main.count('class="directory-group"'), 5)
+            for _, _, sections, _, _ in HOME_PRODUCT_NAV:
+                for _, items in sections:
+                    for _, url in items:
+                        if url in ('/craft/', '/samples/'):
+                            continue
+                        regional = f'/{region}{url}' if region and region != 'fr' else url
+                        self.assertIn(regional, links(main), f'{region}: {url}')
+                        self.assertTrue(destination(regional).is_file(), regional)
+
+    def test_home_ready_stock_is_not_a_shop(self):
+        for region in REGIONS:
+            text = (PUBLIC / region / 'index.html').read_text()
+            hero = fragment(text, r'<section class="sc-hero".*?</section>')
+            actions = re.findall(r'<a class="sc-button[^"]*" href="([^"]+)"', hero)
+            self.assertEqual(len(actions), 3)
+            self.assertTrue(actions[0].endswith('/materials/cotton/'))
+            self.assertEqual(actions[1], '#ready-stock')
+            self.assertTrue(actions[2].endswith('/design/'))
+            section = fragment(text, r'<section id="ready-stock".*?</section>')
+            self.assertIn('pas encore en vente' if region == 'fr' else 'not yet available for sale', section)
 
     def test_safe_refresh_preserves_non_navigation_content(self):
         refresh = home_generator()
