@@ -291,7 +291,7 @@ export const REDIRECTS: Record<string, string> = {
   '/print/': '/shop/', '/print/postcards/': '/cards-and-postcards/postcards/', '/print/invitations/': '/cards-and-postcards/invitations/',
   '/print/thank-you-cards/': '/cards-and-postcards/thank-you-cards/', '/print/stickers/': '/stickers-and-labels/',
   '/print/brochures/': '/flyers-and-brochures/brochures/', '/print/flyers/': '/flyers-and-brochures/flyers/',
-  '/products/': '/shop/', '/products': '/shop/', '/pricing/': '/prices/',
+  '/pricing/': '/prices/',
   '/flyers-and-brochures/classic-standard': '/flyers-and-brochures/brochures/', '/flyers-and-brochures/classic-super': '/flyers-and-brochures/brochures/',
   '/flyers-and-brochures/classic-luxe': '/flyers-and-brochures/brochures/', '/flyers-and-brochures/quality': '/flyers-and-brochures/brochures/',
   '/flyers-and-brochures/special': '/flyers-and-brochures/brochures/', '/flyers-and-brochures/super': '/flyers-and-brochures/fine-paper-flyers/',

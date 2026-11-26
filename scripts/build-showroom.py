@@ -79,7 +79,12 @@ def finish_grid(ids=None):
 def navlinks(items):return ''.join(f'<a href="{url}">{label}<span aria-hidden="true">↗</span></a>' for label,url in items)
 
 def header(home=False):
-    return '<div class="sc-announcement">Cotton cardstock. Hand-mixed ink. Letterpress, one colour at a time.</div><a class="skip-link" href="#main">Skip to content</a>'+visitor_header(home)
+    announcement = ('<div class="sc-announcement" data-home-announcement>'
+                    '<a href="#ready-stock">Ready Stock is coming soon. Explore what’s next →</a>'
+                    '<a href="/sample-kit/" hidden>Feel the difference. Request your free sample kit →</a>'
+                    '<a href="/design/" hidden>Create with confidence. Explore our online designer →</a></div>'
+                    if home else '<div class="sc-announcement">Cotton cardstock. Hand-mixed ink. Letterpress, one colour at a time.</div>')
+    return announcement+'<a class="skip-link" href="#main">Skip to content</a>'+visitor_header(home)
 def footer(home=False):
     cols=[('COTTON CARDSTOCK',[('Cotton paper range','/materials/cotton/'),('Letterpress cotton cards','/business-cards/letterpress/'),('Cotton + foil','/business-cards/foil/'),('Cotton + blind deboss','/business-cards/blind-deboss/'),('Cotton sample collection','/samples/paper-and-impression/')]),('EXPLORE',[('Other Materials','/other-materials/'),('Printing techniques','/craft/'),('Photo archive','/work/'),('Other printed pieces','/print/')]),('GET STARTED',[('Configure & quote','/configure/?material=cotton'),('Free Sample Kit','/sample-kit/'),('Online designer','/design/'),('Artwork guide','/guide/')]),('THE STUDIO',[('About Lacquera','/studio/'),('Making & ordering','/process/'),('Delivery','/delivery/'),('Contact','/contact/')])]
     socials={'instagram':'Instagram','facebook':'Facebook','xiaohongshu':'RED','x':'X','telegram':'Telegram'}
@@ -197,10 +202,12 @@ def home():
     ready_stock=section('ready-stock',head('Ready Stock','Coming soon','Our ready stock collection is coming soon and is not yet available for sale.'),'sc-soft')
     body=hero+ready_stock+product+build+proof_section()+finishes+sample_section()+design_section()+moments+journey+trust+section('learn',head('BEFORE YOU CHOOSE','A few useful answers.','Understand the paper and process before you build your quotation.')+faq(COMMON_FAQ))+final_paths()
     body=home_product_photographs(body)
-    scripts=['/catalog.js','/library-data.js','/interiors.js','/expansion.js','/studio-chat.js','/chat-motion.js','/project-start.js','/commerce.js','/reference-film.js','/intro-v41.js','/showroom.js']
+    scripts=['/catalog.js','/library-data.js','/interiors.js','/expansion.js','/studio-chat.js','/chat-motion.js','/project-start.js','/commerce.js','/reference-film.js','/intro-v41.js','/showroom.js','/home-announcement.js']
     s=re.sub(r'<body\b.*',lambda _:'<body class="studio-shell showroom-page showroom-home">'+pending+intro+'<div id="site-content" class="site-content">'+header(True)+'<main id="main">'+body+'</main>'+footer(True)+'</div>'+''.join(f'<script src="{x}?v={VERSION}" defer></script>' for x in scripts)+'</body></html>',old,flags=re.S)
     if '/intro-v41.css' not in s:
         s=s.replace('</head>',f'<link rel="stylesheet" href="/intro-v41.css?v={VERSION}"></head>',1)
+    if '/home-announcement.css' not in s:
+        s=s.replace('</head>','<link rel="stylesheet" href="/home-announcement.css?v=1"></head>',1)
     if 'family=Cormorant+Garamond' not in s:s=s.replace('</head>','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;display=swap"></head>')
     (P/'index.html').write_text(refresh_chat_assets(compact_home_header(s)))
 

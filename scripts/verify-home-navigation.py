@@ -153,6 +153,11 @@ class HomeNavigationTest(unittest.TestCase):
             self.assertTrue(actions[2].endswith('/design/'))
             section = fragment(text, r'<section id="ready-stock".*?</section>')
             self.assertIn('pas encore en vente' if region == 'fr' else 'not yet available for sale', section)
+            announcement = fragment(text, r'<div class="sc-announcement" data-home-announcement>.*?</div>')
+            self.assertEqual(len(re.findall(r'<a\b', announcement)), 3)
+            self.assertEqual(announcement.count(' hidden>'), 2)
+            self.assertIn('href="#ready-stock"', announcement)
+            self.assertNotIn('15%', announcement)
 
     def test_safe_refresh_preserves_non_navigation_content(self):
         refresh = home_generator()

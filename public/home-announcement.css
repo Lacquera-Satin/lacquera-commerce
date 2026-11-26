@@ -1,0 +1,6 @@
+body[data-redesign].showroom-home .sc-announcement[data-home-announcement]{display:flex;min-height:54px;padding:12px 24px;font-size:14px;line-height:1.5;text-align:center}
+[data-home-announcement] a{max-width:100%;color:#fff;text-decoration:none}
+[data-home-announcement] a:hover{text-decoration:underline;text-underline-offset:4px}
+[data-home-announcement] a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+[data-home-announcement] a[hidden]{display:none}
+@media(max-width:760px){body[data-redesign].showroom-home .sc-announcement[data-home-announcement]{display:flex;min-height:54px;padding:10px 20px;font-size:13px}}
