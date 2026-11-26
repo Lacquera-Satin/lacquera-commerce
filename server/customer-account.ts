@@ -98,13 +98,14 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     if (action === 'summary' && request.method === 'GET') {
       const user = await customerIdentity(request, db);
       if (!user) throw new CustomerError(401, 'Please sign in.');
-      const [profile, orders, requests, photos] = await db.batch<Record<string, unknown>>([
+      const [profile, orders, requests, photos, counts] = await db.batch<Record<string, unknown>>([
         db.prepare('SELECT email,name,company,country FROM customer_accounts WHERE id=?').bind(user.id),
         db.prepare('SELECT o.order_no,o.total,o.status,o.created_at FROM shop_orders o JOIN customer_order_links l ON l.order_no=o.order_no WHERE l.customer_id=? ORDER BY o.created_at DESC LIMIT 100').bind(user.id),
         db.prepare('SELECT t.id,t.subject,t.status,t.updated_at FROM chat_threads t JOIN customer_request_links l ON l.thread_id=t.id WHERE l.customer_id=? ORDER BY t.updated_at DESC LIMIT 100').bind(user.id),
         db.prepare('SELECT photo_id FROM customer_saved_photos WHERE customer_id=? ORDER BY created_at,photo_id LIMIT 50').bind(user.id),
+        db.prepare('SELECT (SELECT COUNT(*) FROM customer_order_links WHERE customer_id=?) AS orders,(SELECT COUNT(*) FROM customer_request_links WHERE customer_id=?) AS requests').bind(user.id, user.id),
       ]);
-      return reply({profile: profile.results[0], orders: orders.results, requests: requests.results, photos: photos.results.map(row => row.photo_id)});
+      return reply({profile: profile.results[0], orders: orders.results, requests: requests.results, photos: photos.results.map(row => row.photo_id), counts: counts.results[0]});
     }
     if (/^request\/[a-f0-9-]{36}$/.test(action) && request.method === 'GET') {
       const user = await customerIdentity(request, db);
@@ -114,6 +115,13 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
       if (!thread) throw new CustomerError(404, 'Request not found.');
       const messages = await db.prepare('SELECT sender,body,created_at FROM chat_messages WHERE thread_id=? ORDER BY id LIMIT 500').bind(id).all();
       return reply({thread, messages: messages.results});
+    }
+    if (/^order\/LQ-[0-9]{6}-[A-F0-9]{6}$/.test(action) && request.method === 'GET') {
+      const user = await customerIdentity(request, db);
+      if (!user) throw new CustomerError(401, 'Please sign in.');
+      const order = await db.prepare('SELECT o.order_no,o.status,o.created_at,o.subtotal,o.shipping,o.total,t.context FROM shop_orders o JOIN customer_order_links l ON l.order_no=o.order_no JOIN chat_threads t ON t.id=o.thread_id WHERE o.order_no=? AND l.customer_id=?').bind(action.slice('order/'.length), user.id).first();
+      if (!order) throw new CustomerError(404, 'Order not found.');
+      return reply({order});
     }
     if (request.method !== 'POST') throw new CustomerError(405, 'Method not allowed.');
     if (request.headers.get('origin') !== url.origin) throw new CustomerError(403, 'Please use the Lacquera website.');

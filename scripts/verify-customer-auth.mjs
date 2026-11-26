@@ -60,6 +60,8 @@ const order = await fetch(`${base}/api/shop/order`, {
 assert.equal(order.status, 201, await order.clone().text());
 const orderNo = (await order.json()).order;
 assert((await request('summary', {cookie: login.cookie})).data.orders.some(item => item.order_no === orderNo));
+assert.equal((await request(`order/${orderNo}`, {cookie: login.cookie})).data.order.order_no, orderNo);
+assert.equal((await request(`order/${orderNo}`)).status, 401);
 const otherEmail = `other-${randomUUID()}@example.invalid`;
 assert.equal((await request('register', {data: {email: otherEmail}})).status, 200);
 const outbox = (await (await fetch(`${base}/test/outbox`)).json()).results;
@@ -70,6 +72,7 @@ const otherSummary = await request('summary', {cookie: other.cookie});
 assert.deepEqual(otherSummary.data.requests, []);
 assert.deepEqual(otherSummary.data.photos, []);
 assert.deepEqual(otherSummary.data.orders, []);
+assert.equal((await request(`order/${orderNo}`, {cookie: other.cookie})).status, 404);
 assert.equal((await request(`request/${requestId}`, {cookie: other.cookie})).status, 404);
 await request('claim-browser', {cookie: `${other.cookie}; ${visitorCookie}`, data: {}});
 assert.deepEqual((await request('summary', {cookie: other.cookie})).data.requests, [], 'An already-linked request cannot be claimed by another account');
