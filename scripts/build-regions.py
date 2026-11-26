@@ -5,7 +5,7 @@ Idempotent. Run after any content generator:  python3 scripts/build-regions.py
 Prices stay USD at checkout; regional pages show fixed-rate reference prices.
 French text comes from scripts/fr-map.json (English string -> French).
 """
-import html, json, re, shutil
+import html, json, re, runpy, shutil
 from pathlib import Path
 from site_navigation import refresh_navigation, place_locale_switcher
 from work_library import refresh_assets
@@ -273,6 +273,7 @@ def main():
     urls = [f'{ORIGIN}{u}' for v in made.values() for u in v]
     (P / 'sitemap-regions.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                             ''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(urls)) + '</urlset>\n')
+    runpy.run_path(str(ROOT / 'scripts' / 'build-ready-stock.py'), run_name='__main__')
     print({k: len(v) for k, v in made.items()}, 'pages;', len(fr), 'fr strings')
 
 

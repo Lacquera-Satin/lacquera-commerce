@@ -162,6 +162,7 @@ class HomeNavigationTest(unittest.TestCase):
             self.assertTrue(actions[2].endswith('/design/'))
             section = fragment(text, r'<section id="ready-stock".*?</section>')
             self.assertIn('pas encore en vente' if region == 'fr' else 'not yet available for sale', section)
+            self.assertIn('href="/' + (region + '/' if region else '') + 'ready-stock/"', section)
             announcement = fragment(text, r'<div class="sc-announcement" data-home-announcement>.*?</div>')
             self.assertEqual(len(re.findall(r'<a\b', announcement)), 3)
             self.assertEqual(announcement.count(' hidden>'), 2)
