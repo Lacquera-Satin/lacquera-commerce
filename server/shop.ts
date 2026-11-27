@@ -28,7 +28,7 @@ const str = (v: unknown, max: number, required = false, label = 'field') => {
 };
 const money = (n: number) => '$' + n.toFixed(2);
 const paypalConfigured = (env: ShopEnv, origin: string) => {
-  if (env.PAYPAL_ENABLED !== 'true' || !env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET || !env.PAYPAL_WEBHOOK_ID ||
+  if (env.PAYPAL_ENABLED !== 'true' || !env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET ||
       !['sandbox', 'live'].includes(env.PAYPAL_ENV || '') || env.PAYPAL_RETURN_ORIGIN !== origin) return false;
   try { return new URL(origin).protocol === 'https:'; } catch { return false; }
 };

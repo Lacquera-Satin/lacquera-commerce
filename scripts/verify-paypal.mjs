@@ -70,13 +70,13 @@ const makeOrder = () => ({clientId: randomUUID(), mode: 'pay', provider: 'paypal
   items: [{id: 'bc-laminated', sel: defaults(catalog, 'bc-laminated'), total: 0.01}]});
 const payments = config => handleShop(new Request(origin + '/api/shop/payments'), config).then(r => r.json());
 assert.equal((await payments({...env, PAYPAL_ENABLED: undefined})).paypal, false);
-assert.equal((await payments({...env, PAYPAL_WEBHOOK_ID: undefined})).paypal, false);
+assert.equal((await payments({...env, PAYPAL_WEBHOOK_ID: undefined})).paypal, true);
 assert.equal((await payments({...env, PAYPAL_ENV: 'typo'})).paypal, false);
 assert.equal((await payments({...env, PAYPAL_RETURN_ORIGIN: 'https://other.invalid'})).paypal, false);
 assert.equal((await payments(env)).paypal, true);
 
 const body = makeOrder();
-let response = await handleShop(orderRequest(body), env);
+let response = await handleShop(orderRequest(body), {...env, PAYPAL_WEBHOOK_ID: undefined});
 assert.equal(response.status, 201, await response.clone().text());
 const order = await response.json();
 assert.ok(order.total > 0.01);
@@ -126,6 +126,7 @@ const webhook = data => new Request(origin + '/api/shop/paypal-webhook', {method
   'content-type': 'application/json', 'paypal-auth-algo': 'SHA256withRSA', 'paypal-cert-url': 'https://example.invalid/cert',
   'paypal-transmission-id': 'transmission', 'paypal-transmission-sig': 'signature', 'paypal-transmission-time': '2026-01-01T00:00:00Z',
 }, body: JSON.stringify(data)});
+assert.equal((await handleShop(webhook(event), {...env, PAYPAL_WEBHOOK_ID: undefined})).status, 503);
 verified = false;
 assert.equal((await handleShop(webhook(event), env)).status, 400);
 assert.equal(captureCount, captured);

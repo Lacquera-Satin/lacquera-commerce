@@ -10,8 +10,9 @@ Ready-stock pages remain enquiry-only while their prices are unconfirmed.
 PayPal is disabled unless `PAYPAL_ENABLED` is exactly `true`. This change does
 not deploy the Worker, set credentials, or enable live payments. Apply D1
 migrations `0048_checkout_requests.sql` and `0049_paypal_webhook_events.sql`
-before deploying this Worker. Do not deploy it against a database without
-both migrations.
+before deploying this Worker. These migrations create the checkout idempotency
+and webhook-event tables; do not replay older migrations or change existing
+order data.
 
 The production migration history could not be inspected without Cloudflare
 authorization. Before applying anything, an authorized operator must inspect
@@ -34,6 +35,12 @@ locally. Failed processing returns a non-success status for PayPal to retry,
 and processed event IDs are persisted to prevent replays. The capture request
 uses the same idempotency key as the browser return.
 
+`PAYPAL_WEBHOOK_ID` is optional for enabling checkout. Until it is configured,
+PayPal webhooks return 503 and cannot recover an approved payment when the
+buyer does not return; browser-return capture and server-side verification
+remain active. Configure the matching live webhook ID as soon as it is
+available.
+
 PayPal retries are finite, and there is no scheduled reconciliation or refund
 and reversal handling. Staff must monitor failed webhooks and PayPal against
 studio orders, and reconcile unresolved cases manually. Do not charge again
@@ -54,7 +61,7 @@ the repository, screenshots, chat, logs, or a plain-text variable.
 | `PAYPAL_CLIENT_SECRET` | Matching client secret, stored as a Cloudflare Secret |
 | `PAYPAL_ENV` | `sandbox` for staging, `live` for production; other values disable checkout |
 | `PAYPAL_RETURN_ORIGIN` | Exact public HTTPS origin used by checkout, without a trailing slash or path, e.g. `https://lacqueras.com` |
-| `PAYPAL_WEBHOOK_ID` | ID of the webhook registered on the matching PayPal app |
+| `PAYPAL_WEBHOOK_ID` | ID of the webhook registered on the matching PayPal app; optional initially, but required for webhook verification and recovery |
 | `PAYPAL_ENABLED` | `true` only after the above checks; omit or use `false` to disable new PayPal checkout |
 
 Use separate PayPal apps and matching secrets for sandbox and live. The origin
