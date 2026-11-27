@@ -929,7 +929,7 @@ def checkout_page():
 </form></div></div>'''
     page('/checkout/', 'Checkout | Lacquera', 'Check out in one page. No account needed.', body, robots='noindex,follow')
     SITEMAP.remove('/checkout/')
-    page('/order/thanks/', 'Order received | Lacquera', 'Thank you for your order.', '''<div class="lqx-wrap" style="padding:56px 24px 80px"><h1>Thank you, your order is in</h1><p class="lqx-lead">Order <b id="lqx-order-no">received</b>. We have emailed a confirmation. Within one business day you’ll get a free digital proof and, if you haven’t paid yet, a secure payment link.</p>
+    page('/order/thanks/', 'Order received | Lacquera', 'Thank you for your order.', '''<div class="lqx-wrap" style="padding:56px 24px 80px"><h1>Thank you, your order is in</h1><p class="lqx-lead">Order <b id="lqx-order-no">received</b>. Within one business day we’ll follow up with a free digital proof and, if you haven’t paid yet, a secure payment link.</p>
 <ol class="lqx-steps" style="margin-top:28px"><li><h3>Reply with artwork</h3><p>If you haven’t sent files yet, reply to the confirmation email.</p></li><li><h3>Approve the proof</h3><p>Ask for changes as often as you need.</p></li><li><h3>We print and ship</h3><p>Tracking arrives by email.</p></li></ol><p style="margin-top:28px"><a class="lqx-btn is-ghost" href="/shop/">Continue shopping</a></p></div>''', robots='noindex,follow')
     SITEMAP.remove('/order/thanks/')
 

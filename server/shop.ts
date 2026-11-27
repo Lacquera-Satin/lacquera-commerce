@@ -12,7 +12,7 @@ import {notifyOwner, type NotifyEnv} from './notify';
 import {priceConfig, CONFIG_ID} from './config-price';
 import {customerIdentity} from './customer-account';
 
-export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYPAL_ENV?: string};
+export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
 type Json = Record<string, unknown>;
 
 class HttpError extends Error { constructor(public status: number, message: string) { super(message); } }
@@ -27,6 +27,11 @@ const str = (v: unknown, max: number, required = false, label = 'field') => {
   return s;
 };
 const money = (n: number) => '$' + n.toFixed(2);
+const paypalConfigured = (env: ShopEnv, origin: string) => {
+  if (env.PAYPAL_ENABLED !== 'true' || !env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET || !env.PAYPAL_WEBHOOK_ID ||
+      !['sandbox', 'live'].includes(env.PAYPAL_ENV || '') || env.PAYPAL_RETURN_ORIGIN !== origin) return false;
+  try { return new URL(origin).protocol === 'https:'; } catch { return false; }
+};
 
 async function readJson(request: Request): Promise<Json> {
   if (!request.headers.get('content-type')?.includes('application/json')) throw new HttpError(415, 'Please send JSON.');
@@ -102,6 +107,9 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) throw new HttpError(400, 'Please enter a valid email address.');
   if (customer.artworkLink && !/^https:\/\//.test(customer.artworkLink)) throw new HttpError(400, 'Artwork links must start with https://');
   const clientId = str(b.clientId, 80, true, 'request');
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientId)) throw new HttpError(400, 'Invalid checkout request. Please reload the page.');
+  const requestHash = await sha(clientId);
+  const requestDigest = await sha(JSON.stringify(b));
   const items = Array.isArray(b.items) ? b.items.slice(0, 20) : [];
   if (!items.length) throw new HttpError(400, 'Your cart is empty.');
 
@@ -121,16 +129,31 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     return {id: it.id, sel: it.sel, name: PRODUCTS[it.id].name, q};
   });
   const subtotal = Math.round(priced.reduce((s, p) => s + p.q.total, 0) * 100) / 100;
+  if (priced.some(p => !Number.isFinite(p.q.total) || p.q.total < 0)) throw new HttpError(400, 'This order needs a price confirmation.');
   const quoted = priced.some(p => p.q.quoted.length);
   const ship = shippingFor(customer.country, customer.speed, subtotal);
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
+  const mode = b.mode === 'pay' ? 'pay' : 'proof';
+  const provider = b.provider === 'paypal' ? 'paypal' : 'stripe';
+  if (mode === 'pay' && (!Number.isFinite(total) || total <= 0)) throw new HttpError(400, 'This order cannot be paid online.');
 
   // Idempotency: the same checkout submitted twice returns the same order.
   const v = await visitorId(request, db, url.protocol === 'https:');
+  const cookieHeaders: Record<string, string> = v.cookie ? {'Set-Cookie': v.cookie} : {};
+  const saved = await db.prepare('SELECT r.order_no,r.mode,r.provider,r.payment_url,r.request_digest,o.total,o.status FROM checkout_requests r JOIN shop_orders o ON o.order_no=r.order_no WHERE r.request_hash=?')
+    .bind(requestHash).first<{order_no: string; mode: string; provider: string; payment_url: string | null; request_digest: string; total: number; status: string}>();
+  if (saved) {
+    if (saved.request_digest !== requestDigest)
+      return json({error: `Order ${saved.order_no} is already saved. Please contact the studio before changing it.`}, 409, cookieHeaders);
+    if (saved.mode === 'pay' && !saved.payment_url)
+      return json({error: `Order ${saved.order_no} is saved, but payment could not be started. Please contact the studio before placing another order.`}, 409, cookieHeaders);
+    return json({order: saved.order_no, total: saved.total, payUrl: saved.status === 'paid' ? undefined : saved.payment_url || undefined}, 200, cookieHeaders);
+  }
   const existing = await db.prepare('SELECT id FROM chat_threads WHERE visitor_id=? AND request_key=?').bind(v.id, 'order:' + clientId).first<{id: string}>();
   if (existing) {
     const o = await db.prepare('SELECT order_no,total FROM shop_orders WHERE thread_id=?').bind(existing.id).first<{order_no: string; total: number}>();
-    return json({order: o?.order_no, total: o?.total}, 200);
+    if (mode === 'pay') return json({error: `Order ${o?.order_no || ''} is already saved. Please contact the studio about payment.`}, 409, cookieHeaders);
+    return json({order: o?.order_no, total: o?.total}, 200, cookieHeaders);
   }
 
   const orderNo = 'LQ-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + hex(crypto.getRandomValues(new Uint8Array(3)).buffer).toUpperCase();
@@ -149,36 +172,48 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const message = customer.notes || 'New order placed on the website.';
   const threadId = crypto.randomUUID(), now = Date.now();
   const account = env.CUSTOMER_ACCOUNTS_ENABLED === 'true' && env.CUSTOMER_EMAIL_FROM && env.RESEND_API_KEY ? await customerIdentity(request, db) : null;
-  await db.batch([
+  try { await db.batch([
     db.prepare("INSERT INTO chat_threads (id,visitor_id,name,email,subject,context,status,created_at,updated_at,request_key) VALUES (?,?,?,?,?,?,'open',?,?,?)")
       .bind(threadId, v.id, customer.name, customer.email, `Order ${orderNo} · ${money(total)}`, summary.slice(0, 12000), now, now, 'order:' + clientId),
     db.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'visitor',?,?,?)").bind(threadId, message.slice(0, 2000), now, clientId),
     db.prepare("INSERT INTO shop_orders (order_no,thread_id,email,name,country,items,subtotal,shipping,total,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
       .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map(p => ({id: p.id, sel: p.sel, total: p.q.total}))), subtotal, ship, total, 'awaiting_proof', now, now),
+    db.prepare('INSERT INTO checkout_requests (request_hash,order_no,request_digest,mode,provider) VALUES (?,?,?,?,?)').bind(requestHash, orderNo, requestDigest, mode, provider),
     ...(account ? [
       db.prepare('INSERT INTO customer_request_links(thread_id,customer_id,linked_at) VALUES(?,?,?)').bind(threadId, account.id, now),
       db.prepare('INSERT INTO customer_order_links(order_no,customer_id,linked_at) VALUES(?,?,?)').bind(orderNo, account.id, now),
     ] : []),
-  ]);
+  ]); } catch (e) {
+    const duplicate = await db.prepare('SELECT order_no FROM checkout_requests WHERE request_hash=?').bind(requestHash).first<{order_no: string}>();
+    if (duplicate) return json({error: `Order ${duplicate.order_no} is already being processed. Please wait and retry.`}, 409, cookieHeaders);
+    throw e;
+  }
   const alert = notifyOwner(env, {kind: 'inquiry', name: customer.name, email: customer.email, subject: `New order ${orderNo} · ${money(total)}`, message, context: summary}).catch(() => undefined);
   if (ctx) ctx.waitUntil(alert); else await alert;
 
   // Pay now: the known amount is charged; anything still priced at proof is billed later.
   let payUrl: string | undefined;
-  const provider = b.provider === 'paypal' ? 'paypal' : 'stripe';
-  if (b.mode === 'pay' && total > 0) {
+  if (mode === 'pay' && total > 0) {
     const lines = priced.map(p => ({name: `${p.name}: ${p.q.lines[0]?.label || ''}`, amount: p.q.total}));
     if (ship) lines.push({name: `Shipping (${customer.speed})`, amount: ship});
-    if (provider === 'paypal' && env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET) {
+    try {
+    if (provider === 'paypal' && paypalConfigured(env, url.origin)) {
       const pp = await paypalCreate(env, url.origin, orderNo, total);
-      if (pp) { payUrl = pp.url; await db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind('pp:' + pp.id, orderNo).run(); }
+      if (pp) { payUrl = pp.url; await db.batch([
+        db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind('pp:' + pp.id, orderNo),
+        db.prepare('UPDATE checkout_requests SET payment_url=? WHERE request_hash=?').bind(pp.url, requestHash),
+      ]); }
     } else if (provider === 'stripe' && env.STRIPE_SECRET_KEY) {
       const s = await stripeSession(env, url.origin, orderNo, customer.email, lines);
-      if (s?.url) { payUrl = s.url; await db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind(s.id || '', orderNo).run(); }
+      if (s?.url) { payUrl = s.url; await db.batch([
+        db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind(s.id || '', orderNo),
+        db.prepare('UPDATE checkout_requests SET payment_url=? WHERE request_hash=?').bind(s.url, requestHash),
+      ]); }
     }
-    if (!payUrl) throw new HttpError(502, 'Online payment is not available right now. Your order is saved; the studio will email you a payment link.');
+    } catch { console.error('Payment setup failed'); payUrl = undefined; }
+    if (!payUrl) return json({error: `Order ${orderNo} is saved, but payment could not be started. Please contact the studio before placing another order.`}, 502, cookieHeaders);
   }
-  return json({order: orderNo, total, payUrl}, 201, v.cookie ? {'Set-Cookie': v.cookie} : {});
+  return json({order: orderNo, total, payUrl}, 201, cookieHeaders);
 }
 
 async function stripeWebhook(request: Request, env: ShopEnv, ctx?: ExecutionContext) {
@@ -216,35 +251,128 @@ async function paypalCreate(env: ShopEnv, origin: string, orderNo: string, total
   if (!r.ok) { console.error('PayPal order failed', r.status); return null; }
   const d = await r.json() as {id: string; links?: {rel: string; href: string}[]};
   const href = d.links?.find(l => l.rel === 'payer-action' || l.rel === 'approve')?.href;
-  return href ? {id: d.id, url: href} : null;
+  if (!d.id || !href) return null;
+  try {
+    const link = new URL(href);
+    if (link.protocol !== 'https:' || link.hostname !== (env.PAYPAL_ENV === 'sandbox' ? 'www.sandbox.paypal.com' : 'www.paypal.com')) return null;
+  } catch { return null; }
+  return {id: d.id, url: href};
 }
 async function markPaid(env: ShopEnv, ctx: ExecutionContext | undefined, orderNo: string, amount: number, via: string) {
   const o = await env.DB!.prepare('SELECT thread_id,name,email,total,paid_at FROM shop_orders WHERE order_no=?').bind(orderNo).first<{thread_id: string; name: string; email: string; total: number; paid_at: number | null}>();
   if (!o || o.paid_at) return;
   const now = Date.now();
-  await env.DB!.batch([
+  const results = await env.DB!.batch([
     env.DB!.prepare("UPDATE shop_orders SET status='paid', paid_at=?, paid_by=?, updated_at=? WHERE order_no=? AND paid_at IS NULL").bind(now, via, now, orderNo),
-    env.DB!.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'studio',?,?,?)").bind(o.thread_id, `Payment received for ${orderNo}: ${money(amount)} via ${via}. We’ll send your proof shortly.`, now, 'paid-' + orderNo),
+    env.DB!.prepare("INSERT OR IGNORE INTO chat_messages (thread_id,sender,body,created_at,client_id) SELECT ?,'studio',?,?,? WHERE EXISTS (SELECT 1 FROM shop_orders WHERE order_no=? AND paid_at=? AND paid_by=?)").bind(o.thread_id, `Payment received for ${orderNo}: ${money(amount)} via ${via}. We’ll send your proof shortly.`, now, 'paid-' + orderNo, orderNo, now, via),
     env.DB!.prepare("UPDATE chat_threads SET updated_at=? WHERE id=?").bind(now, o.thread_id),
   ]);
+  if (!results[0].meta.changes) return;
   const a = notifyOwner(env, {kind: 'message', name: o.name, email: o.email, subject: `PAID ${orderNo}`, message: `${via} payment received: ${money(amount)}`}).catch(() => undefined);
   if (ctx) ctx.waitUntil(a); else await a;
 }
+type PayPalOrder = {id?: string; status?: string; intent?: string; purchase_units?: {reference_id?: string; custom_id?: string; amount?: {value?: string; currency_code?: string}; payments?: {captures?: {id?: string; status?: string; amount?: {value?: string; currency_code?: string}}[]}}[]};
+type PayPalLocalOrder = {order_no: string; total: number; stripe_session: string | null; paid_at: number | null; paid_by: string | null};
+
+async function reconcilePayPal(env: ShopEnv, ctx: ExecutionContext | undefined, o: PayPalLocalOrder, ppId: string, captureApproved: boolean, captureId?: string) {
+  if (o.stripe_session !== 'pp:' + ppId) throw new Error('PayPal order binding mismatch');
+  if (o.paid_at) {
+    if (o.paid_by !== 'PayPal') throw new Error('Order already paid by another method');
+    return;
+  }
+  if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET || !['sandbox', 'live'].includes(env.PAYPAL_ENV || '')) throw new Error('PayPal credentials not configured');
+  const token = await ppToken(env);
+  if (!token) throw new Error('PayPal authentication failed');
+  const endpoint = `${ppBase(env)}/v2/checkout/orders/${encodeURIComponent(ppId)}`;
+  const lookup = async () => {
+    const r = await fetch(endpoint, {headers: {Authorization: 'Bearer ' + token}, signal: AbortSignal.timeout(10000)});
+    if (!r.ok) throw new Error('PayPal order lookup failed');
+    return await r.json() as PayPalOrder;
+  };
+  const validOrder = (d: PayPalOrder) => {
+    const unit = d.purchase_units?.[0];
+    return d.id === ppId && d.intent === 'CAPTURE' && d.purchase_units?.length === 1 &&
+      unit?.reference_id === o.order_no && unit.custom_id === o.order_no &&
+      unit.amount?.currency_code === 'USD' && unit.amount.value === o.total.toFixed(2);
+  };
+  let d = await lookup();
+  if (!validOrder(d)) throw new Error('PayPal order details did not match');
+  if (d.status === 'APPROVED' && captureApproved) {
+    try {
+      const r = await fetch(endpoint + '/capture', {method: 'POST', signal: AbortSignal.timeout(15000),
+        headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'PayPal-Request-Id': 'cap-' + o.order_no, Prefer: 'return=representation'}, body: '{}'});
+      d = r.ok ? await r.json() as PayPalOrder : await lookup();
+    } catch {
+      console.error('PayPal capture request failed; checking order');
+      d = await lookup();
+    }
+    if (!d.purchase_units || !d.intent) d = await lookup();
+  }
+  const captures = d.purchase_units?.[0]?.payments?.captures, cap = captures?.[0];
+  if (!validOrder(d) || d.status !== 'COMPLETED' || captures?.length !== 1 || !cap?.id ||
+      (captureId && cap.id !== captureId) || cap.status !== 'COMPLETED' ||
+      cap.amount?.currency_code !== 'USD' || cap.amount.value !== o.total.toFixed(2)) throw new Error('PayPal capture not verified');
+  await markPaid(env, ctx, o.order_no, o.total, 'PayPal');
+  const saved = await env.DB!.prepare('SELECT paid_at,paid_by FROM shop_orders WHERE order_no=?').bind(o.order_no).first<{paid_at: number | null; paid_by: string | null}>();
+  if (!saved?.paid_at || saved.paid_by !== 'PayPal') throw new Error('PayPal payment could not be recorded');
+}
+
 async function paypalReturn(request: Request, env: ShopEnv, ctx?: ExecutionContext) {
   const u = new URL(request.url), orderNo = u.searchParams.get('order') || '', ppId = u.searchParams.get('token') || '';
   const back = (paid: number) => Response.redirect(`${u.origin}/order/thanks/?order=${encodeURIComponent(orderNo)}&paid=${paid}`, 302);
-  const o = await env.DB!.prepare('SELECT total,stripe_session FROM shop_orders WHERE order_no=?').bind(orderNo).first<{total: number; stripe_session: string | null}>();
+  const o = await env.DB!.prepare('SELECT order_no,total,stripe_session,paid_at,paid_by FROM shop_orders WHERE order_no=?').bind(orderNo).first<PayPalLocalOrder>();
   if (!o || o.stripe_session !== 'pp:' + ppId) return back(0);
-  const t = await ppToken(env); if (!t) return back(0);
-  const r = await fetch(`${ppBase(env)}/v2/checkout/orders/${encodeURIComponent(ppId)}/capture`, {method: 'POST', signal: AbortSignal.timeout(15000),
-    headers: {Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', 'PayPal-Request-Id': 'cap-' + orderNo}, body: '{}'});
-  const d = await r.json().catch(() => ({})) as any;
-  const cap = d?.purchase_units?.[0]?.payments?.captures?.[0];
-  if (d?.status === 'COMPLETED' && cap?.status === 'COMPLETED' && Math.abs(Number(cap.amount?.value) - o.total) < 0.005 && cap.amount?.currency_code === 'USD') {
-    await markPaid(env, ctx, orderNo, o.total, 'PayPal');
-    return back(1);
+  await reconcilePayPal(env, ctx, o, ppId, true);
+  return back(1);
+}
+
+async function paypalWebhook(request: Request, env: ShopEnv, ctx?: ExecutionContext) {
+  if (!env.PAYPAL_WEBHOOK_ID || !env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET || !['sandbox', 'live'].includes(env.PAYPAL_ENV || '')) throw new HttpError(503, 'PayPal webhook is not configured.');
+  const headers: Record<string, string> = {};
+  for (const [field, header] of Object.entries({auth_algo: 'paypal-auth-algo', cert_url: 'paypal-cert-url', transmission_id: 'paypal-transmission-id', transmission_sig: 'paypal-transmission-sig', transmission_time: 'paypal-transmission-time'})) {
+    const value = request.headers.get(header);
+    if (!value || value.length > 2048) throw new HttpError(400, 'Invalid PayPal webhook headers.');
+    headers[field] = value;
   }
-  return back(0);
+  if (Number(request.headers.get('content-length')) > 262144) throw new HttpError(413, 'Webhook is too large.');
+  const reader = request.body?.getReader();
+  if (!reader) throw new HttpError(400, 'Invalid PayPal webhook.');
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  while (true) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    length += value.length;
+    if (length > 262144) { await reader.cancel(); throw new HttpError(413, 'Webhook is too large.'); }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(length);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
+  let event: {id?: string; event_type?: string; resource?: {id?: string; supplementary_data?: {related_ids?: {order_id?: string}}}};
+  try { event = JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new HttpError(400, 'Invalid PayPal webhook.'); }
+  if (!event || typeof event.id !== 'string' || !event.id || event.id.length > 128 || typeof event.event_type !== 'string') throw new HttpError(400, 'Invalid PayPal webhook.');
+  const token = await ppToken(env);
+  if (!token) throw new HttpError(503, 'PayPal verification unavailable.');
+  const verification = await fetch(ppBase(env) + '/v1/notifications/verify-webhook-signature', {method: 'POST', signal: AbortSignal.timeout(10000),
+    headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'},
+    body: JSON.stringify({...headers, webhook_id: env.PAYPAL_WEBHOOK_ID, webhook_event: event})});
+  if (!verification.ok) throw new HttpError(503, 'PayPal verification unavailable.');
+  if ((await verification.json() as {verification_status?: string}).verification_status !== 'SUCCESS') throw new HttpError(400, 'Invalid PayPal webhook signature.');
+  const seen = await env.DB!.prepare('SELECT event_id FROM paypal_webhook_events WHERE event_id=?').bind(event.id).first();
+  if (seen) return json({received: true});
+  if (event.event_type === 'CHECKOUT.ORDER.APPROVED' || event.event_type === 'PAYMENT.CAPTURE.COMPLETED') {
+    const approved = event.event_type === 'CHECKOUT.ORDER.APPROVED';
+    const ppId = approved ? event.resource?.id : event.resource?.supplementary_data?.related_ids?.order_id;
+    const captureId = approved ? undefined : event.resource?.id;
+    if (typeof ppId !== 'string' || !/^[A-Za-z0-9-]{1,128}$/.test(ppId) ||
+        (!approved && (typeof captureId !== 'string' || !/^[A-Za-z0-9-]{1,128}$/.test(captureId)))) throw new HttpError(400, 'Invalid PayPal event resource.');
+    const o = await env.DB!.prepare('SELECT order_no,total,stripe_session,paid_at,paid_by FROM shop_orders WHERE stripe_session=?').bind('pp:' + ppId).first<PayPalLocalOrder>();
+    if (!o) throw new HttpError(503, 'PayPal order not yet available for reconciliation.');
+    await reconcilePayPal(env, ctx, o, ppId, approved, captureId);
+  }
+  await env.DB!.prepare('INSERT OR IGNORE INTO paypal_webhook_events (event_id,processed_at) VALUES (?,?)').bind(event.id, Date.now()).run();
+  return json({received: true});
 }
 
 const B64 = /^[A-Za-z0-9+/]+=*$/;
@@ -276,12 +404,27 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
     const path = new URL(request.url).pathname.replace(/\/$/, '');
     const dm = path.match(/^\/api\/shop\/design\/([a-f0-9]{24})\/(front|back)\.jpg$/);
     if (request.method === 'GET' && dm) return await designImage(env, dm[1], dm[2]);
-    if (request.method === 'GET' && path === '/api/shop/payments') return json({stripe: !!env.STRIPE_SECRET_KEY, paypal: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET)});
-    if (request.method === 'GET' && path === '/api/shop/paypal-return') return await paypalReturn(request, env, ctx);
+    if (request.method === 'GET' && path === '/api/shop/payments') return json({stripe: !!env.STRIPE_SECRET_KEY, paypal: paypalConfigured(env, new URL(request.url).origin)});
+    if (request.method === 'GET' && path === '/api/shop/paypal-return') {
+      try { return await paypalReturn(request, env, ctx); }
+      catch {
+        console.error('PayPal return failed');
+        const u = new URL(request.url);
+        return Response.redirect(`${u.origin}/order/thanks/?order=${encodeURIComponent(u.searchParams.get('order') || '')}&paid=0`, 302);
+      }
+    }
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
     if (path === '/api/shop/design') return await saveDesign(request, env);
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);
     if (path === '/api/shop/stripe-webhook') return await stripeWebhook(request, env, ctx);
+    if (path === '/api/shop/paypal-webhook') {
+      try { return await paypalWebhook(request, env, ctx); }
+      catch (e) {
+        if (e instanceof HttpError) throw e;
+        console.error('PayPal webhook reconciliation failed');
+        return json({error: 'PayPal reconciliation unavailable; retry later.'}, 503);
+      }
+    }
     throw new HttpError(404, 'Not found.');
   } catch (e) {
     if (e instanceof HttpError) return json({error: e.message}, e.status);

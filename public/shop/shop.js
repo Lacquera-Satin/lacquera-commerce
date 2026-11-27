@@ -321,6 +321,12 @@ async function initCheckout() {
 function initThanks() {
   const el = $('#lqx-order-no'); if (!el) return;
   const id = new URLSearchParams(location.search).get('order'); if (id) el.textContent = id;
+  if (new URLSearchParams(location.search).get('paid') === '0') {
+    const notice = document.createElement('p');
+    notice.className = 'lqx-msg is-err';
+    notice.textContent = 'Payment was not confirmed. If PayPal shows a charge, please contact the studio with your order number before trying again.';
+    el.closest('.lqx-lead').after(notice);
+  }
 }
 
 function initGallery() {
