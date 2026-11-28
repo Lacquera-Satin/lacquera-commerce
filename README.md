@@ -13,6 +13,8 @@ npm run dev
 
 浏览器打开 `http://127.0.0.1:8788/`。后台为 `/admin/login/`。本地需要 `.dev.vars` 才能测试首次启用；此文件不得上传到 GitHub。
 
+Studio 的隔离数据库预览、工作流和迁移注意事项见 [后台说明](docs/studio-admin.md)。
+
 ## 内容更新
 
 现有页面在 `public/`。产品、价格和案例的源数据分别在 `catalog.json`、`print-prices.json`、`retail-prices.json`、`case-studies.json` 和 `brand-experience.json`。修改源数据后运行 `npm run content` 生成相关页面，再运行 `npm run check`、`npm run test`。图片保留在 `public/` 内，整站部署时一起上传。

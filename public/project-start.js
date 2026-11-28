@@ -217,8 +217,8 @@
         const chat = await waitForChat();
         await chat.submitBrief(prepared.payload);
         showStatus('Your free Sample Kit request is saved. Shipping is pending confirmation for your destination. The studio can reply in the chat on this browser.', 'success');
-      } catch (_) {
-        showStatus('Your request could not be confirmed. Your details are kept; please try again. The kit is free, and shipping will be confirmed for your destination.', 'error');
+      } catch (error) {
+        showStatus(error.message || 'Your request could not be confirmed. Your details are kept; please try again.', 'error');
       } finally {
         busy = false;
         for (const [field, disabled] of disabledStates) field.disabled = disabled;

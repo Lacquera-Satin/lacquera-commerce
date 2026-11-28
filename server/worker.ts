@@ -78,7 +78,7 @@ export default {
         result.headers.set('CDN-Cache-Control', 'no-store');
         result.headers.set('X-Lacquera-Opening', 'v41');
       }
-      if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/')) {
+      if (url.pathname.startsWith('/admin') || url.pathname === '/studio' || url.pathname === '/studio/' || url.pathname.startsWith('/api/')) {
         result.headers.set('Cache-Control', 'no-store, private');
         result.headers.set('Referrer-Policy', 'no-referrer');
         result.headers.set('X-Robots-Tag', 'noindex, nofollow');

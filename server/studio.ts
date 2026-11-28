@@ -1,5 +1,7 @@
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
+import {handleStudioWorkflows} from './studio-workflows';
+import shopSettings from '../public/shop/settings.json';
 type Env=NotifyEnv&{DB?:D1Database;ADMIN_EMAIL?:string;CUSTOMER_ACCOUNTS_ENABLED?:string;CUSTOMER_EMAIL_FROM?:string};
 // Alert the owner's phone without delaying or breaking the customer's request.
 async function alertOwner(env:Env,ctx:ExecutionContext|undefined,alert:Alert){const job=notifyOwner(env,alert).catch(()=>undefined);if(ctx)ctx.waitUntil(job);else await job;}
@@ -18,7 +20,7 @@ async function visitor(request:Request,db:D1Database):Promise<Visitor|null>{cons
 async function requireVisitor(request:Request,db:D1Database){const v=await visitor(request,db);if(!v)throw new ApiError(401,'Open the chat again to start a secure conversation.');return v;}
 
 async function thread(db:D1Database,id:string,v?:Visitor){const t=await db.prepare('SELECT * FROM chat_threads WHERE id=?'+(v?' AND visitor_id=?':'')).bind(...(v?[id,v.id]:[id])).first<Thread>();if(!t)throw new ApiError(404,'Conversation not found.');return t;}
-async function publicSettings(db:D1Database){const rows=await db.prepare('SELECT key,value FROM studio_settings').all<{key:string;value:string}>();const values=Object.fromEntries(rows.results.map(r=>[r.key,r.value]));return {online:values.available==='true'&&Number(values.last_online)>Date.now()-65000,socials:{...defaults,...safeSocials(values)},awayMessage:values.away_message||'Leave a message. We will reply here; add your email if you would like us to contact you there.'};}
+async function publicSettings(db:D1Database){const rows=await db.prepare('SELECT key,value FROM studio_settings').all<{key:string;value:string}>();const values=Object.fromEntries(rows.results.map(r=>[r.key,r.value]));return {online:values.available==='true'&&Number(values.last_online)>Date.now()-65000,available:values.available==='true',socials:{...defaults,...safeSocials(values)},awayMessage:values.away_message||'Leave a message. We will reply here; add your email if you would like us to contact you there.',contactEmail:values.contact_email||'lacqueras@gmail.com',announcement:values.announcement||'',samplesEnabled:values.samples_enabled!=='false',freeShipping:values.free_shipping===undefined?shopSettings.shipping.freeOver:(values.free_shipping?Number(values.free_shipping):null)};}
 function safeSocials(values:Record<string,string>){const out:Record<string,string>={};for(const key of ['instagram','x','xiaohongshu','facebook','telegram']){const value=values['social_'+key];if(value&&validSocial(key,value))out[key]=value;}return out;}
 function validSocial(key:string,value:string){try{const u=new URL(value);const domains:Record<string,string[]>= {instagram:['instagram.com','www.instagram.com'],x:['x.com','www.x.com','twitter.com','www.twitter.com'],xiaohongshu:['xiaohongshu.com','www.xiaohongshu.com','xhslink.com'],facebook:['facebook.com','www.facebook.com','m.facebook.com','fb.me'],telegram:['t.me','www.t.me','telegram.me','www.telegram.me']};return u.protocol==='https:'&&!u.username&&!u.password&&domains[key]?.includes(u.hostname);}catch{return false;}}
 export async function handleStudio(request:Request,env:Env,user:{email:string}|null=null,ctx?:ExecutionContext){try{
@@ -56,6 +58,7 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  
  if(path.startsWith('admin/')&&!user)throw new ApiError(401,'Administrator access is required.');
+ if(path.startsWith('admin/workflows'))return (await handleStudioWorkflows(request,db,path))!;
  if(path==='session'&&request.method==='POST'){
    const v=await visitor(request,db);if(v)return json({ready:true});
    await rate(db,'sessions:'+await hash(request.headers.get('cf-connecting-ip')||'local'),20,3600000);
@@ -71,21 +74,35 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  if(path==='threads'&&request.method==='POST'){
    const v=await requireVisitor(request,db),b=await body(request),name=str(b.name,100,true),address=email(b.email),subject=str(b.subject,120)||'A new project',context=str(b.context,12000),message=str(b.message,2000,true),clientId=ident(b.clientId);
    const existing=await db.prepare('SELECT id FROM chat_threads WHERE visitor_id=? AND request_key=?').bind(v.id,clientId).first<{id:string}>();if(existing)return json({id:existing.id});
+   if(['Free Sample Kit request','Material sample request'].includes(subject)&&!(await publicSettings(db)).samplesEnabled)throw new ApiError(403,'Sample requests are currently unavailable. Please contact the studio.');
    await rate(db,'threads:'+v.id,10,86400000);const id=crypto.randomUUID(),now=Date.now();
    const customer=env.CUSTOMER_ACCOUNTS_ENABLED==='true'&&env.CUSTOMER_EMAIL_FROM&&env.RESEND_API_KEY?await customerIdentity(request,db):null;
    await db.batch([db.prepare('INSERT INTO chat_threads (id,visitor_id,name,email,subject,context,status,created_at,updated_at,request_key) VALUES (?,?,?,?,?,?,\'open\',?,?,?)').bind(id,v.id,name,address,subject,context,now,now,clientId),db.prepare('INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,\'visitor\',?,?,?)').bind(id,message,now,clientId),...(customer?[db.prepare('INSERT INTO customer_request_links(thread_id,customer_id,linked_at) VALUES(?,?,?)').bind(id,customer.id,now)]:[])]);
    await alertOwner(env,ctx,{kind:'inquiry',name,email:address,subject,message,context});
    return json({id},201);
  }
- const guestMatch=path.match(/^threads\/([\w-]+)(?:\/(messages|read))?$/);
+ const guestMatch=path.match(/^threads\/([\w-]+)(?:\/(messages|read|proof-approve))?$/);
  if(guestMatch){const v=await requireVisitor(request,db),t=await thread(db,guestMatch[1],v);const action=guestMatch[2];
-   if(request.method==='GET'&&!action){const rows=await db.prepare('SELECT id,sender,body,created_at FROM chat_messages WHERE thread_id=? ORDER BY id LIMIT 500').bind(t.id).all();return json({thread:{id:t.id,name:t.name,email:t.email,subject:t.subject,context:t.context,status:t.status},messages:rows.results,...await publicSettings(db)});}
+   if(request.method==='GET'&&!action){const rows=await db.prepare('SELECT id,sender,body,created_at FROM chat_messages WHERE thread_id=? ORDER BY id LIMIT 500').bind(t.id).all();const proof=await db.prepare("SELECT o.order_no,w.proof,w.proof_revision FROM shop_orders o JOIN studio_order_workflows w ON w.order_no=o.order_no WHERE o.thread_id=? AND o.status!='cancelled' AND w.stage='awaiting_customer'").bind(t.id).first();return json({thread:{id:t.id,name:t.name,email:t.email,subject:t.subject,context:t.context,status:t.status},messages:rows.results,proof,...await publicSettings(db)});}
+   if(request.method==='POST'&&action==='proof-approve'){
+     const b=await body(request),revision=ident(b.revision),now=Date.now(),key=crypto.randomUUID();
+     const count=await db.prepare('SELECT count(*) n FROM chat_messages WHERE thread_id=?').bind(t.id).first<{n:number}>();
+     if((count?.n||0)>=500)throw new ApiError(409,'This conversation is full; please contact the studio.');
+     const results=await db.batch([
+       db.prepare("UPDATE studio_order_workflows SET stage='approved',approved_at=?,updated_at=? WHERE proof_revision=? AND stage='awaiting_customer' AND order_no IN (SELECT order_no FROM shop_orders WHERE thread_id=? AND status!='cancelled')").bind(now,now,revision,t.id),
+       db.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) SELECT ?,'visitor','I approve the current proof for production.',?,? WHERE changes()>0").bind(t.id,now,key),
+       db.prepare("UPDATE chat_threads SET status='open',updated_at=? WHERE id=? AND EXISTS (SELECT 1 FROM chat_messages WHERE thread_id=? AND client_id=?)").bind(now,t.id,t.id,key)
+     ]);
+     if(!results[0].meta.changes||!results[1].meta.changes)throw new ApiError(409,'This proof has changed or was already approved. Please refresh the conversation.');
+     return json({ok:true});
+   }
    if(request.method==='POST'&&action==='read'){const b=await body(request),id=Number(b.id);if(!Number.isSafeInteger(id)||id<0)throw new ApiError(400,'Invalid message.');await db.prepare('UPDATE chat_threads SET visitor_seen_id=max(visitor_seen_id,?) WHERE id=?').bind(id,t.id).run();return json({ok:true});}
    if(request.method==='POST'&&action==='messages')return await addMessage(request,db,t,'visitor',env,ctx);
  }
  if(path==='admin/threads'&&request.method==='GET'){
    const q=(url.searchParams.get('q')||'').slice(0,100),status=url.searchParams.get('status')||'open',before=Number(url.searchParams.get('before')||Number.MAX_SAFE_INTEGER),beforeId=url.searchParams.get('beforeId')||'~';
-   const rows=await db.prepare("SELECT t.*,(SELECT body FROM chat_messages m WHERE m.thread_id=t.id ORDER BY m.id DESC LIMIT 1) last_message,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id) unread FROM chat_threads t WHERE (?='all' OR status=?) AND (?='' OR instr(lower(name||' '||email||' '||subject),lower(?))>0) AND (updated_at<? OR (updated_at=? AND id<?)) ORDER BY updated_at DESC,id DESC LIMIT 50").bind(status,status,q,q,before,before,beforeId).all();
+   const unreadOnly=url.searchParams.get('unread')==='1';
+   const rows=await db.prepare("SELECT t.*,(SELECT body FROM chat_messages m WHERE m.thread_id=t.id ORDER BY m.id DESC LIMIT 1) last_message,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id) unread FROM chat_threads t WHERE (?='all' OR status=?) AND (?='' OR instr(lower(name||' '||email||' '||subject),lower(?))>0) AND (?=0 OR EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id)) AND (updated_at<? OR (updated_at=? AND id<?)) ORDER BY updated_at DESC,id DESC LIMIT 50").bind(status,status,q,q,unreadOnly?1:0,before,before,beforeId).all();
    const totals=await db.prepare("SELECT count(*) total,sum(CASE WHEN status='open' THEN 1 ELSE 0 END) open,(SELECT count(*) FROM chat_messages m JOIN chat_threads c ON c.id=m.thread_id WHERE m.sender='visitor' AND m.id>c.admin_seen_id) unread FROM chat_threads").first();return json({threads:rows.results,totals});
  }
  const adminMatch=path.match(/^admin\/threads\/([\w-]+)(?:\/(messages|read|status))?$/);
@@ -96,10 +113,14 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    if(request.method==='POST'&&action==='status'){const b=await body(request);if(!['open','closed'].includes(String(b.status)))throw new ApiError(400,'Invalid status.');await db.prepare('UPDATE chat_threads SET status=?,updated_at=? WHERE id=?').bind(b.status,Date.now(),t.id).run();return json({ok:true});}
  }
  if(path==='admin/presence'&&request.method==='POST'){const b=await body(request);const online=b.available===true;await db.batch([db.prepare("INSERT INTO studio_settings(key,value) VALUES('available',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(online)),db.prepare("INSERT INTO studio_settings(key,value) VALUES('last_online',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(Date.now()))]);return json({online});}
- if(path==='admin/settings'&&request.method==='GET'){const values=await publicSettings(db);return json(values);}
+ if(path==='admin/settings'&&request.method==='GET'){const values=await publicSettings(db);const quick=await db.prepare("SELECT value FROM studio_settings WHERE key='quick_reply'").first<{value:string}>();return json({...values,quickReply:quick?.value||''});}
  if(path==='admin/settings'&&request.method==='POST'){
    const b=await body(request),statements=[];for(const key of ['instagram','x','xiaohongshu','facebook','telegram']){if(b[key]===undefined)continue;const v=str(b[key],500);if(v&&!validSocial(key,v))throw new ApiError(400,'Please use a valid HTTPS profile link for '+key+'.');statements.push(db.prepare('INSERT INTO studio_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind('social_'+key,v));}
    if(b.awayMessage!==undefined)statements.push(db.prepare("INSERT INTO studio_settings(key,value) VALUES('away_message',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(str(b.awayMessage,400,true)));
+   if(b.contactEmail!==undefined){const value=email(b.contactEmail);if(!value)throw new ApiError(400,'Enter a contact email.');statements.push(db.prepare("INSERT INTO studio_settings(key,value) VALUES('contact_email',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(value));}
+   for(const [field,key,max] of [['announcement','announcement',300],['quickReply','quick_reply',2000]] as const)if(b[field]!==undefined)statements.push(db.prepare('INSERT INTO studio_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind(key,str(b[field],max)));
+   for(const [field,key] of [['samplesEnabled','samples_enabled'],['available','available']] as const)if(b[field]!==undefined){if(typeof b[field]!=='boolean')throw new ApiError(400,'Invalid setting.');statements.push(db.prepare('INSERT INTO studio_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').bind(key,String(b[field])));}
+   if(b.freeShipping!==undefined){const value=str(b.freeShipping,20);if(value&&!/^(?:0|[1-9]\d{0,7})(?:\.\d{1,2})?$/.test(value))throw new ApiError(400,'Enter a valid free shipping threshold.');if(value&&Number(value)<=0)throw new ApiError(400,'Free shipping threshold must be greater than zero.');statements.push(db.prepare("INSERT INTO studio_settings(key,value) VALUES('free_shipping',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(value));}
    if(statements.length)await db.batch(statements);return json({ok:true});
  }
  // ===== PRODUCT API (admin only) =====
@@ -203,6 +224,22 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    }
  }
  // ===== ORDERS API =====
+ if(path==='admin/order-search'&&request.method==='GET'){
+   const q=str(url.searchParams.get('q')||'',100),offset=Number(url.searchParams.get('offset')||0);
+   const status=str(url.searchParams.get('status')||'',40);
+   if(!Number.isSafeInteger(offset)||offset<0||offset>1000000)throw new ApiError(400,'Invalid page.');
+   if(status&&!['awaiting_payment','proofing','awaiting_customer','approved','production','shipped','cancelled'].includes(status))throw new ApiError(400,'Invalid order status.');
+   const rows=await db.prepare("SELECT o.order_no,o.name,o.email,o.items,o.total,o.status,o.paid_at,o.created_at,o.thread_id,coalesce(n.note,'') note,coalesce(w.stage,'proofing') stage,w.proof,w.approved_at,w.carrier,w.tracking FROM shop_orders o LEFT JOIN admin_order_notes n ON n.order_no=o.order_no LEFT JOIN studio_order_workflows w ON w.order_no=o.order_no WHERE (?='' OR instr(lower(o.order_no||' '||o.name||' '||o.email||' '||o.items),lower(?))>0) AND (?='' OR (?='awaiting_payment' AND o.status='awaiting_payment' AND o.paid_at IS NULL) OR (?='cancelled' AND o.status='cancelled') OR (o.status!='cancelled' AND coalesce(w.stage,'proofing')=? AND ? NOT IN ('awaiting_payment','cancelled'))) ORDER BY o.created_at DESC,o.order_no DESC LIMIT 101 OFFSET ?").bind(q,q,status,status,status,status,status,offset).all();
+   return json({orders:rows.results.slice(0,100),hasMore:rows.results.length>100});
+ }
+ const noteMatch=path.match(/^admin\/order-note\/([\w-]+)$/);
+ if(noteMatch&&request.method==='POST'){
+   const b=await body(request),note=str(b.note,2000),orderNo=noteMatch[1];
+   const order=await db.prepare('SELECT order_no FROM shop_orders WHERE order_no=?').bind(orderNo).first();
+   if(!order)throw new ApiError(404,'Order not found.');
+   await db.prepare('INSERT INTO admin_order_notes(order_no,note,updated_at,updated_by) VALUES(?,?,?,?) ON CONFLICT(order_no) DO UPDATE SET note=excluded.note,updated_at=excluded.updated_at,updated_by=excluded.updated_by').bind(orderNo,note,Date.now(),user!.email).run();
+   return json({ok:true});
+ }
  if(path.match(/^admin\/orders/)){
    if(path==='admin/orders'&&request.method==='GET'){
      const before=Number(url.searchParams.get('before')||Number.MAX_SAFE_INTEGER);
@@ -212,15 +249,17 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    const paidMatch=path.match(/^admin\/orders\/([\w-]+)\/paid$/);
    if(paidMatch&&request.method==='POST'){
      const orderNo=paidMatch[1];
-     const o=await db.prepare('SELECT order_no,thread_id,name,email,total,paid_at FROM shop_orders WHERE order_no=?').bind(orderNo).first<{order_no:string;thread_id:string;name:string;email:string;total:number;paid_at:number|null}>();
+     const o=await db.prepare('SELECT order_no,thread_id,name,email,total,paid_at,status FROM shop_orders WHERE order_no=?').bind(orderNo).first<{order_no:string;thread_id:string;name:string;email:string;total:number;paid_at:number|null;status:string}>();
      if(!o)throw new ApiError(404,'Order not found.');
      if(o.paid_at)return json({ok:true,already:true,paid_at:o.paid_at});
+     if(o.status==='cancelled')throw new ApiError(409,'This order is cancelled.');
      const now=Date.now();
-     await db.batch([
-       db.prepare("UPDATE shop_orders SET status='paid',paid_at=?,paid_by=?,updated_at=? WHERE order_no=? AND paid_at IS NULL").bind(now,user?.email||'admin',now,orderNo),
-       db.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) VALUES(?,'studio',?,?,?)").bind(o.thread_id,`Payment confirmed for ${orderNo}. We will send your proof shortly.`,now,'paid-'+orderNo),
-       db.prepare('UPDATE chat_threads SET updated_at=? WHERE id=?').bind(now,o.thread_id),
+     const results=await db.batch([
+       db.prepare("UPDATE shop_orders SET status='paid',paid_at=?,paid_by=?,updated_at=? WHERE order_no=? AND paid_at IS NULL AND status!='cancelled'").bind(now,user!.email,now,orderNo),
+       db.prepare("INSERT OR IGNORE INTO chat_messages(thread_id,sender,body,created_at,client_id) SELECT ?,'studio',?,?,? WHERE changes()>0").bind(o.thread_id,`Payment confirmed for ${orderNo}. We will send your proof shortly.`,now,'paid-'+orderNo),
+       db.prepare("UPDATE chat_threads SET updated_at=? WHERE id=? AND EXISTS (SELECT 1 FROM shop_orders WHERE order_no=? AND paid_at=?)").bind(now,o.thread_id,orderNo,now),
      ]);
+     if(!results[0].meta.changes)throw new ApiError(409,'The order changed; refresh before recording payment.');
      return json({ok:true,paid_at:now});
    }
    if(path==='admin/orders'&&request.method==='POST'){

@@ -61,8 +61,9 @@ async function visitorId(request: Request, db: D1Database, secure: boolean) {
   return {id, cookie: `lacquera_visitor=${fresh}; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000${secure ? '; Secure' : ''}`};
 }
 
-function shippingFor(country: string, speed: string, subtotal: number): number | null {
+function shippingFor(country: string, speed: string, subtotal: number, freeOver: number | null): number | null {
   const s = (settings as any).shipping;
+  if (speed !== 'express' && freeOver && subtotal >= freeOver) return 0;
   if (!s?.enabled) return null;
   const zone = s.zones.find((z: any) => z.countries.includes(country)) || s.zones.find((z: any) => z.countries.includes('*'));
   const r = zone?.rates?.[speed === 'express' ? 'express' : 'standard'];
@@ -131,8 +132,13 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const subtotal = Math.round(priced.reduce((s, p) => s + p.q.total, 0) * 100) / 100;
   if (priced.some(p => !Number.isFinite(p.q.total) || p.q.total < 0)) throw new HttpError(400, 'This order needs a price confirmation.');
   const quoted = priced.some(p => p.q.quoted.length);
-  const ship = shippingFor(customer.country, customer.speed, subtotal);
+  const threshold = await db.prepare("SELECT value FROM studio_settings WHERE key='free_shipping'").first<{value:string}>();
+  const freeOver = threshold ? (threshold.value ? Number(threshold.value) : null) : (settings.shipping.freeOver as number | null);
+  if (freeOver !== null && (!Number.isFinite(freeOver) || freeOver <= 0)) throw new HttpError(503, 'Shipping settings are unavailable. Please contact the studio.');
+  const ship = shippingFor(customer.country, customer.speed, subtotal, freeOver);
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
+  if (b.expectedTotal !== undefined && (typeof b.expectedTotal !== 'number' || !Number.isFinite(b.expectedTotal) || Math.round(b.expectedTotal*100)!==Math.round(total*100))) throw new HttpError(409, 'Shipping or pricing changed. Please reload checkout and review the total.');
+  if (b.expectedShipping !== undefined && (b.expectedShipping !== null && (typeof b.expectedShipping !== 'number' || !Number.isFinite(b.expectedShipping)) || b.expectedShipping !== ship)) throw new HttpError(409, 'Shipping changed. Please reload checkout and review the delivery terms.');
   const mode = b.mode === 'pay' ? 'pay' : 'proof';
   const provider = b.provider === 'paypal' ? 'paypal' : 'stripe';
   if (mode === 'pay' && (!Number.isFinite(total) || total <= 0)) throw new HttpError(400, 'This order cannot be paid online.');

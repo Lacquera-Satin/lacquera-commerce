@@ -234,7 +234,8 @@ async function initConfigurator() {
 // ---------------------------------------------------------------- checkout
 async function initCheckout() {
   const root = $('#lqx-checkout'); if (!root) return;
-  const [c, settings, pays] = await Promise.all([catalog(), fetch('/shop/settings.json?v=42').then(r => r.json()), fetch('/api/shop/payments').then(r => r.json()).catch(() => ({}))]);
+  const [c, settings, pays, studio] = await Promise.all([catalog(), fetch('/shop/settings.json?v=42').then(r => r.json()), fetch('/api/shop/payments').then(r => r.json()).catch(() => ({})), fetch('/api/studio/settings').then(r => {if(!r.ok)throw Error('Shipping settings are unavailable. Please reload checkout.');return r.json();})]);
+  settings.shipping.freeOver = studio.freeShipping;
   let configPricing;
   if (cart.get().some(it => it.id === 'card-config')) {
     try {
@@ -265,12 +266,13 @@ async function initCheckout() {
     });
   }
   function shipping(subtotal) {
-    const s = settings.shipping; if (!s.enabled) return null;
-    const zone = s.zones.find(z => z.countries.includes(countrySel.value)) || s.zones.find(z => z.countries.includes('*'));
+    const s = settings.shipping;
     const speed = form.elements.speed?.value || 'standard';
+    if (speed === 'standard' && s.freeOver && subtotal >= s.freeOver) return 0;
+    if (!s.enabled) return null;
+    const zone = s.zones.find(z => z.countries.includes(countrySel.value)) || s.zones.find(z => z.countries.includes('*'));
     const rate = zone?.rates?.[speed];
     if (rate == null) return null;
-    if (speed === 'standard' && s.freeOver && subtotal >= s.freeOver) return 0;
     return rate;
   }
   function render() {
@@ -306,8 +308,9 @@ async function initCheckout() {
     try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}
     btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
     try {
+      const subtotal=lines().reduce((sum,x)=>sum+x.q.total,0), expectedShipping=shipping(subtotal);
       const res = await fetch('/api/shop/order', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
-        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: $('#lqx-co-submit').dataset.mode, provider, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd})});
+        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: $('#lqx-co-submit').dataset.mode, provider, expectedTotal: Math.round((subtotal+(expectedShipping||0))*100)/100, expectedShipping, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd})});
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'The order could not be sent. Please try again, or email the studio.');
       if (window.gtag) gtag('event', 'begin_checkout', {currency: 'USD', value: data.total});
@@ -336,4 +339,8 @@ function initGallery() {
   }));
 }
 
-initNav(); initSearch(); updateCount(); initGallery(); initConfigurator(); initCheckout(); initThanks();
+fetch('/api/studio/settings').then(r=>{if(!r.ok)throw Error('Studio settings unavailable');return r.json();}).then(data=>{
+ if(data.contactEmail)document.querySelectorAll('a[href^="mailto:lacqueras@gmail.com"]').forEach(a=>{a.href=a.getAttribute('href').replace('mailto:lacqueras@gmail.com','mailto:'+data.contactEmail);if(a.textContent.trim()==='lacqueras@gmail.com')a.textContent=data.contactEmail;});
+ if(data.announcement&&!document.querySelector('[data-studio-announcement]')){const banner=document.createElement('div');banner.dataset.studioAnnouncement='';banner.setAttribute('role','status');banner.textContent=data.announcement;banner.style.cssText='padding:10px 20px;text-align:center;background:#101e3a;color:white;font:14px/1.5 system-ui';document.body.prepend(banner);}
+}).catch(error=>console.error('Studio settings unavailable',error));
+initNav(); initSearch(); updateCount(); initGallery(); initConfigurator(); initCheckout().catch(error=>{const root=$('#lqx-checkout');if(root){root.hidden=false;root.textContent=error.message;}console.error('Checkout unavailable',error);}); initThanks();
