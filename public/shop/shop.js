@@ -67,9 +67,19 @@ function initSearch() {
 }
 
 // ---------------------------------------------------------------- cart (browser storage, no account needed)
-const sandbox = new URLSearchParams(location.search).get('sandbox') === 'paypal';
-const CART = sandbox ? 'lqx-paypal-test-cart' : 'lqx-cart-v1';
-const checkoutUrl = sandbox ? '/checkout/?sandbox=paypal' : '/checkout/';
+const CART = 'lqx-cart-v1';
+const checkoutUrl = '/checkout/';
+if (new URLSearchParams(location.search).get('sandbox') === 'paypal') {
+  try {
+    const old = JSON.parse(localStorage.getItem('lqx-paypal-test-cart') || '[]');
+    if (old.length) {
+      const items = JSON.parse(localStorage.getItem(CART) || '[]');
+      const keys = new Set(items.map(item => item.key));
+      localStorage.setItem(CART, JSON.stringify([...items, ...old.filter(item => !keys.has(item.key))]));
+      localStorage.removeItem('lqx-paypal-test-cart');
+    }
+  } catch {}
+}
 export const cart = {
   get() { try { return JSON.parse(localStorage.getItem(CART)) || []; } catch { return []; } },
   set(items) { try { localStorage.setItem(CART, JSON.stringify(items)); } catch {} updateCount(); },
@@ -86,7 +96,6 @@ const select = (name, opts, cur) => `<select name="${name}">${opts.map(o => `<op
 
 async function initConfigurator() {
   const root = $('#lqx-config'); if (!root) return;
-  if (sandbox) root.before(Object.assign(document.createElement('p'), {className:'lqx-lead', textContent:'PayPal Sandbox · Test order'}));
   const id = root.dataset.product, c = await catalog(), prod = P.PRODUCTS[id];
   let sel = P.defaults(c, id);
   // URL presets, e.g. ?size=5x7&qty=100
@@ -227,7 +236,7 @@ async function initConfigurator() {
     const b = e.target.closest('[data-go]'); if (!b) return;
     const q = root._quote; if (!q?.ok) return;
     cart.add({id, sel: structuredClone(sel), name: prod.name, image: root.dataset.image, total: q.total, lines: q.lines.map(l => l.label)});
-    if (!sandbox && window.gtag) gtag('event', 'add_to_cart', {currency: 'USD', value: q.total, items: [{item_id: id, item_name: prod.name, price: q.total}]});
+    if (window.gtag) gtag('event', 'add_to_cart', {currency: 'USD', value: q.total, items: [{item_id: id, item_name: prod.name, price: q.total}]});
     if (b.dataset.go === 'checkout') location.href = checkoutUrl;
     else toast(`Added to cart: ${esc(prod.name)} <a href="${checkoutUrl}">Checkout</a>`);
   });
@@ -299,11 +308,7 @@ async function initCheckout() {
     $('#lqx-speed').hidden = !settings.shipping.enabled;
     root.hidden = false;
   }
-  if (sandbox && cart.get().length) {
-    form.addEventListener('submit', e => e.preventDefault());
-    render();
-    const submit = $('#lqx-co-submit'), alternate = $('#lqx-co-paypal');
-    submit.remove(); alternate.remove();
+  if (pays.paypalSandbox && cart.get().length && lines().every(item => item.q.ok)) {
     const panel = document.createElement('section');
     panel.innerHTML = '<h2>PayPal Sandbox</h2><p>Test payment in USD. Use a personal sandbox buyer account.</p><div class="sandbox-buttons"></div><p role="status"></p>';
     form.append(panel);
@@ -314,12 +319,6 @@ async function initCheckout() {
       const subtotal = items.reduce((sum,item) => sum + item.q.total, 0);
       return (subtotal + (shipping(subtotal) || 0)).toFixed(2);
     };
-    const summary = () => { $('#lqx-co-how').textContent = 'Sandbox total: USD ' + amount(); };
-    summary(); form.addEventListener('change', summary);
-    list.addEventListener('click', e => {
-      const button = e.target.closest('[data-remove]');
-      if (button) { cart.remove(button.dataset.remove); location.reload(); }
-    });
     async function receipt(data){
       const res=await fetch('/api/studio/sandbox-receipts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       if(!res.ok)throw Error('Could not save sandbox order.');
@@ -336,7 +335,7 @@ async function initCheckout() {
       cart.set([]);
       location.assign('/order/thanks/sandbox/?capture='+encodeURIComponent(data.capture));
     }
-    if(sessionStorage.getItem('lacquera-sandbox-paid')){await finish();return;}
+    if(sessionStorage.getItem('lacquera-sandbox-paid')){render();$('#lqx-co-submit').hidden=true;await finish();return;}
     const sdk = document.createElement('script');
     const {clientId} = await import('/shop/paypal-sandbox.mjs');
     sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) + '&currency=USD&components=buttons&intent=capture';
@@ -363,7 +362,6 @@ async function initCheckout() {
       }).render(panel.querySelector('.sandbox-buttons')).catch(sdk.onerror);
     };
     document.head.append(sdk);
-    return;
   }
   list.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { cart.remove(b.dataset.remove); render(); } });
   form.addEventListener('change', e => { if (['country', 'speed', 'artwork'].includes(e.target.name)) render(); $('#lqx-link').hidden = form.elements.artwork.value !== 'link'; });

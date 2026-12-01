@@ -412,7 +412,11 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
     const path = new URL(request.url).pathname.replace(/\/$/, '');
     const dm = path.match(/^\/api\/shop\/design\/([a-f0-9]{24})\/(front|back)\.jpg$/);
     if (request.method === 'GET' && dm) return await designImage(env, dm[1], dm[2]);
-    if (request.method === 'GET' && path === '/api/shop/payments') return json({stripe: !!env.STRIPE_SECRET_KEY, paypal: paypalConfigured(await checkoutEnv(env), new URL(request.url).origin)});
+    if (request.method === 'GET' && path === '/api/shop/payments') {
+      const paypal = paypalConfigured(await checkoutEnv(env), new URL(request.url).origin);
+      const stripe = !!env.STRIPE_SECRET_KEY;
+      return json({stripe, paypal, paypalSandbox: !paypal && !stripe});
+    }
     if (request.method === 'GET' && path === '/api/shop/paypal-return') {
       try { return await paypalReturn(request, await checkoutEnv(env), ctx); }
       catch {
