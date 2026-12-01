@@ -127,6 +127,16 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     }
     if (request.method !== 'POST') throw new CustomerError(405, 'Method not allowed.');
     if (request.headers.get('origin') !== url.origin) throw new CustomerError(403, 'Please use the Lacquera website.');
+    if(action==='slider'){
+      const data=await customerBody(request),flow=String(data.flow);
+      if(!['login','register','forgot'].includes(flow))throw new CustomerError(400,'Invalid form.');
+      const ip=await customerTokenHash(request.headers.get('cf-connecting-ip')||'local');
+      await customerLimit(db,'customer:slider:'+ip,36);
+      await db.prepare('CREATE TABLE IF NOT EXISTS customer_slider(id TEXT PRIMARY KEY,ip TEXT,flow TEXT,expires INTEGER)').run();
+      const id=crypto.randomUUID(),now=Date.now();
+      await db.batch([db.prepare('DELETE FROM customer_slider WHERE expires<=?').bind(now),db.prepare('INSERT INTO customer_slider VALUES(?,?,?,?)').bind(id,ip,flow,now+300000)]);
+      return reply({id});
+    }
     if (action === 'logout') {
       const token = (request.headers.get('cookie') || '').split(';').map(s => s.trim()).find(s => s.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
       if (token && /^[a-f0-9]{64}$/.test(token)) await db.prepare('DELETE FROM customer_sessions WHERE token_hash=?').bind(await customerTokenHash(token)).run();
@@ -179,6 +189,13 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     const ip = await customerTokenHash(request.headers.get('cf-connecting-ip') || 'local');
     await customerLimit(db, `customer:${action}:ip:${ip}`, action === 'login' ? 12 : 8);
     const data = await customerBody(request);
+    if(['login','register','forgot'].includes(action)){
+      const id=String(data.sliderId||''),nonce=data.sliderProof;
+      if(!/^[a-f0-9-]{36}$/.test(id)||typeof nonce!=='number'||!Number.isSafeInteger(nonce)||nonce<0||
+        !(await customerTokenHash(id+':'+nonce)).startsWith('000'))throw new CustomerError(403,'Please complete the slider verification.');
+      const consumed=await db.prepare('DELETE FROM customer_slider WHERE id=? AND flow=? AND ip=? AND expires>?').bind(id,action,ip,Date.now()).run();
+      if(!consumed.meta.changes)throw new CustomerError(403,'Verification expired. Please slide again.');
+    }
     if (action === 'register' || action === 'forgot') {
       const email = emailValue(data.email);
       await customerLimit(db, `customer:mail:${await customerTokenHash(email)}`, 4);

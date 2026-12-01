@@ -52,6 +52,31 @@ if(french){
 }
 if(login){
   const status=$('#account-auth-status');let purpose='',token='';
+  const sliderChecks=new Map();
+  for(const flow of ['login','register','forgot']){
+    const form=login.querySelector('[data-auth-form="'+flow+'"]');
+    const label=document.createElement('label'),range=document.createElement('input'),hint=document.createElement('span');
+    range.type='range';range.min='0';range.max='100';range.value='0';range.style.cssText='width:100%;padding:0;min-height:32px;accent-color:#17325c;cursor:pointer';
+    const prompt=tr('Slide all the way right to verify','Faites glisser le curseur complètement à droite');
+    hint.textContent=prompt;hint.setAttribute('aria-live','polite');range.setAttribute('aria-label',prompt);label.append(hint,range);form.querySelector('[type=submit]').before(label);
+    let proof=null,validUntil=0,working=false;
+    const reset=()=>{proof=null;range.disabled=false;range.value='0';hint.textContent=prompt;};
+    range.addEventListener('change',async()=>{
+      if(range.value!=='100'||working)return;
+      working=true;range.disabled=true;hint.textContent=tr('Verifying…','Vérification…');
+      try{
+        const {id}=await api('slider',{flow});const encoder=new TextEncoder();
+        let nonce=0;
+        for(;;){
+          const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(id+':'+nonce)));
+          if(hash[0]===0&&hash[1]<16)break;
+          nonce++;
+        }
+        proof={sliderId:id,sliderProof:nonce};validUntil=Date.now()+285000;hint.textContent=tr('Verification complete','Vérification terminée');
+      }catch(e){reset();status.textContent=e.message;}finally{working=false;}
+    });
+    sliderChecks.set(flow,()=>{if(!proof||Date.now()>validUntil){if(!working)reset();range.focus();throw Error(prompt);}const result=proof;reset();return result;});
+  }
   function show(view){authView=view;showGoogle();$$('[data-auth-form]').forEach(form=>form.hidden=form.dataset.authForm!==view);$$('.account-auth-tabs [data-auth-view]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.authView===view)));status.textContent='';}
   function consumeHash(){const match=location.hash.match(/^#(verify|reset)=([a-f0-9]{64})$/);if(!match)return false;purpose=match[1];token=match[2];history.replaceState(null,'',location.pathname+location.search);$('#account-token-intro').textContent=purpose==='verify'?tr('Verify your email by choosing a password.','Vérifiez votre adresse en choisissant un mot de passe.'):tr('Choose a new password for your account.','Choisissez un nouveau mot de passe.');show('password');return true;}
   $$('[data-auth-view]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.authView)));
@@ -70,6 +95,7 @@ if(login){
         form.reset();purpose='';token='';show('login');status.textContent=tr(result.message,'Votre mot de passe est prêt. Vous pouvez vous connecter.');return;
       }
       const data={email:form.elements.email.value,language:french?'fr':'en'};if(type==='login')data.password=form.elements.password.value;
+      Object.assign(data,sliderChecks.get(type)());
       const result=await api(type,data);
       if(type==='login'){location.assign('/account/'+suffix);return;}
       status.textContent=tr(result.message,'Si l’adresse est admissible, un e-mail contenant la prochaine étape a été envoyé.');
