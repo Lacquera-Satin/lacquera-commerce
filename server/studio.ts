@@ -1,3 +1,4 @@
+import {uploadArtwork,mediaLibrary} from './artwork';
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
 import {paymentSettings,sandboxTest} from './payment-settings';
@@ -34,6 +35,10 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    const origin=request.headers.get('origin');if(origin!==url.origin)throw new ApiError(403,'Please send your message from the Lacquera website.');
    const ip=request.headers.get('cf-connecting-ip')||'local';await rate(db,'ip:'+await hash(ip),120,60000);
  }
+ if(path==='artwork' && request.method==='POST'){
+   await rate(db,'artwork:'+await hash(request.headers.get('cf-connecting-ip')||'local'),8,3600000);
+   return await uploadArtwork(request,db);
+ }
  if(path==='settings'&&request.method==='GET')return json(await publicSettings(db));
  
  // ===== PUBLIC PRODUCT API (no auth required) =====
@@ -61,6 +66,7 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  
  if(path.startsWith('admin/')&&!user)throw new ApiError(401,'Administrator access is required.');
+ if(request.method==='GET' && /^admin\/media(?:\/[a-f0-9-]{36})?$/.test(path))return await mediaLibrary(db,path.split('/')[2]||'');
  if(path.startsWith('admin/workflows'))return (await handleStudioWorkflows(request,db,path))!;
  if(path==='session'&&request.method==='POST'){
    const v=await visitor(request,db);if(v)return json({ready:true});

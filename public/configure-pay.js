@@ -14,7 +14,8 @@ form.addEventListener('change',()=>setTimeout(refreshBar,0));form.addEventListen
 function askStudio(){const group=document.querySelector('#cfg-project');group.open=true;document.querySelector('#cfg-review').open=true;group.scrollIntoView({block:'start'});group.querySelector('summary').focus({preventScroll:true});}
 ask.addEventListener('click',askStudio);
 add.addEventListener('click',()=>{
- if(document.querySelector('#cfg-file')?.files.length){status.textContent='Your file has not been uploaded. Remove it and share a link or send it later.';return;}
+ const file=document.querySelector('#cfg-file');
+ if(file?.files.length&&!file.dataset.uploaded){status.textContent='Finish the artwork upload or remove the file before continuing.';return;}
  const sel=P.snapshot(form),r=P.calculate(sel);
  if(!r.complete||!r.lines.length||!(r.subtotal>0)){status.textContent='This selection needs a quotation. Ask the studio for the full price.';return;}
  for(const name of ['width','height','designs','customQuantity']){const f=form.elements.namedItem(name);if(f&&!f.disabled&&!f.checkValidity()){for(let p=f.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;f.reportValidity();f.focus();return;}}

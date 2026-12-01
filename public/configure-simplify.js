@@ -16,9 +16,28 @@ const projectGroup=details('More options & project details','cfg-project');proje
 const art=field('artwork').closest('label');projectGroup.before(art);
 const artHint=make('p','field-hint','Have artwork? Share a link or send it to the studio later. Online design is free.');art.after(artHint);
 const designer=make('a','mini-link','Open the free online designer ↗');designer.href='/design/';artHint.after(designer);
-const fileLabel=make('label','field-label','Upload artwork (currently unavailable)');const file=document.createElement('input');file.type='file';file.accept='.pdf,.ai,.png,.jpg,.jpeg,.svg';file.id='cfg-file';fileLabel.append(file);designer.after(fileLabel);
-const fileStatus=make('p','field-hint');fileStatus.setAttribute('role','status');fileLabel.after(fileStatus);const clear=make('button','account-text-button','Remove file');clear.type='button';clear.hidden=true;fileStatus.after(clear);file.addEventListener('change',()=>{clear.hidden=!file.files.length;fileStatus.textContent=file.files.length?'Your file has not been uploaded. Remove it and share a link or send it to the studio later.':'';});clear.addEventListener('click',()=>{file.value='';file.dispatchEvent(new Event('change',{bubbles:true}));});
-['send-studio','send-whatsapp','send-email'].forEach(id=>document.getElementById(id).addEventListener('click',event=>{if(file.files.length){event.stopImmediatePropagation();fileStatus.textContent='Your file has not been uploaded. Remove it and share a link or send it to the studio later.';file.focus();file.scrollIntoView({block:'center'});}},true));
+const fileLabel=make('label','field-label','Upload artwork (PNG, JPEG or PDF, up to 8 MB)');
+const file=document.createElement('input');file.type='file';file.accept='.png,.jpg,.jpeg,.pdf';file.id='cfg-file';fileLabel.append(file);designer.after(fileLabel);
+const fileStatus=make('p','field-hint');fileStatus.setAttribute('role','status');fileLabel.after(fileStatus);
+let uploadSequence=0,uploadedLink='';
+const clear=make('button','account-text-button','Remove file');clear.type='button';clear.hidden=true;fileStatus.after(clear);
+file.addEventListener('change',async()=>{
+ const seq=++uploadSequence,chosen=file.files[0],link=field('artworkLink');
+ if(uploadedLink && link.value===uploadedLink){link.value='';link.dispatchEvent(new Event('input',{bubbles:true}));}
+ uploadedLink='';delete file.dataset.uploaded;clear.hidden=!chosen;fileStatus.textContent='';
+ if(!chosen)return;
+ if(chosen.size>8*1024*1024){fileStatus.textContent='Maximum file size is 8 MB.';return;}
+ fileStatus.textContent='Uploading artwork…';
+ try{
+  const res=await fetch('/api/studio/artwork?name='+encodeURIComponent(chosen.name),{method:'POST',body:chosen});
+  const result=await res.json();if(!res.ok)throw Error(result.error||'Upload failed.');
+  if(seq!==uploadSequence)return;
+  uploadedLink=location.origin+'/api/studio/admin/media/'+result.id;link.value=uploadedLink;link.dispatchEvent(new Event('input',{bubbles:true}));file.dataset.uploaded='true';fileStatus.textContent='Uploaded: '+chosen.name;
+ }catch(error){if(seq===uploadSequence)fileStatus.textContent=error.message+' Select the file again to retry.';}
+});
+clear.onclick=()=>{file.value='';file.dispatchEvent(new Event('change',{bubbles:true}));};
+['send-studio','send-whatsapp','send-email'].forEach(id=>document.getElementById(id).addEventListener('click',event=>{if(file.files.length&&!file.dataset.uploaded){event.stopImmediatePropagation();file.focus();}},true));
+
 const reviewGroup=details('Ask the studio','cfg-review');review.before(reviewGroup);reviewGroup.append(review);
 reviewGroup.addEventListener('toggle',()=>{if(reviewGroup.open)document.querySelector('[data-step-go="3"]').click();});
 const quantity=field('designs').closest('label');art.before(quantity);

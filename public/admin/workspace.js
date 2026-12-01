@@ -6,7 +6,7 @@ const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefi
 const api=async(path,data)=>{const r=await fetch('/api/studio/'+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Unable to complete this action.');return result;};
 const btn=(label,fn,cls='workspace-button')=>{const b=make('button',label,cls);b.type='button';b.addEventListener('click',fn);return b;};
 let settingsForm,settingsPromise,settingsLoaded=false;
-const views=[['workbench','Workbench'],['inbox','Inbox'],['orders','Orders'],['quotes','Quotes'],['samples','Sample kits'],['customers','Customers'],['stats','Insights'],['payments','Payments'],['settings','Settings']];
+const views=[['workbench','Workbench'],['inbox','Inbox'],['orders','Orders'],['quotes','Quotes'],['samples','Sample kits'],['customers','Customers'],['stats','Insights'],['payments','Payments'],['media','Media library'],['settings','Settings']];
 const extras=new Map();
 for(const [id,label] of views){
  let button=nav.querySelector(`[data-view="${id}"]`);
@@ -30,6 +30,15 @@ const page=(root,title,lead)=>{root.replaceChildren(make('h1',title),make('p',le
 const error=(root,e)=>root.append(make('p',e.message||'Unable to load data.','workspace-error'));
 const date=n=>new Date(n).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
 let route='workbench',ready=false,token=0,taskFilter='all',selectedTask='all',pendingTarget='',requestSequence=0,requestShown=0;
+async function loadMedia(){
+ const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');
+ const {files}=await api('admin/media');
+ if(!files.length)root.append(make('p','No artwork uploaded yet.'));
+ for(const file of files){
+   const row=make('p'),link=make('a',file.name);link.href='/api/studio/admin/media/'+file.id;link.download=file.name;
+   row.append(link,make('span',' · '+Math.ceil(file.size/1024)+' KB · '+date(file.created)));root.append(row);
+ }
+}
 function go(id){if(location.hash==='#'+id)show();else location.hash=id;}
 function show(){
  if(!ready)return;
@@ -38,7 +47,7 @@ function show(){
  for(const [id,section] of extras)section.hidden=id!==route;
  window.dispatchEvent(new CustomEvent('studio-view-change',{detail:route}));
  const current=++token;
- const loader={workbench,quotes:()=>requests('quote'),samples:()=>requests('sample'),customers,stats,payments:loadPayments,settings:loadSettings}[route];
+ const loader={workbench,quotes:()=>requests('quote'),samples:()=>requests('sample'),customers,stats,media:loadMedia,payments:loadPayments,settings:loadSettings}[route];
  if(loader)Promise.resolve(loader(current)).catch(e=>{if(current===token){const root=extras.get(route)||$('#settings-view');error(root,e);}});
 }
 nav.addEventListener('click',e=>{const button=e.target.closest('[data-view]');if(button){taskFilter='all';go(button.dataset.view);}});
