@@ -3,3 +3,30 @@
 #admin-sample-references{display:flex;flex-wrap:wrap;gap:12px;padding:0 24px 20px}#admin-sample-references:empty{display:none}#admin-sample-references a{width:90px;text-decoration:none;color:inherit}#admin-sample-references img{width:90px;height:65px;object-fit:cover}#admin-sample-references span{display:block;font-size:10px;line-height:1.5;margin-top:6px}
 .orders-view{max-width:1180px;margin:0 auto;padding:52px 4%}.orders-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.orders-heading h2{font:40px/1.2 'Cormorant Garamond',Georgia,serif;margin:14px 0 8px}.orders-heading p{color:#718096;font-size:12px}.secondary{border:1px solid #b8c7df;background:#fff;color:#2457a6;padding:10px 15px}.orders-card{margin-top:30px;border:1px solid #cbd8ea;background:#fff}.orders-summary{display:flex;align-items:baseline;gap:8px;padding:20px 24px;border-bottom:1px solid #dce5f2;color:#718096}.orders-summary strong{font-size:28px;color:#174a91}.orders-state{padding:42px 24px;text-align:center;color:#718096;font-size:13px}.orders-table-wrap{overflow:auto}.orders-table-wrap table{border-collapse:collapse;width:100%;min-width:640px}.orders-table-wrap th,.orders-table-wrap td{padding:14px 24px;border-top:1px solid #e3eaf4;text-align:left;font-size:12px}.orders-table-wrap th{color:#5d718d;background:#f7faff;font-weight:500}@media(max-width:600px){.orders-view{padding:30px 20px}.orders-heading h2{font-size:34px}}
 .admin-header{background:#123a73}.admin-tabs{background:#eef5ff;border-color:#cbdaf0}.admin-tabs>button{color:#6680a5}.admin-tabs>button[aria-pressed=true]{border-color:#2d6cdf;color:#174a91}.admin-tabs b{background:#1d5bc1}.primary{background:#1d5bc1}.admin-notice{color:#2457a6}.inbox-sidebar{background:#f4f8ff;border-color:#cfdbeb}.inbox-controls{border-color:#dbe5f2}.inbox-controls input{background:#fff;border-color:#c5d4e8}.thread-row{border-color:#d9e3f0}.thread-row:hover{background:#eaf2ff}.thread-row.selected{background:#f7fbff;box-shadow:inset 3px 0 #2d6cdf}.thread-unread{background:#1d5bc1}.admin-message.incoming{background:#f7fbff;border-color:#cfddf0}.admin-message.outgoing{background:#174a91;border-color:#174a91}.conversation-header,#project-context{border-color:#d9e3f0}.reply-tools a,.reply-tools select{color:#2457a6}#admin-reply textarea{border-color:#c5d4e8;background:#fff}.settings-layout input,.settings-layout textarea{border-color:#c5d4e8;background:#fff}.availability input{accent-color:#2d6cdf}
+
+.mail-launch {gap:.55rem;justify-self:start}
+dialog.mail-compose {padding:0;width:min(35rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);margin:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 24px 90px #09193340}
+.mail-compose::backdrop {background:rgb(12 28 52 / 48%);backdrop-filter:blur(3px)}
+.mail-compose form {display:flex;flex-direction:column;max-height:calc(100dvh - 2.2rem);margin:0}
+.mail-compose header,.mail-compose footer {display:flex;align-items:center;gap:12px;padding:20px 26px;flex:none}
+.mail-compose header {border-bottom:1px solid var(--line)}
+.mail-compose h2 {font:500 30px/1.12 'Cormorant Garamond',Georgia,serif;margin:0}
+.mail-compose header p {margin:4px 0 0;color:var(--muted)}
+.mail-compose .mail-icon {display:grid;place-items:center;background:var(--infobg);width:40px;height:40px;border-radius:10px;color:var(--blue)}
+.mail-compose button {display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;min-height:42px;padding:0 16px;font-size:14px;line-height:1.25;font-family:inherit;font-weight:600;cursor:pointer}
+.mail-compose .mail-close {margin-left:auto;padding:0;width:40px;background:transparent;border:0;color:var(--muted)}
+.mail-compose .mail-fields {padding:20px 26px;display:grid;gap:15px;overflow:auto;min-height:0}
+.mail-compose label {display:grid;gap:6px;font-weight:600}
+.mail-compose input,.mail-compose textarea {box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-weight:400}
+.mail-compose textarea {resize:vertical;min-height:5rem}
+.mail-compose :is(input,textarea,button):focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+.mail-compose [role=status] {margin:0;color:var(--ink)}
+.mail-compose [role=status]:empty {display:none}
+.mail-compose footer {justify-content:flex-end;border-top:1px solid var(--line);padding-block:14px}
+.mail-compose .mail-cancel {background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.mail-compose .mail-send {background:var(--navy2);color:white;border:1px solid transparent}
+.mail-compose :is(.mail-close,.mail-cancel):hover {background:var(--infobg)}
+.mail-compose .mail-send:hover {filter:brightness(1.15)}
+.mail-compose .mail-send:disabled {opacity:.65;cursor:wait}
+@media(prefers-reduced-motion:no-preference){.mail-compose[open]{animation:compose-in 180ms ease-out}.mail-compose[open]::backdrop{animation:compose-fade 180ms ease-out}@keyframes compose-in{from{opacity:0;transform:translateY(8px)}}@keyframes compose-fade{from{opacity:0}}}
+@media(max-width:520px){.mail-compose header,.mail-compose footer,.mail-compose .mail-fields{padding-inline:16px}.mail-compose input,.mail-compose textarea{font-size:16px}}
