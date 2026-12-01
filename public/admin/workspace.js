@@ -154,6 +154,29 @@ async function stats(){
  const chart=make('div',undefined,'workspace-bars'),max=Math.max(1,...data.weeks.map(w=>w.count));
  for(const w of data.weeks){const col=make('div',undefined,'workspace-bar-col'),bar=make('div',undefined,'workspace-bar');bar.style.height=Math.max(4,w.count/max*130)+'px';bar.title=`${w.week}: ${w.count}`;col.append(make('span',String(w.count)),bar,make('small',w.week.slice(5)));chart.append(col);}panel.append(chart);root.append(panel);
 }
+let sandboxOrderId;
+const sandboxForm = $('#sandbox-form');
+sandboxForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const action = event.submitter.value;
+  const buttons = sandboxForm.querySelectorAll('button');
+  buttons.forEach(button => button.disabled = true);
+  const status = $('#sandbox-status'), approval = $('#sandbox-approve'), capture = $('#sandbox-capture');
+  try {
+    const result = await api('admin/paypal-sandbox', {...Object.fromEntries(new FormData(sandboxForm)), action, orderId:sandboxOrderId});
+    if (action === 'create') {
+      sandboxOrderId = result.orderId;
+      approval.href = result.approval;
+      approval.hidden = capture.hidden = false;
+      status.textContent = 'Open PayPal Sandbox, approve the order, then return to this tab to capture it.';
+    } else {
+      approval.hidden = capture.hidden = true;
+      sandboxForm.elements.secret.value = '';
+      status.textContent = 'Sandbox payment completed. Capture ID: ' + result.captureId;
+    }
+  } catch (error) { status.textContent = error.message; }
+  finally { buttons.forEach(button => button.disabled = false); }
+});
 function showPayPal(data) {
   $('#paypal-state').textContent = data.connected ? 'Connected · ' + data.mode : 'Not connected';
   paypalForm.elements.clientId.value = data.clientId;
