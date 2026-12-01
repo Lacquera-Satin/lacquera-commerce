@@ -53,31 +53,43 @@ if(french){
 if(login){
   const status=$('#account-auth-status');let purpose='',token='';
   const sliderChecks=new Map();
+  const puzzleLoaders=new Map();
   for(const flow of ['login','register','forgot']){
-    const form=login.querySelector('[data-auth-form="'+flow+'"]');
-    const label=document.createElement('label'),range=document.createElement('input'),hint=document.createElement('span');
-    range.type='range';range.min='0';range.max='100';range.value='0';range.style.cssText='width:100%;padding:0;min-height:32px;accent-color:#17325c;cursor:pointer';
-    const prompt=tr('Slide all the way right to verify','Faites glisser le curseur complètement à droite');
-    hint.textContent=prompt;hint.setAttribute('aria-live','polite');range.setAttribute('aria-label',prompt);label.append(hint,range);form.querySelector('[type=submit]').before(label);
-    let proof=null,validUntil=0,working=false;
-    const reset=()=>{proof=null;range.disabled=false;range.value='0';hint.textContent=prompt;};
-    range.addEventListener('change',async()=>{
-      if(range.value!=='100'||working)return;
-      working=true;range.disabled=true;hint.textContent=tr('Verifying…','Vérification…');
+    const form=login.querySelector('[data-auth-form="'+flow+'"]'),box=node('section',undefined,'account-puzzle');
+    const prompt=tr('Slide the piece into the cutout','Glissez la pièce dans la découpe');
+    const head=node('div'),hint=node('span',prompt),refresh=node('button',tr('New image','Autre image'));
+    refresh.type='button';hint.setAttribute('aria-live','polite');head.append(hint,refresh);
+    const scene=node('div',undefined,'puzzle-scene'),board=node('img'),piece=node('img');
+    board.alt=tr('Lacquera stationery with a puzzle cutout','Papeterie Lacquera avec une découpe');piece.alt='';scene.append(board,piece);
+    const range=node('input');range.type='range';range.min='0';range.max='416';range.step='1';range.value='0';range.setAttribute('aria-label',prompt);
+    box.append(head,scene,range);form.querySelector('[type=submit]').before(box);
+    let challenge=null,proof=null,expires=0,generation=0,busy=false;
+    async function load(message=prompt){
+      const seq=++generation;busy=true;challenge=null;proof=null;range.disabled=true;range.value='0';piece.style.left='0';box.dataset.ready='false';hint.textContent=message;
       try{
-        const {id}=await api('slider',{flow});const encoder=new TextEncoder();
-        let nonce=0;
-        for(;;){
-          const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(id+':'+nonce)));
-          if(hash[0]===0&&hash[1]<16)break;
-          nonce++;
-        }
-        proof={sliderId:id,sliderProof:nonce};validUntil=Date.now()+285000;hint.textContent=tr('Verification complete','Vérification terminée');
-      }catch(e){reset();status.textContent=e.message;}finally{working=false;}
-    });
-    sliderChecks.set(flow,()=>{if(!proof||Date.now()>validUntil){if(!working)reset();range.focus();throw Error(prompt);}const result=proof;reset();return result;});
+        const next=await api('slider',{flow});if(seq!==generation)return;
+        board.src='/account/puzzles/'+next.image+'.webp';piece.src='/account/puzzles/'+next.image+'-piece.webp';piece.style.top=(next.y/180*100)+'%';
+        await Promise.all([board.decode(),piece.decode()]);if(seq!==generation)return;
+        challenge=next;range.disabled=false;box.dataset.ready='true';
+      }catch(e){if(seq===generation)hint.textContent=tr('Could not load puzzle. Choose New image.','Impossible de charger le puzzle. Changez d’image.');}finally{if(seq===generation)busy=false;}
+    }
+    refresh.onclick=()=>load();puzzleLoaders.set(flow,()=>{if(!busy&&!challenge&&!proof)load();});
+    range.oninput=()=>{piece.style.left=(Number(range.value)/480*100)+'%';};
+    async function verify(){
+      if(!challenge||busy||proof)return;
+      busy=true;range.disabled=true;const seq=generation;
+      try{
+        const result=await api('puzzle-check',{flow,id:challenge.id,x:Number(range.value)});
+        if(seq!==generation)return;
+        proof=result.token;expires=Date.now()+285000;hint.textContent=tr('Verification complete','Vérification terminée');
+      }catch(e){if(seq===generation)await load(tr('Try again with this image','Réessayez avec cette image'));}finally{if(seq===generation)busy=false;}
+    }
+    range.onpointerup=()=>setTimeout(verify,0);
+    range.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();verify();}};
+    range.setAttribute('aria-description',tr('Use the arrow keys to position the piece and Enter to check.','Utilisez les flèches puis Entrée.'));
+    sliderChecks.set(flow,()=>{if(!proof||Date.now()>expires){if(proof)load();range.focus();throw Error(prompt);}const result={sliderId:proof};load();return result;});
   }
-  function show(view){authView=view;showGoogle();$$('[data-auth-form]').forEach(form=>form.hidden=form.dataset.authForm!==view);$$('.account-auth-tabs [data-auth-view]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.authView===view)));status.textContent='';}
+  function show(view){authView=view;puzzleLoaders.get(view)?.();showGoogle();$$('[data-auth-form]').forEach(form=>form.hidden=form.dataset.authForm!==view);$$('.account-auth-tabs [data-auth-view]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.authView===view)));status.textContent='';}
   function consumeHash(){const match=location.hash.match(/^#(verify|reset)=([a-f0-9]{64})$/);if(!match)return false;purpose=match[1];token=match[2];history.replaceState(null,'',location.pathname+location.search);$('#account-token-intro').textContent=purpose==='verify'?tr('Verify your email by choosing a password.','Vérifiez votre adresse en choisissant un mot de passe.'):tr('Choose a new password for your account.','Choisissez un nouveau mot de passe.');show('password');return true;}
   $$('[data-auth-view]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.authView)));
   if(!consumeHash())show('login');

@@ -37,3 +37,14 @@ body[data-redesign] .account-login .account-title{font-size:clamp(34px,3.5vw,43p
 #account-order-detail,#account-request-detail{background:#fff;border:1px solid #d7d9d8;padding:22px;margin-top:18px}
 #account-order-detail pre,#account-request-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 sans-serif}
 @media(max-width:900px){.account-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.account-puzzle{border:1px solid #d5dbe3;border-radius:8px;padding:12px;display:grid;gap:10px;min-width:0}
+.account-puzzle>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.account-puzzle button{background:transparent;border:0;text-decoration:underline;color:inherit;cursor:pointer}
+.puzzle-scene{position:relative;aspect-ratio:480/180;background:#e8e7e2;overflow:hidden;border-radius:4px}
+.puzzle-scene img{position:absolute;display:block;object-fit:fill;pointer-events:none}
+.puzzle-scene img:first-child{width:100%;height:100%;inset:0}
+.puzzle-scene img:last-child{width:13.333333%;height:auto;filter:drop-shadow(0 0 2px white) drop-shadow(1px 2px 2px #162338)}
+.account-puzzle[data-ready=false] img{visibility:hidden}
+.account-puzzle input[type=range]{appearance:none;padding:0;width:100%;height:34px;background:#eaf0f7;border:1px solid #cad6e4;border-radius:6px;cursor:ew-resize;touch-action:pan-y}
+.account-puzzle input::-webkit-slider-thumb{appearance:none;width:44px;height:30px;border-radius:5px;background:#183455 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='m12 6 6 6-6 6m7-12 6 6-6 6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/32px no-repeat}

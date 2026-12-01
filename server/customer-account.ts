@@ -1,3 +1,4 @@
+import puzzles from './puzzle-images.json';
 import {smtpMail,smtpEnabled} from './smtp';
 import {CUSTOMER_PASSWORD_ALGORITHM, CUSTOMER_PASSWORD_ITERATIONS, customerPasswordHash, customerRandomToken, customerTokenHash, validCustomerPassword, verifyCustomerPassword} from './customer-credentials';
 import {handleCustomerGoogle} from './customer-google';
@@ -132,10 +133,21 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
       if(!['login','register','forgot'].includes(flow))throw new CustomerError(400,'Invalid form.');
       const ip=await customerTokenHash(request.headers.get('cf-connecting-ip')||'local');
       await customerLimit(db,'customer:slider:'+ip,36);
-      await db.prepare('CREATE TABLE IF NOT EXISTS customer_slider(id TEXT PRIMARY KEY,ip TEXT,flow TEXT,expires INTEGER)').run();
+      await db.prepare('CREATE TABLE IF NOT EXISTS customer_puzzles(id TEXT PRIMARY KEY,ip TEXT,flow TEXT,x INTEGER,expires INTEGER)').run();
+      const puzzle=puzzles[crypto.getRandomValues(new Uint32Array(1))[0]%puzzles.length];
       const id=crypto.randomUUID(),now=Date.now();
-      await db.batch([db.prepare('DELETE FROM customer_slider WHERE expires<=?').bind(now),db.prepare('INSERT INTO customer_slider VALUES(?,?,?,?)').bind(id,ip,flow,now+300000)]);
-      return reply({id});
+      await db.batch([db.prepare('DELETE FROM customer_puzzles WHERE expires<=?').bind(now),db.prepare('INSERT INTO customer_puzzles VALUES(?,?,?,?,?)').bind(id,ip,flow,puzzle.x,now+300000)]);
+      return reply({id,image:puzzle.key,y:puzzle.y});
+    }
+    if(action==='puzzle-check'){
+      const data=await customerBody(request),flow=String(data.flow),ip=await customerTokenHash(request.headers.get('cf-connecting-ip')||'local');
+      await customerLimit(db,'customer:puzzle-check:'+ip,48);
+      const row=await db.prepare('DELETE FROM customer_puzzles WHERE id=? AND flow=? AND ip=? AND expires>? RETURNING x').bind(String(data.id),flow,ip,Date.now()).first<{x:number}>();
+      if(!row||typeof data.x!=='number'||!Number.isInteger(data.x)||Math.abs(row.x-data.x)>6)throw new CustomerError(403,'Please align the puzzle piece and try again.');
+      const token=crypto.randomUUID(),now=Date.now();
+      await db.prepare('CREATE TABLE IF NOT EXISTS customer_slider(id TEXT PRIMARY KEY,ip TEXT,flow TEXT,expires INTEGER)').run();
+      await db.batch([db.prepare('DELETE FROM customer_slider WHERE expires<=?').bind(now),db.prepare('INSERT INTO customer_slider VALUES(?,?,?,?)').bind(token,ip,flow,now+300000)]);
+      return reply({token});
     }
     if (action === 'logout') {
       const token = (request.headers.get('cookie') || '').split(';').map(s => s.trim()).find(s => s.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
@@ -190,9 +202,8 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     await customerLimit(db, `customer:${action}:ip:${ip}`, action === 'login' ? 12 : 8);
     const data = await customerBody(request);
     if(['login','register','forgot'].includes(action)){
-      const id=String(data.sliderId||''),nonce=data.sliderProof;
-      if(!/^[a-f0-9-]{36}$/.test(id)||typeof nonce!=='number'||!Number.isSafeInteger(nonce)||nonce<0||
-        !(await customerTokenHash(id+':'+nonce)).startsWith('000'))throw new CustomerError(403,'Please complete the slider verification.');
+      const id=String(data.sliderId||'');
+      if(!/^[a-f0-9-]{36}$/.test(id))throw new CustomerError(403,'Please complete the puzzle verification.');
       const consumed=await db.prepare('DELETE FROM customer_slider WHERE id=? AND flow=? AND ip=? AND expires>?').bind(id,action,ip,Date.now()).run();
       if(!consumed.meta.changes)throw new CustomerError(403,'Verification expired. Please slide again.');
     }
