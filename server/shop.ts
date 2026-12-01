@@ -1,3 +1,4 @@
+import {checkoutEnv} from './payment-settings';
 // Lacquera shop v42: one-page checkout endpoint.
 //   POST /api/shop/order           create an order (price recomputed here, never trusted from the browser)
 //   POST /api/shop/stripe-webhook  mark an order paid (only when Stripe is configured)
@@ -12,7 +13,7 @@ import {notifyOwner, type NotifyEnv} from './notify';
 import {priceConfig, CONFIG_ID} from './config-price';
 import {customerIdentity} from './customer-account';
 
-export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
+export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYMENT_SETTINGS_KEY?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
 type Json = Record<string, unknown>;
 
 class HttpError extends Error { constructor(public status: number, message: string) { super(message); } }
@@ -203,6 +204,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     const lines = priced.map(p => ({name: `${p.name}: ${p.q.lines[0]?.label || ''}`, amount: p.q.total}));
     if (ship) lines.push({name: `Shipping (${customer.speed})`, amount: ship});
     try {
+    if (provider === 'paypal') env = await checkoutEnv(env);
     if (provider === 'paypal' && paypalConfigured(env, url.origin)) {
       const pp = await paypalCreate(env, url.origin, orderNo, total);
       if (pp) { payUrl = pp.url; await db.batch([
@@ -241,7 +243,7 @@ async function stripeWebhook(request: Request, env: ShopEnv, ctx?: ExecutionCont
 }
 
 const ppBase = (env: ShopEnv) => env.PAYPAL_ENV === 'sandbox' ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
-async function ppToken(env: ShopEnv) {
+export async function ppToken(env: ShopEnv) {
   const r = await fetch(ppBase(env) + '/v1/oauth2/token', {method: 'POST', body: 'grant_type=client_credentials', signal: AbortSignal.timeout(10000),
     headers: {Authorization: 'Basic ' + btoa(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`), 'Content-Type': 'application/x-www-form-urlencoded'}});
   if (!r.ok) { console.error('PayPal auth failed', r.status); return null; }
@@ -410,9 +412,9 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
     const path = new URL(request.url).pathname.replace(/\/$/, '');
     const dm = path.match(/^\/api\/shop\/design\/([a-f0-9]{24})\/(front|back)\.jpg$/);
     if (request.method === 'GET' && dm) return await designImage(env, dm[1], dm[2]);
-    if (request.method === 'GET' && path === '/api/shop/payments') return json({stripe: !!env.STRIPE_SECRET_KEY, paypal: paypalConfigured(env, new URL(request.url).origin)});
+    if (request.method === 'GET' && path === '/api/shop/payments') return json({stripe: !!env.STRIPE_SECRET_KEY, paypal: paypalConfigured(await checkoutEnv(env), new URL(request.url).origin)});
     if (request.method === 'GET' && path === '/api/shop/paypal-return') {
-      try { return await paypalReturn(request, env, ctx); }
+      try { return await paypalReturn(request, await checkoutEnv(env), ctx); }
       catch {
         console.error('PayPal return failed');
         const u = new URL(request.url);
@@ -424,7 +426,7 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);
     if (path === '/api/shop/stripe-webhook') return await stripeWebhook(request, env, ctx);
     if (path === '/api/shop/paypal-webhook') {
-      try { return await paypalWebhook(request, env, ctx); }
+      try { return await paypalWebhook(request, await checkoutEnv(env), ctx); }
       catch (e) {
         if (e instanceof HttpError) throw e;
         console.error('PayPal webhook reconciliation failed');

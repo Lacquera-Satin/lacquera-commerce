@@ -152,7 +152,22 @@ async function stats(){
  const chart=make('div',undefined,'workspace-bars'),max=Math.max(1,...data.weeks.map(w=>w.count));
  for(const w of data.weeks){const col=make('div',undefined,'workspace-bar-col'),bar=make('div',undefined,'workspace-bar');bar.style.height=Math.max(4,w.count/max*130)+'px';bar.title=`${w.week}: ${w.count}`;col.append(make('span',String(w.count)),bar,make('small',w.week.slice(5)));chart.append(col);}panel.append(chart);root.append(panel);
 }
+const paypalForm = $('#paypal-form');
+function showPayPal(data) {
+  $('#paypal-state').textContent = data.connected ? '已配置 · ' + data.mode : '尚未绑定';
+  paypalForm.elements.clientId.value = data.clientId;
+}
+paypalForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  event.submitter.disabled = true;
+  try {
+    showPayPal(await api('admin/payment-settings', Object.fromEntries(new FormData(paypalForm))));
+    paypalForm.elements.secret.value = '';
+  } catch (error) { $('#paypal-state').textContent = error.message; }
+  finally { event.submitter.disabled = false; }
+});
 async function loadSettings(){
+ api('admin/payment-settings').then(showPayPal).catch(e => { $('#paypal-state').textContent=e.message; });
  const root=$('#settings-view');
  if(!settingsForm){
   settingsForm=make('form',undefined,'workspace-panel workspace-settings');settingsForm.append(make('h2','Store, samples and shipping'));

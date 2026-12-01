@@ -1,3 +1,4 @@
+import {paymentSettings} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
 import {handleStudioWorkflows} from './studio-workflows';
@@ -112,6 +113,7 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    if(request.method==='POST'&&action==='read'){const b=await body(request),id=Number(b.id);if(!Number.isSafeInteger(id)||id<0)throw new ApiError(400,'Invalid message.');await db.prepare('UPDATE chat_threads SET admin_seen_id=max(admin_seen_id,?) WHERE id=?').bind(id,t.id).run();return json({ok:true});}
    if(request.method==='POST'&&action==='status'){const b=await body(request);if(!['open','closed'].includes(String(b.status)))throw new ApiError(400,'Invalid status.');await db.prepare('UPDATE chat_threads SET status=?,updated_at=? WHERE id=?').bind(b.status,Date.now(),t.id).run();return json({ok:true});}
  }
+ if(path==='admin/payment-settings')return await paymentSettings(request,env,request.method==='POST'?await body(request):undefined);
  if(path==='admin/presence'&&request.method==='POST'){const b=await body(request);const online=b.available===true;await db.batch([db.prepare("INSERT INTO studio_settings(key,value) VALUES('available',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(online)),db.prepare("INSERT INTO studio_settings(key,value) VALUES('last_online',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(Date.now()))]);return json({online});}
  if(path==='admin/settings'&&request.method==='GET'){const values=await publicSettings(db);const quick=await db.prepare("SELECT value FROM studio_settings WHERE key='quick_reply'").first<{value:string}>();return json({...values,quickReply:quick?.value||''});}
  if(path==='admin/settings'&&request.method==='POST'){
