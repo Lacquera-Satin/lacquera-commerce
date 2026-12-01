@@ -35,11 +35,21 @@ export async function uploadArtwork(request:Request,db:D1Database){
  }
  return Response.json({id},{status:201});
 }
-export async function mediaLibrary(db:D1Database,id:string){
+export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
  await schema(db);
  if(!id)return Response.json({files:(await db.prepare('SELECT id,name,size,created FROM artwork_files ORDER BY created DESC').all()).results});
  const f=await db.prepare('SELECT name,size FROM artwork_files WHERE id=?').bind(id).first<{name:string;size:number}>();
  if(!f)return new Response('File not found',{status:404});
+ let type='application/octet-stream';
+ if(preview){
+   const head=await db.prepare('SELECT hex(substr(bytes,1,12)) AS sig FROM artwork_parts WHERE file_id=? AND part=0').bind(id).first<string>('sig')||'';
+   if(head.startsWith('89504E470D0A1A0A'))type='image/png';
+   else if(head.startsWith('FFD8FF'))type='image/jpeg';
+   else if(/^47494638(37|39)61/.test(head))type='image/gif';
+   else if(/^52494646.{8}57454250/.test(head))type='image/webp';
+   else if(head.startsWith('255044462D'))type='application/pdf';
+   else return new Response('Preview unavailable',{status:415});
+ }
  let part=0;
  const stream=new ReadableStream<Uint8Array>({
   async pull(controller){
@@ -49,5 +59,5 @@ export async function mediaLibrary(db:D1Database,id:string){
    if(part*chunkSize>=f.size)controller.close();
   }
  });
- return new Response(stream,{headers:{'Content-Type':'application/octet-stream','Content-Disposition':"attachment; filename*=UTF-8''"+encodeURIComponent(f.name),'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
+ return new Response(stream,{headers:{'Content-Type':type,'Content-Security-Policy':"sandbox; default-src 'none'",'Content-Disposition':(preview?'inline':'attachment')+"; filename*=UTF-8''"+encodeURIComponent(f.name),'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
 }

@@ -66,7 +66,7 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  
  if(path.startsWith('admin/')&&!user)throw new ApiError(401,'Administrator access is required.');
- if(request.method==='GET' && /^admin\/media(?:\/[a-f0-9-]{36})?$/.test(path))return await mediaLibrary(db,path.split('/')[2]||'');
+ if(request.method==='GET' && /^admin\/media(?:\/[a-f0-9-]{36})?$/.test(path))return await mediaLibrary(db,path.split('/')[2]||'',url.searchParams.has('preview'));
  if(path.startsWith('admin/workflows'))return (await handleStudioWorkflows(request,db,path))!;
  if(path==='session'&&request.method==='POST'){
    const v=await visitor(request,db);if(v)return json({ready:true});

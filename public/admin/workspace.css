@@ -72,3 +72,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .payment-grid #sandbox-form { margin-top: 12px; }
 .payment-grid p:empty { display: none; }
 @media (max-width: 800px) { .payment-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.media-card{display:grid;align-content:start;gap:7px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.media-preview{display:grid;place-items:center;aspect-ratio:4/3;background:var(--bg);overflow:hidden;border-radius:4px}
+.media-preview img{width:100%;height:100%;min-height:0;object-fit:contain}
+.media-format,.media-card small{color:var(--muted)}
+.media-card>a:last-child{text-decoration:underline;color:var(--blue)}

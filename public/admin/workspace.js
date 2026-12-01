@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),app=$('#admin-app'),nav=$('.admin-tabs');
-const style=document.createElement('link');style.rel='stylesheet';style.href='/admin/workspace.css?v=2';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='/admin/workspace.css?v=3';document.head.append(style);
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const api=async(path,data)=>{const r=await fetch('/api/studio/'+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Unable to complete this action.');return result;};
 const btn=(label,fn,cls='workspace-button')=>{const b=make('button',label,cls);b.type='button';b.addEventListener('click',fn);return b;};
@@ -34,10 +34,19 @@ async function loadMedia(){
  const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');
  const {files}=await api('admin/media');
  if(!files.length)root.append(make('p','No artwork uploaded yet.'));
+ const grid=make('div',undefined,'media-grid');root.append(grid);
  for(const file of files){
-   const row=make('p'),link=make('a',file.name);link.href='/api/studio/admin/media/'+file.id;link.download=file.name;
-   row.append(link,make('span',' · '+Math.ceil(file.size/1024)+' KB · '+date(file.created)));root.append(row);
+   const url='/api/studio/admin/media/'+file.id,card=make('article',undefined,'media-card');
+   const preview=make('a',undefined,'media-preview');preview.href=url+'?preview';preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label','Preview '+file.name);
+   const fallback=()=>{const tile=make('div',(file.name.split('.').pop()||'File').toUpperCase(),'media-preview media-format');preview.replaceWith(tile);};
+   card.append(preview);
+   if(/\.(png|jpe?g|webp|gif)$/i.test(file.name)){
+     const image=make('img');image.alt=file.name;image.loading='lazy';image.onerror=fallback;image.src=preview.href;preview.append(image);
+   }else if(/\.pdf$/i.test(file.name)){preview.textContent='Open PDF preview ↗';}else fallback();
+   const link=make('a','Download original');link.href=url;link.download=file.name;
+   card.append(make('strong',file.name),make('small',Math.ceil(file.size/1024)+' KB · '+date(file.created)),link);grid.append(card);
  }
+
 }
 function go(id){if(location.hash==='#'+id)show();else location.hash=id;}
 function show(){
