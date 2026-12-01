@@ -28,8 +28,23 @@ file.addEventListener('change',async()=>{
  if(!chosen)return;
  fileStatus.textContent='Uploading artwork…';
  try{
-  const res=await fetch('/api/studio/artwork?name='+encodeURIComponent(chosen.name),{method:'POST',body:chosen});
-  const result=await res.json();if(!res.ok)throw Error(result.error||'Upload failed.');
+  const query=new URLSearchParams({name:chosen.name,size:String(chosen.size)});
+  const post=async(url,body)=>{
+    const res=await fetch(url,{method:'POST',body});
+    const result=await res.json();if(!res.ok)throw Error(result.error||'Upload failed.');
+    return result;
+  };
+  let result;
+  if(chosen.size<=4*1024*1024)result=await post('/api/studio/artwork?'+query,chosen);
+  else{
+    const {ticket,transferSize}=await post('/api/studio/artwork-transfer?'+query);
+    for(let offset=0;offset<chosen.size;){
+      if(seq!==uploadSequence)return;
+      result=await post('/api/studio/artwork-transfer/'+ticket+'?offset='+offset,chosen.slice(offset,offset+transferSize));
+      offset=result.next;
+      fileStatus.textContent='Uploading artwork… '+Math.round(offset/chosen.size*100)+'%';
+    }
+  }
   if(seq!==uploadSequence)return;
   uploadedLink=location.origin+'/api/studio/admin/media/'+result.id;link.value=uploadedLink;link.dispatchEvent(new Event('input',{bubbles:true}));file.dataset.uploaded='true';fileStatus.textContent='Uploaded: '+chosen.name;
  }catch(error){if(seq===uploadSequence)fileStatus.textContent=error.message+' Select the file again to retry.';}

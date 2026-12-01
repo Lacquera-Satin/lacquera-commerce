@@ -35,6 +35,37 @@ export async function uploadArtwork(request:Request,db:D1Database){
  }
  return Response.json({id},{status:201});
 }
+const transferSize=4*1024*1024;
+export async function artworkTransfer(request:Request,db:D1Database,ticket:string){
+ const url=new URL(request.url);
+ if(!ticket){
+   const size=Number(url.searchParams.get('size')),name=(url.searchParams.get('name')||'Artwork').replace(/[\x00-\x1f/\\]/g,'_').slice(0,160);
+   if(!Number.isSafeInteger(size)||size<=0)return Response.json({error:'Invalid file length.'},{status:400});
+   await schema(db);
+   await db.prepare('CREATE TABLE IF NOT EXISTS artwork_transfers(ticket TEXT PRIMARY KEY,id TEXT UNIQUE,name TEXT,size INTEGER,next INTEGER)').run();
+   ticket=crypto.randomUUID();
+   await db.prepare('INSERT INTO artwork_transfers VALUES(?,?,?,?,0)').bind(ticket,crypto.randomUUID(),name,size).run();
+   return Response.json({ticket,transferSize});
+ }
+ const t=await db.prepare('SELECT id,name,size,next FROM artwork_transfers WHERE ticket=?').bind(ticket).first<{id:string;name:string;size:number;next:number}>();
+ if(!t)return Response.json({error:'Upload session unavailable.'},{status:404});
+ const start=Number(url.searchParams.get('offset'));
+ if(!Number.isSafeInteger(start)||start<0||start>=t.size||start%transferSize!==0||start>t.next)return Response.json({error:'Invalid upload position.'},{status:409});
+ if(start<t.next)return Response.json({next:t.next,id:t.next===t.size?t.id:undefined});
+ const expected=Math.min(transferSize,t.size-start);
+ if(Number(request.headers.get('content-length'))!==expected)return Response.json({error:'Incomplete upload segment.'},{status:400});
+ const bytes=new Uint8Array(await request.arrayBuffer());
+ if(bytes.length!==expected)return Response.json({error:'Incomplete upload segment.'},{status:400});
+ const writes=[];
+ for(let i=0;i<bytes.length;i+=chunkSize){
+   writes.push(db.prepare('INSERT OR IGNORE INTO artwork_parts(file_id,part,bytes) VALUES(?,?,?)').bind(t.id,(start+i)/chunkSize,bytes.slice(i,i+chunkSize).buffer));
+ }
+ const next=start+bytes.length;
+ writes.push(db.prepare('UPDATE artwork_transfers SET next=? WHERE ticket=? AND next=?').bind(next,ticket,start));
+ if(next===t.size)writes.push(db.prepare('INSERT OR IGNORE INTO artwork_files VALUES(?,?,?,?,?)').bind(t.id,t.name,'application/octet-stream',t.size,Date.now()));
+ await db.batch(writes);
+ return Response.json({next,id:next===t.size?t.id:undefined});
+}
 export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
  await schema(db);
  if(!id)return Response.json({files:(await db.prepare('SELECT id,name,size,created FROM artwork_files ORDER BY created DESC').all()).results});

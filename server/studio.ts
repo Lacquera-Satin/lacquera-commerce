@@ -1,4 +1,4 @@
-import {uploadArtwork,mediaLibrary} from './artwork';
+import {uploadArtwork,mediaLibrary,artworkTransfer} from './artwork';
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
 import {paymentSettings,sandboxTest} from './payment-settings';
@@ -34,6 +34,11 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  if(request.method==='POST'){
    const origin=request.headers.get('origin');if(origin!==url.origin)throw new ApiError(403,'Please send your message from the Lacquera website.');
    const ip=request.headers.get('cf-connecting-ip')||'local';await rate(db,'ip:'+await hash(ip),120,60000);
+ }
+ const transfer=path.match(/^artwork-transfer(?:\/([0-9a-f-]{36}))?$/);
+ if(transfer&&request.method==='POST'){
+   if(!transfer[1])await rate(db,'artwork:'+await hash(request.headers.get('cf-connecting-ip')||'local'),8,3600000);
+   return await artworkTransfer(request,db,transfer[1]||'');
  }
  if(path==='artwork' && request.method==='POST'){
    await rate(db,'artwork:'+await hash(request.headers.get('cf-connecting-ip')||'local'),8,3600000);
