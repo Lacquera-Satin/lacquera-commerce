@@ -45,7 +45,7 @@ body[data-redesign] .account-login .account-title{font-size:clamp(34px,3.5vw,43p
 .puzzle-scene img{position:absolute;display:block;object-fit:fill;pointer-events:none}
 .puzzle-scene img:first-child{width:100%;height:100%;inset:0}
 .puzzle-scene img:last-child{width:13.333333%;height:auto;filter:drop-shadow(0 0 2px white) drop-shadow(1px 2px 2px #162338)}
-.account-puzzle[data-ready=false] img{visibility:hidden}
+.account-puzzle:not([data-ready=true]) .puzzle-scene img{visibility:hidden}
 .account-puzzle input[type=range]{appearance:none;padding:0;width:100%;height:34px;background:#eaf0f7;border:1px solid #cad6e4;border-radius:6px;cursor:ew-resize;touch-action:pan-y}
 .account-puzzle input::-webkit-slider-thumb{appearance:none;width:44px;height:30px;border-radius:5px;background:#183455 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Cpath d='m12 6 6 6-6 6m7-12 6 6-6 6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/32px no-repeat}
 
@@ -53,3 +53,11 @@ body[data-redesign] .account-login .account-title{font-size:clamp(34px,3.5vw,43p
 .puzzle-dialog::backdrop{background:#10203470}
 .puzzle-dialog h2{margin:0 0 14px;font-size:1.4rem}
 .puzzle-dialog>.account-text-button{margin-top:14px}
+
+@media(prefers-reduced-motion:no-preference){
+  .puzzle-scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 30%,rgb(255 255 255 / 12%) 43%,rgb(255 255 255 / 48%) 50%,rgb(255 255 255 / 12%) 57%,transparent 70%)}
+  .account-puzzle[data-ready=false] .puzzle-scene::after{animation:puzzle-loading-sweep 1.2s ease-in-out infinite}
+  .account-puzzle[data-ready=true] .puzzle-scene::after{animation:puzzle-reveal-sweep .7s ease-out}
+  @keyframes puzzle-loading-sweep{from{opacity:1;transform:translateX(-100%)}to{opacity:1;transform:translateX(100%)}}
+  @keyframes puzzle-reveal-sweep{from{opacity:.85;transform:translateX(-100%)}to{opacity:0;transform:translateX(100%)}}
+}

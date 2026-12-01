@@ -75,7 +75,7 @@ if(login){
         board.src='/account/puzzles/'+next.image+'.webp';piece.src='/account/puzzles/'+next.image+'-piece.webp';piece.style.top=(next.y/180*100)+'%';
         await Promise.all([board.decode(),piece.decode()]);if(seq!==generation)return;
         challenge=next;range.disabled=false;box.dataset.ready='true';
-      }catch(e){if(seq===generation)hint.textContent=tr('Could not load puzzle. Choose New image.','Impossible de charger le puzzle. Changez d’image.');}finally{if(seq===generation)busy=false;}
+      }catch(e){if(seq===generation){box.dataset.ready='error';hint.textContent=tr('Could not load puzzle. Choose New image.','Impossible de charger le puzzle. Changez d’image.');}}finally{if(seq===generation)busy=false;}
     }
     refresh.onclick=()=>load();
     range.oninput=()=>{piece.style.left=(Number(range.value)/480*100)+'%';};
