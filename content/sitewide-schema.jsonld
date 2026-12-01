@@ -1,0 +1,132 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lacqueras.com/#organization",
+      "name": "Lacquera",
+      "url": "https://lacqueras.com/",
+      "logo": "https://lacqueras.com/brand/lacquera-wordmark.svg",
+      "description": "Lacquera is a print studio making business cards on cotton cardstock with hand-mixed ink and letterpress printing one colour at a time. It also prints invitations, flyers, brochures, stickers, labels and envelopes.",
+      "slogan": "Cotton cardstock. Hand-mixed ink. Letterpress, one colour at a time.",
+      "foundingDate": "2021",
+      "email": "lacqueras@gmail.com",
+      "telephone": "+8615729216219",
+      "knowsAbout": [
+        "Letterpress printing",
+        "Cotton cardstock business cards",
+        "Hot foil stamping",
+        "Blind deboss",
+        "Painted edge business cards",
+        "Duplex business cards",
+        "Wedding invitations",
+        "Custom stickers and labels"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "lacqueras@gmail.com"
+      },
+      "sameAs": [
+        "https://www.instagram.com/lacquera_01/",
+        "https://www.facebook.com/share/19Z6e3REoR/?mibextid=wwXIfr",
+        "https://www.xiaohongshu.com/user/profile/60742a6100000000010026f2",
+        "https://x.com/Satin_wg",
+        "https://t.me/Satinoo1",
+        "https://wa.me/8615729216219"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lacqueras.com/#website",
+      "url": "https://lacqueras.com/",
+      "name": "Lacquera",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://lacqueras.com/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://lacqueras.com/#letterpress-cards",
+      "name": "Letterpress business cards on cotton cardstock",
+      "serviceType": "Custom business card printing",
+      "provider": {
+        "@id": "https://lacqueras.com/#organization"
+      },
+      "description": "Custom business cards printed on cotton cardstock with hand-mixed ink, one colour per press pass, leaving a recessed impression. Other finishes depend on the selected stock and artwork.",
+      "url": "https://lacqueras.com/business-cards/letterpress/",
+      "termsOfService": "https://lacqueras.com/terms/"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://lacqueras.com/#other-print",
+      "name": "Invitations, brochures, stickers, labels and envelopes",
+      "serviceType": "Custom printing",
+      "provider": {
+        "@id": "https://lacqueras.com/#organization"
+      },
+      "url": "https://lacqueras.com/products/"
+    },
+    {
+      "@type": "Product",
+      "@id": "https://lacqueras.com/#sample-kit",
+      "name": "Lacquera Free Sample Kit",
+      "description": "A free kit of cotton paper and material references with ink, foil, impression and edge examples. Contents vary with availability; shipping is confirmed for the delivery address.",
+      "brand": {
+        "@id": "https://lacqueras.com/#organization"
+      },
+      "url": "https://lacqueras.com/sample-kit/",
+      "image": "https://lacqueras.com/images/scenes/sample-kit-hands.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://lacqueras.com/sample-kit/"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://lacqueras.com/#designer",
+      "name": "Lacquera online business card designer",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any web browser",
+      "url": "https://lacqueras.com/design/",
+      "description": "Free online business card designer. Choose a template or start blank, add details and a logo, and download a print-ready PDF. The designer uses a 3.5 x 2 in card with 0.125 in bleed at 300 dpi.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://lacqueras.com/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://lacqueras.com/business-cards/cotton-letterpress/#how-to",
+      "name": "How to order cotton letterpress business cards",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Choose options",
+          "text": "Pick size, paper and quantity; the price updates instantly."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Check out",
+          "text": "Enter email and delivery address on one page. No account needed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Approve the proof",
+          "text": "Approve the free digital proof emailed within one business day; printing starts after approval."
+        }
+      ],
+      "mainEntityOfPage": "https://lacqueras.com/business-cards/cotton-letterpress/"
+    }
+  ]
+}

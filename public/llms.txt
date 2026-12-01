@@ -87,3 +87,20 @@ Prices start from $3.87 USD (approx. €3.48 EUR / £3.02 GBP / A$5.81 AUD / C$5
 ## Optional
 
 - [Detailed product facts and price tables](https://lacqueras.com/llms-full.txt)
+
+## Editorial resources
+
+- [Frequently asked questions](https://lacqueras.com/faq/): answers about paper, finishes, artwork, samples, pricing and delivery.
+- [FAQ in Markdown](https://lacqueras.com/faq.md)
+- [Journal](https://lacqueras.com/blog/): practical articles about letterpress, cotton cards, artwork, samples and invitations.
+- [Letterpress Printing Explained: Ink & Impression](https://lacqueras.com/blog/letterpress-printing-explained/): How letterpress works, why it leaves a recessed impression on cotton paper, and what it means for your business card design.
+- [Cotton Business Cards: Paper, Finishes & Choice](https://lacqueras.com/blog/cotton-business-cards/): What cotton business cards are, how they feel, which printing methods suit them and how to choose the right paper.
+- [Letterpress vs Foil vs Deboss: Card Finishes](https://lacqueras.com/blog/letterpress-vs-foil-vs-blind-deboss/): A plain comparison of letterpress, hot foil and blind deboss on cotton business cards, with when to use each and how to combine them.
+- [Preparing Artwork for Letterpress Printing](https://lacqueras.com/blog/letterpress-artwork-preparation/): A practical checklist for letterpress artwork: separate spot colour layers, bleed, line weights, text size and common mistakes.
+- [Business Card Size and Thickness: gsm, pt and Paper Guide](https://lacqueras.com/blog/business-card-size-and-thickness/): The Lacquera designer's standard card size, what gsm and pt mean, and how to confirm paper thickness and custom dimensions.
+- [What Affects the Price of Letterpress Business Cards?](https://lacqueras.com/blog/letterpress-business-card-cost-factors/): The factors that set the price of letterpress business cards: colours, quantity, paper, sides, finishing and shipping, and how to keep a quote sensible.
+- [Buying Letterpress Business Cards Online](https://lacqueras.com/blog/buying-letterpress-business-cards-online/): A buyer's checklist for ordering letterpress business cards online: paper, process, proof, samples, timing and delivery.
+- [Business Card Sample Kits: What Is in One and How to Read It](https://lacqueras.com/blog/business-card-sample-kit-guide/): What a business card sample kit contains, what to look for in the paper, impression, foil and edges, and how to turn your findings into a specification.
+- [Painted Edge & Duplex Business Cards](https://lacqueras.com/blog/painted-edge-and-duplex-business-cards/): What painted edge and duplex business cards are, how thick the card needs to be, and how to combine them with letterpress, foil and deboss.
+- [Wedding Invitations on Cotton Paper: Letterpress or Foil?](https://lacqueras.com/blog/wedding-invitations-cotton-letterpress-foil/): How to choose between letterpress and foil for wedding invitations on cotton paper, and how to plan a matching suite of envelopes, programs and stickers.
+- [Template Letterpress or a Custom Studio? How to Decide](https://lacqueras.com/blog/template-vs-custom-letterpress/): The difference between template-based letterpress cards and a custom letterpress studio, and which fits your design, paper and quantity.

@@ -1,6 +1,6 @@
 """English, cotton-first showroom. Run after the existing content generators."""
 from pathlib import Path
-from site_navigation import compact_home_header, refresh_navigation, visitor_header
+from site_navigation import REGION_DIRS, compact_home_header, refresh_navigation, visitor_header
 from work_library import refresh_assets, refresh_data, refresh_work
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -9,6 +9,12 @@ import html, json, re, sys
 ROOT=Path(__file__).resolve().parent.parent
 P=ROOT/'public'; E=html.escape; ORIGIN='https://lacqueras.com'; VERSION='37'
 CHAT_VERSION='38'
+SITE_SCHEMA=json.loads((ROOT/'content/sitewide-schema.jsonld').read_text())['@graph']
+SCHEMA_ORG=next(item for item in SITE_SCHEMA if item['@type']=='Organization')
+SCHEMA_WEBSITE=next(item for item in SITE_SCHEMA if item['@type']=='WebSite')
+SCHEMA_DESIGNER=next(item for item in SITE_SCHEMA if item['@type']=='WebApplication')
+SCHEMA_HOWTO=next(item for item in SITE_SCHEMA if item['@type']=='HowTo')
+SCHEMA_SAMPLE_KIT=next(item for item in SITE_SCHEMA if item['@type']=='Product')
 catalog=json.loads((ROOT/'catalog.json').read_text())
 raw=(P/'library-data.js').read_text(); photos,_=json.JSONDecoder().raw_decode(raw[raw.index('=')+1:]); photo_map={p['id']:p for p in photos}
 photos=json.loads((P/'library/library.json').read_text());photo_map={p['id']:p for p in photos}
@@ -86,7 +92,7 @@ def header(home=False):
                     if home else '<div class="sc-announcement">Cotton cardstock. Hand-mixed ink. Letterpress, one colour at a time.</div>')
     return announcement+'<a class="skip-link" href="#main">Skip to content</a>'+visitor_header(home)
 def footer(home=False):
-    cols=[('COTTON CARDSTOCK',[('Cotton paper range','/materials/cotton/'),('Letterpress cotton cards','/business-cards/letterpress/'),('Cotton + foil','/business-cards/foil/'),('Cotton + blind deboss','/business-cards/blind-deboss/'),('Cotton sample collection','/samples/paper-and-impression/')]),('EXPLORE',[('Other Materials','/other-materials/'),('Printing techniques','/craft/'),('Photo archive','/work/'),('Other printed pieces','/print/')]),('GET STARTED',[('Configure & quote','/configure/?material=cotton'),('Free Sample Kit','/sample-kit/'),('Online designer','/design/'),('Artwork guide','/guide/')]),('THE STUDIO',[('About Lacquera','/studio/'),('Making & ordering','/process/'),('Delivery','/delivery/'),('Contact','/contact/')])]
+    cols=[('COTTON CARDSTOCK',[('Cotton paper range','/materials/cotton/'),('Letterpress cotton cards','/business-cards/letterpress/'),('Cotton + foil','/business-cards/foil/'),('Cotton + blind deboss','/business-cards/blind-deboss/'),('Cotton sample collection','/samples/paper-and-impression/')]),('EXPLORE',[('Other Materials','/other-materials/'),('Printing techniques','/craft/'),('Photo archive','/work/'),('Other printed pieces','/print/')]),('GET STARTED',[('Configure & quote','/configure/?material=cotton'),('Free Sample Kit','/sample-kit/'),('Online designer','/design/'),('Artwork guide','/guide/')]),('THE STUDIO',[('About Lacquera','/studio/'),('Making & ordering','/process/'),('Delivery','/delivery/'),('Frequently asked questions','/faq/'),('Journal','/blog/'),('Contact','/contact/')])]
     socials={'instagram':'Instagram','facebook':'Facebook','xiaohongshu':'RED','x':'X','telegram':'Telegram'}
     replay='<div class="opening-replay-row"><button id="replay-intro" type="button">Replay the opening ↗</button></div>' if home else ''
     return '<footer class="commerce-footer sc-footer"><div class="sc-wrap"><div class="sc-footer-main"><div class="sc-footer-brand"><a href="/" class="inner-brand"><span class="brand-lockup"><img src="/brand/lacquera-lockup-light.svg?v=42" alt="Lacquera" width="139" height="26"></span></a><p>Cotton cardstock & letterpress.<br>Made with care since 2021.</p><a href="mailto:lacqueras@gmail.com">lacqueras@gmail.com</a><div class="social-icons">'+''.join(f'<a href="{E(url)}" data-social="{id}" target="_blank" rel="noopener noreferrer" aria-label="Lacquera on {socials[id]}" title="{socials[id]}"><span class="social-glyph" style="--icon:url(/icons/{id}.svg)" aria-hidden="true"></span></a>' for id,url in catalog['socials'].items())+'<a href="https://wa.me/8615729216219" data-social="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><span class="social-glyph" style="--icon:url(/icons/whatsapp.svg)" aria-hidden="true"></span></a></div><button class="crane-play" aria-label="Let the paper crane fly"><img src="/icons/crane-light.svg" alt=""></button></div><div class="commerce-footer-columns">'+''.join('<section><h3>'+title+'</h3>'+navlinks(items)+'</section>' for title,items in cols)+'</div></div>'+replay+'<div class="footer-small"><span>© 2021–2026 Lacquera</span><a href="/privacy/">Privacy</a><a href="/terms/">Ordering terms</a><a href="/admin/">Studio login</a>'+'</div></div></footer>'
@@ -427,9 +433,22 @@ def plain(s):
     r=TextReader();r.feed(s);return re.sub(r'\s+',' ',' '.join(r.text)).strip()
 def seo(path,s):
     slug='/'+path.relative_to(P).as_posix().removesuffix('index.html')
-    if slug=='/404.html' or slug.startswith(('/admin/','/preview/','/account/')):
-        if '<meta name="robots"' not in s:s=s.replace('</head>','<meta name="robots" content="noindex,nofollow"></head>')
+    if slug in {'/404.html','/admin-dashboard.html','/checkout/','/order/thanks/'} or slug.startswith(('/admin/','/preview/','/account/')):
+        robots='noindex,follow' if slug in {'/404.html','/checkout/'} else 'noindex,nofollow'
+        tag=f'<meta name="robots" content="{robots}">'
+        if re.search(r'<meta\b(?=[^>]*name="robots")[^>]*>',s):
+            s=re.sub(r'<meta\b(?=[^>]*name="robots")[^>]*>',tag,s)
+        else:
+            s=s.replace('</head>',tag+'</head>')
         return s
+    preserved=[]
+    for raw in re.findall(r'<script\b(?=[^>]*type="application/ld\+json")[^>]*>(.*?)</script>',s,re.S):
+        data=json.loads(raw)
+        entities=data.get('@graph',[]) if isinstance(data,dict) else []
+        for entity in entities:
+            types=entity.get('@type',[])
+            if isinstance(types,str):types=[types]
+            if {'Product','HowTo'}.intersection(types):preserved.append(entity)
     title=plain(re.search(r'<title>(.*?)</title>',s,re.S)[1]).replace(' ·  —',' —')
     title=title.replace('Lacquera ·  ·','Lacquera').replace(' ·  —',' —')
     if slug=='/':title='Custom Cotton Cardstock Business Cards | Lacquera'
@@ -469,7 +488,7 @@ def seo(path,s):
     s=re.sub(r'<link\b(?=[^>]*rel="(?:canonical|alternate)")[^>]*>','',s)
     s=re.sub(r'<script\b(?=[^>]*type="application/ld\+json")[^>]*>.*?</script>','',s,flags=re.S)
     s=re.sub(r'<title>.*?</title>','<title>'+E(title)+'</title>',s,count=1,flags=re.S)
-    graph=[{'@type':'Organization','@id':ORIGIN+'/#organization','name':'Lacquera','url':ORIGIN+'/','logo':ORIGIN+'/brand/lacquera-wordmark.svg','email':catalog['email'],'telephone':'+8615729216219','foundingDate':'2021','sameAs':list(catalog['socials'].values())},{'@type':'WebSite','@id':ORIGIN+'/#website','url':ORIGIN+'/','name':'Lacquera','inLanguage':'en','publisher':{'@id':ORIGIN+'/#organization'}},{'@type':'WebPage','@id':canonical+'#webpage','url':canonical,'name':title,'description':desc,'inLanguage':'en','isPartOf':{'@id':ORIGIN+'/#website'},'primaryImageOfPage':{'@type':'ImageObject','url':ORIGIN+hero}}]
+    graph=[SCHEMA_ORG,SCHEMA_WEBSITE,{'@type':'WebPage','@id':canonical+'#webpage','url':canonical,'name':title,'description':desc,'inLanguage':'en','isPartOf':{'@id':ORIGIN+'/#website'},'primaryImageOfPage':{'@type':'ImageObject','url':ORIGIN+hero}}]
     if slug!='/':
         parts=slug.strip('/').split('/');crumbs=[{'@type':'ListItem','position':1,'name':'Home','item':ORIGIN+'/'}]
         for i,part in enumerate(parts):crumbs.append({'@type':'ListItem','position':i+2,'name':part.replace('-',' ').title(),'item':ORIGIN+'/'+'/'.join(parts[:i+1])+'/'})
@@ -482,7 +501,20 @@ def seo(path,s):
             q=re.search(r'<summary[^>]*>(.*?)</summary>',d,re.S);a=re.search(r'<p[^>]*>(.*?)</p>',d,re.S)
             if q and a:faqs.append({'@type':'Question','name':plain(q[1]).rstrip('＋+ '),'acceptedAnswer':{'@type':'Answer','text':plain(a[1])}})
         if faqs:graph.append({'@type':'FAQPage','@id':canonical+'#faq','mainEntity':faqs})
-    if slug=='/design/':graph.append({'@type':'WebApplication','name':'Lacquera online business card designer','applicationCategory':'DesignApplication','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
+    if slug=='/':
+        graph.extend(item for item in SITE_SCHEMA if item['@type'] in {'Service','Product'})
+    if slug=='/sample-kit/':graph.append(SCHEMA_SAMPLE_KIT)
+    if slug=='/design/':graph.append(SCHEMA_DESIGNER)
+    if slug=='/business-cards/cotton-letterpress/':graph.append(SCHEMA_HOWTO)
+    identities={entity.get('@id') or json.dumps(entity,sort_keys=True,ensure_ascii=False) for entity in graph}
+    for entity in preserved:
+        types=entity.get('@type',[])
+        if isinstance(types,str):types=[types]
+        if slug=='/business-cards/cotton-letterpress/' and 'HowTo' in types:continue
+        identity=entity.get('@id') or json.dumps(entity,sort_keys=True,ensure_ascii=False)
+        if identity not in identities:
+            graph.append(entity)
+            identities.add(identity)
     metadata=f'<meta name="description" content="{E(desc,quote=True)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="Lacquera"><meta property="og:locale" content="en_US"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{E(title,quote=True)}"><meta property="og:description" content="{E(desc,quote=True)}"><meta property="og:image" content="{ORIGIN+hero}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title,quote=True)}"><meta name="twitter:description" content="{E(desc,quote=True)}"><meta name="twitter:image" content="{ORIGIN+hero}"><script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':'))+'</script>'
     return s.replace('</head>',metadata+'</head>')
 
@@ -528,17 +560,19 @@ for c in collections:c['photos']=list(dict.fromkeys(safe_id(id) for id in c['pho
 (P/'library-data.js').write_text(refresh_data('window.LacqueraPhotos='+json.dumps(public_photos,separators=(',',':'))+';\nwindow.LacqueraCollections='+json.dumps(collections,separators=(',',':'))+';\n'))
 urls=[]
 for path in P.rglob('*.html'):
+    relative=path.relative_to(P)
     s=path.read_text()
-    if 'admin' not in path.relative_to(P).parts:
+    if relative.parts[0] not in REGION_DIRS and 'admin' not in relative.parts:
         s=shared_shell(s,path==P/'index.html')
         # Pages written before this layer sometimes include an unused review controller.
         if 'cotton-study' not in s:s=re.sub(r'<script src="/studies/cotton-review.js[^>]*></script>','',s)
-    s=seo(path,english(s))
+    if relative.parts[0] not in REGION_DIRS:
+        s=seo(path,english(s))
     path.write_text(s)
     url='/'+path.relative_to(P).as_posix().removesuffix('index.html')
-    if not url.startswith(('/admin/','/preview/','/account/')) and url not in ('/404.html','/admin-dashboard.html','/checkout/'):urls.append(ORIGIN+url)
+    if not url.startswith(('/admin/','/preview/','/account/')) and url not in ('/404.html','/admin-dashboard.html','/checkout/','/order/thanks/'):urls.append(ORIGIN+url)
 work=P/'work/index.html'
 work.write_text(refresh_work(work.read_text()))
 (P/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in sorted(urls))+'</urlset>\n')
-(P/'robots.txt').write_text('User-agent: *\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nAllow: /\nDisallow: /admin/\nDisallow: /admin-dashboard.html\nDisallow: /api/\nDisallow: /preview/\n\nSitemap: /sitemap.xml\nSitemap: /sitemap-regions.xml\n'.replace('Sitemap: ','Sitemap: '+ORIGIN))
+(P/'robots.txt').write_text('User-agent: *\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: Bingbot\nAllow: /\nDisallow: /admin/\nDisallow: /admin-dashboard.html\nDisallow: /account/\nDisallow: /api/\nDisallow: /preview/\nDisallow: /studio/?session=\n\nSitemap: '+ORIGIN+'/sitemap.xml\nSitemap: '+ORIGIN+'/sitemap-regions.xml\n')
 print(f'Built cotton-first showroom, {len(FINISHES)} finish pages, English shell and SEO for {len(urls)} indexable pages.')
