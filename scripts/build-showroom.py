@@ -561,6 +561,8 @@ for c in collections:c['photos']=list(dict.fromkeys(safe_id(id) for id in c['pho
 urls=[]
 for path in P.rglob('*.html'):
     relative=path.relative_to(P)
+    if relative.parts[0] in {'admin','account','checkout','order','preview'} or relative.as_posix()=='admin-dashboard.html':
+        continue
     s=path.read_text()
     if relative.parts[0] not in REGION_DIRS and 'admin' not in relative.parts:
         s=shared_shell(s,path==P/'index.html')
