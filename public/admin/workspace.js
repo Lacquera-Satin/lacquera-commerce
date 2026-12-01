@@ -206,7 +206,7 @@ async function updateSmtp(action) {
  const form=$('#smtp-settings'), mode=form.elements.mode, test=form.elements.test;
  mode.disabled=test.disabled=true;
  try {
-   const data=await api('admin/smtp',action?{action}:undefined);
+   const data=await api('admin/smtp',action==='test'?{action,recipient:form.elements.recipient.value}:action?{action}:undefined);
    $('#smtp-state').textContent=action==='test'?'Test message accepted by the SMTP server.':data.enabled?'SMTP enabled':'Existing API delivery active';
    $('#smtp-credential').textContent=data.credential?'Password supplied by the Resend Worker secret.':'Resend Worker secret missing.';
    mode.value=data.enabled?'disable':'enable';mode.textContent=data.enabled?'Disable SMTP':'Enable SMTP';
