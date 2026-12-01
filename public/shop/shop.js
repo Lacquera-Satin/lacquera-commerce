@@ -320,6 +320,23 @@ async function initCheckout() {
       const button = e.target.closest('[data-remove]');
       if (button) { cart.remove(button.dataset.remove); location.reload(); }
     });
+    async function receipt(data){
+      const res=await fetch('/api/studio/sandbox-receipts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(!res.ok)throw Error('Could not save sandbox order.');
+      return res.json();
+    }
+    async function finish(){
+      const data=JSON.parse(sessionStorage.getItem('lacquera-sandbox-paid'));
+      panel.querySelector('.sandbox-buttons').hidden=true;
+      try{await receipt(data);}catch{
+        message.textContent='Payment completed. Refresh to retry saving your order. Capture ID: '+data.capture;
+        return;
+      }
+      sessionStorage.removeItem('lacquera-sandbox-paid');
+      cart.set([]);
+      location.assign('/order/thanks/sandbox/?capture='+encodeURIComponent(data.capture));
+    }
+    if(sessionStorage.getItem('lacquera-sandbox-paid')){await finish();return;}
     const sdk = document.createElement('script');
     const {clientId} = await import('/shop/paypal-sandbox.mjs');
     sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) + '&currency=USD&components=buttons&intent=capture';
@@ -328,14 +345,18 @@ async function initCheckout() {
       window.paypal.Buttons({
         fundingSource: window.paypal.FUNDING.PAYPAL,
         onClick: (_,actions) => form.reportValidity() ? actions.resolve() : actions.reject(),
-        createOrder: (_,actions) => actions.order.create({purchase_units:[{description:'Lacquera storefront sandbox test',amount:{currency_code:'USD',value:amount()}}]}),
+        createOrder: async (_,actions) => {
+          const value=amount(),items=lines().map(({it,q})=>[P.PRODUCTS[it.id]?.name || it.name,...q.lines.map(line=>line.label)].join(' · ')).join('; ');
+          const {id}=await receipt({action:'start',amount:value,items});
+          sessionStorage.setItem('lacquera-sandbox-key',id);
+          return actions.order.create({purchase_units:[{custom_id:id,description:'Lacquera storefront sandbox test',amount:{currency_code:'USD',value}}]});
+        },
         onApprove: async (_,actions) => {
           const result = await actions.order.capture();
           const capture = result.purchase_units?.[0]?.payments?.captures?.[0];
           if (capture?.status !== 'COMPLETED') throw Error('Capture not confirmed');
-          panel.querySelector('.sandbox-buttons').hidden = true;
-          message.textContent = 'Sandbox payment completed. Capture ID: ' + capture.id;
-          cart.set([]);
+          sessionStorage.setItem('lacquera-sandbox-paid',JSON.stringify({id:result.purchase_units[0].custom_id || sessionStorage.getItem('lacquera-sandbox-key'),capture:capture.id}));
+          await finish();
         },
         onCancel: () => { message.textContent = 'Test payment cancelled.'; },
         onError: () => { message.textContent = 'Sandbox payment could not be completed. Check your sandbox account and retry.'; }

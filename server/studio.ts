@@ -114,6 +114,30 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    if(request.method==='POST'&&action==='read'){const b=await body(request),id=Number(b.id);if(!Number.isSafeInteger(id)||id<0)throw new ApiError(400,'Invalid message.');await db.prepare('UPDATE chat_threads SET admin_seen_id=max(admin_seen_id,?) WHERE id=?').bind(id,t.id).run();return json({ok:true});}
    if(request.method==='POST'&&action==='status'){const b=await body(request);if(!['open','closed'].includes(String(b.status)))throw new ApiError(400,'Invalid status.');await db.prepare('UPDATE chat_threads SET status=?,updated_at=? WHERE id=?').bind(b.status,Date.now(),t.id).run();return json({ok:true});}
  }
+ if(path==='sandbox-receipts' || path==='admin/sandbox-receipts'){
+   await db.prepare('CREATE TABLE IF NOT EXISTS sandbox_receipts (id TEXT PRIMARY KEY, capture TEXT UNIQUE, amount TEXT NOT NULL, items TEXT NOT NULL, created INTEGER NOT NULL, verified INTEGER NOT NULL DEFAULT 0)').run();
+   if(path==='admin/sandbox-receipts' && request.method==='GET'){
+     // Recovered from the merchant sandbox capture API. The old checkout retained no cart.
+     await db.prepare("INSERT OR IGNORE INTO sandbox_receipts VALUES(?,?,?,?,?,1)").bind('SB-7NE149812K0287142','7NE149812K0287142','109.74','',1796108355000).run();
+     const rows=await db.prepare('SELECT capture,amount,items,created,verified FROM sandbox_receipts WHERE capture IS NOT NULL ORDER BY created DESC LIMIT 100').all();
+     return json({orders:rows.results});
+   }
+   if(path==='sandbox-receipts' && request.method==='POST'){
+     const data=await body(request);
+     if(data.action==='start'){
+       const amount=String(data.amount);
+       if(!/^\d{1,8}\.\d{2}$/.test(amount)||Number(amount)<=0)throw new ApiError(400,'Invalid test amount.');
+       const id=crypto.randomUUID();
+       await db.prepare('INSERT INTO sandbox_receipts(id,amount,items,created) VALUES(?,?,?,?)').bind(id,amount,str(data.items,2000),Date.now()).run();
+       return json({id});
+     }
+     const capture=String(data.capture),id=String(data.id);
+     if(!/^[A-Z0-9]{17}$/.test(capture)||!/^[-0-9a-f]{36}$/.test(id))throw new ApiError(400,'Invalid test receipt.');
+     const result=await db.prepare('UPDATE sandbox_receipts SET capture=? WHERE id=? AND (capture IS NULL OR capture=?)').bind(capture,id,capture).run();
+     if(!result.meta.changes)throw new ApiError(409,'Unknown test checkout.');
+     return json({ok:true});
+   }
+ }
  if(path==='admin/paypal-sandbox' && request.method==='POST')return await sandboxTest(request,await body(request));
  if(path==='admin/smtp')return smtpSettings(env,request.method==='POST'?await body(request):undefined);
  if(path==='admin/payment-settings')return await paymentSettings(request,env,request.method==='POST'?await body(request):undefined);
