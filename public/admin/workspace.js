@@ -191,6 +191,15 @@ paypalForm.addEventListener('submit', async event => {
   finally { event.submitter.disabled = false; }
 });
 async function loadPayments(){
+ try {
+   const {clientId, storefrontUrl} = await import('/shop/paypal-sandbox.mjs');
+   $('#sandbox-config-id').value = clientId;
+   if (!sandboxForm.elements.clientId.value) sandboxForm.elements.clientId.value = clientId;
+   $('#sandbox-config-state').textContent = 'Configured for storefront testing';
+   const link = $('#sandbox-storefront');
+   link.href = storefrontUrl;
+   link.hidden = false;
+ } catch { $('#sandbox-config-state').textContent = 'Unable to load sandbox configuration.'; }
  showPayPal(await api('admin/payment-settings'));
 }
 async function loadSettings(){

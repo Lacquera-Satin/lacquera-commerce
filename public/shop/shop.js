@@ -321,7 +321,8 @@ async function initCheckout() {
       if (button) { cart.remove(button.dataset.remove); location.reload(); }
     });
     const sdk = document.createElement('script');
-    sdk.src = 'https://www.paypal.com/sdk/js?client-id=AeHRFUjd3e4gyT4nZVBwplpPjposR34_AUvrFOUC-Q_2bWrJaagdCmfRb5QJrgq_PT2Mlq7iOZJ4V2Oz&currency=USD&components=buttons&intent=capture';
+    const {clientId} = await import('/shop/paypal-sandbox.mjs');
+    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) + '&currency=USD&components=buttons&intent=capture';
     sdk.onerror = () => { message.textContent = 'PayPal Sandbox could not load. Refresh to retry.'; };
     sdk.onload = () => {
       window.paypal.Buttons({
