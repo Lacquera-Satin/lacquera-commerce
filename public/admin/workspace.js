@@ -6,7 +6,7 @@ const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefi
 const api=async(path,data)=>{const r=await fetch('/api/studio/'+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Unable to complete this action.');return result;};
 const btn=(label,fn,cls='workspace-button')=>{const b=make('button',label,cls);b.type='button';b.addEventListener('click',fn);return b;};
 let settingsForm,settingsPromise,settingsLoaded=false;
-const views=[['workbench','Workbench'],['inbox','Inbox'],['orders','Orders'],['quotes','Quotes'],['samples','Sample kits'],['customers','Customers'],['stats','Insights'],['settings','Settings']];
+const views=[['workbench','Workbench'],['inbox','Inbox'],['orders','Orders'],['quotes','Quotes'],['samples','Sample kits'],['customers','Customers'],['stats','Insights'],['payments','Payments'],['settings','Settings']];
 const extras=new Map();
 for(const [id,label] of views){
  let button=nav.querySelector(`[data-view="${id}"]`);
@@ -15,6 +15,8 @@ for(const [id,label] of views){
  nav.append(button);
  if(!['inbox','orders','settings'].includes(id)){const section=make('section',undefined,'workspace-view');section.hidden=true;section.dataset.panel=id;app.append(section);extras.set(id,section);}
 }
+extras.get('payments').append($('#payments-template').content.cloneNode(true));
+const paypalForm = $('#paypal-form');
 $('.admin-brand span').textContent=' / Studio';
 const theme=make('button','Theme','theme-toggle');theme.type='button';theme.setAttribute('aria-label','Toggle dark mode');$('.admin-header').append(theme);
 const unreadOption=make('option','Unread open conversations');unreadOption.value='unread';$('#thread-filter').append(unreadOption);
@@ -36,7 +38,7 @@ function show(){
  for(const [id,section] of extras)section.hidden=id!==route;
  window.dispatchEvent(new CustomEvent('studio-view-change',{detail:route}));
  const current=++token;
- const loader={workbench,quotes:()=>requests('quote'),samples:()=>requests('sample'),customers,stats,settings:loadSettings}[route];
+ const loader={workbench,quotes:()=>requests('quote'),samples:()=>requests('sample'),customers,stats,payments:loadPayments,settings:loadSettings}[route];
  if(loader)Promise.resolve(loader(current)).catch(e=>{if(current===token){const root=extras.get(route)||$('#settings-view');error(root,e);}});
 }
 nav.addEventListener('click',e=>{const button=e.target.closest('[data-view]');if(button){taskFilter='all';go(button.dataset.view);}});
@@ -152,9 +154,8 @@ async function stats(){
  const chart=make('div',undefined,'workspace-bars'),max=Math.max(1,...data.weeks.map(w=>w.count));
  for(const w of data.weeks){const col=make('div',undefined,'workspace-bar-col'),bar=make('div',undefined,'workspace-bar');bar.style.height=Math.max(4,w.count/max*130)+'px';bar.title=`${w.week}: ${w.count}`;col.append(make('span',String(w.count)),bar,make('small',w.week.slice(5)));chart.append(col);}panel.append(chart);root.append(panel);
 }
-const paypalForm = $('#paypal-form');
 function showPayPal(data) {
-  $('#paypal-state').textContent = data.connected ? '已配置 · ' + data.mode : '尚未绑定';
+  $('#paypal-state').textContent = data.connected ? 'Connected · ' + data.mode : 'Not connected';
   paypalForm.elements.clientId.value = data.clientId;
 }
 paypalForm.addEventListener('submit', async event => {
@@ -166,8 +167,10 @@ paypalForm.addEventListener('submit', async event => {
   } catch (error) { $('#paypal-state').textContent = error.message; }
   finally { event.submitter.disabled = false; }
 });
+async function loadPayments(){
+ showPayPal(await api('admin/payment-settings'));
+}
 async function loadSettings(){
- api('admin/payment-settings').then(showPayPal).catch(e => { $('#paypal-state').textContent=e.message; });
  const root=$('#settings-view');
  if(!settingsForm){
   settingsForm=make('form',undefined,'workspace-panel workspace-settings');settingsForm.append(make('h2','Store, samples and shipping'));
