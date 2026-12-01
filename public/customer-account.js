@@ -53,7 +53,7 @@ if(french){
 if(login){
   const status=$('#account-auth-status');let purpose='',token='';
   const sliderChecks=new Map();
-  const puzzleLoaders=new Map();
+
   for(const flow of ['login','register','forgot']){
     const form=login.querySelector('[data-auth-form="'+flow+'"]'),box=node('section',undefined,'account-puzzle');
     const prompt=tr('Slide the piece into the cutout','Glissez la pièce dans la découpe');
@@ -62,10 +62,14 @@ if(login){
     const scene=node('div',undefined,'puzzle-scene'),board=node('img'),piece=node('img');
     board.alt=tr('Lacquera stationery with a puzzle cutout','Papeterie Lacquera avec une découpe');piece.alt='';scene.append(board,piece);
     const range=node('input');range.type='range';range.min='0';range.max='416';range.step='1';range.value='0';range.setAttribute('aria-label',prompt);
-    box.append(head,scene,range);form.querySelector('[type=submit]').before(box);
-    let challenge=null,proof=null,expires=0,generation=0,busy=false;
+    const dialog=node('dialog',undefined,'puzzle-dialog'),title=node('h2',tr('Security check','Vérification de sécurité'));
+    title.id='puzzle-title-'+flow;dialog.setAttribute('aria-labelledby',title.id);
+    const cancel=node('button',tr('Cancel','Annuler'),'account-text-button');cancel.type='button';
+    box.append(head,scene,range);dialog.append(title,box,cancel);document.body.append(dialog);
+    cancel.onclick=()=>dialog.close();
+    let challenge=null,finish=null,generation=0,busy=false;
     async function load(message=prompt){
-      const seq=++generation;busy=true;challenge=null;proof=null;range.disabled=true;range.value='0';piece.style.left='0';box.dataset.ready='false';hint.textContent=message;
+      const seq=++generation;busy=true;challenge=null;range.disabled=true;range.value='0';piece.style.left='0';box.dataset.ready='false';hint.textContent=message;
       try{
         const next=await api('slider',{flow});if(seq!==generation)return;
         board.src='/account/puzzles/'+next.image+'.webp';piece.src='/account/puzzles/'+next.image+'-piece.webp';piece.style.top=(next.y/180*100)+'%';
@@ -73,23 +77,25 @@ if(login){
         challenge=next;range.disabled=false;box.dataset.ready='true';
       }catch(e){if(seq===generation)hint.textContent=tr('Could not load puzzle. Choose New image.','Impossible de charger le puzzle. Changez d’image.');}finally{if(seq===generation)busy=false;}
     }
-    refresh.onclick=()=>load();puzzleLoaders.set(flow,()=>{if(!busy&&!challenge&&!proof)load();});
+    refresh.onclick=()=>load();
     range.oninput=()=>{piece.style.left=(Number(range.value)/480*100)+'%';};
     async function verify(){
-      if(!challenge||busy||proof)return;
+      if(!dialog.open||!challenge||busy||!finish)return;
       busy=true;range.disabled=true;const seq=generation;
       try{
         const result=await api('puzzle-check',{flow,id:challenge.id,x:Number(range.value)});
         if(seq!==generation)return;
-        proof=result.token;expires=Date.now()+285000;hint.textContent=tr('Verification complete','Vérification terminée');
+        if(!dialog.open)return;
+        const resolve=finish;finish=null;dialog.close();resolve(result.token);
       }catch(e){if(seq===generation)await load(tr('Try again with this image','Réessayez avec cette image'));}finally{if(seq===generation)busy=false;}
     }
     range.onpointerup=()=>setTimeout(verify,0);
     range.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();verify();}};
     range.setAttribute('aria-description',tr('Use the arrow keys to position the piece and Enter to check.','Utilisez les flèches puis Entrée.'));
-    sliderChecks.set(flow,()=>{if(!proof||Date.now()>expires){if(proof)load();range.focus();throw Error(prompt);}const result={sliderId:proof};load();return result;});
+    dialog.onclose=()=>{generation++;challenge=null;busy=false;if(finish){finish(null);finish=null;}form.querySelector('[type=submit]').focus();};
+    sliderChecks.set(flow,()=>new Promise(resolve=>{finish=resolve;dialog.showModal();load();}));
   }
-  function show(view){authView=view;puzzleLoaders.get(view)?.();showGoogle();$$('[data-auth-form]').forEach(form=>form.hidden=form.dataset.authForm!==view);$$('.account-auth-tabs [data-auth-view]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.authView===view)));status.textContent='';}
+  function show(view){authView=view;showGoogle();$$('[data-auth-form]').forEach(form=>form.hidden=form.dataset.authForm!==view);$$('.account-auth-tabs [data-auth-view]').forEach(button=>button.setAttribute('aria-current',String(button.dataset.authView===view)));status.textContent='';}
   function consumeHash(){const match=location.hash.match(/^#(verify|reset)=([a-f0-9]{64})$/);if(!match)return false;purpose=match[1];token=match[2];history.replaceState(null,'',location.pathname+location.search);$('#account-token-intro').textContent=purpose==='verify'?tr('Verify your email by choosing a password.','Vérifiez votre adresse en choisissant un mot de passe.'):tr('Choose a new password for your account.','Choisissez un nouveau mot de passe.');show('password');return true;}
   $$('[data-auth-view]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.authView)));
   if(!consumeHash())show('login');
@@ -97,7 +103,7 @@ if(login){
   if(googleResult){status.textContent=googleResult==='conflict'?tr('This Google account cannot be linked automatically. Sign in with your existing account and connect Google in Personal details.','Ce compte Google ne peut pas être associé automatiquement. Connectez-vous à votre compte existant et associez Google dans Informations personnelles.'):tr('Google sign-in could not be completed. Please try again.','La connexion Google n’a pas abouti. Veuillez réessayer.');history.replaceState(null,'',location.pathname+suffix+location.hash);}
   addEventListener('hashchange',consumeHash);
   $$('[data-auth-form]').forEach(form=>form.addEventListener('submit',event=>{
-    event.preventDefault();if(!form.reportValidity())return;
+    event.preventDefault();if(form.querySelector('[type=submit]').disabled||!form.reportValidity())return;
     const type=form.dataset.authForm,button=form.querySelector('button[type=submit]');
     run(button,status,async()=>{
       if(type==='password'){
@@ -107,7 +113,9 @@ if(login){
         form.reset();purpose='';token='';show('login');status.textContent=tr(result.message,'Votre mot de passe est prêt. Vous pouvez vous connecter.');return;
       }
       const data={email:form.elements.email.value,language:french?'fr':'en'};if(type==='login')data.password=form.elements.password.value;
-      Object.assign(data,sliderChecks.get(type)());
+      const verified=await sliderChecks.get(type)();
+      if(!verified){status.textContent='';button.disabled=false;button.focus();return;}
+      data.sliderId=verified;
       const result=await api(type,data);
       if(type==='login'){location.assign('/account/'+suffix);return;}
       status.textContent=tr(result.message,'Si l’adresse est admissible, un e-mail contenant la prochaine étape a été envoyé.');
