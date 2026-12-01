@@ -290,7 +290,7 @@ async function initCheckout() {
   function render() {
     const L = lines();
     if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
-    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3><p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
+    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3>${it.sel?.artworkLink?.includes('/api/studio/admin/media/') ? '<p>Uploaded artwork: '+esc(it.sel.artworkName || 'File attached')+'</p>' : ''}<p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
     const sub = L.reduce((s, x) => s + x.q.total, 0);
     const ship = shipping(sub);
     const quoted = L.some(x => x.q.quoted.length);
@@ -347,7 +347,7 @@ async function initCheckout() {
         onClick: (_,actions) => form.reportValidity() ? actions.resolve() : actions.reject(),
         createOrder: async (_,actions) => {
           const value=amount(),items=lines().map(({it,q})=>[P.PRODUCTS[it.id]?.name || it.name,...q.lines.map(line=>line.label)].join(' · ')).join('; ');
-          const {id}=await receipt({action:'start',amount:value,items});
+          const {id}=await receipt({action:'start',amount:value,items,artwork:lines().filter(({it})=>it.sel?.artworkLink?.includes('/api/studio/admin/media/')).map(({it})=>({link:it.sel.artworkLink,name:it.sel.artworkName||'Uploaded artwork'}))});
           sessionStorage.setItem('lacquera-sandbox-key',id);
           return actions.order.create({purchase_units:[{custom_id:id,description:'Lacquera storefront sandbox test',amount:{currency_code:'USD',value}}]});
         },

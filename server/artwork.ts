@@ -1,4 +1,3 @@
-const limit = 8 * 1024 * 1024;
 const chunkSize = 256 * 1024;
 async function schema(db:D1Database) {
  await db.batch([
@@ -8,20 +7,32 @@ async function schema(db:D1Database) {
 }
 export async function uploadArtwork(request:Request,db:D1Database){
  const fail=(error:string,status:number)=>Response.json({error},{status});
- if(Number(request.headers.get('content-length'))>limit)return fail('Maximum file size is 8 MB.',413);
  const reader=request.body?.getReader();if(!reader)return fail('Select a file.',400);
- const chunks:Uint8Array[]=[];let size=0;
- for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();return fail('Maximum file size is 8 MB.',413);}chunks.push(value);}
- const data=new Uint8Array(size);let offset=0;
- for(const chunk of chunks){data.set(chunk,offset);offset+=chunk.length;}
- const starts=(signature:number[])=>signature.every((v,i)=>data[i]===v);
- const mime=starts([137,80,78,71,13,10,26,10])?'image/png':starts([255,216,255])?'image/jpeg':starts([37,80,68,70,45])?'application/pdf':'';
- if(!mime)return fail('Choose a PNG, JPEG or PDF file.',415);
  const name=(new URL(request.url).searchParams.get('name')||'Artwork').replace(/[\x00-\x1f\x7f/\\]/g,'_').slice(0,160);
  const id=crypto.randomUUID();await schema(db);
- const writes=[db.prepare('INSERT INTO artwork_files VALUES(?,?,?,?,?)').bind(id,name,mime,size,Date.now())];
- for(let i=0;i<size;i+=chunkSize)writes.push(db.prepare('INSERT INTO artwork_parts VALUES(?,?,?)').bind(id,i/chunkSize,data.slice(i,i+chunkSize).buffer));
- await db.batch(writes);
+ let buffer=new Uint8Array(chunkSize),used=0,size=0,part=0;
+ const pending:D1PreparedStatement[]=[];
+ async function queue(bytes:Uint8Array){
+   pending.push(db.prepare('INSERT INTO artwork_parts VALUES(?,?,?)').bind(id,part++,bytes.slice().buffer));
+   if(pending.length>=8)await db.batch(pending.splice(0));
+ }
+ try{
+   for(;;){
+     const {done,value}=await reader.read();if(done)break;
+     size+=value.length;
+     for(let i=0;i<value.length;){
+       const n=Math.min(chunkSize-used,value.length-i);
+       buffer.set(value.subarray(i,i+n),used);used+=n;i+=n;
+       if(used===chunkSize){await queue(buffer);used=0;}
+     }
+   }
+   if(!size)return fail('The selected file is empty.',400);
+   if(used)await queue(buffer.subarray(0,used));
+   pending.push(db.prepare('INSERT INTO artwork_files VALUES(?,?,?,?,?)').bind(id,name,'application/octet-stream',size,Date.now()));
+   await db.batch(pending);
+ }catch(error){
+   await db.prepare('DELETE FROM artwork_parts WHERE file_id=?').bind(id).run();throw error;
+ }
  return Response.json({id},{status:201});
 }
 export async function mediaLibrary(db:D1Database,id:string){

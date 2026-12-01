@@ -137,7 +137,9 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
        const amount=String(data.amount);
        if(!/^\d{1,8}\.\d{2}$/.test(amount)||Number(amount)<=0)throw new ApiError(400,'Invalid test amount.');
        const id=crypto.randomUUID();
-       await db.prepare('INSERT INTO sandbox_receipts(id,amount,items,created) VALUES(?,?,?,?)').bind(id,amount,str(data.items,2000),Date.now()).run();
+       const artwork=Array.isArray(data.artwork)?data.artwork.filter(a=>a && typeof a.link==='string' && /^https:\/\/lacqueras\.com\/api\/studio\/admin\/media\/[a-f0-9-]{36}$/.test(a.link)).map(a=>({link:a.link,name:String(a.name||'Uploaded artwork').slice(0,200)})):[];
+       const receiptItems=artwork.length?JSON.stringify({summary:str(data.items,2000),artwork}):str(data.items,2000);
+       await db.prepare('INSERT INTO sandbox_receipts(id,amount,items,created) VALUES(?,?,?,?)').bind(id,amount,receiptItems,Date.now()).run();
        return json({id});
      }
      const capture=String(data.capture),id=String(data.id);

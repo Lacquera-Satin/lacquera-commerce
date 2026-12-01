@@ -24,7 +24,8 @@ add.addEventListener('click',()=>{
  const link=form.elements.namedItem('artworkLink'),notes=form.elements.namedItem('notes');
  if(link.value&&!link.checkValidity()){document.querySelector('#cfg-project').open=true;link.reportValidity();link.focus();return;}
  if(link.value&&!/^https:\/\//i.test(link.value)){document.querySelector('#cfg-project').open=true;status.textContent='Artwork links must start with https://.';link.focus();return;}
- sel.artworkLink=link.value.trim();sel.notes=notes.value.trim();
+ sel.artworkLink=link.value.trim();
+ if(file?.dataset.uploaded && sel.artworkLink.includes('/api/studio/admin/media/'))sel.artworkName=file.files[0]?.name;sel.notes=notes.value.trim();
  try{
   const raw=localStorage.getItem('lqx-cart-v1'),items=raw?JSON.parse(raw):[];
   if(!Array.isArray(items))throw Error('Invalid cart');

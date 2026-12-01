@@ -36,13 +36,22 @@ async function load(append=false){
   if(!data.orders.length&&!append){result.append(el('p','No orders match this search.','orders-state'));return;}
   for(const order of data.orders){
    const article=el('article',undefined,'order-entry');
+   let stored;
+   try{stored=JSON.parse(order.items);}catch{stored=null;}
+   const files=Array.isArray(stored)?stored.map(item=>({link:item?.sel?.artworkLink,name:item?.sel?.artworkName})):stored?.artwork||[];
+   const artwork=el('div');
+   for(const file of files){
+     const match=String(file.link||'').match(/^https:\/\/lacqueras\.com(\/api\/studio\/admin\/media\/[a-f0-9-]{36})$/);
+     if(!match)continue;
+     const row=el('p','Artwork: '),link=el('a',file.name||'Download uploaded file');link.href=match[1];row.append(link);artwork.append(row);
+   }
    if(order.sandbox){
     const title=el('h3',order.order_no);
     title.append(el('span','Sandbox','order-sandbox-badge'));
     const amount=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(order.total);
     article.append(title,el('p',new Date(order.created_at).toLocaleString()),el('p',amount+' · '+(order.verified?'Payment verified by PayPal':'Payment reported by sandbox checkout')));
-    if(order.items)article.append(el('p',order.items));
-    result.append(article);
+    if(order.items)article.append(el('p',stored?.summary||order.items));
+    article.append(artwork);result.append(article);
     continue;
    }
    const title=el('h3',order.order_no),meta=el('p',`${order.name} · ${order.email} · ${new Date(order.created_at).toLocaleString()}`);
@@ -85,7 +94,7 @@ async function load(append=false){
     });
     details.append(paid);
    }
-   article.append(title,meta,amount,details);result.append(article);
+   article.append(title,meta,amount,artwork,details);result.append(article);
   }
   shown+=data.orders.length;
   if(data.hasMore){const more=el('button','Load more orders','secondary order-more');more.type='button';more.addEventListener('click',()=>load(true));result.append(more);}

@@ -16,8 +16,8 @@ const projectGroup=details('More options & project details','cfg-project');proje
 const art=field('artwork').closest('label');projectGroup.before(art);
 const artHint=make('p','field-hint','Have artwork? Share a link or send it to the studio later. Online design is free.');art.after(artHint);
 const designer=make('a','mini-link','Open the free online designer ↗');designer.href='/design/';artHint.after(designer);
-const fileLabel=make('label','field-label','Upload artwork (PNG, JPEG or PDF, up to 8 MB)');
-const file=document.createElement('input');file.type='file';file.accept='.png,.jpg,.jpeg,.pdf';file.id='cfg-file';fileLabel.append(file);designer.after(fileLabel);
+const fileLabel=make('label','field-label','Upload artwork');
+const file=document.createElement('input');file.type='file';file.id='cfg-file';fileLabel.append(file);designer.after(fileLabel);
 const fileStatus=make('p','field-hint');fileStatus.setAttribute('role','status');fileLabel.after(fileStatus);
 let uploadSequence=0,uploadedLink='';
 const clear=make('button','account-text-button','Remove file');clear.type='button';clear.hidden=true;fileStatus.after(clear);
@@ -26,7 +26,6 @@ file.addEventListener('change',async()=>{
  if(uploadedLink && link.value===uploadedLink){link.value='';link.dispatchEvent(new Event('input',{bubbles:true}));}
  uploadedLink='';delete file.dataset.uploaded;clear.hidden=!chosen;fileStatus.textContent='';
  if(!chosen)return;
- if(chosen.size>8*1024*1024){fileStatus.textContent='Maximum file size is 8 MB.';return;}
  fileStatus.textContent='Uploading artwork…';
  try{
   const res=await fetch('/api/studio/artwork?name='+encodeURIComponent(chosen.name),{method:'POST',body:chosen});
