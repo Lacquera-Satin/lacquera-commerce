@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),app=$('#admin-app'),nav=$('.admin-tabs');
-const style=document.createElement('link');style.rel='stylesheet';style.href='/admin/workspace.css?v=1';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='/admin/workspace.css?v=2';document.head.append(style);
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const api=async(path,data)=>{const r=await fetch('/api/studio/'+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Unable to complete this action.');return result;};
 const btn=(label,fn,cls='workspace-button')=>{const b=make('button',label,cls);b.type='button';b.addEventListener('click',fn);return b;};

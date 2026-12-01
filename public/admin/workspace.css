@@ -34,3 +34,41 @@ body .order-controls input,body .order-controls select,body .order-entry textare
 .settings-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.settings-layout>div{grid-column:1/-1}.settings-layout h2{font:500 24px 'Cormorant Garamond',serif;margin:0}.settings-layout form{background:var(--card);border:1px solid var(--line);padding:20px}.workspace-settings label{margin:12px 0}.workspace-settings .workspace-check{display:flex;align-items:center;gap:8px}.workspace-settings .workspace-check input{width:auto;margin:0}.settings-layout button{width:auto}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:760px){.admin-header{padding:20px 6vw}.admin-brand span{display:inline}.workspace-row{grid-template-columns:1fr}.workspace-right{align-items:flex-start}.inbox-layout{margin:20px 6vw}.settings-layout{display:block}.settings-layout form{margin-top:18px}.workspace-view,.orders-view{padding-bottom:calc(60px + env(safe-area-inset-bottom))}}
+
+/* Payment settings */
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+.payment-grid .workspace-panel, .payment-grid #sandbox-form {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+  margin: 0;
+}
+.payment-grid .workspace-panel { padding: clamp(18px, 2.5vw, 30px); border-radius: 10px; }
+.payment-grid h2, .payment-grid p, .payment-grid .workspace-settings label { margin: 0; }
+.payment-grid h2 { display: flex; align-items: center; gap: 12px; }
+.payment-grid h2 svg { box-sizing: content-box; padding: 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.payment-grid input { box-sizing: border-box; min-width: 0; }
+.payment-grid .workspace-button, .payment-grid #sandbox-approve {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9px;
+  min-height: 40px;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+.payment-grid [hidden] { display: none !important; }
+.payment-grid .workspace-button svg, .payment-grid a svg { width: 16px; height: 16px; flex: none; }
+.payment-grid details { border-top: 1px solid var(--line); padding-top: 10px; }
+.payment-grid summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; min-height: 44px; list-style: none; }
+.payment-grid summary::-webkit-details-marker { display: none; }
+.payment-grid details[open] summary svg { transform: rotate(180deg); }
+.payment-grid #sandbox-form { margin-top: 12px; }
+.payment-grid p:empty { display: none; }
+@media (max-width: 800px) { .payment-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
