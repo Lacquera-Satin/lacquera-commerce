@@ -310,8 +310,9 @@ async function initCheckout() {
   }
   if (pays.paypalSandbox && cart.get().length && lines().every(item => item.q.ok)) {
     const panel = document.createElement('section');
-    panel.innerHTML = '<h2>PayPal Sandbox</h2><p>Test payment in USD. Use a personal sandbox buyer account.</p><div class="sandbox-buttons"></div><p role="status"></p>';
-    form.append(panel);
+    panel.className = 'lqx-sandbox-option';
+    panel.innerHTML = '<h3>PayPal Sandbox</h3><p class="lqx-note">Test checkout with a sandbox buyer account. No real charge.</p><div class="sandbox-buttons"></div><p role="status"></p>';
+    $('#lqx-co-how').after(panel);
     const message = panel.querySelector('[role=status]');
     const amount = () => {
       const items = lines();

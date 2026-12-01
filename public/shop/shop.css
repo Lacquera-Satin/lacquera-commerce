@@ -242,3 +242,8 @@
 body.lqx-legacy .inner-header,body.lqx-legacy #site-menu{display:none!important}
 body.lqx-legacy .lqx-header{font-family:var(--sans)}
 #lqx-co-paypal[hidden]{display:none!important}
+
+.lqx-sandbox-option{margin:16px 0;padding:16px 0 0;border-top:1px solid var(--line,#ddd6ca);min-width:0}
+.lqx-sandbox-option h3{margin:0;font:inherit;font-weight:600}
+.lqx-sandbox-option .lqx-note{margin:4px 0 12px}
+.lqx-sandbox-option [role=status]:empty{display:none}
