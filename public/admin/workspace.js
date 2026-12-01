@@ -30,21 +30,6 @@ const page=(root,title,lead)=>{root.replaceChildren(make('h1',title),make('p',le
 const error=(root,e)=>root.append(make('p',e.message||'Unable to load data.','workspace-error'));
 const date=n=>new Date(n).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
 let route='workbench',ready=false,token=0,taskFilter='all',selectedTask='all',pendingTarget='',requestSequence=0,requestShown=0;
-const sandboxOrders=make('section',undefined,'workspace-card');
-$('#orders-view').append(sandboxOrders);
-async function loadSandboxOrders(){
- try{
-   const {orders}=await api('admin/sandbox-receipts');
-   sandboxOrders.replaceChildren(make('h2','Sandbox orders'));
-   for(const order of orders){
-     const row=make('article');
-     row.append(make('strong','USD '+order.amount+' · '+date(order.created)),make('p','Capture '+order.capture+' · '+(order.verified?'Verified with PayPal':'Reported by sandbox checkout')));
-     if(order.items)row.append(make('p',order.items));
-     sandboxOrders.append(row);
-   }
- }catch(e){sandboxOrders.replaceChildren();error(sandboxOrders,e);}
-}
-$('#refresh-orders').addEventListener('click',loadSandboxOrders);
 function go(id){if(location.hash==='#'+id)show();else location.hash=id;}
 function show(){
  if(!ready)return;
@@ -52,7 +37,6 @@ function show(){
  nav.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===route)));
  for(const [id,section] of extras)section.hidden=id!==route;
  window.dispatchEvent(new CustomEvent('studio-view-change',{detail:route}));
- if(route==='orders')loadSandboxOrders();
  const current=++token;
  const loader={workbench,quotes:()=>requests('quote'),samples:()=>requests('sample'),customers,stats,payments:loadPayments,settings:loadSettings}[route];
  if(loader)Promise.resolve(loader(current)).catch(e=>{if(current===token){const root=extras.get(route)||$('#settings-view');error(root,e);}});

@@ -7,3 +7,5 @@
 .order-entry summary{cursor:pointer;color:#1f4a8a}.order-entry pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:300px;overflow:auto}
 .order-entry label{display:block;color:#6b7a94}.order-entry textarea{display:block;width:100%;margin:8px 0;resize:vertical}
 .order-entry form{margin:14px 0}.order-entry form span{margin-left:12px}
+
+.order-sandbox-badge{display:inline-block;margin-inline-start:.7em;padding:.12em .55em;border:1px solid currentColor;border-radius:1em;font:600 .75rem/1.4 system-ui;vertical-align:middle}

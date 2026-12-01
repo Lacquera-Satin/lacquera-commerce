@@ -11,7 +11,7 @@ const search=document.createElement('input');
 search.type='search';search.placeholder='Search order, customer or product';search.setAttribute('aria-label','Search orders');
 const filter=document.createElement('select');
 filter.setAttribute('aria-label','Order status');
-for(const [value,label] of [['','All statuses'],['awaiting_payment','Awaiting payment'],['proofing','Proofing'],['awaiting_customer','Awaiting customer'],['approved','Approved'],['production','In production'],['shipped','Shipped'],['cancelled','Cancelled']]){
+for(const [value,label] of [['','All statuses'],['sandbox','Sandbox'],['awaiting_payment','Awaiting payment'],['proofing','Proofing'],['awaiting_customer','Awaiting customer'],['approved','Approved'],['production','In production'],['shipped','Shipped'],['cancelled','Cancelled']]){
  const option=document.createElement('option');option.value=value;option.textContent=label;filter.append(option);
 }
 controls.append(search,filter);
@@ -36,6 +36,15 @@ async function load(append=false){
   if(!data.orders.length&&!append){result.append(el('p','No orders match this search.','orders-state'));return;}
   for(const order of data.orders){
    const article=el('article',undefined,'order-entry');
+   if(order.sandbox){
+    const title=el('h3',order.order_no);
+    title.append(el('span','Sandbox','order-sandbox-badge'));
+    const amount=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(order.total);
+    article.append(title,el('p',new Date(order.created_at).toLocaleString()),el('p',amount+' · '+(order.verified?'Payment verified by PayPal':'Payment reported by sandbox checkout')));
+    if(order.items)article.append(el('p',order.items));
+    result.append(article);
+    continue;
+   }
    const title=el('h3',order.order_no),meta=el('p',`${order.name} · ${order.email} · ${new Date(order.created_at).toLocaleString()}`);
    const amount=el('p',`${new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(order.total)} · ${order.status==='cancelled'?'cancelled':order.stage.replaceAll('_',' ')} · ${order.paid_at?'payment recorded':'payment not recorded'}`);
    const details=el('details');details.append(el('summary','Order details and studio note'));
