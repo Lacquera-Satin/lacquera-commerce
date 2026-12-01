@@ -1,3 +1,4 @@
+import {receiveEmail} from './inbox-email';
 import {handleStudio} from './studio';
 import {handleAuth, identity, type AuthEnv} from './auth';
 import type {NotifyEnv} from './notify';
@@ -5,6 +6,7 @@ import {handleShop, REDIRECTS, type ShopEnv} from './shop';
 import {handleCustomer, type CustomerEnv} from './customer-account';
 type Env = AuthEnv & NotifyEnv & ShopEnv & CustomerEnv & {ASSETS: Fetcher};
 export default {
+  email: receiveEmail,
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.hostname === 'www.lacqueras.com' || (url.protocol === 'http:' && !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname))) {

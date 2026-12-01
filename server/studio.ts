@@ -1,3 +1,4 @@
+import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
 import {paymentSettings,sandboxTest} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
@@ -107,9 +108,11 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    const rows=await db.prepare("SELECT t.*,(SELECT body FROM chat_messages m WHERE m.thread_id=t.id ORDER BY m.id DESC LIMIT 1) last_message,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id) unread FROM chat_threads t WHERE (?='all' OR status=?) AND (?='' OR instr(lower(name||' '||email||' '||subject),lower(?))>0) AND (?=0 OR EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id)) AND (updated_at<? OR (updated_at=? AND id<?)) ORDER BY updated_at DESC,id DESC LIMIT 50").bind(status,status,q,q,unreadOnly?1:0,before,before,beforeId).all();
    const totals=await db.prepare("SELECT count(*) total,sum(CASE WHEN status='open' THEN 1 ELSE 0 END) open,(SELECT count(*) FROM chat_messages m JOIN chat_threads c ON c.id=m.thread_id WHERE m.sender='visitor' AND m.id>c.admin_seen_id) unread FROM chat_threads").first();return json({threads:rows.results,totals});
  }
+ if(path==='admin/compose-email' && request.method==='POST')return sendInboxEmail(env,await body(request));
  const adminMatch=path.match(/^admin\/threads\/([\w-]+)(?:\/(messages|read|status))?$/);
  if(adminMatch){const t=await thread(db,adminMatch[1]),action=adminMatch[2];
    if(request.method==='GET'&&!action){const rows=await db.prepare('SELECT id,sender,body,created_at FROM chat_messages WHERE thread_id=? ORDER BY id LIMIT 500').bind(t.id).all();return json({thread:t,messages:rows.results});}
+   if(request.method==='POST'&&action==='messages'&&t.visitor_id==='email-inbox')return sendInboxEmail(env,await body(request),t);
    if(request.method==='POST'&&action==='messages')return await addMessage(request,db,t,'studio');
    if(request.method==='POST'&&action==='read'){const b=await body(request),id=Number(b.id);if(!Number.isSafeInteger(id)||id<0)throw new ApiError(400,'Invalid message.');await db.prepare('UPDATE chat_threads SET admin_seen_id=max(admin_seen_id,?) WHERE id=?').bind(id,t.id).run();return json({ok:true});}
    if(request.method==='POST'&&action==='status'){const b=await body(request);if(!['open','closed'].includes(String(b.status)))throw new ApiError(400,'Invalid status.');await db.prepare('UPDATE chat_threads SET status=?,updated_at=? WHERE id=?').bind(b.status,Date.now(),t.id).run();return json({ok:true});}
