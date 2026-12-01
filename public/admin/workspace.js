@@ -202,7 +202,21 @@ async function loadPayments(){
  } catch { $('#sandbox-config-state').textContent = 'Unable to load sandbox configuration.'; }
  showPayPal(await api('admin/payment-settings'));
 }
+async function updateSmtp(action) {
+ const form=$('#smtp-settings'), mode=form.elements.mode, test=form.elements.test;
+ mode.disabled=test.disabled=true;
+ try {
+   const data=await api('admin/smtp',action?{action}:undefined);
+   $('#smtp-state').textContent=action==='test'?'Test message accepted by the SMTP server.':data.enabled?'SMTP enabled':'Existing API delivery active';
+   $('#smtp-credential').textContent=data.credential?'Password supplied by the Resend Worker secret.':'Resend Worker secret missing.';
+   mode.value=data.enabled?'disable':'enable';mode.textContent=data.enabled?'Disable SMTP':'Enable SMTP';
+   mode.disabled=!data.credential&&!data.enabled;test.disabled=!data.credential;
+ } catch(e) { $('#smtp-state').textContent=e.message;mode.disabled=!mode.value;test.disabled=false; }
+}
+$('#smtp-settings').addEventListener('submit',e=>{e.preventDefault();updateSmtp(e.submitter.value);});
+$('#smtp-settings').elements.test.addEventListener('click',()=>updateSmtp('test'));
 async function loadSettings(){
+ if(!settingsLoaded)updateSmtp();
  const root=$('#settings-view');
  if(!settingsForm){
   settingsForm=make('form',undefined,'workspace-panel workspace-settings');settingsForm.append(make('h2','Store, samples and shipping'));

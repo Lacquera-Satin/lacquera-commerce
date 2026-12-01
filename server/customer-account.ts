@@ -1,3 +1,4 @@
+import {smtpMail,smtpEnabled} from './smtp';
 import {CUSTOMER_PASSWORD_ALGORITHM, CUSTOMER_PASSWORD_ITERATIONS, customerPasswordHash, customerRandomToken, customerTokenHash, validCustomerPassword, verifyCustomerPassword} from './customer-credentials';
 import {handleCustomerGoogle} from './customer-google';
 
@@ -61,6 +62,7 @@ export async function customerLimit(db: D1Database, key: string, maximum: number
   if (!row || row.count > maximum) throw new CustomerError(429, 'Too many attempts. Please wait 15 minutes.');
 }
 async function sendMail(env: CustomerEnv, mail: Mail): Promise<void> {
+  if (await smtpEnabled(env)) return smtpMail(env,mail);
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST', signal: AbortSignal.timeout(10000),
     headers: {'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}`},

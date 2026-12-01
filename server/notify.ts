@@ -1,3 +1,4 @@
+import {smtpMail,smtpEnabled} from './smtp';
 // Owner notifications: push a short alert to the studio owner's phone when a customer
 // sends a new inquiry or message. Two independent channels, each enabled only when its
 // secrets exist, so an unconfigured channel is simply skipped:
@@ -6,6 +7,7 @@
 // A failed alert must never break the customer's request, and customer text is never logged.
 
 export type NotifyEnv = {
+  DB?: D1Database;
   ADMIN_EMAIL?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
@@ -72,7 +74,9 @@ export async function notifyOwner(env: NotifyEnv, alert: Alert): Promise<{telegr
   }
   if (env.RESEND_API_KEY && env.ADMIN_EMAIL) {
     const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(alert.email) ? {reply_to: alert.email} : {};
-    jobs.push(post('email', 'https://api.resend.com/emails', {
+    if (await smtpEnabled(env)) {
+      jobs.push(smtpMail(env,{to:env.ADMIN_EMAIL,subject:title,text,reply:replyTo.reply_to}).then(()=>result.email=true,()=>result.email=false));
+    } else jobs.push(post('email', 'https://api.resend.com/emails', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}`},
       body: JSON.stringify({from: env.NOTIFY_EMAIL_FROM || DEFAULT_FROM, to: [env.ADMIN_EMAIL], subject: title, text, ...replyTo}),

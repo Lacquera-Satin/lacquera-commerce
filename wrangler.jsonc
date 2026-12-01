@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lacquera-studio",
   "main": "server/worker.ts",
+  "compatibility_flags": ["nodejs_compat"],
   "compatibility_date": "2026-05-22",
   "account_id": "f430efd2d002a203ed51bfee88dfab32",
   "workers_dev": true,
