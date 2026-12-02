@@ -44,7 +44,7 @@ async function loadShipping(){
  status.setAttribute('role','status');
  const save=btn('Save changes',async()=>{
    save.disabled=true;
-   try{await api('admin/shipping-settings',{enabled:enabled.checked,appKey:key.value,secret:secret.value});if(secret.value)secret.placeholder='Saved securely';secret.value='';status.textContent='Shipping settings saved.';}
+   try{await api('admin/shipping-settings',{enabled:enabled.checked,appKey:key.value,secret:secret.value});settings.appKey=key.value.trim();result.textContent='';if(secret.value)secret.placeholder='Saved securely';secret.value='';status.textContent='Shipping settings saved.';}
    catch(e){status.textContent=e.message;}finally{save.disabled=false;}
  });
  const card=make('section',undefined,'workspace-panel shipping-card');
@@ -55,7 +55,22 @@ async function loadShipping(){
  key.placeholder='Enter app key';key.spellcheck=false;
  const footer=make('div',undefined,'shipping-actions');footer.append(save,status);
  card.append(title,label,fields,make('p','When marking an order as shipped, enter 4PX as the carrier and add its tracking number.'),footer);
- root.append(card);
+ const testArea=make('section',undefined,'shipping-card workspace-panel');
+ const testFields=make('div',undefined,'shipping-fields'),numberLabel=make('label','4PX tracking number'),number=make('input');
+ number.maxLength=50;numberLabel.append(number);testFields.append(numberLabel);
+ const result=make('p');result.setAttribute('role','status');
+ const test=btn('Test connection',async()=>{
+   result.textContent='';
+   if(!number.value.trim()){number.focus();result.textContent='Enter a real tracking number.';return;}
+   if(secret.value||key.value.trim()!==settings.appKey){result.textContent='Save your credentials before testing.';return;}
+   test.disabled=true;result.textContent='Contacting 4PX…';
+   try{const response=await api('admin/shipping-test',{tracking:number.value.trim()});
+     result.textContent='Live connection verified. Tracking updates returned: '+response.scans+'.';
+   }catch(e){result.textContent=e.message;}finally{test.disabled=false;}
+ });
+ const actions=make('div',undefined,'shipping-actions');actions.append(test,result);
+ testArea.append(make('h2','Test live connection'),make('p','Look up an existing shipment using the saved credentials.'),testFields,actions);
+ root.append(card,testArea);
 }
 async function loadMedia(){
  const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');

@@ -1,7 +1,7 @@
 import {uploadArtwork,mediaLibrary,artworkTransfer} from './artwork';
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
-import {fourPxBinding,saveFourPx} from './four-px';
+import {fourPxBinding,saveFourPx,fourPxEvents} from './four-px';
 import {paymentSettings,sandboxTest} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
@@ -157,6 +157,15 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  if(path==='admin/paypal-sandbox' && request.method==='POST')return await sandboxTest(request,await body(request));
  if(path==='admin/smtp')return smtpSettings(env,request.method==='POST'?await body(request):undefined);
+ if(path==='admin/shipping-test' && request.method==='POST'){
+   const tracking=String((await body(request)).tracking||'').trim();
+   if(!tracking||tracking.length>50||/^DEMO-/i.test(tracking))throw new ApiError(400,'Enter a real 4PX tracking number (up to 50 characters).');
+   let events;
+   try{events=await fourPxEvents(env,tracking);}
+   catch{throw new ApiError(502,'Lookup unsuccessful. Check the tracking number, saved credentials and tracking API permission, then try again.');}
+   if(!events)throw new ApiError(409,'Save 4PX credentials before testing.');
+   return json({scans:events.length});
+ }
  if(path==='admin/shipping-settings'){
    if(request.method==='POST'){
      const data=await body(request);
