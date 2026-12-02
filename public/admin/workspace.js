@@ -90,7 +90,18 @@ async function loadShipping(){
  root.append(card,testArea,freight);
 }
 async function loadMedia(){
- const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');
+ const root=extras.get('media');page(root,'Media library','Website photography and artwork uploaded through the product configurator.');
+ root.append(make('h2','Website photography'));
+ const photographs=make('div',undefined,'media-grid');root.append(photographs);
+ for(const photo of window.LacqueraPhotos){
+   const src=photo.src||'/library/'+photo.filename;
+   const card=make('article',undefined,'media-card');
+   const preview=make('a',undefined,'media-preview');preview.href=src;preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label','Preview '+photo.title);
+   const image=make('img');image.alt=photo.description;image.loading='lazy';image.src=src;preview.append(image);
+   const link=make('a','Download image');link.href=src;link.download=src.split('/').pop();
+   card.append(preview,make('strong',photo.title),make('small',photo.description),link);photographs.append(card);
+ }
+ root.append(make('h2','Customer artwork'));
  const {files}=await api('admin/media');
  if(!files.length)root.append(make('p','No artwork uploaded yet.'));
  const grid=make('div',undefined,'media-grid');root.append(grid);

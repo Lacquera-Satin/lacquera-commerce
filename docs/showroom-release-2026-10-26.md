@@ -22,16 +22,23 @@ Slides advance every 5.5 seconds; reduced-motion,
 hidden-page, offscreen and focused/hovered-control states pause automatic rotation.
 Manual photograph selection remains available. The homepage announcement is at
 least 44px tall and remains visible on mobile.
-The gallery choices retain the existing English-facing curation: gold-arc and
-peach-surface are used instead of the excluded gold-crest-pair and blush-pair.
+Slides 2, 3 and 6 use the supplied SGMS cards, white contoured wedding invitation
+and diagonal embossed card on stone respectively. Slides 1, 4 and 5 retain
+the grey debossed cards, gold arc and copper edge overlap. The supplied screenshot
+is a placement reference only and is not published as a site image.
 On narrow screens the photograph precedes the copy so the first image is visible
 without scrolling.
 
 For photograph/control-only updates, run
-`python3 scripts/build-showroom.py --home-hero-only`. This leaves the rest of the
-homepage intact and avoids the unrelated full showroom generation failure.
-Then run `python3 scripts/bundle-css.py` and
-`python3 scripts/build-regions.py`. Existing hashed bundles are not refreshed by
+`python3 scripts/build-showroom.py --home-hero-only`. This updates the canonical
+and five localized homepage carousels, the shared photo registry, the canonical
+and four regional archives, and admin library cache versions without rebuilding
+unrelated content. All six carousel images appear in the public archive and
+the admin Media library's Website photography section, alongside the separate
+Customer artwork section. Run `node scripts/verify-carousel.mjs` and
+`python3 scripts/verify-work-library.py` for targeted checks.
+No CSS or full regional rebuild is needed for photograph-only changes.
+Existing hashed bundles are not refreshed by
 the bundler: restore the affected page's ordered source stylesheet links before
 rebundling changed CSS. Chat launcher styling belongs to
 `public/chat-motion.css`, independently of the language stylesheet.
@@ -86,8 +93,8 @@ The cotton detail interleaves its five existing photographs with five supplied
 cotton-related photographs. Use `python3 scripts/build-showroom.py
 --cotton-gallery-only` and then rebuild regions.
 
-The public `/work/` archive keeps its original references and adds the seven
-traceable supplied product photographs as visual references, without asserting
+The public `/work/` archive keeps its original references and adds the ten
+traceable supplied product and carousel photographs as visual references, without asserting
 their production provenance. It displays 12 per numbered page, in four desktop
 columns and two on typical phones. Search, category filters, lightbox navigation
 and sample selection remain available. `python3 scripts/work_library.py` refreshes

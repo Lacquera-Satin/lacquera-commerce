@@ -51,6 +51,22 @@ test('root and regional homepages start with the supplied photo and expose six d
   const sources=images.map(tag=>tag.match(/src="([^"]+)"/)[1]);
   assert.equal(new Set(sources).size,6,region);
   assert.equal(sources[0],'/hero-grey-deboss.jpg',region);
+  assert.deepEqual(sources,[
+    '/hero-grey-deboss.jpg',
+    '/images/hero-sgms-cards.jpg',
+    '/images/hero-contour-invitation.jpg',
+    '/library/gold-arc.jpg',
+    '/library/copper-edge-overlap.jpg',
+    '/images/hero-stone-embossed-card.jpg',
+  ],region);
+  const library=readFileSync(new URL('../public/library-data.js',import.meta.url),'utf8');
+  const photos=JSON.parse(library.match(/^window.LacqueraPhotos=(.*?);\n/)[1]);
+  const archive=readFileSync(new URL('../public/work/index.html',import.meta.url),'utf8');
+  for(const src of sources){
+    const photo=photos.find(photo=>(photo.src||'/library/'+photo.filename)===src);
+    assert.ok(photo,`Missing library entry for ${src}`);
+    assert.ok(archive.includes(`data-photo-id="${photo.id}"`),`Missing archive card for ${src}`);
+  }
   assert.match(images[0],/class="is-active hero-grey-deboss"/);
   for(const src of sources)assert.ok(existsSync(new URL('../public'+src,import.meta.url)),src);
   const dots=[...hero.matchAll(/<button\b[^>]*data-hero-slide="(\d+)"[^>]*>/g)];

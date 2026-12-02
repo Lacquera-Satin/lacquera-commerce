@@ -119,11 +119,11 @@ def final_paths():
 def hero_photographs():
     pictures=[
         ('/hero-grey-deboss.jpg','Grey business cards with large blind-debossed lettering on a textured surface.','hero-grey-deboss',1200,1499),
-        ('/hero-embossed-green.jpg','Green cotton business card with blind-embossed lettering','hero-embossed-green',564,564),
-        ('/library/quiet-relief.jpg','A close view of pale cards with a recessed letterform and a softly textured surface.','',1600,1066),
+        ('/images/hero-sgms-cards.jpg','Stacked grey SGMS business cards with blind-impressed lettering.','',735,985),
+        ('/images/hero-contour-invitation.jpg','White wedding invitations with a contoured relief pattern and recessed lettering.','',1200,1200),
         ('/library/gold-arc.jpg','A light card pair with a thin gold arc and quiet typographic composition.','',1600,1066),
         ('/library/copper-edge-overlap.jpg','Overlapping business cards showing copper-coloured edges.','',1600,1068),
-        ('/library/peach-surface.jpg','Peach-coloured cards with a visible irregular surface and fine pale lettering.','',1600,1066),
+        ('/images/hero-stone-embossed-card.jpg','A diagonal textured card with blind-impressed lettering on a stone surface.','',1080,1350),
     ]
     images=[]
     for i,(src,alt,cls,width,height) in enumerate(pictures):
@@ -133,14 +133,27 @@ def hero_photographs():
     return '<div class="sc-hero-slides">'+''.join(images)+'</div>', '<div class="sc-hero-dots" role="group" aria-label="Homepage photographs">'+dots+'</div>'
 
 def refresh_home_hero():
-    path=P/'index.html'
-    s=path.read_text()
-    slides,dots=hero_photographs()
-    for cls,markup in [('sc-hero-slides',slides),('sc-hero-dots',dots)]:
-        s,count=re.subn(r'<div class="'+cls+r'"[^>]*>.*?</div>',lambda _:markup,s,count=1,flags=re.S)
-        if count!=1:raise ValueError('Expected one homepage '+cls)
-    s=re.sub(r'/showroom.js\?v=\d+','/showroom.js?v=36',s)
-    path.write_text(s)
+    slides,_=hero_photographs()
+    replacements=re.findall(r'<img\b[^>]*>',slides)
+    for region in ('','en-us','en-gb','en-au','en-ca','fr'):
+        path=P/region/'index.html'
+        s=path.read_text()
+        match=re.search(r'(<div class="sc-hero-slides">)(.*?)(</div>)',s,re.S)
+        if not match:raise ValueError('Expected homepage photographs')
+        images=re.findall(r'<img\b[^>]*>',match[2])
+        if len(images)!=6:raise ValueError('Expected six homepage photographs')
+        for i in (1,2,5):images[i]=replacements[i]
+        s=s[:match.start()]+match[1]+''.join(images)+match[3]+s[match.end():]
+        s=re.sub(r'/library-data.js\?v=\d+','/library-data.js?v=39',s)
+        path.write_text(s)
+    data=P/'library-data.js'
+    data.write_text(refresh_data(data.read_text()))
+    for region in ('','en-us','en-gb','en-au','en-ca'):
+        path=P/region/'work/index.html'
+        path.write_text(refresh_work(path.read_text()))
+    admin=P/'admin/index.html'
+    s=re.sub(r'/library-data.js\?v=\d+','/library-data.js?v=39',admin.read_text())
+    admin.write_text(re.sub(r'/admin/admin.js\?v=\d+','/admin/admin.js?v=49',s))
 
 HOME_PRODUCT_PHOTOGRAPHS=[
     ('/materials/cotton/','/images/home-cotton-cardstock.jpg','White cotton business card with black typography and large blind-debossed lettering.',1200,1200),
@@ -494,7 +507,7 @@ if '--cotton-gallery-only' in sys.argv:
 
 if '--home-hero-only' in sys.argv:
     refresh_home_hero()
-    print('Updated homepage photographs and controls only.')
+    print('Updated homepage photographs, archive entries and admin library assets.')
     raise SystemExit
 
 if '--home-products-only' in sys.argv:

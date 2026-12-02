@@ -10,7 +10,8 @@ PHOTOS=json.loads((ROOT/'scripts/work-photos.json').read_text())
 
 def refresh_assets(text):
     for name in ('expansion.js','library-data.js','configure.js','account-preview.js','admin/admin.js'):
-        text=re.sub(r'/'+re.escape(name)+r'\?v=\d+','/'+name+'?v=38',text)
+        version='39' if name=='library-data.js' else '38'
+        text=re.sub(r'/'+re.escape(name)+r'\?v=\d+','/'+name+'?v='+version,text)
     return text
 
 def photo_card(p):
@@ -54,4 +55,4 @@ if __name__=='__main__':
         before=path.read_text()
         after=refresh_assets(before)
         if before!=after:path.write_text(after)
-    print('Updated archive with seven supplied photographic references.')
+    print(f'Updated archive with {len(PHOTOS)} supplied photographic references.')

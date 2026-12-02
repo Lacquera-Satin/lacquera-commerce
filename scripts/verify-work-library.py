@@ -15,7 +15,7 @@ class ArchiveTest(unittest.TestCase):
         ids=lambda s:re.findall(r'data-photo-id="([^"]+)"',s)
         published=json.JSONDecoder().raw_decode((PUBLIC/'library-data.js').read_text().removeprefix('window.LacqueraPhotos='))[0]
         original={p['id'] for p in published}-{p['id'] for p in PHOTOS}
-        self.assertEqual(len(ids(text)),40)
+        self.assertEqual(len(ids(text)),43)
         self.assertEqual(len(ids(text)),len(set(ids(text))))
         self.assertEqual(set(ids(text)),original|{p['id'] for p in PHOTOS})
         self.assertEqual(refresh_work(text),text)
@@ -28,7 +28,7 @@ class ArchiveTest(unittest.TestCase):
         text=(PUBLIC/'library-data.js').read_text()
         self.assertEqual(refresh_data(text),text)
         photos=json.JSONDecoder().raw_decode(text.removeprefix('window.LacqueraPhotos='))[0]
-        self.assertEqual(len(photos),40)
+        self.assertEqual(len(photos),43)
         for region in ('en-us','en-gb','en-au','en-ca'):
             regional=(PUBLIC/region/'work/index.html').read_text()
             self.assertEqual(re.findall(r'data-photo-id="([^"]+)"',regional),
