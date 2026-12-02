@@ -101,6 +101,17 @@ and sample selection remain available. `python3 scripts/work_library.py` refresh
 the archive and shared photo data; follow it with `python3 scripts/build-regions.py`
 and `python3 scripts/verify-work-library.py`.
 
+## FAQ and journal integration
+
+The pending editorial sources from `lacquera-satin-crispy-couscous` are integrated
+without importing that branch's older backend, dependencies or Worker configuration.
+`python3 scripts/build-editorial-content.py` publishes `/faq/` with 44 questions,
+`/faq.md`, `/blog/` and 11 articles, related service links, structured data and
+sitemap/LLM discovery entries. The canonical visitor navigation links to FAQ and
+Journal. Transactional pages and regional homepages are not rebuilt by this command.
+Run `python3 scripts/verify-editorial-content.py` for content, local-link and
+idempotence checks.
+
 ## Shared chat bubble
 
 The compact 62x54px, single-crane bubble is now owned by `chat-motion.css`,

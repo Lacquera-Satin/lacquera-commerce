@@ -2,10 +2,10 @@
 from pathlib import Path
 import tempfile,shutil,subprocess,sys,hashlib,json
 ROOT=Path(__file__).resolve().parent.parent
-steps=['build-commerce.py','build-cotton-review.py','refine-studio.py','build-portable.py','build-showroom.py','english-interface.py','build-redesign.py']
+steps=['build-commerce.py','build-cotton-review.py','refine-studio.py','build-portable.py','build-showroom.py','english-interface.py','build-redesign.py','apply-v41.py','build-editorial-content.py']
 with tempfile.TemporaryDirectory(prefix='lacquera-generation-') as name:
  root=Path(name)
- for folder in ['public','scripts','snippets','docs','server','migrations']:
+ for folder in ['public','scripts','snippets','docs','server','migrations','content']:
   shutil.copytree(ROOT/folder,root/folder,ignore=shutil.ignore_patterns('__pycache__','.DS_Store'))
  for path in ROOT.iterdir():
   if path.is_file()and path.suffix in ['.json','.jsonc']:shutil.copy2(path,root/path.name)
@@ -23,4 +23,4 @@ with tempfile.TemporaryDirectory(prefix='lacquera-generation-') as name:
  for script in ['verify-redesign.py','verify-showroom.py']:
   r=subprocess.run([sys.executable,str(root/'scripts'/script)],cwd=root,capture_output=True,text=True)
   assert r.returncode==0,script+':\n'+r.stdout[-2500:]+r.stderr[-500:]
- print('PASS: complete7-stage content pipeline twice, deterministic'+str(len(first))+' generated assets; route/SEO/form/legal/business checks pass in disposable copy.')
+ print('PASS: complete9-stage content pipeline twice, deterministic'+str(len(first))+' generated assets; route/SEO/form/legal/business checks pass in disposable copy.')

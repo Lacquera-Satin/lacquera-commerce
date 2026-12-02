@@ -37,7 +37,8 @@ HOME_PRODUCT_NAV=[
 HOME_HELP_NAV=[
     ('Printing techniques','/craft/'),('Design online','/design/'),
     ('Our studio','/studio/'),('Selected work','/cases/'),('Photo archive','/work/'),
-    ('Sample collections','/samples/'),('Artwork & FAQs','/guide/'),('Prices','/pricing/'),
+    ('Sample collections','/samples/'),('Artwork & FAQs','/guide/'),('Guides','/guides/'),
+    ('Frequently asked questions','/faq/'),('Journal','/blog/'),('Prices','/pricing/'),
     ('Delivery','/delivery/'),('Contact','/contact/'),
 ]
 def compact_home_header(s):

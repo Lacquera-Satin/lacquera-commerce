@@ -17,11 +17,9 @@ V = '42'
 D = json.loads(subprocess.check_output(['node', str(ROOT / 'scripts' / 'price-dump.mjs')]))
 C = json.loads((PUB / 'shop' / 'catalog.json').read_text())
 E = html.escape
-ORG = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Lacquera", "url": SITE + "/",
-       "logo": SITE + "/brand/lacquera-lockup.svg", "email": "lacqueras@gmail.com", "telephone": "+8615729216219",
-       "foundingDate": "2021",
-       "sameAs": ["https://www.instagram.com/lacquera_01/", "https://www.facebook.com/share/19Z6e3REoR/?mibextid=wwXIfr",
-                  "https://www.xiaohongshu.com/user/profile/60742a6100000000010026f2", "https://x.com/Satin_wg", "https://t.me/Satinoo1"]}
+SITE_SCHEMA = json.loads((ROOT / 'content' / 'sitewide-schema.jsonld').read_text())
+ORG = next(item for item in SITE_SCHEMA['@graph'] if item['@type'] == 'Organization')
+WEBSITE = next(item for item in SITE_SCHEMA['@graph'] if item['@type'] == 'WebSite')
 
 
 def money(v):
@@ -404,7 +402,8 @@ MENU = [
         ('Finishing', [('Embossed & foil sleeves', '/sleeves-envelopes-invitations/embossed-foil-sleeves/', 'Tactile premium finish')]),
     ], ('Invitation suites', 'Card, sleeve, envelope and seal', '/sleeves-envelopes-invitations/invitation-suites/', 'invitation-suites')),
 ]
-LINKS = [('Showcase', '/cases/'), ('Guides', '/guides/'), ('Help & FAQ', '/help/')]
+LINKS = [('Showcase', '/cases/'), ('Guides', '/guides/'), ('Help & FAQ', '/help/'),
+         ('FAQ', '/faq/'), ('Journal', '/blog/')]
 CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>'
 
 
@@ -487,22 +486,24 @@ def footer():
             ('Cards & stickers', [('Postcards', '/cards-and-postcards/postcards/'), ('Invitations', '/cards-and-postcards/invitations/'), ('Thank-you cards', '/cards-and-postcards/thank-you-cards/'), ('Logo stickers', '/stickers-and-labels/logo-stickers/'), ('Labels', '/stickers-and-labels/')]),
             ('Flyers & brochures', [('Flyers', '/flyers-and-brochures/flyers/'), ('Tri-fold brochures', '/flyers-and-brochures/tri-fold-brochures/'), ('Menus', '/flyers-and-brochures/menu-printing/'), ('Rack cards', '/flyers-and-brochures/rack-cards/'), ('All prices', '/prices/')]),
             ('Sleeves & invitations', [('Card sleeves', '/sleeves-envelopes-invitations/card-sleeves/'), ('Custom envelopes', '/sleeves-envelopes-invitations/custom-envelopes/'), ('Invitation suites', '/sleeves-envelopes-invitations/invitation-suites/'), ('Gift card sleeves', '/sleeves-envelopes-invitations/gift-card-sleeves/')]),
-            ('Help', [('Help & FAQ', '/help/'), ('How ordering works', '/help/#ordering'), ('Artwork setup', '/guides/artwork-setup/'), ('Delivery', '/delivery/'), ('Contact', '/contact/')])]
+            ('Help', [('Help & FAQ', '/help/'), ('Frequently asked questions', '/faq/'), ('Journal', '/blog/'),
+                      ('How ordering works', '/help/#ordering'), ('Artwork setup', '/guides/artwork-setup/'),
+                      ('Delivery', '/delivery/'), ('Contact', '/contact/')])]
     c = ''.join(f'<div><h3>{E(h)}</h3><ul>' + ''.join(f'<li><a href="{u}">{E(t)}</a></li>' for t, u in items) + '</ul></div>' for h, items in cols)
     return f'''<footer class="lqx-footer"><div class="lqx-wrap"><div class="lqx-foot-grid"><div><img src="/brand/lacquera-lockup-light.svg?v=42" alt="Lacquera" width="139" height="26" style="height:23px;width:auto;margin-bottom:14px"><p style="max-width:32ch;font-size:14px;color:#b7b3c6">Paper, printing and finishing for business cards, cards, stickers and brochures, since 2021.</p><p style="font-size:14px"><a href="mailto:lacqueras@gmail.com">lacqueras@gmail.com</a></p></div>{c}</div>
 <div class="lqx-foot-bottom"><span>&copy; {datetime.date.today().year} Lacquera. Prices in USD.</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></span></div></div></footer>'''
 
 
-def page(path, title, desc, body, ld=(), image=None, extra_head='', robots='index,follow,max-image-preview:large'):
+def page(path, title, desc, body, ld=(), image=None, extra_head='', robots='index,follow,max-image-preview:large', og_type='website'):
     url = SITE + path
     image = image or SITE + img('cat-business-cards')
-    graph = [ORG, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Lacquera", "publisher": {"@id": SITE + "/#organization"},
+    graph = [ORG, {**WEBSITE,
                    "potentialAction": {"@type": "SearchAction", "target": SITE + "/shop/?q={search_term_string}", "query-input": "required name=search_term_string"}}]
     graph += list(ld)
     out = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#121831">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Lacquera"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Lacquera"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/icons/crane-blue.svg?v=13"><link rel="icon" type="image/png" sizes="32x32" href="/icons/crane-32.png?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/shop/shop.css?v={V}">{extra_head}
@@ -937,6 +938,18 @@ def checkout_page():
 
 
 def geo_files():
+    editorial_routes = []
+    if (PUB / 'faq' / 'index.html').is_file():
+        editorial_routes.append('/faq/')
+    if (PUB / 'blog' / 'index.html').is_file():
+        editorial_routes.append('/blog/')
+    for source in sorted((ROOT / 'content' / 'blog').glob('*.md')):
+        slug = re.search(r'^slug:\s*([a-z0-9-]+)\s*$', source.read_text(), re.M)
+        if slug and (PUB / 'blog' / slug[1] / 'index.html').is_file():
+            editorial_routes.append(f'/blog/{slug[1]}/')
+    for route in editorial_routes:
+        if route not in SITEMAP:
+            SITEMAP.append(route)
     urls = ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>' for u in SITEMAP)
     (PUB / 'sitemap-shop.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     (PUB / 'shop' / 'search-index.json').write_text(json.dumps(INDEX, ensure_ascii=False))
@@ -949,6 +962,17 @@ def geo_files():
         lines.append('')
     lines += ['## Guides', ''] + [f'- [{h}]({SITE}/guides/{s}/): {d}' for s, h, d in GUIDES] + ['', '## Ordering', '',
               f'- [Help & FAQ]({SITE}/help/): one-page checkout, free proof, payment and shipping.', f'- [Full price list]({SITE}/prices/): every product by size and quantity.', f'- [Free sample kit]({SITE}/sample-kit/)', f'- [Contact]({SITE}/contact/): lacqueras@gmail.com', '',
+              '## Editorial resources', '',
+              f'- [Frequently asked questions]({SITE}/faq/): answers about paper, finishes, artwork, samples, pricing and delivery.',
+              f'- [FAQ in Markdown]({SITE}/faq.md)',
+              f'- [Journal]({SITE}/blog/): practical articles about letterpress, cotton cards, artwork, samples and invitations.']
+    for source in sorted((ROOT / 'content' / 'blog').glob('*.md')):
+        title = re.search(r'^title:\s*"(.*)"\s*$', source.read_text(), re.M)
+        slug = re.search(r'^slug:\s*([a-z0-9-]+)\s*$', source.read_text(), re.M)
+        desc = re.search(r'^meta_description:\s*"(.*)"\s*$', source.read_text(), re.M)
+        if title and slug and desc and (PUB / 'blog' / slug[1] / 'index.html').is_file():
+            lines.append(f'- [{title[1]}]({SITE}/blog/{slug[1]}/): {desc[1]}')
+    lines += ['',
               '## Optional', '', f'- [Detailed product facts and price tables]({SITE}/llms-full.txt)']
     (PUB / 'llms.txt').write_text('\n'.join(lines) + '\n')
     full = ['# Lacquera: product facts and prices', f'Updated {TODAY}. Prices in USD per order, before shipping. Source: Lacquera live price book.', '']
