@@ -156,6 +156,15 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  if(path==='admin/paypal-sandbox' && request.method==='POST')return await sandboxTest(request,await body(request));
  if(path==='admin/smtp')return smtpSettings(env,request.method==='POST'?await body(request):undefined);
+ if(path==='admin/shipping-settings'){
+   if(request.method==='POST'){
+     const data=await body(request);
+     if(typeof data.enabled!=='boolean')throw new ApiError(400,'Choose a tracking setting.');
+     await db.prepare("INSERT OR REPLACE INTO studio_settings(key,value) VALUES('4px_tracking',?)").bind(String(data.enabled)).run();
+   }
+   const row=await db.prepare("SELECT value FROM studio_settings WHERE key='4px_tracking'").first<{value:string}>();
+   return json({enabled:row?.value!=='false'});
+ }
  if(path==='admin/payment-settings')return await paymentSettings(request,env,request.method==='POST'?await body(request):undefined);
  if(path==='admin/presence'&&request.method==='POST'){const b=await body(request);const online=b.available===true;await db.batch([db.prepare("INSERT INTO studio_settings(key,value) VALUES('available',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(online)),db.prepare("INSERT INTO studio_settings(key,value) VALUES('last_online',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(Date.now()))]);return json({online});}
  if(path==='admin/settings'&&request.method==='GET'){const values=await publicSettings(db);const quick=await db.prepare("SELECT value FROM studio_settings WHERE key='quick_reply'").first<{value:string}>();return json({...values,quickReply:quick?.value||''});}

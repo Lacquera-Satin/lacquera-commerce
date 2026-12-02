@@ -122,7 +122,7 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
     if (/^order\/LQ-[0-9]{6}-[A-F0-9]{6}$/.test(action) && request.method === 'GET') {
       const user = await customerIdentity(request, db);
       if (!user) throw new CustomerError(401, 'Please sign in.');
-      const order = await db.prepare('SELECT o.order_no,o.status,o.created_at,o.subtotal,o.shipping,o.total,t.context FROM shop_orders o JOIN customer_order_links l ON l.order_no=o.order_no JOIN chat_threads t ON t.id=o.thread_id WHERE o.order_no=? AND l.customer_id=?').bind(action.slice('order/'.length), user.id).first();
+      const order = await db.prepare('SELECT o.order_no,o.status,o.created_at,o.subtotal,o.shipping,o.total,t.context,w.carrier,w.tracking,(SELECT value FROM studio_settings WHERE key=\'4px_tracking\') AS tracking_setting FROM shop_orders o LEFT JOIN studio_order_workflows w ON w.order_no=o.order_no JOIN customer_order_links l ON l.order_no=o.order_no JOIN chat_threads t ON t.id=o.thread_id WHERE o.order_no=? AND l.customer_id=?').bind(action.slice('order/'.length), user.id).first();
       if (!order) throw new CustomerError(404, 'Order not found.');
       return reply({order});
     }

@@ -6,7 +6,7 @@ const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefi
 const api=async(path,data)=>{const r=await fetch('/api/studio/'+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Unable to complete this action.');return result;};
 const btn=(label,fn,cls='workspace-button')=>{const b=make('button',label,cls);b.type='button';b.addEventListener('click',fn);return b;};
 let settingsForm,settingsPromise,settingsLoaded=false;
-const views=[['workbench','Workbench'],['inbox','Inbox'],['orders','Orders'],['quotes','Quotes'],['samples','Sample kits'],['customers','Customers'],['stats','Insights'],['payments','Payments'],['media','Media library'],['settings','Settings']];
+const views=[['workbench','Workbench'],['inbox','Inbox'],['orders','Orders'],['quotes','Quotes'],['samples','Sample kits'],['customers','Customers'],['stats','Insights'],['payments','Payments'],['shipping','Shipping'],['media','Media library'],['settings','Settings']];
 const extras=new Map();
 for(const [id,label] of views){
  let button=nav.querySelector(`[data-view="${id}"]`);
@@ -30,6 +30,21 @@ const page=(root,title,lead)=>{root.replaceChildren(make('h1',title),make('p',le
 const error=(root,e)=>root.append(make('p',e.message||'Unable to load data.','workspace-error'));
 const date=n=>new Date(n).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
 let route='workbench',ready=false,token=0,taskFilter='all',selectedTask='all',pendingTarget='',requestSequence=0,requestShown=0;
+async function loadShipping(){
+ const root=extras.get('shipping');
+ page(root,'Shipping settings','Manage shipment tracking in customer order details.');
+ const settings=await api('admin/shipping-settings');
+ const label=make('label'), enabled=make('input'), status=make('p');
+ enabled.type='checkbox';enabled.checked=settings.enabled;
+ label.append(enabled,document.createTextNode(' Show 4PX shipment tracking'));
+ status.setAttribute('role','status');
+ const save=btn('Save changes',async()=>{
+   save.disabled=true;
+   try{await api('admin/shipping-settings',{enabled:enabled.checked});status.textContent='Shipping settings saved.';}
+   catch(e){status.textContent=e.message;}finally{save.disabled=false;}
+ });
+ root.append(label,make('p','Enter 4PX and the tracking number when marking an order as shipped.'),save,status);
+}
 async function loadMedia(){
  const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');
  const {files}=await api('admin/media');
@@ -56,7 +71,7 @@ function show(){
  for(const [id,section] of extras)section.hidden=id!==route;
  window.dispatchEvent(new CustomEvent('studio-view-change',{detail:route}));
  const current=++token;
- const loader={workbench,quotes:()=>requests('quote'),samples:()=>requests('sample'),customers,stats,media:loadMedia,payments:loadPayments,settings:loadSettings}[route];
+ const loader={workbench,quotes:()=>requests('quote'),samples:()=>requests('sample'),customers,stats,shipping:loadShipping,media:loadMedia,payments:loadPayments,settings:loadSettings}[route];
  if(loader)Promise.resolve(loader(current)).catch(e=>{if(current===token){const root=extras.get(route)||$('#settings-view');error(root,e);}});
 }
 nav.addEventListener('click',e=>{const button=e.target.closest('[data-view]');if(button){taskFilter='all';go(button.dataset.view);}});
