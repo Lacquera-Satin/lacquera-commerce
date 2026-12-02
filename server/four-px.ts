@@ -26,7 +26,7 @@ async function fourPxRequest(env:Env,method:string,body:string){
  params.set('sign',bytesToHex(md5(new TextEncoder().encode(signed))));
  params.set('language','en');
  const res=await fetch('https://open.4px.com/router/api/service?'+params,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(7000)});
- if(!res.ok)throw Error('Carrier unavailable');
+ if(!res.ok){console.error('4PX HTTP error',res.status);throw Error('Carrier unavailable');}
  return res;
 }
 export async function fourPxEvents(env:Env,tracking:string){
@@ -43,7 +43,11 @@ export async function estimateFreight(env:Env, parcel:Record<string,unknown>){
  if(!res)return null;
  const data=await res.json<{result:string;data?:{logistics_product_code:string;lump_sum_fee:number;estimated_time?:string}[]}>();
  if(typeof data.data==='string') data.data=JSON.parse(data.data);
- if(String(data.result)!=='1'||!Array.isArray(data.data))throw Error('4PX did not return a freight quote.');
+ if(String(data.result)!=='1'||!Array.isArray(data.data)){
+   const code=String(data.result);
+   console.error('4PX freight response rejected',/^[A-Za-z0-9_-]{1,32}$/.test(code)?code:'invalid response');
+   throw Error('4PX did not return a freight quote.');
+ }
  return data.data.filter(r=>r.lump_sum_fee!=null&&Number.isFinite(Number(r.lump_sum_fee))&&Number(r.lump_sum_fee)>=0)
    .map(r=>({channel:r.logistics_product_code,cny:Number(r.lump_sum_fee),days:r.estimated_time}));
 }

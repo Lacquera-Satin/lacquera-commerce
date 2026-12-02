@@ -8,12 +8,18 @@ if '/configure-simple.css' not in page:
     page = page.replace('</head>', '<link rel="stylesheet" href="/configure-simple.css?v=1"></head>', 1)
 if '/configure-fr.js' not in page:
     page = page.replace('</body>', '<script src="/configure-fr.js?v=1" defer></script></body>', 1)
-for asset, version in [('pricing.js', 36), ('configure.js', 39), ('configure-simplify.js', 42), ('configure-pay.js', 44), ('project-start.js', 37)]:
+page = re.sub(r'/configure-simple\.css\?v=\d+', '/configure-simple.css?v=2', page)
+page = re.sub(r'/configure-fr\.js\?v=\d+', '/configure-fr.js?v=2', page)
+for asset, version in [('pricing.js', 36), ('configure.js', 39), ('configure-simplify.js', 46), ('configure-pay.js', 46), ('project-start.js', 37)]:
     page = re.sub(re.escape('/' + asset) + r'\?v=\d+', '/' + asset + '?v=' + str(version), page)
 path.write_text(page)
 
 checkout = path.parents[1] / 'checkout/index.html'
-checkout.write_text(re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=45', checkout.read_text()))
+checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=50', checkout.read_text())
+checkout_html = re.sub(r'/shop/shop\.css\?v=\d+', '/shop/shop.css?v=45', checkout_html)
+checkout.write_text(checkout_html)
+admin = path.parents[1] / 'admin/index.html'
+admin.write_text(re.sub(r'/admin/admin\.js\?v=\d+', '/admin/admin.js?v=50', admin.read_text()))
 
 # Only refresh existing French links; avoid rebuilding unrelated region pages.
 for page_path in (path.parents[1] / 'fr').rglob('index.html'):

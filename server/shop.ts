@@ -13,6 +13,7 @@ const PRODUCTS = PRODUCTS_ as Record<string, {name: string; engine: string; path
 import {notifyOwner, type NotifyEnv} from './notify';
 import {priceConfig, CONFIG_ID} from './config-price';
 import {customerIdentity} from './customer-account';
+import {checkoutArtwork} from './artwork';
 
 export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYMENT_SETTINGS_KEY?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
 type Json = Record<string, unknown>;
@@ -75,33 +76,35 @@ function shippingFor(country: string, speed: string, subtotal: number, freeOver:
 }
 
 type CartLine={id:string;sel:any};
-function paperMass(item:CartLine):number|null {
+export function paperMass(item:CartLine):number|null {
   const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
-  let area=0,gsm=0,count=Number(s.qty);
+  let width=0,height=0,gsm=0,count=Number(s.qty);
   const grams=(variant:any)=>Number(/([0-9.]+)\s*gsm/i.exec(variant?.thickness||'')?.[1]);
   if(item.id===CONFIG_ID){
     const paper=(globalThis as any).LacqueraCatalog.papers.find((v:any)=>v.id===s.paper);
     if(!paper||['metal','pvc','nfc'].includes(paper.family))return null;
-    gsm=Number(paper.weight);count=Number(s.quantity)*Number(s.designs||1);
-    area=s.size==='square'?65.024**2:s.size==='standard'?88.9*50.8:Number(s.width)*Number(s.height);
+    gsm=Number(paper.paperProfiles?.find((profile:any)=>profile.name===s.surface)?.weight??paper.weight);count=Number(s.quantity)*Number(s.designs||1);
+    width=s.size==='square'?65.024:s.size==='standard'?88.9:Number(s.width);
+    height=s.size==='square'?65.024:s.size==='standard'?50.8:Number(s.height);
     if(s.finishes?.includes('duplex'))return null;
   }else if(p?.engine==='bc'){
+    if(['metal','pvc'].includes(p.line||''))return null;
     gsm=grams(c.businessCards[p.line!].variants.find((v:any)=>v.id===s.variant));
-    area=s.size==='sq'?65.024**2:88.9*50.8;
+    width=s.size==='sq'?65.024:88.9;height=s.size==='sq'?65.024:50.8;
   }else if(p?.engine==='card'||p?.engine==='flyer'||p?.engine==='sticker'){
     const group=p.engine==='card'?c.cards:p.engine==='flyer'?c.flyers:c.stickers;
     const size=s.size==='custom'?s.custom:group.sizes.find((v:any)=>v.id===s.size);
-    area=Number(size?.w)*Number(s.shape==='circle'?size?.w:size?.h);
+    width=Number(size?.w);height=Number(s.shape==='circle'?size?.w:size?.h);
     if(p.engine==='card')gsm=grams(group.variants.find((v:any)=>v.id===s.variant));
     else if(p.engine==='flyer')gsm=group.papers.find((v:any)=>v.id===s.paper)?.gsm;
-    else {gsm=Number(/([0-9.]+)\s*gsm/i.exec(group.materials.find((v:any)=>v.id===s.material)?.name||'')?.[1]);count*=Number(s.designs||1);}
+    else {gsm=157;count*=Math.max(1,Math.min(50,parseInt(s.designs)||1));}
   }
-  const mass=area*gsm*count/1e6;
-  return Number.isFinite(mass)&&mass>0&&count>0&&area>0?mass:null;
+  const mass=width*height*gsm*count/1e6;
+  return Number.isFinite(mass)&&width>0&&height>0&&gsm>0&&Number.isSafeInteger(count)&&count>0?mass:null;
 }
 async function cartFreight(env:ShopEnv,items:CartLine[],country:string,postcode:string){
-  if(!items.length||items.length>20||!Array.isArray(items)||!/^[A-Z]{2}$/.test(country))return null;
-  let weight=50; // Estimated single-parcel packaging allowance, disclosed at checkout.
+  if(!Array.isArray(items)||!items.length||items.length>20||!/^[A-Z]{2}$/.test(country)||!postcode.trim())return null;
+  let weight=300;
   for(const line of items){const grams=line&&paperMass(line);if(!grams)return null;weight+=grams;}
   weight=Math.ceil(weight);if(weight>=1000000)return null;
   try{
@@ -111,7 +114,7 @@ async function cartFreight(env:ShopEnv,items:CartLine[],country:string,postcode:
     const best=rates?.filter(r=>r.cny>0).sort((a,b)=>a.cny-b.cny)[0];
     if(!best||!fx.ok||!(rate>0))throw Error();
     return {usd:Math.ceil(best.cny/rate*100)/100,weight,channel:best.channel,days:best.days};
-  }catch{throw new HttpError(503,'4PX rates are temporarily unavailable. Please try again.');}
+  }catch{console.error('Freight quote unavailable');throw new HttpError(503,'4PX rates are temporarily unavailable. Please try again.');}
 }
 
 async function stripeSession(env: ShopEnv, origin: string, orderNo: string, email: string, lines: {name: string; amount: number}[]) {
@@ -145,10 +148,25 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const customer = {
     email: str(c.email, 160, true, 'email'), name: str(c.name, 100, true, 'name'), country: str(c.country, 8, true, 'country'),
     address: str(c.address, 200, true, 'street address'), city: str(c.city, 100, true, 'city'), postcode: str(c.postcode, 20),
-    phone: str(c.phone, 40), notes: str(c.notes, 1500), artwork: str(c.artwork, 10) || 'later', artworkLink: str(c.artworkLink, 500), speed: str(c.speed, 10) || 'standard',
+    phone: str(c.phone, 40), notes: str(c.notes, 1500), artworkNotes: str(c.artworkNotes, 1500), artwork: str(c.artwork, 10) || 'later', artworkLink: str(c.artworkLink, 500), speed: str(c.speed, 10) || 'standard',
   };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) throw new HttpError(400, 'Please enter a valid email address.');
   if (customer.artworkLink && !/^https:\/\//.test(customer.artworkLink)) throw new HttpError(400, 'Artwork links must start with https://');
+  if (!['later','link','design','upload'].includes(customer.artwork)) throw new HttpError(400, 'Choose an artwork option.');
+  const files:{side:string;id:string;name:string}[]=[];
+  if(customer.artwork==='upload'){
+    const uploads=b.artworkFiles;
+    if(!uploads||typeof uploads!=='object'||Array.isArray(uploads))throw new HttpError(400,'Upload your front artwork before ordering.');
+    const tokens=uploads as Record<string,unknown>;
+    if(!tokens.front)throw new HttpError(400,'Upload your front artwork before ordering.');
+    for(const side of ['front','back']){
+      if(!tokens[side])continue;
+      let file;
+      try{file=await checkoutArtwork(tokens[side],db,env);}catch{throw new HttpError(503,'Artwork verification is temporarily unavailable.');}
+      if(!file)throw new HttpError(400,'An artwork upload is invalid or expired. Please upload it again.');
+      files.push({side,...file});
+    }
+  }
   const clientId = str(b.clientId, 80, true, 'request');
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientId)) throw new HttpError(400, 'Invalid checkout request. Please reload the page.');
   const requestHash = await sha(clientId);
@@ -180,6 +198,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   let ship = shippingFor(customer.country, customer.speed, subtotal, freeOver);
   let freight=null;
   if(ship===null){freight=await cartFreight(env,items,customer.country,customer.postcode);if(freight)ship=freight.usd;}
+  if(ship===null)throw new HttpError(422,'Shipping cannot be calculated for this selection. Please contact the studio.');
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
   if (b.expectedTotal !== undefined && (typeof b.expectedTotal !== 'number' || !Number.isFinite(b.expectedTotal) || Math.round(b.expectedTotal*100)!==Math.round(total*100))) throw new HttpError(409, 'Shipping or pricing changed. Please reload checkout and review the total.');
   if (b.expectedShipping !== undefined && (b.expectedShipping !== null && (typeof b.expectedShipping !== 'number' || !Number.isFinite(b.expectedShipping)) || b.expectedShipping !== ship)) throw new HttpError(409, 'Shipping changed. Please reload checkout and review the delivery terms.');
@@ -217,7 +236,9 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     '',
     `Ship to: ${customer.name}, ${customer.address}, ${customer.city} ${customer.postcode}, ${customer.country}${customer.phone ? ' · ' + customer.phone : ''}`,
     ...priced.filter(p => /^[a-f0-9]{24}$/.test(String(p.sel?.designId))).map(p => `Online design: ${url.origin}/api/shop/design/${p.sel.designId}/front.jpg · back.jpg`),
-    `Artwork: ${customer.artwork === 'link' ? customer.artworkLink : customer.artwork === 'design' ? 'needs design help' : 'will send after ordering'}`,
+    `Artwork: ${customer.artwork === 'link' ? customer.artworkLink : customer.artwork === 'design' ? 'needs design help' : customer.artwork === 'upload' ? 'uploaded with order' : 'will send after ordering'}`,
+    ...files.map(f=>`Artwork ${f.side}: ${f.name} · ${url.origin}/api/studio/admin/media/${f.id}`),
+    ...(files.length&&customer.artworkNotes?[`Artwork notes: ${customer.artworkNotes}`]:[]),
   ].join('\n');
   const message = customer.notes || 'New order placed on the website.';
   const threadId = crypto.randomUUID(), now = Date.now();
@@ -227,7 +248,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
       .bind(threadId, v.id, customer.name, customer.email, `Order ${orderNo} · ${money(total)}`, summary.slice(0, 12000), now, now, 'order:' + clientId),
     db.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'visitor',?,?,?)").bind(threadId, message.slice(0, 2000), now, clientId),
     db.prepare("INSERT INTO shop_orders (order_no,thread_id,email,name,country,items,subtotal,shipping,total,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map(p => ({id: p.id, sel: p.sel, total: p.q.total}))), subtotal, ship, total, 'awaiting_proof', now, now),
+      .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map((p,i) => ({id: p.id, sel: p.sel, total: p.q.total,...(i===0&&files.length?{checkoutArtwork:files,checkoutArtworkNotes:customer.artworkNotes}: {})}))), subtotal, ship, total, 'awaiting_proof', now, now),
     db.prepare('INSERT INTO checkout_requests (request_hash,order_no,request_digest,mode,provider) VALUES (?,?,?,?,?)').bind(requestHash, orderNo, requestDigest, mode, provider),
     ...(account ? [
       db.prepare('INSERT INTO customer_request_links(thread_id,customer_id,linked_at) VALUES(?,?,?)').bind(threadId, account.id, now),

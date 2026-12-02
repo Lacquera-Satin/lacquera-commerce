@@ -62,8 +62,12 @@ ignored, duplicate submit returns the same order, Stripe webhook rejects bad sig
 Pages checked in Chromium at 1440 px and 390 px: no JS errors; configurator, finishes, cart, checkout render.
 
 ## Secrets / owner settings
-- Shipping: `public/shop/settings.json` → fill `zones[].rates`, set `"enabled": true`. Until then checkout says
-  "shipping confirmed with your proof" and nothing is charged online.
+- Shipping: configured free-shipping thresholds or `zones[].rates` still apply. Otherwise checkout requests a 4PX
+  estimate using the combined paper weight plus 300 g packaging once per parcel, rounded up to whole grams.
+  Stickers use 157 g/m²; other supported paper products use their catalog weight. Unsupported weights or unavailable
+  rates block ordering. The 4PX response is a total CNY fee, not a country-specific price per unit of weight.
+- Checkout artwork: PDF, PNG and JPEG files up to 4 MiB each are stored in D1. Front and optional back files and
+  notes are associated with the order; authenticated administrators can download them from the order list.
 - Stripe (optional): Cloudflare secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`; webhook endpoint
   `https://lacqueras.com/api/shop/stripe-webhook`, event `checkout.session.completed`; then set
   `"payments": {"stripe": true}` in settings.json and rebuild. "Pay now" appears only when shipping is known and no

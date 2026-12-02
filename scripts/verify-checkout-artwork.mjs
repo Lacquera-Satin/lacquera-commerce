@@ -1,0 +1,117 @@
+// Run only with the isolated scripts/wrangler-configurator-test.jsonc worker.
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {randomUUID, createCipheriv, randomBytes} from 'node:crypto';
+
+const base=process.env.CONFIG_TEST_URL || 'http://127.0.0.1:19246';
+const post=(path,data,headers={})=>fetch(base+path,{method:'POST',headers:{Origin:base,'Content-Type':'application/json','x-test-ip':randomUUID(),...headers},body:JSON.stringify(data)});
+const upload=(name,body,origin=base)=>fetch(base+'/api/studio/checkout-artwork?'+new URLSearchParams({name}),{method:'POST',headers:{Origin:origin,'x-test-ip':randomUUID()},body});
+const pdf=Buffer.from('%PDF-1.4\nlocal artwork');
+assert.equal((await post('/test/setup',{})).status,200);
+const browser=await chromium.launch({channel:'chromium'});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ await page.goto(base+'/configure/',{waitUntil:'networkidle'});
+ await page.locator('.cfg-add').click();
+ const item=await page.evaluate(()=>JSON.parse(localStorage.getItem('lqx-cart-v1'))[0]);
+ assert(item);
+ const items=[{id:item.id,sel:item.sel}];
+ const quote=async (lines=items,postcode='10001')=>post('/api/shop/freight',{items:lines,country:'US',postcode});
+ const rate=await quote();assert.equal(rate.status,200,await rate.clone().text());
+ const data=await rate.json();
+ const weight=Math.ceil(300+88.9*50.8*Number(item.sel.quantity)*Number(item.sel.designs)*Number(await page.evaluate(p=>window.LacqueraCatalog.papers.find(x=>x.id===p).weight,item.sel.paper))/1e6);
+ assert.equal(data.quote.weight,weight);
+ assert.equal(data.quote.usd,Math.ceil(weight*.7/7*100)/100);
+ const two=await (await quote([...items,...items])).json();
+ assert.equal(two.quote.weight,Math.ceil(300+88.9*50.8*Number(item.sel.quantity)*Number(item.sel.designs)*2*Number(await page.evaluate(p=>window.LacqueraCatalog.papers.find(x=>x.id===p).weight,item.sel.paper))/1e6));
+ const example=(width,height)=>post('/test/paper-mass',{id:'card-config',sel:{paper:'montericca530',size:'custom',width,height,quantity:50,designs:1}});
+ assert.equal((await (await example(90,50)).json()).mass+300,419.25);
+ assert(Math.abs((await (await example(89,51)).json()).mass+300-420.2835)<1e-9);
+ for(const material of ['m0','m2','m18']){
+  const sticker={id:'logo-stickers',sel:{material,shape:'square',size:'custom',custom:{w:50,h:40},qty:200,designs:2}};
+  assert.equal((await (await post('/test/paper-mass',sticker)).json()).mass,125.6);
+  assert.equal((await (await quote([sticker])).json()).quote.weight,426);
+ }
+ assert.equal((await quote(items,'FAIL')).status,503);
+ const unsupported=await quote([{...items[0],sel:{...item.sel,finishes:['duplex']}}]);
+ assert.equal((await unsupported.json()).quote,null);
+ assert.equal((await (await quote(items,'')).json()).quote,null);
+ assert.equal((await (await post('/test/paper-mass',{id:'card-config',sel:{paper:'montericca530',size:'custom',width:-90,height:-50,quantity:50,designs:1}})).json()).mass,null);
+ assert.equal((await upload('invalid.pdf',Buffer.from('not pdf'))).status,400);
+ assert.equal((await upload('large.pdf',Buffer.alloc(4*1024*1024+1))).status,413);
+ assert.equal((await upload('front.pdf',pdf,'https://evil.invalid')).status,403);
+ const customer={email:'test@example.invalid',name:'Test',country:'US',address:'Test',city:'Test',postcode:'10001',artwork:'upload',artworkNotes:'Please align both sides'};
+ const order=(files,extra={},headers={})=>post('/api/shop/order',{clientId:randomUUID(),customer,items,artworkFiles:files,...extra},headers);
+ assert.equal((await order({front:'tampered'})).status,400);
+ const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',Buffer.alloc(32),iv);
+ cipher.setAAD(Buffer.from('lacquera-checkout-artwork-v1'));
+ const expired=Buffer.concat([iv,cipher.update(JSON.stringify({id:randomUUID(),expires:Date.now()-1})),cipher.final(),cipher.getAuthTag()]).toString('base64url');
+ assert.equal((await order({front:expired})).status,400);
+ const front=await upload('front.pdf',pdf),back=await upload('back.pdf',pdf);
+ assert.equal(front.status,201);assert.equal(back.status,201);
+ const tokens={front:(await front.json()).token,back:(await back.json()).token};
+ assert.equal((await order(tokens,{expectedShipping:0})).status,409);
+ const response=await order(tokens,{expectedShipping:data.quote.usd});
+ assert.equal(response.status,201,await response.clone().text());
+ const placed=await response.json();
+ assert.equal(placed.total,Math.round((18+data.quote.usd)*100)/100);
+ const payResponse=await order(tokens,{mode:'pay',provider:'stripe',expectedShipping:data.quote.usd},{'x-test-stripe':'true'});
+ assert.equal(payResponse.status,201,await payResponse.clone().text());
+ const paid=await payResponse.json();
+ assert.equal(Number(new URL(paid.payUrl).searchParams.get('cents')),Math.round(paid.total*100));
+ assert.equal((await order(tokens,{mode:'pay',provider:'stripe',customer:{...customer,postcode:'FAIL'}},{'x-test-stripe':'true'})).status,503);
+ const search=await fetch(base+'/api/studio/admin/order-search?q='+placed.order,{headers:{'x-test-admin':'true'}});
+ assert.equal(search.status,200,await search.clone().text());
+ const saved=(await search.json()).orders[0],files=JSON.parse(saved.items)[0].checkoutArtwork;
+ assert.deepEqual(files.map(f=>[f.side,f.name]),[['front','front.pdf'],['back','back.pdf']]);
+ assert.equal(JSON.parse(saved.items)[0].checkoutArtworkNotes,'Please align both sides');
+ const thread=await fetch(base+'/api/studio/admin/threads/'+saved.thread_id,{headers:{'x-test-admin':'true'}});
+ assert.match((await thread.json()).thread.context,/Artwork notes: Please align both sides/);
+ for(const f of files){
+  const url=base+'/api/studio/admin/media/'+f.id;
+  assert.equal((await fetch(url)).status,401);
+  const download=await fetch(url,{headers:{'x-test-admin':'true'}});
+  assert.equal(download.status,200);assert.deepEqual(Buffer.from(await download.arrayBuffer()),pdf);
+  assert.equal(download.headers.get('x-content-type-options'),'nosniff');
+ }
+ for(const viewport of [{width:1440,height:900},{width:320,height:640}]){
+  await page.setExtraHTTPHeaders({'x-test-ip':randomUUID()});
+  await page.setViewportSize(viewport);
+  await page.goto(base+'/checkout/',{waitUntil:'networkidle'});
+  await page.locator('.lqx-upload-open').click();
+  assert(await page.locator('.lqx-upload-dialog').evaluate(el=>el.open));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert(await page.locator('.lqx-upload-sides label').evaluateAll(labels=>labels.every(label=>label.getBoundingClientRect().right<=innerWidth)));
+  await page.locator('[data-artwork-side=front]').setInputFiles({name:'front.pdf',mimeType:'application/pdf',buffer:pdf});
+  await page.locator('[data-upload-status=front]').getByText('Uploaded: front.pdf').waitFor();
+  await page.locator('[data-artwork-side=back]').setInputFiles({name:'bad.pdf',mimeType:'application/pdf',buffer:Buffer.from('bad')});
+  await page.locator('[data-upload-status=back]').getByText('The file does not match its format.').waitFor();
+  await page.locator('.lqx-upload-save').click();
+  assert.match(await page.locator('.lqx-upload-error').innerText(),/retry or remove/);
+  await page.getByRole('button',{name:'Remove back file',exact:true}).click();
+  await page.locator('#artwork-notes').fill('Align both sides');
+  await page.locator('.lqx-upload-save').click();
+  assert.equal(await page.locator('[name=artwork]:checked').inputValue(),'upload');
+  assert.match(await page.locator('.lqx-upload-summary').innerText(),/front.pdf/);
+ }
+ await page.locator('#email').fill('browser@example.invalid');
+ await page.locator('#name').fill('Browser Test');
+ await page.locator('#address').fill('Test Street');
+ await page.locator('#city').fill('Test City');
+ await page.locator('#postcode').fill('10001');
+ await page.locator('#lqx-co-submit').waitFor({state:'visible'});
+ await page.waitForFunction(()=>!document.querySelector('#lqx-co-submit').disabled);
+ const placedResponse=page.waitForResponse(response=>response.url().endsWith('/api/shop/order')&&response.request().method()==='POST');
+ await page.locator('#lqx-co-submit').click();
+ const submitted=await placedResponse;
+ assert.equal(submitted.status(),201);
+ await page.waitForURL(/\/order\/thanks\//);
+ const browserOrder=new URL(page.url()).searchParams.get('order');
+ assert(browserOrder);
+ const found=await (await fetch(base+'/api/studio/admin/order-search?q='+browserOrder,{headers:{'x-test-admin':'true'}})).json();
+ assert.equal(JSON.parse(found.orders[0].items)[0].checkoutArtwork[0].name,'front.pdf');
+ const browserThread=await (await fetch(base+'/api/studio/admin/threads/'+found.orders[0].thread_id,{headers:{'x-test-admin':'true'}})).json();
+ assert.match(browserThread.thread.context,/Artwork notes: Align both sides/);
+ await page.close();
+}finally{await browser.close();}
+console.log('Checkout artwork and freight checks passed');

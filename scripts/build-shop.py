@@ -506,9 +506,9 @@ def page(path, title, desc, body, ld=(), image=None, extra_head='', robots='inde
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Lacquera"><meta property="og:url" content="{url}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/icons/crane-blue.svg?v=13"><link rel="icon" type="image/png" sizes="32x32" href="/icons/crane-32.png?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/shop/shop.css?v={V}">{extra_head}
+<link rel="stylesheet" href="/shop/shop.css?v={45 if path == '/checkout/' else V}">{extra_head}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
-</head><body class="lqx">{header()}<main id="main">{body}</main>{footer()}<script type="module" src="/shop/shop.js?v=45"></script></body></html>'''
+</head><body class="lqx">{header()}<main id="main">{body}</main>{footer()}<script type="module" src="/shop/shop.js?v={50 if path == '/checkout/' else 45}"></script></body></html>'''
     f = PUB / path.strip('/') / 'index.html'
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(refresh_navigation(out,path))
@@ -910,6 +910,9 @@ def checkout_page():
 <div class="lqx-co-block"><h2>Your order</h2><ul class="lqx-cart" id="lqx-co-items"></ul><p style="margin:12px 0 0"><a href="/shop/">+ Add another product</a></p></div>
 <div class="lqx-co-block"><h2>Artwork</h2><p>Every order gets a free digital proof before printing.</p>
 <label class="lqx-radio"><input type="radio" name="artwork" value="later" checked><span><b>I’ll send it after ordering</b><small>Reply to our confirmation email with your files.</small></span></label>
+<label class="lqx-radio"><input type="radio" name="artwork" value="upload"><span><b>Upload files now</b><small>Add front and optional back artwork.</small></span></label>
+<button type="button" class="lqx-upload-open">Upload your files</button><p class="lqx-upload-summary" role="status"></p>
+<dialog class="lqx-upload-dialog" aria-labelledby="lqx-upload-title"><div class="lqx-upload-content"><h2 id="lqx-upload-title">Upload your files</h2><p>Add the front and, if needed, the back. The studio reviews your artwork before printing.</p><div class="lqx-upload-sides"><label>Front<input type="file" data-artwork-side="front" accept=".pdf,.png,.jpg,.jpeg"><span data-upload-status="front" role="status"></span></label><label>Back (optional)<input type="file" data-artwork-side="back" accept=".pdf,.png,.jpg,.jpeg"><span data-upload-status="back" role="status"></span></label></div><p>PDF, PNG or JPEG; maximum 4 MB per file.</p><label for="artwork-notes">Anything we should know about your files?</label><textarea id="artwork-notes" name="artworkNotes" maxlength="1500" rows="4"></textarea><div class="lqx-upload-actions"><button type="button" class="lqx-upload-cancel">Close</button><button type="button" class="lqx-upload-save">Use these files</button></div><p class="lqx-upload-error" role="alert"></p></div></dialog>
 <label class="lqx-radio"><input type="radio" name="artwork" value="link"><span><b>Share a link now</b><small>Google Drive, Dropbox or WeTransfer.</small></span></label>
 <div id="lqx-link" hidden style="margin:0 0 10px"><input type="url" name="artworkLink" placeholder="https://" aria-label="Link to your files"></div>
 <label class="lqx-radio"><input type="radio" name="artwork" value="design"><span><b>I need design help</b><small>Tell us what you have; we will set it up and include it in your proof.</small></span></label>

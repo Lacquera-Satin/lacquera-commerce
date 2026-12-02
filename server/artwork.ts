@@ -1,4 +1,54 @@
+import {settingsKey} from './payment-settings';
+
 const chunkSize = 256 * 1024;
+const checkoutLimit = 4 * 1024 * 1024;
+const tokenContext = new TextEncoder().encode('lacquera-checkout-artwork-v1');
+const encode = (bytes:Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const decode = (value:string) => Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+
+export async function uploadCheckoutArtwork(request:Request,db:D1Database,env:{PAYMENT_SETTINGS_KEY?:string}){
+ let key:CryptoKey;
+ try{key=await settingsKey(env);}catch{console.error('Checkout artwork encryption key unavailable');return Response.json({error:'Artwork upload is temporarily unavailable.'},{status:503});}
+ const name=(new URL(request.url).searchParams.get('name')||'').replace(/[\x00-\x1f\x7f/\\]/g,'_').slice(0,160);
+ if(!/\.(pdf|png|jpe?g)$/i.test(name))return Response.json({error:'Choose a PDF, PNG or JPEG file.'},{status:400});
+ const length=Number(request.headers.get('content-length'));
+ if(length>checkoutLimit)return Response.json({error:'Each file must be 4 MB or smaller.'},{status:413});
+ const reader=request.body?.getReader();
+ if(!reader)return Response.json({error:'Select a file.'},{status:400});
+ const chunks:Uint8Array[]=[];let size=0;
+ for(;;){
+  const {done,value}=await reader.read();if(done)break;
+  size+=value.length;
+  if(size>checkoutLimit){await reader.cancel();return Response.json({error:'Each file must be 4 MB or smaller.'},{status:413});}
+  chunks.push(value);
+ }
+ const bytes=new Uint8Array(size);let offset=0;
+ for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+ const hex=[...bytes.slice(0,8)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const valid=/\.pdf$/i.test(name)?hex.startsWith('255044462d'):/\.png$/i.test(name)?hex==='89504e470d0a1a0a':hex.startsWith('ffd8ff');
+ if(!valid)return Response.json({error:'The file does not match its format.'},{status:400});
+ const saved=await uploadArtwork(new Request(request.url,{method:'POST',body:bytes}),db);
+ if(!saved.ok)return saved;
+ const {id}=await saved.json<{id:string}>();
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const payload=new TextEncoder().encode(JSON.stringify({id,expires:Date.now()+48*60*60*1000}));
+ const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:tokenContext},key,payload));
+ const token=new Uint8Array(iv.length+cipher.length);token.set(iv);token.set(cipher,iv.length);
+ return Response.json({token:encode(token),name},{status:201,headers:{'Cache-Control':'no-store, private'}});
+}
+
+export async function checkoutArtwork(token:unknown,db:D1Database,env:{PAYMENT_SETTINGS_KEY?:string}){
+ if(typeof token!=='string'||!/^[A-Za-z0-9_-]{1,512}$/.test(token))return null;
+ const key=await settingsKey(env);
+ let data:{id:string;expires:number};
+ try{
+  const bytes=decode(token);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:tokenContext},key,bytes.slice(12));
+  data=JSON.parse(new TextDecoder().decode(plain));
+ }catch{return null;}
+ if(!data||typeof data.id!=='string'||!/^[a-f0-9-]{36}$/.test(data.id)||!Number.isSafeInteger(data.expires)||data.expires<Date.now())return null;
+ return await db.prepare('SELECT id,name FROM artwork_files WHERE id=?').bind(data.id).first<{id:string;name:string}>();
+}
 async function schema(db:D1Database) {
  await db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS artwork_files(id TEXT PRIMARY KEY,name TEXT NOT NULL,mime TEXT NOT NULL,size INTEGER NOT NULL,created INTEGER NOT NULL)'),

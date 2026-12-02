@@ -1,4 +1,4 @@
-import {uploadArtwork,mediaLibrary,artworkTransfer} from './artwork';
+import {uploadArtwork,mediaLibrary,artworkTransfer,uploadCheckoutArtwork,checkoutArtwork} from './artwork';
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
 import {fourPxBinding,saveFourPx,estimateFreight,fourPxEvents,NoFourPxTracking} from './four-px';
@@ -7,7 +7,7 @@ import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
 import {handleStudioWorkflows} from './studio-workflows';
 import shopSettings from '../public/shop/settings.json';
-type Env=NotifyEnv&{DB?:D1Database;ADMIN_EMAIL?:string;CUSTOMER_ACCOUNTS_ENABLED?:string;CUSTOMER_EMAIL_FROM?:string};
+type Env=NotifyEnv&{DB?:D1Database;ADMIN_EMAIL?:string;CUSTOMER_ACCOUNTS_ENABLED?:string;CUSTOMER_EMAIL_FROM?:string;PAYMENT_SETTINGS_KEY?:string};
 // Alert the owner's phone without delaying or breaking the customer's request.
 async function alertOwner(env:Env,ctx:ExecutionContext|undefined,alert:Alert){const job=notifyOwner(env,alert).catch(()=>undefined);if(ctx)ctx.waitUntil(job);else await job;}
 type Visitor={id:string};
@@ -44,6 +44,10 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  if(path==='artwork' && request.method==='POST'){
    await rate(db,'artwork:'+await hash(request.headers.get('cf-connecting-ip')||'local'),8,3600000);
    return await uploadArtwork(request,db);
+ }
+ if(path==='checkout-artwork' && request.method==='POST'){
+   await rate(db,'artwork:'+await hash(request.headers.get('cf-connecting-ip')||'local'),8,3600000);
+   return await uploadCheckoutArtwork(request,db,env);
  }
  if(path==='settings'&&request.method==='GET')return json(await publicSettings(db));
  
@@ -144,7 +148,20 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
        if(!/^\d{1,8}\.\d{2}$/.test(amount)||Number(amount)<=0)throw new ApiError(400,'Invalid test amount.');
        const id=crypto.randomUUID();
        const artwork=Array.isArray(data.artwork)?data.artwork.filter(a=>a && typeof a.link==='string' && /^https:\/\/lacqueras\.com\/api\/studio\/admin\/media\/[a-f0-9-]{36}$/.test(a.link)).map(a=>({link:a.link,name:String(a.name||'Uploaded artwork').slice(0,200)})):[];
-       const receiptItems=artwork.length?JSON.stringify({summary:str(data.items,2000),artwork}):str(data.items,2000);
+       if(data.artworkFiles){
+         if(typeof data.artworkFiles!=='object'||Array.isArray(data.artworkFiles))throw new ApiError(400,'Invalid artwork uploads.');
+         const tokens=data.artworkFiles as Record<string,unknown>;
+         if(!tokens.front)throw new ApiError(400,'Upload your front artwork before ordering.');
+         for(const side of ['front','back']){
+           if(!tokens[side])continue;
+           let file;
+           try{file=await checkoutArtwork(tokens[side],db,env);}catch{throw new ApiError(503,'Artwork verification is temporarily unavailable.');}
+           if(!file)throw new ApiError(400,'An artwork upload is invalid or expired. Please upload it again.');
+           artwork.push({link:url.origin+'/api/studio/admin/media/'+file.id,name:(side==='front'?'Front: ':'Back: ')+file.name});
+         }
+       }
+       const notes=str(data.artworkNotes,1500),summary=str(data.items,2000)+(notes?' · Artwork notes: '+notes:'');
+       const receiptItems=artwork.length?JSON.stringify({summary,artwork}):summary;
        await db.prepare('INSERT INTO sandbox_receipts(id,amount,items,created) VALUES(?,?,?,?)').bind(id,amount,receiptItems,Date.now()).run();
        return json({id});
      }

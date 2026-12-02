@@ -261,6 +261,41 @@ async function initCheckout() {
   }
   const form = $('#lqx-co-form');
   const list = $('#lqx-co-items');
+  const uploadDialog=$('.lqx-upload-dialog'),uploadError=$('.lqx-upload-error'),uploadSummary=$('.lqx-upload-summary');
+  const uploads={front:null,back:null},uploadSequence={front:0,back:0};
+  let uploadPending=0,previousArtwork='later';
+  const uploadTokens=()=>Object.fromEntries(Object.entries(uploads).filter(([,v])=>v).map(([side,v])=>[side,v.token]));
+  const uploadReady=()=>!uploadPending&&!!uploads.front&&$$('.lqx-upload-dialog input[type=file]').every(input=>!input.files.length||uploads[input.dataset.artworkSide]);
+  const openUpload=()=>{uploadError.textContent='';if(!uploadDialog.open)uploadDialog.showModal();};
+  $('.lqx-upload-open').addEventListener('click',openUpload);
+  $('.lqx-upload-cancel').addEventListener('click',()=>uploadDialog.close());
+  uploadDialog.addEventListener('close',()=>{if(form.elements.artwork.value==='upload'&&!uploads.front){form.elements.artwork.value=previousArtwork;render();}});
+  $$('.lqx-upload-dialog input[type=file]').forEach(input=>{
+   const remove=document.createElement('button');remove.type='button';remove.hidden=true;remove.textContent='Remove file';remove.setAttribute('aria-label','Remove '+input.dataset.artworkSide+' file');
+   const label=input.parentElement,side=document.createElement('div');label.before(side);side.append(label,remove);
+   remove.addEventListener('click',event=>{event.preventDefault();input.value='';input.dispatchEvent(new Event('change',{bubbles:true}));});
+   input.addEventListener('change',async()=>{
+    const side=input.dataset.artworkSide,seq=++uploadSequence[side],file=input.files[0],status=$(`[data-upload-status="${side}"]`);
+    remove.hidden=!file;
+    uploads[side]=null;uploadError.textContent='';status.textContent='';
+    if(!file)return;
+    if(file.size>4*1024*1024){status.textContent='Each file must be 4 MB or smaller.';return;}
+    uploadPending++;status.textContent='Uploading…';
+    try{
+      const response=await fetch('/api/studio/checkout-artwork?'+new URLSearchParams({name:file.name}),{method:'POST',body:file});
+      const result=await response.json();
+      if(!response.ok)throw Error(result.error||'Upload failed. Please try again.');
+      if(seq===uploadSequence[side]){uploads[side]=result;status.textContent='Uploaded: '+result.name;}
+    }catch(error){if(seq===uploadSequence[side])status.textContent=error.message||'Upload failed. Please try again.';}
+    finally{uploadPending--;}
+   });
+  });
+  $('.lqx-upload-save').addEventListener('click',()=>{
+    if(uploadPending){uploadError.textContent='Please wait for the upload to finish.';return;}
+    if(!uploadReady()){uploadError.textContent='Upload the front artwork and retry or remove any failed file.';return;}
+    form.elements.artwork.value='upload';uploadSummary.textContent=[uploads.front.name,uploads.back?.name].filter(Boolean).join(' · ');
+    uploadDialog.close();render();
+  });
   const countrySel = form.elements.country;
   countrySel.innerHTML = settings.countries.map(k => `<option value="${k.code}">${esc(k.name)}</option>`).join('');
   try { const saved = JSON.parse(localStorage.getItem('lqx-buyer') || '{}'); for (const [k, v] of Object.entries(saved)) if (form.elements[k] && v && form.elements[k].type !== 'radio') form.elements[k].value = v; } catch {}
@@ -307,7 +342,7 @@ async function initCheckout() {
       try{
         const res=await fetch('/api/shop/freight',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         if(!res.ok)throw Error('Unable to retrieve the shipping rate.');
-        const data=await res.json();if(key===freightKey)freight=data.quote;
+        const data=await res.json();if(!data.quote)throw Error('Shipping cannot be calculated for this selection.');if(key===freightKey)freight=data.quote;
       }catch{if(key===freightKey)freightError='Shipping quote unavailable.';}
       if(key===freightKey){freightPending=false;render();}
     },400);
@@ -326,7 +361,7 @@ async function initCheckout() {
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
     freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
-    freightNote.textContent=freightPending?'Calculating shipping…':freightError||(freight?'4PX '+freight.channel+' · '+freight.weight+' g estimated, including packaging':ship==null?(waiting?'Enter your postal code for shipping.':'Shipping billed separately after proof.'):'');
+    freightNote.textContent=freightPending?'Calculating shipping…':freightError||(freight?'4PX '+freight.channel+' · '+freight.weight+' g estimated, including 300 g packaging':ship==null?(waiting?'Enter your postal code for shipping.':'Shipping billed separately after proof.'):'');
     if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
@@ -392,6 +427,7 @@ async function initCheckout() {
     const message = panel.querySelector('[role=status]');
     const amount = () => {
       if(freightPending||freightError||(!form.elements.postcode.value.trim()&&baseShipping(0)==null))throw Error("Wait for a shipping quote.");
+      if(form.elements.artwork.value==='upload'&&!uploadReady())throw Error('Finish uploading your artwork before continuing.');
       const items = lines();
       if (!items.length || items.some(item => !item.q.ok)) throw Error('Update your product options and try again.');
       const subtotal = items.reduce((sum,item) => sum + item.q.total, 0);
@@ -424,7 +460,7 @@ async function initCheckout() {
         onClick: (_,actions) => form.reportValidity() ? actions.resolve() : actions.reject(),
         createOrder: async (_,actions) => {
           const value=amount(),items=lines().map(({it,q})=>[P.PRODUCTS[it.id]?.name || it.name,...q.lines.map(line=>line.label)].join(' · ')).join('; ');
-          const {id}=await receipt({action:'start',amount:value,items,artwork:lines().filter(({it})=>it.sel?.artworkLink?.includes('/api/studio/admin/media/')).map(({it})=>({link:it.sel.artworkLink,name:it.sel.artworkName||'Uploaded artwork'}))});
+          const {id}=await receipt({action:'start',amount:value,items,artwork:lines().filter(({it})=>it.sel?.artworkLink?.includes('/api/studio/admin/media/')).map(({it})=>({link:it.sel.artworkLink,name:it.sel.artworkName||'Uploaded artwork'})),artworkFiles:form.elements.artwork.value==='upload'?uploadTokens():undefined,artworkNotes:form.elements.artwork.value==='upload'?form.elements.artworkNotes.value:undefined});
           sessionStorage.setItem('lacquera-sandbox-key',id);
           return actions.order.create({purchase_units:[{custom_id:id,description:'Lacquera storefront sandbox test',amount:{currency_code:'USD',value}}]});
         },
@@ -443,21 +479,28 @@ async function initCheckout() {
   }
   form.elements.postcode.addEventListener('input',render);
   list.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { cart.remove(b.dataset.remove); render(); } });
-  form.addEventListener('change', e => { if (['country', 'speed', 'artwork'].includes(e.target.name)) render(); $('#lqx-link').hidden = form.elements.artwork.value !== 'link'; });
+  form.addEventListener('change', e => {
+    if(e.target.name==='artwork'){
+      if(e.target.value==='upload')openUpload();else previousArtwork=e.target.value;
+    }
+    if (['country', 'speed', 'artwork'].includes(e.target.name)) render();
+    $('#lqx-link').hidden = form.elements.artwork.value !== 'link';
+  });
   $('#lqx-co-paypal').addEventListener('click', () => submitOrder($('#lqx-co-paypal'), 'paypal'));
   form.addEventListener('submit', e => { e.preventDefault(); submitOrder($('#lqx-co-submit'), $('#lqx-co-submit').dataset.provider); });
   async function submitOrder(btn, provider, popup=false) {
     if (!popup && provider==='paypal') return;
     const err = $('#lqx-co-error'); err.hidden = true;
     if (lines().some(x => !x.q.ok)) { err.textContent = 'Remove or update the items that need attention before continuing.'; err.hidden = false; return; }
-    if (!form.reportValidity() || freightPending || freightError) return;
+    if(form.elements.artwork.value==='upload'&&!uploadReady()){err.textContent='Finish uploading your artwork before continuing.';err.hidden=false;openUpload();return;}
+    if (!form.reportValidity() || freightPending || freightError || (shipping(lines().reduce((sum,x)=>sum+x.q.total,0))===null)) return;
     const fd = Object.fromEntries(new FormData(form));
     try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}
     btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
     try {
       const subtotal=lines().reduce((sum,x)=>sum+x.q.total,0), expectedShipping=shipping(subtotal);
       const res = await fetch('/api/shop/order', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
-        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: $('#lqx-co-submit').dataset.mode, provider, expectedTotal: Math.round((subtotal+(expectedShipping||0))*100)/100, expectedShipping, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd})});
+        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: $('#lqx-co-submit').dataset.mode, provider, expectedTotal: Math.round((subtotal+(expectedShipping||0))*100)/100, expectedShipping, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd, artworkFiles:fd.artwork==='upload'?uploadTokens():undefined})});
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'The order could not be sent. Please try again, or email the studio.');
       if (window.gtag) gtag('event', 'begin_checkout', {currency: 'USD', value: data.total});

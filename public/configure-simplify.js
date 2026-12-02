@@ -67,4 +67,45 @@ const refresh=()=>{
 form.addEventListener('change',()=>setTimeout(refresh,0));form.addEventListener('input',()=>setTimeout(refresh,0));
 $('#reset-config').addEventListener('click',()=>setTimeout(refresh,0));
 refresh();
+
+// Keep the same form controls and pricing logic while presenting cotton as a
+// sequence of cards. Anchors restore the shared configurator for other stocks.
+let cottonLayout=null;
+function layoutCotton(){
+ const cotton=field('material').value==='cotton';
+ if(cotton===!!cottonLayout)return;
+ if(!cotton){
+  for(const [node,anchor] of cottonLayout.moves)anchor.replaceWith(node);
+  cottonLayout.cards.forEach(card=>card.remove());
+  paper.open=cottonLayout.paperOpen;craftGroup.open=cottonLayout.craftOpen;
+  document.body.classList.remove('cfg-cotton');cottonLayout=null;return;
+ }
+ const state={moves:[],cards:[],paperOpen:paper.open,craftOpen:craftGroup.open};
+ const card=(parent,before,title,number)=>{
+  const box=make('section','cfg-cotton-card');
+  const heading=make('h3','cfg-cotton-heading',title);
+  heading.prepend(make('span','cfg-cotton-number',String(number)));
+  box.append(heading);parent.insertBefore(box,before);state.cards.push(box);return box;
+ };
+ const move=(node,target)=>{const anchor=document.createComment('cotton layout');node.before(anchor);state.moves.push([node,anchor]);target.append(node);};
+ const sizeCard=card(first,size,'Finished size',1);move(size,sizeCard);move(custom,sizeCard);
+ const paperCard=card(paper,paper.children[1],'Paper',2);
+ const corners=field('corners').closest('label');
+ for(const node of [...paper.children])if(node!==paperCard&&node!==corners&&!node.matches('summary'))move(node,paperCard);
+ const cornerCard=card(paper,null,'Corners',3);move(corners,cornerCard);
+ const printPair=craft.querySelector('.field-pair'),printHint=$('#print-hint');
+ const printCard=card(craft,printPair,'Printing',4);move(printPair,printCard);move(printHint,printCard);
+ const finishCard=card(craft,printCard.nextSibling,'Additional finishes',5);
+ const finishDetails=make('details','cfg-cotton-finishes'),finishSummary=make('summary','','Add a finish');
+ finishDetails.append(finishSummary);finishCard.append(finishDetails);
+ for(const node of [...craft.children])if(node!==printCard&&node!==finishCard&&!node.matches('.kicker,h2'))move(node,finishDetails);
+ const price=$('#live-price'),quick=price.querySelector('.quick-quantity');
+ const quantityCard=card(price,price.firstChild,'Cards per design',6);
+ move(quick,quantityCard);move(quantity,quantityCard);move(note,quantityCard);
+ move(price,form);art.before(price);
+ paper.open=true;craftGroup.open=true;document.body.classList.add('cfg-cotton');cottonLayout=state;
+}
+form.addEventListener('change',e=>{if(e.target.name==='material')layoutCotton();});
+$('#reset-config').addEventListener('click',layoutCotton);
+layoutCotton();
 })();

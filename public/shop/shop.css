@@ -268,3 +268,20 @@ body.lqx-legacy .lqx-header{font-family:var(--sans)}
 .lqx-checkout-prices > .is-rate-error { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-top:12px; padding:10px 14px; border-radius:6px; background:#f4efe6; color:#514838; }
 .lqx-checkout-prices .is-rate-error button { appearance:none; border:0; padding:6px 0; background:transparent; color:inherit; font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .lqx-checkout-prices.is-awaiting-rate [data-due] { font:inherit; font-weight:500; color:#665e52; }
+.lqx-upload-open{border:0;background:none;color:#17243f;text-decoration:underline;cursor:pointer;padding:8px 0;font:inherit}
+.lqx-upload-summary:empty,.lqx-upload-error:empty{display:none}
+.lqx-upload-dialog{width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:12px;padding:0;color:#17243f}
+.lqx-upload-dialog::backdrop{background:#12183199}
+.lqx-upload-content{padding:clamp(20px,4vw,36px)}
+.lqx-upload-content h2{margin-top:0}
+.lqx-upload-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.lqx-upload-sides>div{min-width:0}
+.lqx-upload-sides label{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px dashed #a8a398;border-radius:8px;min-width:0;font-weight:600}
+.lqx-upload-sides input{max-width:100%;font:inherit;font-weight:400}
+.lqx-upload-sides span{font-size:13px;font-weight:400;overflow-wrap:anywhere}
+.lqx-upload-sides button{border:0;background:none;color:#17243f;text-decoration:underline;cursor:pointer;padding:8px 0;font:inherit}
+.lqx-upload-content textarea{width:100%;margin-top:8px}
+.lqx-upload-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.lqx-upload-actions button{min-height:44px;padding:8px 18px;font:inherit;cursor:pointer}
+.lqx-upload-error{color:#a12722}
+@media(max-width:600px){.lqx-upload-sides{grid-template-columns:1fr}}
