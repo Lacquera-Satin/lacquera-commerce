@@ -302,11 +302,50 @@ async function initCheckout() {
     btn.textContent = mark.card ? `Pay by card · ${money(total)}` : mark.paypal ? `Pay with PayPal · ${money(total)}` : 'Place order (pay after proof)';
     btn.dataset.mode = online ? 'pay' : 'proof';
     btn.dataset.provider = mark.card ? 'stripe' : mark.paypal ? 'paypal' : '';
-    pp.hidden = !(mark.card && mark.paypal);
+    pp.hidden = true;
+    btn.hidden = !!(mark.paypal && !mark.card);
+    if (liveButtons) liveButtons.hidden = !mark.paypal;
     if (!pp.hidden) pp.textContent = `Pay with PayPal · ${money(total)}`;
     $('#lqx-co-how').textContent = online ? `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
     $('#lqx-speed').hidden = !settings.shipping.enabled;
     root.hidden = false;
+  }
+  let liveButtons = null;
+  if (pays.paypal && cart.get().length) {
+    liveButtons = document.createElement('div');
+    $('#lqx-co-submit').after(liveButtons);
+    const error = $('#lqx-co-error');
+    const report = message => { error.textContent = message; error.hidden = false; };
+    const sdk = document.createElement('script');
+    sdk.src = 'https://www.paypal.com/sdk/js?' + new URLSearchParams({'client-id':pays.paypalClientId,currency:'USD',intent:'capture','enable-funding':'card',components:'buttons'});
+    sdk.onerror = () => report('PayPal could not load. Refresh checkout to try again.');
+    sdk.onload = async () => {
+      let order;
+      try {
+        await window.paypal.Buttons({
+          style:{layout:'vertical',shape:'rect',label:'paypal'},
+          onClick:(_,actions) => form.reportValidity() && lines().every(x=>x.q.ok) ? actions.resolve() : actions.reject(),
+          createOrder:async () => {
+            order = await submitOrder($('#lqx-co-paypal'),'paypal',true);
+            const id = order?.payUrl && new URL(order.payUrl).searchParams.get('token');
+            if (!id) throw Error('Unable to start checkout.');
+            return id;
+          },
+          onApprove:async data => {
+            const response = await fetch('/api/shop/paypal-capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order:order.order,paypalOrderId:data.orderID})});
+            if (!response.ok || !(await response.json()).paid) {
+              report('Payment confirmation is pending. Contact the studio with order '+order.order+'.');
+              return;
+            }
+            cart.set([]); delete sessionStorage.lqxOrderKey;
+            location.assign('/order/thanks/?paid=1&order='+encodeURIComponent(order.order));
+          },
+          onCancel:() => report('Payment cancelled. Your cart is saved.'),
+          onError:() => { if(error.hidden) report('Payment could not be confirmed. Please check your PayPal activity before trying again.'); }
+        }).render(liveButtons);
+      } catch { sdk.onerror(); }
+    };
+    document.head.append(sdk);
   }
   if (pays.paypalSandbox && cart.get().length && lines().every(item => item.q.ok)) {
     const panel = document.createElement('section');
@@ -343,7 +382,7 @@ async function initCheckout() {
     sdk.onerror = () => { message.textContent = 'PayPal Sandbox could not load. Refresh to retry.'; };
     sdk.onload = () => {
       window.paypal.Buttons({
-        fundingSource: window.paypal.FUNDING.PAYPAL,
+        style:{layout:'vertical',shape:'rect'},
         onClick: (_,actions) => form.reportValidity() ? actions.resolve() : actions.reject(),
         createOrder: async (_,actions) => {
           const value=amount(),items=lines().map(({it,q})=>[P.PRODUCTS[it.id]?.name || it.name,...q.lines.map(line=>line.label)].join(' · ')).join('; ');
@@ -368,7 +407,8 @@ async function initCheckout() {
   form.addEventListener('change', e => { if (['country', 'speed', 'artwork'].includes(e.target.name)) render(); $('#lqx-link').hidden = form.elements.artwork.value !== 'link'; });
   $('#lqx-co-paypal').addEventListener('click', () => submitOrder($('#lqx-co-paypal'), 'paypal'));
   form.addEventListener('submit', e => { e.preventDefault(); submitOrder($('#lqx-co-submit'), $('#lqx-co-submit').dataset.provider); });
-  async function submitOrder(btn, provider) {
+  async function submitOrder(btn, provider, popup=false) {
+    if (!popup && provider==='paypal') return;
     const err = $('#lqx-co-error'); err.hidden = true;
     if (lines().some(x => !x.q.ok)) { err.textContent = 'Remove or update the items that need attention before continuing.'; err.hidden = false; return; }
     if (!form.reportValidity()) return;
@@ -382,6 +422,7 @@ async function initCheckout() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'The order could not be sent. Please try again, or email the studio.');
       if (window.gtag) gtag('event', 'begin_checkout', {currency: 'USD', value: data.total});
+      if (popup) { btn.disabled=false; btn.textContent=label; return data; }
       cart.set([]); delete sessionStorage.lqxOrderKey;
       location.href = data.payUrl || `/order/thanks/?order=${encodeURIComponent(data.order)}`;
     } catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; btn.textContent = label; }

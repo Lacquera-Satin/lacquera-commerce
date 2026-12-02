@@ -413,9 +413,10 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
     const dm = path.match(/^\/api\/shop\/design\/([a-f0-9]{24})\/(front|back)\.jpg$/);
     if (request.method === 'GET' && dm) return await designImage(env, dm[1], dm[2]);
     if (request.method === 'GET' && path === '/api/shop/payments') {
-      const paypal = paypalConfigured(await checkoutEnv(env), new URL(request.url).origin);
+      const paymentEnv = await checkoutEnv(env);
+      const paypal = paypalConfigured(paymentEnv, new URL(request.url).origin);
       const stripe = !!env.STRIPE_SECRET_KEY;
-      return json({stripe, paypal, paypalSandbox: !paypal && !stripe});
+      return json({stripe, paypal, paypalClientId: paypal ? paymentEnv.PAYPAL_CLIENT_ID : undefined, paypalSandbox: !paypal && !stripe});
     }
     if (request.method === 'GET' && path === '/api/shop/paypal-return') {
       try { return await paypalReturn(request, await checkoutEnv(env), ctx); }
@@ -428,6 +429,14 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
     if (path === '/api/shop/design') return await saveDesign(request, env);
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);
+    if (path === '/api/shop/paypal-capture') {
+      if (request.headers.get('origin') !== new URL(request.url).origin) throw new HttpError(403, 'Invalid checkout origin.');
+      const data = await readJson(request), order = str(data.order,64,true), id = str(data.paypalOrderId,64,true);
+      const local = await env.DB.prepare('SELECT order_no,total,stripe_session,paid_at,paid_by FROM shop_orders WHERE order_no=? AND stripe_session=?').bind(order,'pp:'+id).first<PayPalLocalOrder>();
+      if (!local) throw new HttpError(404,'Payment order not found.');
+      await reconcilePayPal(await checkoutEnv(env),ctx,local,id,true);
+      return json({paid:true,order});
+    }
     if (path === '/api/shop/stripe-webhook') return await stripeWebhook(request, env, ctx);
     if (path === '/api/shop/paypal-webhook') {
       try { return await paypalWebhook(request, await checkoutEnv(env), ctx); }
