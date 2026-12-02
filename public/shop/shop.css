@@ -247,3 +247,7 @@ body.lqx-legacy .lqx-header{font-family:var(--sans)}
 .lqx-sandbox-option h3{margin:0;font:inherit;font-weight:600}
 .lqx-sandbox-option .lqx-note{margin:4px 0 12px}
 .lqx-sandbox-option [role=status]:empty{display:none}
+#lqx-co-submit[hidden], #lqx-co-paypal[hidden], .lqx-payment-buttons[hidden] { display: none !important; }
+.lqx-payment-buttons { margin-block: 16px 20px; }
+.lqx-payment-buttons:focus:not(:focus-visible),
+.lqx-payment-buttons iframe:focus:not(:focus-visible) { outline: none; box-shadow: none; }

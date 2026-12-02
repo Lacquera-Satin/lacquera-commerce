@@ -313,6 +313,7 @@ async function initCheckout() {
   let liveButtons = null;
   if (pays.paypal && cart.get().length) {
     liveButtons = document.createElement('div');
+    liveButtons.className = 'lqx-payment-buttons';
     $('#lqx-co-submit').after(liveButtons);
     const error = $('#lqx-co-error');
     const report = message => { error.textContent = message; error.hidden = false; };
