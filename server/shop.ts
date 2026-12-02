@@ -1,3 +1,4 @@
+import {estimateFreight} from './four-px';
 import {checkoutEnv} from './payment-settings';
 // Lacquera shop v42: one-page checkout endpoint.
 //   POST /api/shop/order           create an order (price recomputed here, never trusted from the browser)
@@ -73,6 +74,46 @@ function shippingFor(country: string, speed: string, subtotal: number, freeOver:
   return Number(r);
 }
 
+type CartLine={id:string;sel:any};
+function paperMass(item:CartLine):number|null {
+  const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
+  let area=0,gsm=0,count=Number(s.qty);
+  const grams=(variant:any)=>Number(/([0-9.]+)\s*gsm/i.exec(variant?.thickness||'')?.[1]);
+  if(item.id===CONFIG_ID){
+    const paper=(globalThis as any).LacqueraCatalog.papers.find((v:any)=>v.id===s.paper);
+    if(!paper||['metal','pvc','nfc'].includes(paper.family))return null;
+    gsm=Number(paper.weight);count=Number(s.quantity)*Number(s.designs||1);
+    area=s.size==='square'?65.024**2:s.size==='standard'?88.9*50.8:Number(s.width)*Number(s.height);
+    if(s.finishes?.includes('duplex'))return null;
+  }else if(p?.engine==='bc'){
+    gsm=grams(c.businessCards[p.line!].variants.find((v:any)=>v.id===s.variant));
+    area=s.size==='sq'?65.024**2:88.9*50.8;
+  }else if(p?.engine==='card'||p?.engine==='flyer'||p?.engine==='sticker'){
+    const group=p.engine==='card'?c.cards:p.engine==='flyer'?c.flyers:c.stickers;
+    const size=s.size==='custom'?s.custom:group.sizes.find((v:any)=>v.id===s.size);
+    area=Number(size?.w)*Number(s.shape==='circle'?size?.w:size?.h);
+    if(p.engine==='card')gsm=grams(group.variants.find((v:any)=>v.id===s.variant));
+    else if(p.engine==='flyer')gsm=group.papers.find((v:any)=>v.id===s.paper)?.gsm;
+    else {gsm=Number(/([0-9.]+)\s*gsm/i.exec(group.materials.find((v:any)=>v.id===s.material)?.name||'')?.[1]);count*=Number(s.designs||1);}
+  }
+  const mass=area*gsm*count/1e6;
+  return Number.isFinite(mass)&&mass>0&&count>0&&area>0?mass:null;
+}
+async function cartFreight(env:ShopEnv,items:CartLine[],country:string,postcode:string){
+  if(!items.length||items.length>20||!Array.isArray(items)||!/^[A-Z]{2}$/.test(country))return null;
+  let weight=50; // Estimated single-parcel packaging allowance, disclosed at checkout.
+  for(const line of items){const grams=line&&paperMass(line);if(!grams)return null;weight+=grams;}
+  weight=Math.ceil(weight);if(weight>=1000000)return null;
+  try{
+    const [rates,fx]=await Promise.all([estimateFreight(env,{country_code:country,recipient_post_code:postcode,weight:String(weight),cargocode:'P'}),
+      fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY',{cf:{cacheTtl:3600,cacheEverything:true},signal:AbortSignal.timeout(7000)})]);
+    const rate=(await fx.json<{rates:{CNY:number}}>()).rates.CNY;
+    const best=rates?.filter(r=>r.cny>0).sort((a,b)=>a.cny-b.cny)[0];
+    if(!best||!fx.ok||!(rate>0))throw Error();
+    return {usd:Math.ceil(best.cny/rate*100)/100,weight,channel:best.channel,days:best.days};
+  }catch{throw new HttpError(503,'4PX rates are temporarily unavailable. Please try again.');}
+}
+
 async function stripeSession(env: ShopEnv, origin: string, orderNo: string, email: string, lines: {name: string; amount: number}[]) {
   const f = new URLSearchParams();
   f.set('mode', 'payment');
@@ -136,7 +177,9 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const threshold = await db.prepare("SELECT value FROM studio_settings WHERE key='free_shipping'").first<{value:string}>();
   const freeOver = threshold ? (threshold.value ? Number(threshold.value) : null) : (settings.shipping.freeOver as number | null);
   if (freeOver !== null && (!Number.isFinite(freeOver) || freeOver <= 0)) throw new HttpError(503, 'Shipping settings are unavailable. Please contact the studio.');
-  const ship = shippingFor(customer.country, customer.speed, subtotal, freeOver);
+  let ship = shippingFor(customer.country, customer.speed, subtotal, freeOver);
+  let freight=null;
+  if(ship===null){freight=await cartFreight(env,items,customer.country,customer.postcode);if(freight)ship=freight.usd;}
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
   if (b.expectedTotal !== undefined && (typeof b.expectedTotal !== 'number' || !Number.isFinite(b.expectedTotal) || Math.round(b.expectedTotal*100)!==Math.round(total*100))) throw new HttpError(409, 'Shipping or pricing changed. Please reload checkout and review the total.');
   if (b.expectedShipping !== undefined && (b.expectedShipping !== null && (typeof b.expectedShipping !== 'number' || !Number.isFinite(b.expectedShipping)) || b.expectedShipping !== ship)) throw new HttpError(409, 'Shipping changed. Please reload checkout and review the delivery terms.');
@@ -169,7 +212,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}`, ...p.q.lines.map((l: any) => `   - ${l.label}: ${l.amount == null ? 'price at proof' : money(l.amount)}`)]),
     ...priced.filter(p => p.id === CONFIG_ID).flatMap(p => [p.sel?.tone ? `Paper colour: ${str(p.sel.tone, 80)}` : '', p.sel?.artworkLink ? `Artwork link: ${str(p.sel.artworkLink, 500)}` : '', p.sel?.notes ? `Project notes: ${str(p.sel.notes, 2000)}` : ''].filter(Boolean)),
     `Products: ${money(subtotal)}`,
-    `Shipping (${customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
+    `Shipping (${freight ? "4PX "+freight.channel+" / "+freight.weight+" g" : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
     `Total due now: ${money(total)}${quoted || ship == null ? ' (known items only; the rest is billed after proof)' : ''}`,
     '',
     `Ship to: ${customer.name}, ${customer.address}, ${customer.city} ${customer.postcode}, ${customer.country}${customer.phone ? ' · ' + customer.phone : ''}`,
@@ -428,6 +471,13 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
     }
     if (request.method !== 'POST') throw new HttpError(405, 'Method not allowed.');
     if (path === '/api/shop/design') return await saveDesign(request, env);
+    if(path==='/api/shop/freight'){
+      if(request.headers.get('origin')!==new URL(request.url).origin)throw new HttpError(403,'Invalid checkout origin.');
+      await rate(env.DB,'freight:'+await sha(request.headers.get('cf-connecting-ip')||'local'),90,3600000);
+      const b=await readJson(request);
+      if(!Array.isArray(b.items))throw new HttpError(400,'Invalid cart.');
+      return json({quote:await cartFreight(env,b.items,str(b.country,8),str(b.postcode,20))});
+    }
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);
     if (path === '/api/shop/paypal-capture') {
       if (request.headers.get('origin') !== new URL(request.url).origin) throw new HttpError(403, 'Invalid checkout origin.');

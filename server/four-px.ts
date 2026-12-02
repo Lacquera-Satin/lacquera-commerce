@@ -42,6 +42,7 @@ export async function estimateFreight(env:Env, parcel:Record<string,unknown>){
  const res=await fourPxRequest(env,'ds.xms.estimated_cost.get',JSON.stringify(parcel));
  if(!res)return null;
  const data=await res.json<{result:string;data?:{logistics_product_code:string;lump_sum_fee:number;estimated_time?:string}[]}>();
+ if(typeof data.data==='string') data.data=JSON.parse(data.data);
  if(String(data.result)!=='1'||!Array.isArray(data.data))throw Error('4PX did not return a freight quote.');
  return data.data.filter(r=>r.lump_sum_fee!=null&&Number.isFinite(Number(r.lump_sum_fee))&&Number(r.lump_sum_fee)>=0)
    .map(r=>({channel:r.logistics_product_code,cny:Number(r.lump_sum_fee),days:r.estimated_time}));

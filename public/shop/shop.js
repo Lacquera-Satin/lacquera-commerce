@@ -277,7 +277,7 @@ async function initCheckout() {
         total:r.subtotal, quoted:r.pending, lines:r.lines}};
     });
   }
-  function shipping(subtotal) {
+  function baseShipping(subtotal) {
     const s = settings.shipping;
     const speed = form.elements.speed?.value || 'standard';
     if (speed === 'standard' && s.freeOver && subtotal >= s.freeOver) return 0;
@@ -287,24 +287,49 @@ async function initCheckout() {
     if (rate == null) return null;
     return rate;
   }
+  let freightKey='',freight=null,freightPending=false,freightError='',timer;
+  const freightSummary=document.createElement('p');freightSummary.setAttribute('aria-live','polite');
+  $('#lqx-co-submit').before(freightSummary);
+  function shipping(subtotal){return baseShipping(subtotal)??freight?.usd??null;}
+  function updateFreight(subtotal){
+    const items=cart.get().map(({id,sel})=>({id,sel}));
+    const payload={items,country:countrySel.value,postcode:form.elements.postcode.value.trim()};
+    const base=baseShipping(subtotal),key=JSON.stringify([base,payload]);
+    if(key===freightKey)return;
+    freightKey=key;freight=null;freightError='';clearTimeout(timer);
+    freightPending=base==null&&!!payload.postcode;
+    if(!freightPending)return;
+    timer=setTimeout(async()=>{
+      try{
+        const res=await fetch('/api/shop/freight',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        if(!res.ok)throw Error('Unable to retrieve the shipping rate.');
+        const data=await res.json();if(key===freightKey)freight=data.quote;
+      }catch{if(key===freightKey)freightError='Shipping quote unavailable.';}
+      if(key===freightKey){freightPending=false;render();}
+    },400);
+  }
   function render() {
     const L = lines();
     if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
     list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3>${it.sel?.artworkLink?.includes('/api/studio/admin/media/') ? '<p>Uploaded artwork: '+esc(it.sel.artworkName || 'File attached')+'</p>' : ''}<p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
     const sub = L.reduce((s, x) => s + x.q.total, 0);
+    updateFreight(sub);
     const ship = shipping(sub);
+    const waiting=freightPending||!!freightError||(ship==null&&!form.elements.postcode.value.trim());
+    freightSummary.textContent=freightPending?'Calculating 4PX shipping…':freightError||(!form.elements.postcode.value.trim()&&ship==null?'Enter your postal code for shipping.':ship==null?'Shipping will be confirmed with your proof.':(freight?'4PX '+freight.channel+' · '+freight.weight+' g estimated (includes 50 g packaging) · ':'Shipping · ')+money(ship)+' · Total '+money(sub+ship));
+    if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=()=>{freightKey='';render();};freightSummary.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
     const online = (pays.stripe || pays.paypal) && total > 0 && L.every(x => x.q.ok);
     const mark = {pay: online, card: online && pays.stripe, paypal: online && pays.paypal};
     const btn = $('#lqx-co-submit'), pp = $('#lqx-co-paypal');
-    btn.disabled = L.some(x => !x.q.ok);
+    btn.disabled = waiting || L.some(x => !x.q.ok);
     btn.textContent = mark.card ? `Pay by card · ${money(total)}` : mark.paypal ? `Pay with PayPal · ${money(total)}` : 'Place order (pay after proof)';
     btn.dataset.mode = online ? 'pay' : 'proof';
     btn.dataset.provider = mark.card ? 'stripe' : mark.paypal ? 'paypal' : '';
     pp.hidden = true;
     btn.hidden = !!(mark.paypal && !mark.card);
-    if (liveButtons) liveButtons.hidden = !mark.paypal;
+    if (liveButtons) liveButtons.hidden = waiting || !mark.paypal;
     if (!pp.hidden) pp.textContent = `Pay with PayPal · ${money(total)}`;
     $('#lqx-co-how').textContent = online ? `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
     $('#lqx-speed').hidden = !settings.shipping.enabled;
@@ -355,6 +380,7 @@ async function initCheckout() {
     $('#lqx-co-how').after(panel);
     const message = panel.querySelector('[role=status]');
     const amount = () => {
+      if(freightPending||freightError||(!form.elements.postcode.value.trim()&&baseShipping(0)==null))throw Error("Wait for a shipping quote.");
       const items = lines();
       if (!items.length || items.some(item => !item.q.ok)) throw Error('Update your product options and try again.');
       const subtotal = items.reduce((sum,item) => sum + item.q.total, 0);
@@ -404,6 +430,7 @@ async function initCheckout() {
     };
     document.head.append(sdk);
   }
+  form.elements.postcode.addEventListener('input',render);
   list.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { cart.remove(b.dataset.remove); render(); } });
   form.addEventListener('change', e => { if (['country', 'speed', 'artwork'].includes(e.target.name)) render(); $('#lqx-link').hidden = form.elements.artwork.value !== 'link'; });
   $('#lqx-co-paypal').addEventListener('click', () => submitOrder($('#lqx-co-paypal'), 'paypal'));
@@ -412,7 +439,7 @@ async function initCheckout() {
     if (!popup && provider==='paypal') return;
     const err = $('#lqx-co-error'); err.hidden = true;
     if (lines().some(x => !x.q.ok)) { err.textContent = 'Remove or update the items that need attention before continuing.'; err.hidden = false; return; }
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || freightPending || freightError) return;
     const fd = Object.fromEntries(new FormData(form));
     try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}
     btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
