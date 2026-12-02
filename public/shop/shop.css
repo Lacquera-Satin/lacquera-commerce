@@ -251,3 +251,16 @@ body.lqx-legacy .lqx-header{font-family:var(--sans)}
 .lqx-payment-buttons { margin-block: 16px 20px; }
 .lqx-payment-buttons:focus:not(:focus-visible),
 .lqx-payment-buttons iframe:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+
+.lqx-checkout-prices { margin-block:14px 18px; font-variant-numeric:tabular-nums; }
+.lqx-checkout-prices dl { display:grid; gap:8px; margin:0; }
+.lqx-checkout-prices dl > div { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.lqx-checkout-prices dd { margin:0; font-weight:600; white-space:nowrap; }
+.lqx-checkout-prices > small { display:block; margin-top:6px; line-height:1.45; }
+.lqx-checkout-prices > small:empty { display:none; }
+.lqx-checkout-prices .lqx-price-due { margin-top:14px; border-top:1px solid #d9cfc0; padding-top:12px; font-weight:600; }
+.lqx-price-due dt small { font-size:.7em; font-weight:400; }
+.lqx-price-due dd { font-size:clamp(1.6rem,3vw,2rem); line-height:1.15; }
+.lqx-checkout-prices.is-calculating :is([data-ship],[data-due]) { align-self:center; color:transparent; border-radius:4px; width:5ch; height:.85em; background:linear-gradient(105deg,#e8e3da 30%,#f9f6f0 48%,#e8e3da 65%); background-size:250% 100%; animation:lqx-quote-shimmer 1.25s linear infinite; }
+@keyframes lqx-quote-shimmer { from {background-position:100% 0} to {background-position:-65% 0} }
+@media(prefers-reduced-motion:reduce){.lqx-checkout-prices.is-calculating :is([data-ship],[data-due]){animation:none;background:#e8e3da}}

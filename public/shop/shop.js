@@ -288,7 +288,11 @@ async function initCheckout() {
     return rate;
   }
   let freightKey='',freight=null,freightPending=false,freightError='',timer;
-  const freightSummary=document.createElement('p');freightSummary.setAttribute('aria-live','polite');
+  const freightSummary=document.createElement('div');
+  freightSummary.className='lqx-checkout-prices';
+  freightSummary.setAttribute('aria-live','polite');
+  freightSummary.innerHTML='<dl><div><dt>Subtotal</dt><dd data-sub></dd></div><div><dt>Shipping</dt><dd data-ship></dd></div></dl><small></small><dl class="lqx-price-due"><div><dt>Total <small>USD</small></dt><dd data-due></dd></div></dl>';
+  const freightNote=freightSummary.querySelector(':scope > small');
   $('#lqx-co-submit').before(freightSummary);
   function shipping(subtotal){return baseShipping(subtotal)??freight?.usd??null;}
   function updateFreight(subtotal){
@@ -316,8 +320,12 @@ async function initCheckout() {
     updateFreight(sub);
     const ship = shipping(sub);
     const waiting=freightPending||!!freightError||(ship==null&&!form.elements.postcode.value.trim());
-    freightSummary.textContent=freightPending?'Calculating 4PX shipping…':freightError||(!form.elements.postcode.value.trim()&&ship==null?'Enter your postal code for shipping.':ship==null?'Shipping will be confirmed with your proof.':(freight?'4PX '+freight.channel+' · '+freight.weight+' g estimated (includes 50 g packaging) · ':'Shipping · ')+money(ship)+' · Total '+money(sub+ship));
-    if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=()=>{freightKey='';render();};freightSummary.append(' ',retry);}
+    freightSummary.classList.toggle('is-calculating',freightPending);
+    freightSummary.querySelector('[data-sub]').textContent=money(sub);
+    freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
+    freightSummary.querySelector('[data-due]').textContent=waiting?'—':money(sub+(ship||0));
+    freightNote.textContent=freightPending?'Calculating shipping…':freightError||(freight?'4PX '+freight.channel+' · '+freight.weight+' g estimated, including packaging':ship==null?(waiting?'Enter your postal code for shipping.':'Shipping billed separately after proof.'):'');
+    if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
     const online = (pays.stripe || pays.paypal) && total > 0 && L.every(x => x.q.ok);
