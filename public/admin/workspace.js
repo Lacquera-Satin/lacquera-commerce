@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),app=$('#admin-app'),nav=$('.admin-tabs');
-const style=document.createElement('link');style.rel='stylesheet';style.href='/admin/workspace.css?v=3';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='/admin/workspace.css?v=4';document.head.append(style);
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const api=async(path,data)=>{const r=await fetch('/api/studio/'+path,{method:data===undefined?'GET':'POST',credentials:'same-origin',headers:data===undefined?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Unable to complete this action.');return result;};
 const btn=(label,fn,cls='workspace-button')=>{const b=make('button',label,cls);b.type='button';b.addEventListener('click',fn);return b;};
@@ -47,7 +47,15 @@ async function loadShipping(){
    try{await api('admin/shipping-settings',{enabled:enabled.checked,appKey:key.value,secret:secret.value});if(secret.value)secret.placeholder='Saved securely';secret.value='';status.textContent='Shipping settings saved.';}
    catch(e){status.textContent=e.message;}finally{save.disabled=false;}
  });
- root.append(label,keyLabel,secretLabel,make('p','Enter 4PX and the tracking number when marking an order as shipped.'),save,status);
+ const card=make('section',undefined,'workspace-panel shipping-card');
+ const title=make('h2','4PX tracking');
+ title.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h12v12H2z M14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>');
+ label.className='shipping-enable';
+ const fields=make('div',undefined,'shipping-fields');fields.append(keyLabel,secretLabel);
+ key.placeholder='Enter app key';key.spellcheck=false;
+ const footer=make('div',undefined,'shipping-actions');footer.append(save,status);
+ card.append(title,label,fields,make('p','When marking an order as shipped, enter 4PX as the carrier and add its tracking number.'),footer);
+ root.append(card);
 }
 async function loadMedia(){
  const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');
