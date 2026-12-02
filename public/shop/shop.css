@@ -264,3 +264,7 @@ body.lqx-legacy .lqx-header{font-family:var(--sans)}
 .lqx-checkout-prices.is-calculating :is([data-ship],[data-due]) { align-self:center; color:transparent; border-radius:4px; width:5ch; height:.85em; background:linear-gradient(105deg,#e8e3da 30%,#f9f6f0 48%,#e8e3da 65%); background-size:250% 100%; animation:lqx-quote-shimmer 1.25s linear infinite; }
 @keyframes lqx-quote-shimmer { from {background-position:100% 0} to {background-position:-65% 0} }
 @media(prefers-reduced-motion:reduce){.lqx-checkout-prices.is-calculating :is([data-ship],[data-due]){animation:none;background:#e8e3da}}
+
+.lqx-checkout-prices > .is-rate-error { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-top:12px; padding:10px 14px; border-radius:6px; background:#f4efe6; color:#514838; }
+.lqx-checkout-prices .is-rate-error button { appearance:none; border:0; padding:6px 0; background:transparent; color:inherit; font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.lqx-checkout-prices.is-awaiting-rate [data-due] { font:inherit; font-weight:500; color:#665e52; }

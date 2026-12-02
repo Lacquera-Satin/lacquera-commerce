@@ -321,11 +321,13 @@ async function initCheckout() {
     const ship = shipping(sub);
     const waiting=freightPending||!!freightError||(ship==null&&!form.elements.postcode.value.trim());
     freightSummary.classList.toggle('is-calculating',freightPending);
+    freightSummary.classList.toggle('is-awaiting-rate',waiting&&!freightPending);
+    freightNote.classList.toggle('is-rate-error',!!freightError);
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
-    freightSummary.querySelector('[data-due]').textContent=waiting?'—':money(sub+(ship||0));
+    freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
     freightNote.textContent=freightPending?'Calculating shipping…':freightError||(freight?'4PX '+freight.channel+' · '+freight.weight+' g estimated, including packaging':ship==null?(waiting?'Enter your postal code for shipping.':'Shipping billed separately after proof.'):'');
-    if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
+    if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
     const online = (pays.stripe || pays.paypal) && total > 0 && L.every(x => x.q.ok);
@@ -339,7 +341,8 @@ async function initCheckout() {
     btn.hidden = !!(mark.paypal && !mark.card);
     if (liveButtons) liveButtons.hidden = waiting || !mark.paypal;
     if (!pp.hidden) pp.textContent = `Pay with PayPal · ${money(total)}`;
-    $('#lqx-co-how').textContent = online ? `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
+    $('#lqx-co-how').hidden=waiting;
+    $('#lqx-co-how').textContent = waiting ? '' : online ? `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
     $('#lqx-speed').hidden = !settings.shipping.enabled;
     root.hidden = false;
   }
