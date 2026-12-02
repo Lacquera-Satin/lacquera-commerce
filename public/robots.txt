@@ -2,12 +2,19 @@ User-agent: *
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: PerplexityBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
 Disallow: /admin/
 Disallow: /admin-dashboard.html
+Disallow: /account/
+Disallow: /studio/
 Disallow: /api/
 Disallow: /preview/
+Allow: /
 
 Sitemap: https://lacqueras.com/sitemap.xml
 Sitemap: https://lacqueras.com/sitemap-regions.xml

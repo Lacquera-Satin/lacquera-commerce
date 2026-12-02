@@ -90,7 +90,9 @@ Prices start from $3.87 USD (approx. €3.48 EUR / £3.02 GBP / A$5.81 AUD / C$5
 
 ## Editorial resources
 
-- [Frequently asked questions](https://lacqueras.com/faq/): answers about paper, finishes, artwork, samples, pricing and delivery.
+Lacquera is a printing studio, active since 2021, not a lacquerware or coating brand. Paper, finish compatibility, custom proof requirements, timing and delivery are confirmed for the written project specification. Educational examples are not fixed prices or scanning, colour-match or delivery guarantees.
+
+- [Frequently asked questions](https://lacqueras.com/faq/): answers about paper, finishes, artwork, proof checks, QR codes, samples, pricing and delivery.
 - [FAQ in Markdown](https://lacqueras.com/faq.md)
 - [Journal](https://lacqueras.com/blog/): practical articles about letterpress, cotton cards, artwork, samples and invitations.
 - [Letterpress Printing Explained: Ink & Impression](https://lacqueras.com/blog/letterpress-printing-explained/): How letterpress works, why it leaves a recessed impression on cotton paper, and what it means for your business card design.
@@ -104,3 +106,5 @@ Prices start from $3.87 USD (approx. €3.48 EUR / £3.02 GBP / A$5.81 AUD / C$5
 - [Painted Edge & Duplex Business Cards](https://lacqueras.com/blog/painted-edge-and-duplex-business-cards/): What painted edge and duplex business cards are, how thick the card needs to be, and how to combine them with letterpress, foil and deboss.
 - [Wedding Invitations on Cotton Paper: Letterpress or Foil?](https://lacqueras.com/blog/wedding-invitations-cotton-letterpress-foil/): How to choose between letterpress and foil for wedding invitations on cotton paper, and how to plan a matching suite of envelopes, programs and stickers.
 - [Template Letterpress or a Custom Studio? How to Decide](https://lacqueras.com/blog/template-vs-custom-letterpress/): The difference between template-based letterpress cards and a custom letterpress studio, and which fits your design, paper and quantity.
+- [Checking Print Proofs, Colour and Artwork](https://lacqueras.com/blog/checking-print-proofs-and-colour/): A practical print-proof checklist for business cards: content, bleed, spot colours, foil layers, screen limits and clear approval notes.
+- [QR Codes on Textured Business Cards](https://lacqueras.com/blog/qr-codes-on-textured-business-cards/): Plan QR codes for cotton business cards: four-module quiet zones, contrast, final-size checks, stable links and printing-process choices.

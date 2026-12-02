@@ -1,4 +1,4 @@
-# Lacquera FAQ (44 questions)
+# Lacquera FAQ (60 questions)
 
 
 ## About Lacquera
@@ -155,3 +155,57 @@ Yes. Lacquera prints textured paper stickers, circle stickers, custom sticker sh
 
 ### How can I contact Lacquera?
 Email lacqueras@gmail.com, use the contact page at lacqueras.com/contact, or message the studio on Instagram, WhatsApp, Telegram or the website chat.
+
+
+## Artwork checks, colour and proofs
+
+### What is the difference between bleed and a safe area?
+Bleed extends a background beyond the finished cut edge; a safe area keeps essential text and logos inside that edge. They solve different problems. Lacquera's standard designer uses 0.125 in bleed, but confirm the template for your actual size and keep important content clear of the trim. See the [artwork guide](https://lacqueras.com/guide/).
+
+### Should I add crop marks to my print file?
+Use the export instructions agreed for your project rather than adding every available printer's mark. Crop marks identify the intended trim, but they do not create missing bleed. [Adobe's printer's marks guidance](https://helpx.adobe.com/indesign/desktop/print/page-set-up-and-printer-marks/set-printer-marks.html) also recommends confirming which marks the print provider expects.
+
+### Should I outline fonts before sending artwork?
+Outlined text avoids dependence on a font installed on another computer. Keep an editable master before outlining, check that letters have not changed, and follow the studio's file instructions. A PDF with properly embedded fonts may suit some workflows, so confirm the required export rather than assuming every PDF is print-ready.
+
+### Is an RGB screenshot enough to specify a printed colour?
+No. A screenshot records a screen appearance, not an agreed ink or output condition. Identify the intended stock and printing process, and discuss a physical colour reference or named spot colour where relevant. Do not convert files repeatedly between RGB and CMYK without knowing the requested workflow.
+
+### How is a spot colour different from CMYK?
+A spot colour uses a separately specified ink; CMYK process printing builds colours from cyan, magenta, yellow and black. For letterpress, identify each intended ink and keep foil and blind-deboss artwork separate. [Adobe explains spot-colour plates](https://helpx.adobe.com/indesign/desktop/print/ink-and-color-management/use-spot-colors-for-printing.html); Lacquera confirms the process and number of passes in your specification.
+
+### Does a gold area on a PDF guarantee metallic foil?
+No. A gold-looking screen colour can represent flat ink, a foil position or simply a design reference. Label the area as foil and confirm the actual finish and foil choice with the studio. A digital proof can indicate placement but cannot reproduce metallic reflection.
+
+### Can a digital proof replace a physical paper sample?
+No. A digital proof helps you check content, layout and intended process areas. It does not let you feel paper thickness, impression or edge construction. Use the [free sample kit](https://lacqueras.com/sample-kit/) for available material references; an exact custom physical proof, if needed, must be discussed separately.
+
+### What should I check before approving a proof?
+Check names, phone numbers, spelling, both sides, orientation, finished dimensions, safe areas and the labels for each ink or finish. Open every URL and scan QR codes from a correctly sized test print. Send one clear list of corrections and identify the revision you approve. Read the [proof-checking guide](https://lacqueras.com/blog/checking-print-proofs-and-colour/).
+
+
+## QR codes, paper and practical choices
+
+### Can I include a QR code on a textured business card?
+Include it in your proposed artwork, but ask the studio to review its size, contrast, paper and printing process. Texture, impression and reflective finishes can affect the printed pattern. Test a final-size print rather than treating a successful scan on a bright screen as proof that the finished card will scan.
+
+### How much clear space does a QR code need?
+A standard QR Code needs an unprinted quiet zone at least four modules wide on every side, according to [DENSO WAVE's QR Code guidance](https://www.qrcode.com/en/howto/code.html). A module is one small square in the code, not a fixed millimetre. Keep the entire code and quiet zone inside the safe area, away from trim and decorative marks.
+
+### Is there a universal minimum QR code size for business cards?
+No single millimetre size is suitable for every code and print process. The encoded data, number and size of modules, contrast, output quality and reading conditions all matter. Leave enough room for the quiet zone and have the actual artwork and stock reviewed. See the [QR code print guide](https://lacqueras.com/blog/qr-codes-on-textured-business-cards/).
+
+### Who should control the web address behind my QR code?
+Prefer a stable destination you control and check that it opens the intended page on a phone. If you use a redirect or subscription-based QR service, understand what happens if its plan expires or the destination changes. Printing the code does not provide hosting or guarantee that a third-party link will remain available.
+
+### Will changing a small image to 300 dpi make it sharp?
+Changing a resolution label does not restore missing image detail. Check the original pixel dimensions at the final placed size, and use vector artwork for logos and QR codes where possible. Lacquera's designer uses 300 dpi output, but an enlarged low-resolution screenshot can still look soft inside that file.
+
+### Can gsm be converted directly into paper thickness in millimetres?
+No. Gsm measures mass per square metre; thickness measures the distance between the paper's faces. Fibre, compression, coatings and laminated layers affect the relationship. Compare the named stock and a physical sample rather than assuming two papers with the same gsm will feel equally thick.
+
+### Does duplex construction guarantee a perfectly smooth reverse?
+No. Duplex construction joins layers, but the result still depends on the stock, artwork, pressure and production sequence. If reverse-side appearance matters, review both sides together and ask which construction suits the proposed impression. Do not assume a paper-weight number alone guarantees the outcome.
+
+### Are textured paper stickers automatically waterproof?
+No. A textured paper surface should not be assumed suitable for condensation, washing or outdoor use. Describe the container, temperature, moisture and handling conditions, then confirm the substrate and adhesive. Compare the [sticker material guide](https://lacqueras.com/guides/sticker-materials/) before requesting a specification.

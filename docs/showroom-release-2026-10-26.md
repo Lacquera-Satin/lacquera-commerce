@@ -105,12 +105,20 @@ and `python3 scripts/verify-work-library.py`.
 
 The pending editorial sources from `lacquera-satin-crispy-couscous` are integrated
 without importing that branch's older backend, dependencies or Worker configuration.
-`python3 scripts/build-editorial-content.py` publishes `/faq/` with 44 questions,
-`/faq.md`, `/blog/` and 11 articles, related service links, structured data and
+`python3 scripts/build-editorial-content.py` publishes `/faq/` with 60 questions,
+`/faq.md`, `/blog/` and 13 articles, related service links, structured data and
 sitemap/LLM discovery entries. The canonical visitor navigation links to FAQ and
 Journal. Transactional pages and regional homepages are not rebuilt by this command.
 Run `python3 scripts/verify-editorial-content.py` for content, local-link and
 idempotence checks.
+
+The two supplied archives are already represented by the original 44 questions
+and 11 articles; retain their verified business edits rather than reimporting
+the raw files. Additional proof/colour and QR-code guidance cites Adobe and
+DENSO WAVE on the visible pages. FAQ structured answers use the same plain text
+as the rendered answers, including when source links are present. Search crawler
+access, source citations and discovery links are not guarantees of indexing,
+AI citations or Google FAQ rich results; there is no special GEO schema.
 
 ## Shared chat bubble
 

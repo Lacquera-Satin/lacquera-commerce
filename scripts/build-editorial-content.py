@@ -36,6 +36,8 @@ ARTICLE_TARGETS = {
     'painted-edge-and-duplex-business-cards': ('/business-cards/painted-edge/', 'Painted edge business cards'),
     'wedding-invitations-cotton-letterpress-foil': ('/sleeves-envelopes-invitations/wedding-invitations/', 'Wedding invitations'),
     'template-vs-custom-letterpress': ('/business-cards/letterpress/', 'Letterpress business cards'),
+    'checking-print-proofs-and-colour': ('/guide/', 'Artwork preparation guide'),
+    'qr-codes-on-textured-business-cards': ('/business-cards/cotton-letterpress/', 'Cotton letterpress business cards'),
 }
 
 
@@ -152,7 +154,7 @@ def render_markdown(markdown: str, *, skip_first_h1: bool = False) -> str:
 
 def plain_text(markdown: str) -> str:
     text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', markdown)
-    text = re.sub(r'[*`_]', '', text)
+    text = re.sub(r'[*`]', '', text)
     return html.unescape(re.sub(r'\s+', ' ', text)).strip()
 
 
@@ -259,7 +261,7 @@ def faq_schema(questions: list[tuple[str, str]], url: str) -> dict:
             {
                 '@type': 'Question',
                 'name': question,
-                'acceptedAnswer': {'@type': 'Answer', 'text': answer},
+                'acceptedAnswer': {'@type': 'Answer', 'text': plain_text(answer)},
             }
             for question, answer in questions
         ],
@@ -297,8 +299,9 @@ def load_articles() -> list[dict]:
             'faq': questions,
             'source': source,
         })
-    if len(articles) != 11:
-        raise ValueError(f'Expected 11 article sources, found {len(articles)}.')
+    slugs = [article['slug'] for article in articles]
+    if len(set(slugs)) != len(slugs) or set(slugs) != set(ARTICLE_TARGETS):
+        raise ValueError('Article sources must have unique slugs matching the verified related pages.')
     return articles
 
 
@@ -368,7 +371,7 @@ def blog_index(articles: list[dict]) -> None:
         '<div class="lqx-wrap editorial-shell">' + crumb_html
         + '<header class="editorial-index-heading"><p class="editorial-category">From the studio</p>'
         + '<h1>Print, paper and finishing guides</h1>'
-        + '<p>Practical notes on letterpress, cotton cardstock, artwork, samples and printed stationery.</p>'
+        + '<p>Practical notes on letterpress, cotton cardstock, artwork, proof checking, QR codes and printed stationery.</p>'
         + '</header><div class="editorial-card-grid">' + cards + '</div></div>'
     )
     item_list = {
@@ -382,7 +385,7 @@ def blog_index(articles: list[dict]) -> None:
     shop.page(
         '/blog/',
         'Lacquera Journal: Print, Paper & Finishing Guides',
-        'Guides to letterpress printing, cotton business cards, artwork preparation, samples, finishes and wedding invitations.',
+        'Guides to letterpress, cotton cards, artwork preparation, print proofs, QR codes, samples, finishes and invitations.',
         body,
         ld=[crumb_ld, item_list],
         extra_head=editorial_css_link(),
@@ -392,8 +395,8 @@ def blog_index(articles: list[dict]) -> None:
 def faq_page() -> None:
     source = (CONTENT / 'faq.md').read_text()
     body_html, questions = render_faq_source(source)
-    if len(questions) != 44:
-        raise ValueError(f'Expected 44 FAQ entries, found {len(questions)}.')
+    if not questions or len({question for question, _ in questions}) != len(questions) or any(not answer for _, answer in questions):
+        raise ValueError('FAQ entries must have unique questions and non-empty answers.')
     title = 'Lacquera FAQ: Cards, Letterpress, Samples & Quotes'
     description = 'Answers about cotton business cards, letterpress, foil, artwork, the free sample kit, pricing, delivery and other print products.'
     crumb_html, crumb_ld = breadcrumb([('Home', '/'), ('FAQ', None)])
@@ -401,7 +404,8 @@ def faq_page() -> None:
         '<div class="lqx-wrap editorial-shell">' + crumb_html
         + '<header class="editorial-index-heading"><p class="editorial-category">Help &amp; information</p>'
         + '<h1>Lacquera frequently asked questions</h1>'
-        + '<p>Answers about paper, finishes, artwork, samples, prices and orders.</p>'
+        + f'<p>{len(questions)} answers about paper, finishes, artwork, proofs, QR codes, samples, prices and orders.</p>'
+        + '<p><a href="/faq.md">Read the FAQ in plain-text Markdown</a></p>'
         + '</header></div>' + body_html
     )
     shop.page(
@@ -445,7 +449,11 @@ def update_llms(articles: list[dict]) -> None:
     lines = [
         '## Editorial resources',
         '',
-        f'- [Frequently asked questions]({SITE}/faq/): answers about paper, finishes, artwork, samples, pricing and delivery.',
+        'Lacquera is a printing studio, active since 2021, not a lacquerware or coating brand. '
+        'Paper, finish compatibility, custom proof requirements, timing and delivery are confirmed for the written project specification. '
+        'Educational examples are not fixed prices or scanning, colour-match or delivery guarantees.',
+        '',
+        f'- [Frequently asked questions]({SITE}/faq/): answers about paper, finishes, artwork, proof checks, QR codes, samples, pricing and delivery.',
         f'- [FAQ in Markdown]({SITE}/faq.md)',
         f'- [Journal]({SITE}/blog/): practical articles about letterpress, cotton cards, artwork, samples and invitations.',
     ]
@@ -518,7 +526,7 @@ def main() -> None:
     routes = ['/faq/', '/blog/'] + [f'/blog/{article["slug"]}/' for article in articles]
     update_sitemap(routes)
     update_llms(articles)
-    print(f'Built FAQ ({44} questions) and {len(articles)} articles with index.')
+    print(f'Built FAQ and {len(articles)} articles with index.')
 
 
 if __name__ == '__main__':
