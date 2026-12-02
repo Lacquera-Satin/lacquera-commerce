@@ -127,12 +127,18 @@ export async function handleStudioWorkflows(request: Request, db: D1Database, pa
       if(saved?.kind!==kind)throw new WorkflowError(409,'This request changed; reload and try again.');
       return reply({ok:true});
     }
-    const orderMatch = path.match(/^admin\/workflows\/order\/([\w-]+)\/(proof|production|ship|reminder)$/);
+    const orderMatch = path.match(/^admin\/workflows\/order\/([\w-]+)\/(proof|production|ship|reminder|tracking)$/);
     if (orderMatch && request.method === 'POST') {
       const [,orderNo,action] = orderMatch, data = await body(request);
       const order = await db.prepare('SELECT thread_id,paid_at,status FROM shop_orders WHERE order_no=?').bind(orderNo).first<{thread_id:string;paid_at:number|null;status:string}>();
       if (!order) throw new WorkflowError(404,'Order not found.');
       if (order.status==='cancelled') throw new WorkflowError(409,'This order is cancelled.');
+      if(action==='tracking'){
+        const carrier=text(data.carrier,100,true),tracking=text(data.tracking,150,true);
+        const saved=await db.prepare("INSERT INTO studio_order_workflows(order_no,stage,carrier,tracking,updated_at) SELECT order_no,'proofing',?,?,? FROM shop_orders WHERE order_no=? AND status!='cancelled' ON CONFLICT(order_no) DO UPDATE SET carrier=excluded.carrier,tracking=excluded.tracking,updated_at=excluded.updated_at").bind(carrier,tracking,Date.now(),orderNo).run();
+        if(!saved.meta.changes)throw new WorkflowError(409,'Order is no longer editable.');
+        return reply({ok:true});
+      }
       const now=Date.now(),key=messageKey(data);
       let statement:D1PreparedStatement, message:string;
       if (action === 'proof') {

@@ -140,7 +140,18 @@ if(dashboard){
     for(const [selector,count] of [['[data-order-count]',state.counts.orders],['[data-request-count]',state.counts.requests],['[data-reference-count]',state.photos.length]])$$(selector).forEach(e=>e.textContent=String(count));
     const orders=$('#account-orders');orders.replaceChildren();if(!state.orders.length)orders.append(empty(tr('No linked orders yet.','Aucune commande associée pour le moment.'),tr('Orders placed while signed in will appear here. Earlier orders can be linked from this browser.','Les commandes passées après connexion apparaîtront ici. Les commandes antérieures peuvent être associées depuis ce navigateur.')));
     function appendTracking(detail,order){
-      if(!order.tracking)return;
+      if(!order.tracking){
+        if(order.status==='cancelled')return;
+        const form=node('form'),label=node('label',tr('4PX tracking number','Numéro de suivi 4PX')),input=node('input');
+        input.required=true;input.maxLength=50;label.append(input);
+        const save=node('button',tr('Add tracking number','Ajouter le numéro de suivi')),message=node('p');
+        message.setAttribute('role','status');form.append(label,save,message);detail.append(form);
+        form.addEventListener('submit',event=>{event.preventDefault();run(save,message,async()=>{
+          await api('order/'+order.order_no+'/tracking',{tracking:input.value});
+          const updated=await api('order/'+order.order_no);form.remove();appendTracking(detail,updated.order);
+        });});
+        return;
+      }
       detail.append(node('h3',tr('Shipment tracking','Suivi du colis')),node('p',[order.carrier,order.tracking].filter(Boolean).join(' · ')));
       if(order.tracking_setting==='false'||!/^4px$/i.test((order.carrier||'').trim()))return;
       if(order.tracking.startsWith('DEMO-')){

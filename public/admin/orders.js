@@ -73,11 +73,15 @@ async function load(append=false){
    details.append(form,chat);
    const actionMessage=el('p');actionMessage.setAttribute('role','status');details.append(actionMessage);
    function actionForm(action,label,fields){
-    const form=el('form');for(const [key,title,type] of fields){const field=el('label',title),input=el('input');input.name=key;input.type=type||'text';input.required=true;input.maxLength=key==='proof'?1000:150;field.append(input);form.append(field);}
+    const form=el('form');for(const [key,title,type] of fields){const field=el('label',title),input=el('input');input.name=key;if(key==='carrier')input.value=order.carrier||'4PX';if(key==='tracking')input.value=order.tracking||'';input.type=type||'text';input.required=true;input.maxLength=key==='proof'?1000:150;field.append(input);form.append(field);}
     const button=el('button',label,'primary');button.type='submit';form.append(button);
     form.addEventListener('input',()=>{delete form.dataset.requestId;});
     form.addEventListener('submit',async event=>{event.preventDefault();if(!confirm(label+' for '+order.order_no+'?'))return;button.disabled=true;actionMessage.textContent='Saving…';form.dataset.requestId||=crypto.randomUUID();try{await api('admin/workflows/order/'+encodeURIComponent(order.order_no)+'/'+action,{...Object.fromEntries(new FormData(form)),clientId:form.dataset.requestId});await load();}catch(error){actionMessage.textContent=error.message;button.disabled=false;}});
     details.append(form);
+   }
+   if(order.status!=='cancelled'){
+    details.append(el('h4','Shipment tracking'));
+    actionForm('tracking','Save tracking number',[['carrier','Carrier'],['tracking','Tracking number']]);
    }
    if(order.status!=='cancelled'&&['proofing','awaiting_customer','approved'].includes(order.stage))actionForm('proof','Send proof to customer chat',[['proof','HTTPS proof link','url']]);
    if(order.status!=='cancelled'&&order.stage==='awaiting_customer')actionForm('reminder','Send proof reminder to chat',[]);

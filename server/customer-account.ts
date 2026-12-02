@@ -3,7 +3,7 @@ import {smtpMail,smtpEnabled} from './smtp';
 import {CUSTOMER_PASSWORD_ALGORITHM, CUSTOMER_PASSWORD_ITERATIONS, customerPasswordHash, customerRandomToken, customerTokenHash, validCustomerPassword, verifyCustomerPassword} from './customer-credentials';
 import {handleCustomerGoogle} from './customer-google';
 
-import {fourPxEvents} from './four-px';
+import {fourPxEvents,NoFourPxTracking} from './four-px';
 export type CustomerEnv = {
  PAYMENT_SETTINGS_KEY?:string;
   DB: D1Database;
@@ -128,12 +128,22 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
       if (!order) throw new CustomerError(404, 'Order not found.');
       if(order.tracking_setting!=='false'&&String(order.carrier).trim().toLowerCase()==='4px'&&order.tracking&&!String(order.tracking).startsWith('DEMO-')){
         try{order.events=await fourPxEvents(env,String(order.tracking));}
-        catch{order.trackingUnavailable=true;}
+        catch(error){if(error instanceof NoFourPxTracking)order.events=[];else order.trackingUnavailable=true;}
       }
       return reply({order});
     }
     if (request.method !== 'POST') throw new CustomerError(405, 'Method not allowed.');
     if (request.headers.get('origin') !== url.origin) throw new CustomerError(403, 'Please use the Lacquera website.');
+    const trackingOrder=action.match(/^order\/(LQ-[0-9]{6}-[A-F0-9]{6})\/tracking$/);
+    if(trackingOrder){
+      const user=await customerIdentity(request,db);
+      if(!user)throw new CustomerError(401,'Please sign in.');
+      const data=await customerBody(request),tracking=String(data.tracking||'').trim();
+      if(!/^[a-z0-9][a-z0-9-]{2,49}$/i.test(tracking)||/^(DEMO-|LQ-)/i.test(tracking))throw new CustomerError(400,'Enter a valid carrier tracking number.');
+      const saved=await db.prepare("INSERT INTO studio_order_workflows(order_no,stage,carrier,tracking,updated_at) SELECT o.order_no,'proofing','4PX',?,? FROM shop_orders o JOIN customer_order_links l ON l.order_no=o.order_no WHERE o.order_no=? AND l.customer_id=? AND o.status!='cancelled' ON CONFLICT(order_no) DO UPDATE SET carrier=excluded.carrier,tracking=excluded.tracking,updated_at=excluded.updated_at WHERE studio_order_workflows.tracking=''").bind(tracking,Date.now(),trackingOrder[1],user.id).run();
+      if(!saved.meta.changes)throw new CustomerError(409,'Tracking cannot be added. Refresh the order details.');
+      return reply({ok:true});
+    }
     if(action==='slider'){
       const data=await customerBody(request),flow=String(data.flow);
       if(!['login','register','forgot'].includes(flow))throw new CustomerError(400,'Invalid form.');
