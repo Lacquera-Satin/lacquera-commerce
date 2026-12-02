@@ -1,7 +1,7 @@
 import {uploadArtwork,mediaLibrary,artworkTransfer} from './artwork';
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
-import {fourPxBinding,saveFourPx,fourPxEvents,NoFourPxTracking} from './four-px';
+import {fourPxBinding,saveFourPx,estimateFreight,fourPxEvents,NoFourPxTracking} from './four-px';
 import {paymentSettings,sandboxTest} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
@@ -157,6 +157,19 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  if(path==='admin/paypal-sandbox' && request.method==='POST')return await sandboxTest(request,await body(request));
  if(path==='admin/smtp')return smtpSettings(env,request.method==='POST'?await body(request):undefined);
+ if(path==='admin/freight-estimate'&&request.method==='POST'){
+   const data=await body(request),country=String(data.country||'').trim().toUpperCase(),weight=Number(data.weight);
+   if(!/^[A-Z]{2}$/.test(country)||!Number.isInteger(weight)||weight<=0||weight>=1000000)throw new ApiError(400,'Enter a two-letter country code and packed weight in grams.');
+   const parcel:Record<string,unknown>={country_code:country,weight:String(weight),cargocode:'P',recipient_post_code:str(data.postcode,32)};
+   const dimensions=['length','width','height'];
+   if(dimensions.some(k=>data[k]))for(const k of dimensions){
+     const value=Number(data[k]);if(!(value>0&&value<1000))throw new ApiError(400,'Enter all three parcel dimensions in centimetres.');
+     parcel[k]=value.toFixed(2);
+   }
+   let rates;try{rates=await estimateFreight(env,parcel);}catch{throw new ApiError(502,'4PX could not quote this parcel. Check the address and freight API permissions.');}
+   if(!rates)throw new ApiError(409,'Save your 4PX credentials first.');
+   return json({rates});
+ }
  if(path==='admin/shipping-test' && request.method==='POST'){
    const tracking=String((await body(request)).tracking||'').trim();
    if(!tracking||tracking.length>50||/^DEMO-/i.test(tracking))throw new ApiError(400,'Enter a real 4PX tracking number (up to 50 characters).');

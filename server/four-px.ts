@@ -17,19 +17,32 @@ export async function saveFourPx(env:Env, appKey:string, secret:string){
 }
 export class NoFourPxTracking extends Error {}
 
-export async function fourPxEvents(env:Env,tracking:string){
+async function fourPxRequest(env:Env,method:string,body:string){
  const binding=await fourPxBinding(env);
  if(!binding)return null;
  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(binding.iv)},await settingsKey(env),unpack(binding.cipher));
- const params=new URLSearchParams({app_key:binding.appKey,format:'json',method:'tr.order.tracking.get',timestamp:String(Date.now()),v:'1.0.0'});
- const body=JSON.stringify({deliveryOrderNo:tracking});
+ const params=new URLSearchParams({app_key:binding.appKey,format:'json',method,timestamp:String(Date.now()),v:'1.0.0'});
  const signed=Array.from(params,([k,v])=>k+v).join('')+body+new TextDecoder().decode(raw);
  params.set('sign',bytesToHex(md5(new TextEncoder().encode(signed))));
  params.set('language','en');
  const res=await fetch('https://open.4px.com/router/api/service?'+params,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(7000)});
  if(!res.ok)throw Error('Carrier unavailable');
+ return res;
+}
+export async function fourPxEvents(env:Env,tracking:string){
+ const res=await fourPxRequest(env,'tr.order.tracking.get',JSON.stringify({deliveryOrderNo:tracking}));
+ if(!res)return null;
  const data=await res.json<{result:string;data?:{trackingList?:{occurDatetime:string;timeZone:string;occurLocation:string;trackingContent:string}[]}}>();
  if(String(data.result)==='AT014002')throw new NoFourPxTracking();
  if(String(data.result)!=='1')throw Error('Carrier rejected lookup');
  return (data.data?.trackingList||[]).map(e=>[e.occurDatetime,e.timeZone,e.occurLocation,e.trackingContent].filter(Boolean).join(' · '));
+}
+
+export async function estimateFreight(env:Env, parcel:Record<string,unknown>){
+ const res=await fourPxRequest(env,'ds.xms.estimated_cost.get',JSON.stringify(parcel));
+ if(!res)return null;
+ const data=await res.json<{result:string;data?:{logistics_product_code:string;lump_sum_fee:number;estimated_time?:string}[]}>();
+ if(String(data.result)!=='1'||!Array.isArray(data.data))throw Error('4PX did not return a freight quote.');
+ return data.data.filter(r=>r.lump_sum_fee!=null&&Number.isFinite(Number(r.lump_sum_fee))&&Number(r.lump_sum_fee)>=0)
+   .map(r=>({channel:r.logistics_product_code,cny:Number(r.lump_sum_fee),days:r.estimated_time}));
 }

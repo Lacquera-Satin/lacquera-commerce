@@ -70,7 +70,24 @@ async function loadShipping(){
  });
  const actions=make('div',undefined,'shipping-actions');actions.append(test,result);
  testArea.append(make('h2','Test live connection'),make('p','Look up an existing shipment using the saved credentials.'),testFields,actions);
- root.append(card,testArea);
+ const freight=make('form',undefined,'workspace-panel shipping-card');
+ const parcelFields=make('div',undefined,'shipping-fields');
+ for(const [name,title] of [['country','Destination country code'],['postcode','Postal code'],['weight','Packed weight (g)'],['length','Length (cm)'],['width','Width (cm)'],['height','Height (cm)']]){
+   const label=make('label',title),input=make('input');input.name=name;
+   if(name==='country'){input.maxLength=2;input.placeholder='US';}
+   if(!['country','postcode'].includes(name)){input.type='number';input.min='0.01';input.step=name==='weight'?'1':'0.01';}
+   input.required=['weight','country'].includes(name);label.append(input);parcelFields.append(label);
+ }
+ const estimate=make('button','Estimate freight','workspace-button'),quotes=make('div');quotes.setAttribute('role','status');
+ freight.append(make('h2','4PX freight estimate'),parcelFields,estimate,quotes);
+ freight.addEventListener('submit',async e=>{
+   e.preventDefault();estimate.disabled=true;quotes.textContent='Requesting rates…';
+   try{const {rates}=await api('admin/freight-estimate',Object.fromEntries(new FormData(freight)));
+     quotes.replaceChildren(...rates.map(r=>make('p',r.channel+' · CNY '+r.cny.toFixed(2)+(r.days?' · '+r.days:''))));
+     if(!rates.length)quotes.textContent='No available rates for this parcel.';
+   }catch(e){quotes.textContent=e.message;}finally{estimate.disabled=false;}
+ });
+ root.append(card,testArea,freight);
 }
 async function loadMedia(){
  const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');
