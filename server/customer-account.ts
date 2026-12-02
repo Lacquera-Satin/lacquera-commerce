@@ -3,7 +3,9 @@ import {smtpMail,smtpEnabled} from './smtp';
 import {CUSTOMER_PASSWORD_ALGORITHM, CUSTOMER_PASSWORD_ITERATIONS, customerPasswordHash, customerRandomToken, customerTokenHash, validCustomerPassword, verifyCustomerPassword} from './customer-credentials';
 import {handleCustomerGoogle} from './customer-google';
 
+import {fourPxEvents} from './four-px';
 export type CustomerEnv = {
+ PAYMENT_SETTINGS_KEY?:string;
   DB: D1Database;
   CUSTOMER_ACCOUNTS_ENABLED?: string;
   CUSTOMER_EMAIL_FROM?: string;
@@ -124,6 +126,10 @@ export async function handleCustomer(request: Request, env: CustomerEnv, deliver
       if (!user) throw new CustomerError(401, 'Please sign in.');
       const order = await db.prepare('SELECT o.order_no,o.status,o.created_at,o.subtotal,o.shipping,o.total,t.context,w.carrier,w.tracking,(SELECT value FROM studio_settings WHERE key=\'4px_tracking\') AS tracking_setting FROM shop_orders o LEFT JOIN studio_order_workflows w ON w.order_no=o.order_no JOIN customer_order_links l ON l.order_no=o.order_no JOIN chat_threads t ON t.id=o.thread_id WHERE o.order_no=? AND l.customer_id=?').bind(action.slice('order/'.length), user.id).first();
       if (!order) throw new CustomerError(404, 'Order not found.');
+      if(order.tracking_setting!=='false'&&String(order.carrier).trim().toLowerCase()==='4px'&&order.tracking&&!String(order.tracking).startsWith('DEMO-')){
+        try{order.events=await fourPxEvents(env,String(order.tracking));}
+        catch{order.trackingUnavailable=true;}
+      }
       return reply({order});
     }
     if (request.method !== 'POST') throw new CustomerError(405, 'Method not allowed.');

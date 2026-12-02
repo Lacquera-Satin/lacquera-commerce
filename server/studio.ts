@@ -1,6 +1,7 @@
 import {uploadArtwork,mediaLibrary,artworkTransfer} from './artwork';
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
+import {fourPxBinding,saveFourPx} from './four-px';
 import {paymentSettings,sandboxTest} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
@@ -160,10 +161,17 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    if(request.method==='POST'){
      const data=await body(request);
      if(typeof data.enabled!=='boolean')throw new ApiError(400,'Choose a tracking setting.');
-     await db.prepare("INSERT OR REPLACE INTO studio_settings(key,value) VALUES('4px_tracking',?)").bind(String(data.enabled)).run();
+     const statements=[db.prepare("INSERT OR REPLACE INTO studio_settings(key,value) VALUES('4px_tracking',?)").bind(String(data.enabled))];
+     const appKey=String(data.appKey||'').trim(),secret=String(data.secret||'').trim();
+     const current=await fourPxBinding(env);
+     if(secret){
+       if(!appKey||appKey.length>256||secret.length>512)throw new ApiError(400,'Enter your 4PX app key and secret.');
+       statements.push(await saveFourPx(env,appKey,secret));
+     }else if(appKey!==(current?.appKey||''))throw new ApiError(400,'Enter the secret for this app key.');
+     await db.batch(statements);
    }
    const row=await db.prepare("SELECT value FROM studio_settings WHERE key='4px_tracking'").first<{value:string}>();
-   return json({enabled:row?.value!=='false'});
+   const saved=await fourPxBinding(env);return json({enabled:row?.value!=='false',appKey:saved?.appKey||'',configured:!!saved});
  }
  if(path==='admin/payment-settings')return await paymentSettings(request,env,request.method==='POST'?await body(request):undefined);
  if(path==='admin/presence'&&request.method==='POST'){const b=await body(request);const online=b.available===true;await db.batch([db.prepare("INSERT INTO studio_settings(key,value) VALUES('available',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(online)),db.prepare("INSERT INTO studio_settings(key,value) VALUES('last_online',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(Date.now()))]);return json({online});}

@@ -37,13 +37,17 @@ async function loadShipping(){
  const label=make('label'), enabled=make('input'), status=make('p');
  enabled.type='checkbox';enabled.checked=settings.enabled;
  label.append(enabled,document.createTextNode(' Show 4PX shipment tracking'));
+ const keyLabel=make('label','4PX App Key'),secretLabel=make('label','4PX App Secret');
+ const key=make('input'),secret=make('input');key.value=settings.appKey;secret.type='password';secret.autocomplete='new-password';
+ secret.placeholder=settings.configured?'Saved securely':'Enter app secret';
+ keyLabel.append(key);secretLabel.append(secret);
  status.setAttribute('role','status');
  const save=btn('Save changes',async()=>{
    save.disabled=true;
-   try{await api('admin/shipping-settings',{enabled:enabled.checked});status.textContent='Shipping settings saved.';}
+   try{await api('admin/shipping-settings',{enabled:enabled.checked,appKey:key.value,secret:secret.value});if(secret.value)secret.placeholder='Saved securely';secret.value='';status.textContent='Shipping settings saved.';}
    catch(e){status.textContent=e.message;}finally{save.disabled=false;}
  });
- root.append(label,make('p','Enter 4PX and the tracking number when marking an order as shipped.'),save,status);
+ root.append(label,keyLabel,secretLabel,make('p','Enter 4PX and the tracking number when marking an order as shipped.'),save,status);
 }
 async function loadMedia(){
  const root=extras.get('media');page(root,'Media library','Artwork uploaded through the product configurator.');

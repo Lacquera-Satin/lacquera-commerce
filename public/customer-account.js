@@ -149,6 +149,10 @@ if(dashboard){
         for(const step of [tr('Shipment information received','Informations reçues'),tr('Parcel collected','Colis pris en charge'),tr('Departed sorting facility','Départ du centre de tri')])events.append(node('li',step));
         detail.append(events);return;
       }
+      if(Array.isArray(order.events)){
+        const list=node('ol');for(const event of order.events)list.append(node('li',event));
+        detail.append(list.childElementCount?list:node('p',tr('No carrier scans yet.','Aucun suivi disponible.')));
+      }else if(order.trackingUnavailable)detail.append(node('p',tr('Tracking updates are temporarily unavailable.','Le suivi est temporairement indisponible.')));
       const link=node('a',tr('Track shipment with 4PX','Suivre le colis avec 4PX'));
       link.href='https://track.4px.com/#/result/0/'+encodeURIComponent(order.tracking);
       link.target='_blank';link.rel='noopener noreferrer';detail.append(link);

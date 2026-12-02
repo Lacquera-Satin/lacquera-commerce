@@ -4,7 +4,7 @@ type Binding = {clientId: string; iv: string; ciphertext: string};
 const encode = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const decode = (value: string) => Uint8Array.from(atob(value), c => c.charCodeAt(0));
 
-async function key(env: ShopEnv) {
+export async function settingsKey(env: {PAYMENT_SETTINGS_KEY?:string}) {
   const bytes = decode(env.PAYMENT_SETTINGS_KEY || '');
   if (bytes.length !== 32) throw new Error('Payment encryption key unavailable');
   return crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['encrypt','decrypt']);
@@ -26,7 +26,7 @@ export async function paymentSettings(request: Request, env: ShopEnv, input?: Re
   const fail = (error: string, status: number) => Response.json({error}, {status});
   if (![clientId, secret].every(v => /^[A-Za-z0-9._-]{8,512}$/.test(v))) return fail('Enter the live PayPal app credentials.',400);
   let encryptionKey: CryptoKey;
-  try { encryptionKey = await key(env); } catch { return fail('Set the PAYMENT_SETTINGS_KEY Worker secret before binding PayPal.',503); }
+  try { encryptionKey = await settingsKey(env); } catch { return fail('Set the PAYMENT_SETTINGS_KEY Worker secret before binding PayPal.',503); }
   const token = await ppToken({...env, PAYPAL_ENV:'live', PAYPAL_CLIENT_ID:clientId, PAYPAL_CLIENT_SECRET:secret});
   if (!token) return fail('PayPal could not verify these live credentials.',422);
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -39,7 +39,7 @@ export async function paymentSettings(request: Request, env: ShopEnv, input?: Re
 export async function checkoutEnv(env: ShopEnv): Promise<ShopEnv> {
   const saved = await binding(env);
   if (!saved) return env;
-  const secret = await crypto.subtle.decrypt({name:'AES-GCM', iv:decode(saved.iv)}, await key(env), decode(saved.ciphertext));
+  const secret = await crypto.subtle.decrypt({name:'AES-GCM', iv:decode(saved.iv)}, await settingsKey(env), decode(saved.ciphertext));
   return {...env, PAYPAL_ENABLED:'true', PAYPAL_RETURN_ORIGIN:'https://lacqueras.com', PAYPAL_ENV:'live', PAYPAL_CLIENT_ID:saved.clientId, PAYPAL_CLIENT_SECRET:new TextDecoder().decode(secret)};
 }
 
