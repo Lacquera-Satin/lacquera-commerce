@@ -15,6 +15,8 @@ export async function saveFourPx(env:Env, appKey:string, secret:string){
  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},await settingsKey(env),new TextEncoder().encode(secret));
  return env.DB!.prepare("INSERT OR REPLACE INTO studio_settings(key,value) VALUES('4px_credentials',?)").bind(JSON.stringify({appKey,iv:pack(iv),cipher:pack(new Uint8Array(cipher))}));
 }
+export class NoFourPxTracking extends Error {}
+
 export async function fourPxEvents(env:Env,tracking:string){
  const binding=await fourPxBinding(env);
  if(!binding)return null;
@@ -27,6 +29,7 @@ export async function fourPxEvents(env:Env,tracking:string){
  const res=await fetch('https://open.4px.com/router/api/service?'+params,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(7000)});
  if(!res.ok)throw Error('Carrier unavailable');
  const data=await res.json<{result:string;data?:{trackingList?:{occurDatetime:string;timeZone:string;occurLocation:string;trackingContent:string}[]}}>();
+ if(String(data.result)==='AT014002')throw new NoFourPxTracking();
  if(String(data.result)!=='1')throw Error('Carrier rejected lookup');
  return (data.data?.trackingList||[]).map(e=>[e.occurDatetime,e.timeZone,e.occurLocation,e.trackingContent].filter(Boolean).join(' · '));
 }
