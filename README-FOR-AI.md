@@ -65,7 +65,8 @@ Pages checked in Chromium at 1440 px and 390 px: no JS errors; configurator, fin
 - Shipping: carts containing cotton configurator cards use the site's own estimated rates, not a carrier quote.
   Combined paper weight includes 300 g packaging once; stickers use 157 g/m². Billable weight rounds up to 50 g,
   with a 3 kg maximum. Parcel dimensions are unavailable, so volumetric weight is not included. Unsupported
-  destinations or weights block the quote. Other carts retain their existing free-shipping, zone-rate and 4PX paths.
+  destinations or weights block the quote. Other carts retain the live site's free-shipping, zone-rate overrides
+  and self-managed tariff (including its published inclusive weight boundaries); no checkout freight calls 4PX.
 - Checkout artwork: PDF, PNG and JPEG files up to 4 MiB each are stored in D1. Front and optional back files and
   notes are associated with the order; authenticated administrators can download them from the order list.
 - Stripe (optional): Cloudflare secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`; webhook endpoint

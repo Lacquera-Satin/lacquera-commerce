@@ -508,7 +508,7 @@ def page(path, title, desc, body, ld=(), image=None, extra_head='', robots='inde
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/shop/shop.css?v={45 if path == '/checkout/' else V}">{extra_head}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
-</head><body class="lqx">{header()}<main id="main">{body}</main>{footer()}<script type="module" src="/shop/shop.js?v={50 if path == '/checkout/' else 45}"></script></body></html>'''
+</head><body class="lqx">{header()}<main id="main">{body}</main>{footer()}<script type="module" src="/shop/shop.js?v={52 if path == '/checkout/' else 45}"></script></body></html>'''
     f = PUB / path.strip('/') / 'index.html'
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(refresh_navigation(out,path))

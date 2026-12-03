@@ -333,17 +333,17 @@ async function initCheckout() {
   function shipping(subtotal){return baseShipping(subtotal)??freight?.usd??null;}
   function updateFreight(subtotal){
     const items=cart.get().map(({id,sel})=>({id,sel}));
-    const payload={items,country:countrySel.value,postcode:form.elements.postcode.value.trim()};
+    const payload={items,country:countrySel.value};
     const base=baseShipping(subtotal),key=JSON.stringify([base,payload]);
     if(key===freightKey)return;
     freightKey=key;freight=null;freightError='';clearTimeout(timer);
-    freightPending=base==null&&!!payload.postcode;
+    freightPending=base==null;
     if(!freightPending)return;
     timer=setTimeout(async()=>{
       try{
         const res=await fetch('/api/shop/freight',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         const data=await res.json();
-        if(!res.ok)throw Error(data.error||'Unable to retrieve the shipping rate.');
+        if(!res.ok||!data.quote)throw Error(data.error||'Shipping cannot be estimated for this selection.');
         if(key===freightKey)freight=data.quote;
       }catch(error){if(key===freightKey)freightError=error.message||'Shipping quote unavailable.';}
       if(key===freightKey){freightPending=false;render();}
@@ -356,14 +356,14 @@ async function initCheckout() {
     const sub = L.reduce((s, x) => s + x.q.total, 0);
     updateFreight(sub);
     const ship = shipping(sub);
-    const waiting=freightPending||!!freightError||(ship==null&&!form.elements.postcode.value.trim());
+    const waiting=freightPending||!!freightError||ship==null;
     freightSummary.classList.toggle('is-calculating',freightPending);
     freightSummary.classList.toggle('is-awaiting-rate',waiting&&!freightPending);
     freightNote.classList.toggle('is-rate-error',!!freightError);
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
     freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
-    freightNote.textContent=freightPending?'Calculating shipping…':freightError||(freight?(freight.source==='site'?'Site shipping estimate':'4PX '+freight.channel)+' · '+freight.weight+' g estimated'+(freight.source==='site'?', including 300 g packaging; volumetric weight is not included':', including packaging'):ship==null?(waiting?'Enter your postal code for shipping.':'Shipping billed separately after proof.'):'');
+    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freight?'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':''):ship==null?'Shipping estimate unavailable.':'');
     if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
@@ -428,7 +428,7 @@ async function initCheckout() {
     $('#lqx-co-how').after(panel);
     const message = panel.querySelector('[role=status]');
     const amount = () => {
-      if(freightPending||freightError||(!form.elements.postcode.value.trim()&&baseShipping(0)==null))throw Error("Wait for a shipping quote.");
+      if(freightPending||freightError)throw Error("Wait for the shipping estimate.");
       if(form.elements.artwork.value==='upload'&&!uploadReady())throw Error('Finish uploading your artwork before continuing.');
       const items = lines();
       if (!items.length || items.some(item => !item.q.ok)) throw Error('Update your product options and try again.');
@@ -495,7 +495,7 @@ async function initCheckout() {
     const err = $('#lqx-co-error'); err.hidden = true;
     if (lines().some(x => !x.q.ok)) { err.textContent = 'Remove or update the items that need attention before continuing.'; err.hidden = false; return; }
     if(form.elements.artwork.value==='upload'&&!uploadReady()){err.textContent='Finish uploading your artwork before continuing.';err.hidden=false;openUpload();return;}
-    if (!form.reportValidity() || freightPending || freightError) return;
+    if (!form.reportValidity() || freightPending || freightError || shipping(lines().reduce((sum,x)=>sum+x.q.total,0))===null) return;
     const fd = Object.fromEntries(new FormData(form));
     try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}
     btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';

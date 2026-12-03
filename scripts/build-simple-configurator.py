@@ -15,7 +15,7 @@ for asset, version in [('pricing.js', 36), ('configure.js', 39), ('configure-sim
 path.write_text(page)
 
 checkout = path.parents[1] / 'checkout/index.html'
-checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=50', checkout.read_text())
+checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=52', checkout.read_text())
 checkout_html = re.sub(r'/shop/shop\.css\?v=\d+', '/shop/shop.css?v=45', checkout_html)
 checkout.write_text(checkout_html)
 admin = path.parents[1] / 'admin/index.html'

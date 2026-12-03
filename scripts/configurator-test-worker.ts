@@ -8,9 +8,7 @@ const originalFetch=globalThis.fetch;
 globalThis.fetch=async (input,init)=>{
   const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url);
   if(url.hostname==='open.4px.com'){
-    const parcel=JSON.parse(String(init?.body));
-    if(parcel.recipient_post_code==='FAIL')return new Response('unavailable',{status:503});
-    return Response.json({result:'1',data:[{logistics_product_code:'test',lump_sum_fee:Number(parcel.weight)*0.7}]});
+    throw new Error('Checkout must not call 4PX for store-managed shipping.');
   }
   if(url.hostname==='api.frankfurter.dev')return Response.json({rates:{CNY:7}});
   if(url.hostname==='api.stripe.com'){
@@ -44,8 +42,8 @@ export default {
     }
     if (url.pathname === '/test/paper-mass' && request.method === 'POST') return Response.json({mass:paperMass(await request.json())});
     if (url.pathname === '/test/site-freight' && request.method === 'POST') {
-      const {grams,country}=await request.json<{grams:number;country:string}>();
-      return Response.json({quote:siteFreightCny(grams,country)});
+      const {grams,country,inclusiveUpperBounds}=await request.json<{grams:number;country:string;inclusiveUpperBounds?:boolean}>();
+      return Response.json({quote:siteFreightCny(grams,country,inclusiveUpperBounds)});
     }
     if (url.pathname === '/test/confirm-cotton' && request.method === 'POST') {
       const {paper,size,quantity,confirmed}=await request.json<{paper:string;size:string;quantity:string;confirmed:boolean}>();

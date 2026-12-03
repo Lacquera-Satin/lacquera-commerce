@@ -19,11 +19,13 @@ try{
  const quote=async (lines=items,postcode='10001')=>post('/api/shop/freight',{items:lines,country:'US',postcode});
  const rate=await quote();assert.equal(rate.status,200,await rate.clone().text());
  const data=await rate.json();
- const weight=Math.ceil(50+88.9*50.8*Number(item.sel.quantity)*Number(item.sel.designs)*Number(await page.evaluate(p=>window.LacqueraCatalog.papers.find(x=>x.id===p).weight,item.sel.paper))/1e6);
+ const paperGrams=88.9*50.8*Number(item.sel.quantity)*Number(item.sel.designs)*Number(await page.evaluate(p=>window.LacqueraCatalog.papers.find(x=>x.id===p).weight,item.sel.paper))/1e6;
+ const weight=Math.ceil((300+paperGrams)/50)*50;
  assert.equal(data.quote.weight,weight);
- assert.equal(data.quote.usd,Math.ceil(weight*.7/7*100)/100);
+ const tariff=(await (await post('/test/site-freight',{grams:300+paperGrams,country:'US',inclusiveUpperBounds:true})).json()).quote;
+ assert.equal(data.quote.usd,Math.ceil(tariff.cny/7*100)/100);
  const two=await (await quote([...items,...items])).json();
- assert.equal(two.quote.weight,Math.ceil(50+88.9*50.8*Number(item.sel.quantity)*Number(item.sel.designs)*2*Number(await page.evaluate(p=>window.LacqueraCatalog.papers.find(x=>x.id===p).weight,item.sel.paper))/1e6));
+ assert.equal(two.quote.weight,Math.ceil((300+paperGrams*2)/50)*50);
  const example=(width,height)=>post('/test/paper-mass',{id:'card-config',sel:{paper:'montericca530',size:'custom',width,height,quantity:50,designs:1}});
  assert.equal((await (await example(90,50)).json()).mass+300,419.25);
  assert(Math.abs((await (await example(89,51)).json()).mass+300-420.2835)<1e-9);
@@ -31,9 +33,9 @@ try{
   const sticker={id:'logo-stickers',sel:{material,shape:'square',size:'custom',custom:{w:50,h:40},qty:200,designs:2}};
   assert.equal((await (await post('/test/paper-mass',sticker)).json()).mass,125.6);
  }
- assert.equal((await quote(items,'FAIL')).status,503);
+ assert.equal((await quote(items,'FAIL')).status,200,'Store rates do not depend on carrier postcode responses.');
  const unsupported=await quote([{...items[0],sel:{...item.sel,finishes:['duplex']}}]);
- assert.equal((await unsupported.json()).quote,null);
+ assert.equal(unsupported.status,422);
  assert.equal((await (await post('/test/paper-mass',{id:'card-config',sel:{paper:'montericca530',size:'custom',width:-90,height:-50,quantity:50,designs:1}})).json()).mass,null);
  assert.equal((await upload('invalid.pdf',Buffer.from('not pdf'))).status,400);
  assert.equal((await upload('large.pdf',Buffer.alloc(4*1024*1024+1))).status,413);
@@ -57,7 +59,7 @@ try{
  assert.equal(payResponse.status,201,await payResponse.clone().text());
  const paid=await payResponse.json();
  assert.equal(Number(new URL(paid.payUrl).searchParams.get('cents')),Math.round(paid.total*100));
- assert.equal((await order(tokens,{mode:'pay',provider:'stripe',customer:{...customer,postcode:'FAIL'}},{'x-test-stripe':'true'})).status,503);
+ assert.equal((await order(tokens,{mode:'pay',provider:'stripe',customer:{...customer,country:'ZZ'}},{'x-test-stripe':'true'})).status,422);
  const search=await fetch(base+'/api/studio/admin/order-search?q='+placed.order,{headers:{'x-test-admin':'true'}});
  assert.equal(search.status,200,await search.clone().text());
  const saved=(await search.json()).orders[0],files=JSON.parse(saved.items)[0].checkoutArtwork;

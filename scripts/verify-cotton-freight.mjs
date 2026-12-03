@@ -16,6 +16,10 @@ for(const [grams,weight,cny] of [
   assert.deepEqual(await calc(grams),{weight,cny});
 }
 assert.deepEqual(await calc(450,'CA'),{weight:450,cny:117.39});
+for(const [grams,cny] of [[100,41.2],[200,57.2],[450,101.35],[700,152.8],[3000,527]]){
+  const response=await post('/test/site-freight',{grams,country:'US',inclusiveUpperBounds:true});
+  assert.deepEqual((await response.json()).quote,{weight:grams,cny},'Published non-cotton bands remain unchanged.');
+}
 for(const [grams,country] of [[0,'US'],[-1,'US'],[3000.01,'US'],[100,'OTHER'],[100,'ZZ'],[100,'']])
   assert.equal(await calc(grams,country),null);
 
@@ -39,12 +43,17 @@ try{
   assert.equal(ca.usd,Math.ceil((await calc(grams,'CA')).cny/7*100)/100);
   assert.equal((await freight(items,'ZZ')).status,422);
   assert.equal((await freight(items,'OTHER')).status,422);
-  assert.equal((await freight(items,'US','')).status,422);
+  assert.equal((await freight(items,'US','')).status,200,'Internal rates do not require a postcode before checkout.');
   assert.equal((await freight([{...item,sel:{...sel,designs:0}}])).status,422);
   assert.equal((await freight([{...item,sel:{...sel,size:'custom',width:-90,height:-50}}])).status,422);
   assert.equal((await freight([{...item,sel:{...sel,quantity:1000000}}])).status,422);
   const sticker={id:'logo-stickers',sel:defaults(catalog,'logo-stickers')};
   const stickerMass=(await (await post('/test/paper-mass',sticker)).json()).mass;
+  const stickerQuote=(await (await freight([sticker])).json()).quote;
+  const stickerTariff=(await (await post('/test/site-freight',{grams:300+stickerMass,country:'US',inclusiveUpperBounds:true})).json()).quote;
+  assert.equal(stickerQuote.source,'site','Non-cotton carts retain the live store tariff, never 4PX.');
+  assert.equal(stickerQuote.weight,stickerTariff.weight);
+  assert.equal(stickerQuote.usd,Math.ceil(stickerTariff.cny/7*100)/100);
   const mixed=(await (await freight([item,sticker])).json()).quote;
   assert.equal(mixed.weight,(await calc(grams+stickerMass)).weight);
 
@@ -80,8 +89,8 @@ try{
   await page.locator('#name').fill('Browser Test');
   await page.locator('#address').fill('Test Street');
   await page.locator('#city').fill('Test City');
-  await page.locator('#postcode').fill('10001');
   await page.getByText('Site shipping estimate',{exact:false}).waitFor();
+  await page.locator('#postcode').fill('10001');
   assert.equal(await page.locator('[data-ship]').innerText(),`$${estimate.usd.toFixed(2)}`);
   assert.equal(await page.locator('[data-due]').innerText(),`$${result.total.toFixed(2)}`);
   let resolveOrder;

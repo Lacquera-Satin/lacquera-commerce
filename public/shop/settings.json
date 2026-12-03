@@ -1,5 +1,5 @@
 {
-  "_readme": "Owner settings. shipping.enabled=false means checkout shows 'shipping confirmed with your proof'. Fill the real rates, set enabled=true, and checkout shows exact shipping. payments.stripe=true only after STRIPE_SECRET_KEY is added in Cloudflare (see README-FOR-AI.md).",
+  "_readme": "Owner settings. Cotton carts use the store's weight-based shipping estimate. Other carts retain configured free-shipping thresholds or zones[].rates, otherwise using the published store tariff. payments.stripe=true only after STRIPE_SECRET_KEY is added in Cloudflare (see README-FOR-AI.md).",
   "currency": "USD",
   "taxNote": "Not added by us",
   "payments": {"stripe": false},

@@ -34,19 +34,11 @@ const DB = {
 };
 const origin = 'https://shop.example.invalid';
 const env = {DB, PAYPAL_ENABLED: 'true', PAYPAL_ENV: 'sandbox', PAYPAL_RETURN_ORIGIN: origin, PAYPAL_CLIENT_ID: 'test-id', PAYPAL_CLIENT_SECRET: 'test-secret', PAYPAL_WEBHOOK_ID: 'test-webhook'};
-env.PAYMENT_SETTINGS_KEY=Buffer.alloc(32).toString('base64');
-const freightKey=await crypto.subtle.importKey('raw',new Uint8Array(32),'AES-GCM',false,['encrypt']);
-const freightIv=crypto.getRandomValues(new Uint8Array(12));
-const freightCipher=await crypto.subtle.encrypt({name:'AES-GCM',iv:freightIv},freightKey,new TextEncoder().encode('local-test'));
-sql.prepare("INSERT INTO studio_settings(key,value) VALUES('4px_credentials',?)").run(JSON.stringify({
-  appKey:'local-test',iv:Buffer.from(freightIv).toString('base64'),cipher:Buffer.from(freightCipher).toString('base64'),
-}));
 const catalog = JSON.parse(await readFile('public/shop/catalog.json', 'utf8'));
 let creation, capture, remote, createCount = 0, captureCount = 0, failCreate = false, captureTimeout = false, failMark = false, verified = true;
 globalThis.fetch = async (url, init) => {
   url = String(url);
   if(url.startsWith('https://api.frankfurter.dev/'))return Response.json({rates:{CNY:7}});
-  if(url.startsWith('https://open.4px.com/'))return Response.json({result:'1',data:[{logistics_product_code:'test',lump_sum_fee:7}]});
   assert.ok(url.startsWith('https://api-m.sandbox.paypal.com/'), `Unexpected network request: ${url}`);
   if (url.endsWith('/v1/oauth2/token')) return Response.json({access_token: 'mock'});
   if (url.endsWith('/v1/notifications/verify-webhook-signature')) {
@@ -77,6 +69,9 @@ const orderRequest = body => new Request(origin + '/api/shop/order', {method: 'P
 const makeOrder = () => ({clientId: randomUUID(), mode: 'pay', provider: 'paypal', total: 0.01,
   customer: {name: 'Test', email: 'test@example.invalid', country: 'US', address: 'Test', city: 'Test'},
   items: [{id: 'bc-laminated', sel: defaults(catalog, 'bc-laminated'), total: 0.01}]});
+const freightResponse=await handleShop(new Request(origin+'/api/shop/freight',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({items:makeOrder().items,country:'US'})}),env);
+assert.equal(freightResponse.status,200,await freightResponse.clone().text());
+const shipping=(await freightResponse.json()).quote.usd;
 const payments = config => handleShop(new Request(origin + '/api/shop/payments'), config).then(r => r.json());
 assert.equal((await payments({...env, PAYPAL_ENABLED: undefined})).paypal, false);
 assert.equal((await payments({...env, PAYPAL_WEBHOOK_ID: undefined})).paypal, true);
@@ -180,7 +175,7 @@ response = await handleShop(orderRequest(failed), env);
 assert.equal(response.status, 409);
 assert.equal(sql.prepare('SELECT count(*) AS n FROM checkout_requests').get().n, 2);
 sql.prepare("INSERT INTO studio_settings(key,value) VALUES('free_shipping','0.01')").run();
-const thresholdOrder={...makeOrder(),mode:'proof',expectedTotal:order.total-1};
+const thresholdOrder={...makeOrder(),mode:'proof',expectedTotal:Math.round((order.total-shipping)*100)/100};
 response=await handleShop(orderRequest(thresholdOrder),env);
 assert.equal(response.status,201,await response.clone().text());
 const thresholdResult=await response.json();
