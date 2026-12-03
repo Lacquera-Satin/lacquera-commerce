@@ -14,7 +14,7 @@
     "check": "tsc --noEmit",
     "audit:version": "node scripts/audit-current-version.mjs",
     "audit:catalog": "python3 scripts/audit-price-books.py",
-    "test": "node scripts/verify.mjs",
+    "test": "node scripts/test-local.mjs",
     "test:studio-workflows": "node scripts/verify-studio-workflows.mjs"
   },
   "dependencies": {

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {DatabaseSync} from 'node:sqlite';
 import {createHash, randomUUID} from 'node:crypto';
-import {build} from 'esbuild';
+import {nodeTestBundle} from './node-test-bundle.mjs';
 
-const bundled=await build({entryPoints:['server/studio.ts'],bundle:true,platform:'node',format:'esm',write:false});
+const bundled=await nodeTestBundle('server/studio.ts');
 const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
 const sql=new DatabaseSync(':memory:');
 for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql','0045_customer_accounts.sql','0050_admin_order_notes.sql','0051_studio_workflows.sql'])sql.exec(await readFile(`migrations/${name}`,'utf8'));

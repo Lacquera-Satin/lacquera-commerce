@@ -28,8 +28,14 @@ function walk(dir) {
 
 for (const root of roots) walk(root);
 const homepage=readFileSync('public/index.html','utf8');
-for (const marker of ['class="intro-v41"','/intro-v41.css','/intro-v41.js']) {
+for (const marker of ['class="intro-v41"','/intro-v41.js']) {
   if (!homepage.includes(marker)) failures.push(`public/index.html is missing current opening marker ${marker}`);
+}
+const openingStyles=readFileSync('public/intro-v41.css','utf8');
+const stylesheets=[...homepage.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"?]+)(?:\?[^"]*)?"/g)]
+  .map(match=>match[1]).filter(href=>href.startsWith('/'));
+if (!stylesheets.some(href=>readFileSync(join('public',href.slice(1)),'utf8').includes(openingStyles))) {
+  failures.push('public/index.html does not load the current opening styles directly or in a bundle');
 }
 if (failures.length) {
   console.error(failures.join('\n'));

@@ -76,6 +76,7 @@ function harness(kind, options = {}) {
   }
   document.createElement = tag => new Element(tag);
   document.body = new Element('body', 'intro-active'); document.documentElement = new Element();
+  document.documentElement.lang = 'en';
   const media = { matches: Boolean(options.reduced), listeners: [], addEventListener(type, fn) { this.listeners.push(fn); } };
   const windowEvents={};
   const context = { windowEvents, document, console, innerWidth: 1440, innerHeight: 900, matchMedia: () => media, localStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) }, performance: { now: () => now }, requestAnimationFrame(fn) { const id = nextId++; rafs.set(id, fn); return id; }, cancelAnimationFrame: id => rafs.delete(id), setTimeout(fn) { const id = nextId++; timers.set(id, fn); return id; }, clearTimeout: id => timers.delete(id), Event: class { constructor(type) { this.type = type; } }, CustomEvent: class { constructor(type) { this.type = type; } }, dispatchEvent: event => events.push(event.type), addEventListener(type,fn) { windowEvents[type]=fn; }, scrollTo() {}, MutationObserver: class { constructor(fn) { this.fn = fn; observers.push(this); } observe() {} disconnect() {} }, ResizeObserver: class { observe() {} } };
@@ -121,18 +122,24 @@ for (const timer of chat.timers.values()) timer();
 launch.emit('click'); assert.equal(opened, 2, 'the original launcher click remains intact');
 
 const publicRoot = new URL('../public/', import.meta.url);
+const chatStyles = readFileSync(new URL('chat-motion.css', publicRoot), 'utf8');
 let enabled = 0;
 for (const file of readdirSync(publicRoot, {recursive: true}).filter(file => file.endsWith('.html'))) {
   const text = readFileSync(new URL(file, publicRoot), 'utf8');
   if (!text.includes('/studio-chat.js') || !text.includes('/chat-motion.js')) continue;
   enabled++;
-  assert.equal((text.match(/href="\/chat-motion\.css\?v=37"/g) || []).length, 1, file+' has one component-owned stylesheet');
-  assert.match(text, /src="\/chat-motion\.js\?v=37"/, file+' uses the matching script version');
+  const stylesheets=[...text.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"?]+)(?:\?[^"]*)?"/g)]
+    .map(match=>match[1]).filter(href=>href.startsWith('/'));
+  assert.equal(stylesheets.filter(href=>readFileSync(new URL(href.slice(1),publicRoot),'utf8').includes(chatStyles)).length,1,file+' loads component styles once, directly or bundled');
+  const scriptVersion=text.match(/src="\/chat-motion\.js\?v=(\d+)"/)?.[1];
+  assert.ok(scriptVersion,file+' loads a versioned motion script');
+  const styleVersion=text.match(/href="\/chat-motion\.css\?v=(\d+)"/)?.[1];
+  if(styleVersion)assert.equal(scriptVersion,styleVersion,file+' uses matching component asset versions');
 }
 for (const file of ['products.html', 'admin-dashboard.html']) {
   const text = readFileSync(new URL(file, publicRoot), 'utf8');
   assert(!text.includes('/studio-chat.js'), file+' must not gain visitor chat');
-  assert(!text.includes('/chat-motion.css?v=37'), file+' does not opt into the shared bubble');
+  assert(!text.includes('class="studio-chat"'), file+' does not render a visitor chat launcher');
 }
 assert(!readFileSync(new URL('lang.css', publicRoot), 'utf8').includes('.chat-launch'), 'the bubble does not depend on region styles');
 console.log(`Chat motion checks passed: 500 viewport/round-trip/panel cases, bubble drag/tap/cancel/keyboard reset, original launcher behavior and ${enabled} shared asset consumers.`);

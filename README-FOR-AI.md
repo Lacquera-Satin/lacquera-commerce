@@ -76,3 +76,11 @@ Pages checked in Chromium at 1440 px and 390 px: no JS errors; configurator, fin
 
 ## Rollback
 Cloudflare → Workers & Pages → lacquera-studio → Deployments → previous version. The D1 table is additive.
+
+## Local checks
+`npm test` starts the full Worker with a disposable local D1 database and generated test activation.
+It does not require `private/local-test.json`, production secrets, or an existing dev server, and removes its
+temporary database afterward. `npm run audit:version` accepts the homepage's bundled opening styles.
+The Node-only PayPal and studio workflow checks use `scripts/node-test-bundle.mjs`; SMTP socket
+connections throw explicitly in this harness and must be checked in the Worker runtime.
+Artwork checks retain free online design and separately quoted studio design scope; no fixed design fee is assumed.

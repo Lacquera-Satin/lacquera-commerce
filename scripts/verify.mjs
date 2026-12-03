@@ -6,7 +6,8 @@ const base = process.argv[2] || 'http://127.0.0.1:8788';
 assert.equal(new URL(base).hostname, '127.0.0.1', 'Integration tests must use the disposable local database.');
 const password = 'Local-test-only!Lacquera-2026';
 const email = 'wanggan1028@gmail.com';
-const {activation} = JSON.parse(await readFile(new URL('../private/local-test.json', import.meta.url)));
+const activation = process.env.LOCAL_TEST_ACTIVATION ||
+  JSON.parse(await readFile(new URL('../private/local-test.json', import.meta.url))).activation;
 let checks = 0;
 function ok(label) { checks++; console.log('PASS ' + label); }
 for (const hostname of ['lacqueras.com','www.lacqueras.com']) {

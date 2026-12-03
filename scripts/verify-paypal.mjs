@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {DatabaseSync} from 'node:sqlite';
 import {randomUUID} from 'node:crypto';
-import {build} from 'esbuild';
+import {nodeTestBundle} from './node-test-bundle.mjs';
 import {defaults} from '../public/shop/pricing.mjs';
 
-const bundled = await build({entryPoints: ['server/shop.ts'], bundle: true, platform: 'node', format: 'esm', write: false});
+const bundled = await nodeTestBundle('server/shop.ts');
 const {handleShop} = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
 const sql = new DatabaseSync(':memory:');
 for (const name of ['0001_chat.sql', '0042_shop_orders.sql', '0043_order_payment.sql', '0048_checkout_requests.sql', '0049_paypal_webhook_events.sql']) {
@@ -34,10 +34,19 @@ const DB = {
 };
 const origin = 'https://shop.example.invalid';
 const env = {DB, PAYPAL_ENABLED: 'true', PAYPAL_ENV: 'sandbox', PAYPAL_RETURN_ORIGIN: origin, PAYPAL_CLIENT_ID: 'test-id', PAYPAL_CLIENT_SECRET: 'test-secret', PAYPAL_WEBHOOK_ID: 'test-webhook'};
+env.PAYMENT_SETTINGS_KEY=Buffer.alloc(32).toString('base64');
+const freightKey=await crypto.subtle.importKey('raw',new Uint8Array(32),'AES-GCM',false,['encrypt']);
+const freightIv=crypto.getRandomValues(new Uint8Array(12));
+const freightCipher=await crypto.subtle.encrypt({name:'AES-GCM',iv:freightIv},freightKey,new TextEncoder().encode('local-test'));
+sql.prepare("INSERT INTO studio_settings(key,value) VALUES('4px_credentials',?)").run(JSON.stringify({
+  appKey:'local-test',iv:Buffer.from(freightIv).toString('base64'),cipher:Buffer.from(freightCipher).toString('base64'),
+}));
 const catalog = JSON.parse(await readFile('public/shop/catalog.json', 'utf8'));
 let creation, capture, remote, createCount = 0, captureCount = 0, failCreate = false, captureTimeout = false, failMark = false, verified = true;
 globalThis.fetch = async (url, init) => {
   url = String(url);
+  if(url.startsWith('https://api.frankfurter.dev/'))return Response.json({rates:{CNY:7}});
+  if(url.startsWith('https://open.4px.com/'))return Response.json({result:'1',data:[{logistics_product_code:'test',lump_sum_fee:7}]});
   assert.ok(url.startsWith('https://api-m.sandbox.paypal.com/'), `Unexpected network request: ${url}`);
   if (url.endsWith('/v1/oauth2/token')) return Response.json({access_token: 'mock'});
   if (url.endsWith('/v1/notifications/verify-webhook-signature')) {
@@ -171,7 +180,7 @@ response = await handleShop(orderRequest(failed), env);
 assert.equal(response.status, 409);
 assert.equal(sql.prepare('SELECT count(*) AS n FROM checkout_requests').get().n, 2);
 sql.prepare("INSERT INTO studio_settings(key,value) VALUES('free_shipping','0.01')").run();
-const thresholdOrder={...makeOrder(),mode:'proof',expectedTotal:order.total};
+const thresholdOrder={...makeOrder(),mode:'proof',expectedTotal:order.total-1};
 response=await handleShop(orderRequest(thresholdOrder),env);
 assert.equal(response.status,201,await response.clone().text());
 const thresholdResult=await response.json();
