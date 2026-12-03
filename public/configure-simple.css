@@ -43,7 +43,11 @@ body.cfg-cotton #config-form{display:grid;grid-template-columns:minmax(0,1fr) mi
 body.cfg-cotton #config-form>*{grid-column:2}
 body.cfg-cotton #config-form>.cfg-cotton-workspace{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:36px;align-items:start}
 body[data-redesign].cfg-cotton .cfg-cotton-workspace>.config-preview{position:sticky;top:var(--cfg-preview-top,92px)!important;max-height:min(calc(100dvh - var(--cfg-preview-top,92px) - 16px),var(--cfg-options-height));overflow-y:auto;scrollbar-gutter:stable;scroll-padding-block:12px;padding-right:8px}
-body.cfg-cotton .config-preview .preview-scene{height:280px;border-radius:14px}
+body.cfg-cotton .config-preview .preview-scene{height:360px;border-radius:14px;perspective:none}
+body.cfg-cotton .cfg-preview-stage{position:absolute;inset:50px 18px 72px;perspective:1200px}
+body.cfg-cotton .cfg-preview-plane{position:absolute;inset:0;transform:scale(var(--cfg-preview-scale,1));transform-style:preserve-3d}
+body.cfg-cotton .config-preview .preview-card{top:50%;transform:translate(-50%,-50%) rotateX(clamp(0deg,calc(var(--tilt-x,18deg)/3),9deg)) rotateY(calc(var(--tilt-y,-18deg) + var(--cfg-preview-turn,0deg))) rotateZ(var(--cfg-preview-roll,-4deg));transition:transform .7s cubic-bezier(.16,.7,.2,1);box-shadow:2px 3px 0 var(--edge-colour),3px 5px 0 var(--edge-colour),5px 8px 0 var(--edge-colour),8px 12px 16px #17243f33}
+body.cfg-cotton .config-preview .preview-card.is-back{--cfg-preview-turn:180deg;--cfg-preview-roll:4deg}
 body.cfg-cotton .config-step>.kicker,body.cfg-cotton .config-step>h2,
 body.cfg-cotton #cfg-paper>summary,body.cfg-cotton #cfg-craft>summary{display:none}
 body.cfg-cotton #cfg-paper,body.cfg-cotton #cfg-craft{border:0;margin:0}
@@ -140,7 +144,7 @@ body.cfg-cotton .cfg-cotton-design label{display:block;margin-block:8px;font-siz
 body.cfg-cotton .cfg-cotton-design :is(select,input){display:block;width:100%;max-width:100%;min-height:44px;margin-top:6px;padding:8px;border:1px solid #cfc8b6;border-radius:8px;background:#fff;font:inherit}
 body.cfg-cotton .cfg-cotton-design .field-hint{font-size:11px;line-height:1.5}
 body.cfg-cotton .cfg-cotton-design [role=status]:empty{display:none}
-@media(max-width:900px){body.cfg-cotton #config-form{display:block}body.cfg-cotton #config-form>.cfg-cotton-workspace{display:flex;flex-direction:column;align-items:stretch;gap:0}body[data-redesign].cfg-cotton .cfg-cotton-workspace>.config-preview{display:contents;position:static;max-height:none;overflow:visible;padding-right:0;scrollbar-gutter:auto}body.cfg-cotton .cfg-cotton-options{order:1;margin-top:16px}body.cfg-cotton #live-price{order:2}body.cfg-cotton .cfg-cotton-design{order:3}body.cfg-cotton .config-preview .preview-scene{height:260px}}
+@media(max-width:900px){body.cfg-cotton #config-form{display:block}body.cfg-cotton #config-form>.cfg-cotton-workspace{display:flex;flex-direction:column;align-items:stretch;gap:0}body[data-redesign].cfg-cotton .cfg-cotton-workspace>.config-preview{display:contents;position:static;max-height:none;overflow:visible;padding-right:0;scrollbar-gutter:auto}body.cfg-cotton .cfg-cotton-options{order:1;margin-top:16px}body.cfg-cotton #live-price{order:2}body.cfg-cotton .cfg-cotton-design{order:3}body.cfg-cotton .config-preview .preview-scene{height:300px}}
 @media(max-width:900px){html:has(body.cfg-cotton){scroll-padding-bottom:110px}body.cfg-cotton #config-form :is(button,input,select,textarea,summary,a){scroll-margin-bottom:110px}}
-@media(max-width:480px){body.cfg-cotton .cfg-cotton-card{padding:16px}body.cfg-cotton .config-preview .preview-scene{height:250px}body.cfg-cotton #cfg-craft .field-pair{grid-template-columns:1fr}}
+@media(max-width:480px){body.cfg-cotton .cfg-cotton-card{padding:16px}body.cfg-cotton #cfg-craft .field-pair{grid-template-columns:1fr}}
 @media(max-width:900px){body.cfg-cotton .cfg-mobile-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-right:86px;gap:8px}body.cfg-cotton .cfg-mobile-bar strong{font-size:17px}body.cfg-cotton .cfg-mobile-bar button{font-size:13px;padding:0 8px}body.cfg-cotton .cfg-mobile-status{grid-column:1/-1}}

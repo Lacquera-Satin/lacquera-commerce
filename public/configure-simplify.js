@@ -148,6 +148,27 @@ function layoutCotton(){
  const quantityCard=card(price,price.firstChild,'Quantity','quantity');
  move(quick,quantityCard);move(quantity,quantityCard);move($('#custom-quantity'),quantityCard);move(note,quantityCard);
  const preview=$('.config-preview'),specification=make('details','cfg-paper-details cfg-selected-details');
+ const previewCard=$('#preview-card'),stage=make('div','cfg-preview-stage'),plane=make('div','cfg-preview-plane');
+ previewCard.before(stage);stage.append(plane);move(previewCard,plane);
+ const fitPreview=()=>{
+  const width=previewCard.offsetWidth,height=previewCard.offsetHeight;
+  if(!width||!height||!stage.clientWidth||!stage.clientHeight)return;
+  const diagonal=Math.hypot(width,height),shadow=24;
+  const perspective=parseFloat(getComputedStyle(stage).perspective),depth=diagonal/2+shadow;
+  // Bound every flip angle, the gentle pointer tilt and the complete cast shadow.
+  const scale=Math.min(1,
+   stage.clientWidth/(diagonal+2*shadow+stage.clientWidth*depth/perspective),
+   stage.clientHeight/(height+.23*width+2*shadow+stage.clientHeight*depth/perspective));
+  plane.style.setProperty('--cfg-preview-scale',String(scale));
+ };
+ let previewRatio=previewCard.style.aspectRatio;
+ const aspectObserver=new MutationObserver(()=>{
+  if(previewCard.style.aspectRatio===previewRatio)return;
+  previewRatio=previewCard.style.aspectRatio;fitPreview();
+ });
+ aspectObserver.observe(previewCard,{attributes:true,attributeFilter:['style']});
+ const stageObserver=new ResizeObserver(fitPreview);stageObserver.observe(stage);
+ state.cleanups.push(()=>{aspectObserver.disconnect();stageObserver.disconnect();stage.remove();});
  specification.append(make('summary','','Selected specification'));preview.querySelector('.preview-summary').before(specification);
  move(preview.querySelector('.preview-summary'),specification);state.cleanups.push(()=>specification.remove());
  const previewTools=make('div','cfg-preview-tools');specification.before(previewTools);previewTools.append(specification);
@@ -173,7 +194,7 @@ function layoutCotton(){
  const headerObserver=new ResizeObserver(updatePreviewTop);headerObserver.observe(header,{box:'border-box'});headerObserver.observe(options,{box:'border-box'});updatePreviewTop();
  state.workspace=workspace;state.headerObserver=headerObserver;
  state.syncChoices=()=>state.choices.forEach(sync=>sync());
- paper.open=true;craftGroup.open=true;document.body.classList.add('cfg-cotton');cottonLayout=state;
+ paper.open=true;craftGroup.open=true;document.body.classList.add('cfg-cotton');cottonLayout=state;fitPreview();
 }
 form.addEventListener('change',e=>{if(e.target.name==='material')layoutCotton();cottonLayout?.syncChoices();});
 $('#reset-config').addEventListener('click',()=>{layoutCotton();cottonLayout?.syncChoices();});

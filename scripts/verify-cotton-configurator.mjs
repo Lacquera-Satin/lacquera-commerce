@@ -13,6 +13,35 @@ async function scrollTo(page,y){
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   },y);
 }
+async function checkPreviewFit(page){
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const failure=await page.evaluate(async()=>{
+    const scene=document.querySelector('#preview-scene'),card=document.querySelector('#preview-card');
+    const scale=Number(document.querySelector('.cfg-preview-plane').style.getPropertyValue('--cfg-preview-scale'));
+    if(!(scale>0&&scale<=1))return `Invalid preview scale: ${scale}`;
+    let failure;
+    const sample=()=>{
+      const bounds=scene.getBoundingClientRect(),label=scene.querySelector('.preview-label').getBoundingClientRect();
+      const controls=scene.querySelector('.preview-controls').getBoundingClientRect();
+      const faces=[card,...card.children].map(e=>e.getBoundingClientRect()),shadow=24*scale;
+      const rect={
+        left:Math.min(...faces.map(r=>r.left))-shadow,right:Math.max(...faces.map(r=>r.right))+shadow,
+        top:Math.min(...faces.map(r=>r.top))-shadow,bottom:Math.max(...faces.map(r=>r.bottom))+shadow,
+      };
+      if(rect.left<bounds.left||rect.right>bounds.right||rect.top<label.bottom||rect.bottom>controls.top)
+        failure||=JSON.stringify({rect,scene:bounds.toJSON(),labelBottom:label.bottom,controlsTop:controls.top});
+    };
+    for(const [x,y] of [[0,0],[1,1]]){
+      const bounds=scene.getBoundingClientRect();
+      scene.dispatchEvent(new PointerEvent('pointermove',{clientX:bounds.left+x*bounds.width,clientY:bounds.top+y*bounds.height}));
+      document.querySelector('#flip-card').click();
+      const start=performance.now();
+      do{sample();await new Promise(requestAnimationFrame);}while(performance.now()-start<800);
+    }
+    return failure;
+  });
+  assert.equal(failure,undefined,`Card faces and shadow must stay clear of labels/controls throughout both flips: ${failure}`);
+}
 async function checkPreviewScroll(page){
   await scrollTo(page,0);
   await page.waitForFunction(()=>{
@@ -126,6 +155,8 @@ try {
     assert(await page.locator('#cfg-project').evaluate(e=>e.open));
     await page.locator('[name=material]').selectOption('laminated');
     assert.equal(await page.locator('.cfg-cotton-card').count(),0);
+    assert.equal(await page.locator('.cfg-preview-stage,.cfg-preview-plane').count(),0);
+    assert.equal(await page.locator('#preview-card').evaluate(e=>e.parentElement.id),'preview-scene');
     assert.equal(await page.locator('.cfg-native-control,.cfg-choice-group,.cfg-cotton-design').count(),0);
     assert.equal(await page.locator('#custom-quantity').evaluate(e=>e.closest('[data-step]').dataset.step),'2');
     assert.equal(await page.locator('#live-price').evaluate(e=>e.parentElement.className),'config-preview');
@@ -200,5 +231,22 @@ try {
     await checkPreviewScroll(page);
     await page.close();
   }
+  const fit=await browser.newPage({reducedMotion:'no-preference'});
+  const fitErrors=[];fit.on('pageerror',error=>fitErrors.push(error.message));
+  await fit.goto(base+'/configure/?material=cotton&lang=fr',{waitUntil:'networkidle'});
+  for(const viewport of [{width:1440,height:900},{width:901,height:768},{width:390,height:700},{width:320,height:640}]){
+    await fit.setViewportSize(viewport);
+    for(const [size,width,height] of [['standard'],['square'],['custom',65,100],['custom',130,50]]){
+      await fit.locator(`[name=size][value=${size}]`).check();
+      if(size==='custom'){
+        await fit.locator('[name=width]').fill(String(width));
+        await fit.locator('[name=height]').fill(String(height));
+      }
+      await fit.evaluate(()=>{window.scrollTo(0,0);document.querySelector('.config-preview').scrollTop=0;});
+      await checkPreviewFit(fit);
+    }
+  }
+  assert.deepEqual(fitErrors,[]);
+  await fit.close();
 } finally {await browser.close();}
 console.log('Cotton configurator checks passed');
