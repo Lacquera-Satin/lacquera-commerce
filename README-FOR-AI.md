@@ -60,6 +60,8 @@ Checked here: tsc passes (workers-types 4.20260515.1, TS 5.9.3); the order endpo
 the real chat tables: valid order 201, wrong quantity 400, bad email 400, foreign Origin 403, client-sent totals
 ignored, duplicate submit returns the same order, Stripe webhook rejects bad signatures and marks paid on good ones.
 Pages checked in Chromium at 1440 px and 390 px: no JS errors; configurator, finishes, cart, checkout render.
+The cotton configurator pins its desktop preview only through option five; mobile uses normal document flow.
+Reset selections clears options and artwork state within the selected material, retaining the French locale.
 
 ## Secrets / owner settings
 - Shipping: carts containing cotton configurator cards use the site's own estimated rates, not a carrier quote.

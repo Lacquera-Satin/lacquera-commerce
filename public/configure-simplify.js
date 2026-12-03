@@ -21,6 +21,9 @@ const file=document.createElement('input');file.type='file';file.id='cfg-file';f
 const fileStatus=make('p','field-hint');fileStatus.setAttribute('role','status');fileLabel.after(fileStatus);
 let uploadSequence=0,uploadedLink='';
 const clear=make('button','account-text-button','Remove file');clear.type='button';clear.hidden=true;fileStatus.after(clear);
+form.addEventListener('reset',()=>{
+ ++uploadSequence;uploadedLink='';delete file.dataset.uploaded;clear.hidden=true;fileStatus.textContent='';
+});
 file.addEventListener('change',async()=>{
  const seq=++uploadSequence,chosen=file.files[0],link=field('artworkLink');
  if(uploadedLink && link.value===uploadedLink){link.value='';link.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -75,7 +78,9 @@ function layoutCotton(){
  const cotton=field('material').value==='cotton';
  if(cotton===!!cottonLayout)return;
  if(!cotton){
+  cottonLayout.headerObserver.disconnect();
   for(const [node,anchor] of cottonLayout.moves)anchor.replaceWith(node);
+  cottonLayout.workspace.remove();
   cottonLayout.cards.forEach(card=>card.remove());
   paper.open=cottonLayout.paperOpen;craftGroup.open=cottonLayout.craftOpen;
   document.body.classList.remove('cfg-cotton');cottonLayout=null;return;
@@ -103,6 +108,14 @@ function layoutCotton(){
  const quantityCard=card(price,price.firstChild,'Cards per design',6);
  move(quick,quantityCard);move(quantity,quantityCard);move(note,quantityCard);
  move(price,form);art.before(price);
+ // Bound the sticky preview to the first five option cards, not the quotation.
+ const workspace=make('div','cfg-cotton-workspace'),options=make('div','cfg-cotton-options');
+ first.before(workspace);move($('.config-preview'),workspace);workspace.append(options);
+ move(first,options);move(craftGroup,options);
+ const header=$('header.commerce-header');
+ const updatePreviewTop=()=>workspace.style.setProperty('--cfg-preview-top',`${Math.ceil(header.getBoundingClientRect().height)+16}px`);
+ const headerObserver=new ResizeObserver(updatePreviewTop);headerObserver.observe(header,{box:'border-box'});updatePreviewTop();
+ state.workspace=workspace;state.headerObserver=headerObserver;
  paper.open=true;craftGroup.open=true;document.body.classList.add('cfg-cotton');cottonLayout=state;
 }
 form.addEventListener('change',e=>{if(e.target.name==='material')layoutCotton();});

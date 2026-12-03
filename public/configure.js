@@ -125,7 +125,17 @@
   document.addEventListener('lacquera:samples',()=>update(false));
   $('#flip-card').addEventListener('click',()=>{reverse=!reverse;preview.classList.toggle('is-back',reverse);$('#flip-card').setAttribute('aria-pressed',String(reverse));$('#flip-card').textContent=reverse?'View front ↻':'View reverse ↻';update(false);});
   if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){$('#preview-scene').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;preview.style.setProperty('--tilt-x',`${18+(y-.5)*15}deg`);preview.style.setProperty('--tilt-y',`${-18+(x-.5)*24}deg`);preview.style.setProperty('--shine',`${x*100}%`);});$('#preview-scene').addEventListener('pointerleave',()=>{preview.style.removeProperty('--tilt-x');preview.style.removeProperty('--tilt-y');});}
-  $('#reset-config').addEventListener('click',()=>{form.reset();apply({material:'laminated',paper:'c320',tone:'white',finishes:[]});reverse=false;preview.classList.remove('is-back');$('#flip-card').setAttribute('aria-pressed','false');$('#flip-card').textContent='View reverse ↻';try{localStorage.removeItem(key);}catch(_){}history.replaceState(null,'',location.pathname+(query.get('lang')==='fr'?'?lang=fr':''));setStep(0);update(false);});
+  $('#reset-config').addEventListener('click',()=>{
+    const material=value('material'),paper=data.papers.find(p=>p.family===material).id;
+    form.reset();apply({material,paper,finishes:[]});
+    reverse=false;preview.classList.remove('is-back');
+    $('#flip-card').setAttribute('aria-pressed','false');$('#flip-card').textContent='View reverse ↻';
+    try{localStorage.removeItem(key);}catch(_){}
+    const resetQuery=new URLSearchParams({material});
+    if(query.get('lang')==='fr')resetQuery.set('lang','fr');
+    history.replaceState(null,'',location.pathname+'?'+resetQuery);
+    setStep(0);update(false);
+  });
   const brief=()=>'LACQUERA — PROJECT REQUEST\n\n'+groups().map(g=>g.title.toUpperCase()+'\n'+g.rows.map(([label,text])=>label+': '+text).join('\n')).join('\n\n')+'\n\nPlease confirm availability, finishing suitability, pricing and delivery timing. Thank you.';
   function prepared(){update();return validate(2);}
   $('#send-studio').addEventListener('click',async()=>{if(sending||!prepared())return;const button=$('#send-studio'),text=brief();if(text!==requestSnapshot){requestSnapshot=text;requestKey=crypto.randomUUID();}sending=true;button.disabled=true;$('#request-status').textContent='Sending your brief…';try{if(!window.LacqueraChat)throw Error('Chat is loading. Please try again.');await window.LacqueraChat.submitBrief({name:value('name'),email:value('email'),subject:field('request').selectedOptions[0].textContent,context:text,message:'Please review my selected configuration and sample references for a quotation.',clientId:requestKey});$('#request-status').textContent='Your request is saved. The studio can reply in the chat on this browser.';}catch(e){$('#request-status').textContent=e.message||'Please try again, or send your brief by email / WhatsApp.';}finally{sending=false;button.disabled=false;}});
