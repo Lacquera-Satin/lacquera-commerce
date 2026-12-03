@@ -63,6 +63,15 @@ Pages checked in Chromium at 1440 px and 390 px: no JS errors; configurator, fin
 The cotton configurator pins its desktop preview only through option five; mobile uses normal document flow.
 Reset selections clears options and artwork state within the selected material, retaining the French locale.
 
+## Product detail sections
+`python3 scripts/build-product-details.py` refreshes the overview, artwork guidance, archive examples and
+section navigation on 38 catalogue products and five legacy business-card pages, including the four English
+region variants (215 pages). It uses existing catalogue copy and owned images, retaining the published
+pricing, options, specifications and FAQs. `npm run content` runs this enhancement last.
+`python3 scripts/verify-product-details.py` checks links, images, anchors and regeneration.
+With a local Worker running, `node scripts/verify-product-details.mjs` checks representative desktop/mobile
+pages and that navigation targets remain below the live header; set `PRODUCT_TEST_URL` for another preview.
+
 ## Secrets / owner settings
 - Shipping: carts containing cotton configurator cards use the site's own estimated rates, not a carrier quote.
   Combined paper weight includes 300 g packaging once; stickers use 157 g/m². Billable weight rounds up to 50 g,

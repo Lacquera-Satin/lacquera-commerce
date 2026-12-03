@@ -4,7 +4,7 @@
 .pd-nav a{flex:none;padding:18px 0;color:#34312e;text-decoration:none;font-size:14px}
 .pd-nav a:hover,.pd-nav a:focus-visible{color:#8b623b;text-decoration:underline}
 .pd-section{padding:72px 0;border-top:1px solid #dedbd4;color:#252525}
-.pd-section,#price,#specs,#options,#faq,#finish-details,#finish-combinations,#finish-faq{scroll-margin-top:100px}
+#pd-overview,#pd-artwork,#pd-inspiration,#price,#specs,#options,#faq,#finish-details,#finish-combinations,#finish-faq,#pd-related{scroll-margin-top:calc(var(--home-nav-bottom,84px) + 16px)}
 .pd-section h2{font:500 clamp(30px,3vw,42px)/1.1 Georgia,serif;margin:0 0 18px}
 .pd-section h3{font-size:18px;margin:0 0 12px}
 .pd-section p,.pd-section li{line-height:1.75;color:#5a5855}
@@ -26,7 +26,7 @@
   .pd-wrap{width:calc(100% - 36px)}
   .pd-nav .pd-wrap{gap:22px}
   .pd-section{padding:48px 0}
-  .pd-section,#price,#specs,#options,#faq,#finish-details,#finish-combinations,#finish-faq{scroll-margin-top:220px}
+  #pd-overview,#pd-artwork,#pd-inspiration,#price,#specs,#options,#faq,#finish-details,#finish-combinations,#finish-faq,#pd-related{scroll-margin-top:calc(var(--home-nav-bottom,204px) + 16px)}
   .pd-columns{grid-template-columns:1fr;gap:24px}
   .pd-cases,.pd-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
 }
