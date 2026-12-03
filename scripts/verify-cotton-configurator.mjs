@@ -82,6 +82,13 @@ try {
       const chat=await page.locator('.chat-dock').boundingBox();
       assert(action.x+action.width<=chat.x || action.y+action.height<=chat.y || chat.y+chat.height<=action.y);
     }
+    const more=page.locator('#pd-more-products');
+    assert.equal(await more.locator('.pd-product-card').count(),4,'Configurator must include visible lower-page product cards');
+    assert(await more.evaluate(e=>e===document.querySelector('main').lastElementChild));
+    for(const image of await more.locator('img').all()){
+      await image.scrollIntoViewIfNeeded();
+      await page.waitForFunction(image=>image.complete&&image.naturalWidth>0,await image.elementHandle());
+    }
     await page.locator('[name=size][value=custom]').check();
     assert(await page.locator('#custom-size').isVisible());
     await page.locator('[name=size][value=standard]').check();
@@ -174,6 +181,7 @@ try {
   assert.equal(await fr.locator('.is-required').first().innerText(),'Obligatoire');
   assert.equal(await fr.locator('[data-cfg-panel=finishes] .cfg-requirement').innerText(),'Facultatif');
   assert.match(await fr.locator('.cfg-cotton-design').innerText(),/Importer une création/);
+  assert.match(await fr.locator('#pd-more-products h2').innerText(),/D’autres idées à imprimer/);
   assert(await fr.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await fr.locator('#reset-config').click();
   assert.equal(new URL(fr.url()).searchParams.get('lang'),'fr');

@@ -10,6 +10,9 @@ const paths=[
   '/stickers-and-labels/logo-stickers/',
   '/sleeves-envelopes-invitations/custom-envelopes/',
   '/en-gb/business-cards/metal/',
+  '/en-us/stickers-and-labels/logo-stickers/',
+  '/en-au/cards-and-postcards/invitations/',
+  '/en-ca/business-cards/letterpress/',
 ];
 const browser=await chromium.launch({channel:'chromium'});
 try {
@@ -35,7 +38,19 @@ try {
         }));
         assert(position.targetTop>=position.headerBottom-2,JSON.stringify({path,width,href,...position}));
       }
-      for(const image of await page.locator('.pd-section img').all()){
+      const more=page.locator('#pd-more-products');
+      assert.equal(await more.count(),1,path+' missing visible More to print');
+      assert.equal(await more.locator('.pd-product-card').count(),4,path);
+      assert.equal(await more.evaluate(e=>e===document.querySelector('main').lastElementChild),true,path+' products are not at the bottom');
+      const region=path.match(/^\/(en-(?:us|gb|au|ca))\//)?.[1];
+      for(const card of await more.locator('.pd-product-card').all()){
+        assert(await card.locator('h3').innerText(),path+' missing product name');
+        assert(await card.locator('p').innerText(),path+' missing short description');
+        const href=await card.getAttribute('href');
+        assert(href.startsWith(region?`/${region}/`:'/'),path+' wrong region');
+        assert.notEqual(href,path,path+' recommends itself');
+      }
+      for(const image of await page.locator('.pd-section img,#pd-related img').all()){
         await image.scrollIntoViewIfNeeded();
         await page.waitForFunction(image=>image.complete&&image.naturalWidth>0,await image.elementHandle());
       }

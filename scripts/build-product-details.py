@@ -15,7 +15,35 @@ spec.loader.exec_module(shop)
 E = html.escape
 REGIONS = ('', 'en-us', 'en-gb', 'en-au', 'en-ca')
 LEGACY = ('letterpress', 'foil', 'blind-deboss', 'painted-edge', 'duplex')
-STYLE = '<link rel="stylesheet" href="/product-details.css?v=1" data-product-details-style>'
+STYLE = '<link rel="stylesheet" href="/product-details.css?v=2" data-product-details-style>'
+MORE_PRODUCTS = {
+    'business-cards': ('invitations', 'logo-stickers', 'flyers', 'card-sleeves'),
+    'cards-and-postcards': ('bc-fine', 'logo-stickers', 'flyers', 'custom-envelopes'),
+    'stickers-and-labels': ('bc-laminated', 'thank-you-cards', 'flyers', 'card-sleeves'),
+    'flyers-and-brochures': ('bc-laminated', 'postcards', 'logo-stickers', 'card-sleeves'),
+    'sleeves-envelopes-invitations': ('bc-fine', 'invitations', 'envelope-seals', 'flyers'),
+}
+
+
+def product_link(pid, region):
+    return ('/' + region if region else '') + shop.D[pid]['path']
+
+
+def more_products(pid, region=''):
+    category = shop.D[pid]['category']
+    cards = ''.join(
+        f'<a class="pd-product-card" data-product-id="{other}" href="{product_link(other, region)}">'
+        f'<img src="{shop.img(other)}" alt="{E(shop.image_alt(other))}" loading="lazy" width="600" height="450">'
+        '<div class="pd-product-copy">'
+        f'<span class="pd-kicker">{E(shop.CATS[shop.D[other]["category"]]["h1"])}</span>'
+        f'<h3>{E(shop.D[other]["name"])}</h3><p>{E(shop.COPY[other]["use"])}</p>'
+        '<span class="pd-product-cta">Explore product &rarr;</span></div></a>'
+        for other in MORE_PRODUCTS[category]
+    )
+    return ('<section class="pd-section pd-more-products" id="pd-more-products"><div class="pd-wrap">'
+            '<p class="pd-kicker">Explore more</p><h2>More to print</h2>'
+            '<p>Discover other printed pieces for your project.</p>'
+            f'<div class="pd-more-grid">{cards}</div></div></section>')
 
 
 def nav(items):
@@ -52,7 +80,7 @@ def cases():
 
 def clean(text):
     text = re.sub(r'<!-- product-details:start -->.*?<!-- product-details:end -->', '', text, flags=re.S)
-    text = text.replace(STYLE, '')
+    text = re.sub(r'<link rel="stylesheet" href="/product-details\.css\?v=\d+" data-product-details-style>', '', text)
     return text.replace(' id="pd-related"', '')
 
 
@@ -62,7 +90,7 @@ def inject(text, marker, content):
     return text.replace(marker, '<!-- product-details:start -->' + content + '<!-- product-details:end -->' + marker, 1)
 
 
-def product_page(text, pid):
+def product_page(text, pid, region=''):
     p = shop.D[pid]
     copy = shop.COPY[pid]
     text = clean(text)
@@ -74,7 +102,7 @@ def product_page(text, pid):
              ('options', 'Options'), ('pd-artwork', 'File setup')]
     if p['engine'] == 'bc':
         items.append(('pd-inspiration', 'Inspiration'))
-    items.extend([('faq', 'FAQ'), ('pd-related', 'Related products')])
+    items.extend([('faq', 'FAQ'), ('pd-related', 'Related products'), ('pd-more-products', 'More to print')])
     overview = (nav(items) + '<section class="pd-section" id="pd-overview"><div class="pd-wrap pd-columns">'
                 f'<img class="pd-overview-image" src="{shop.img(pid)}" alt="{E(shop.image_alt(pid))}" '
                 'loading="lazy" width="600" height="450"><div>'
@@ -87,18 +115,19 @@ def product_page(text, pid):
     text = inject(text, '<section class="lqx-section" id="price">', overview)
     text = inject(text, '<section class="lqx-section" id="faq">',
                   artwork() + (cases() if p['engine'] == 'bc' else ''))
+    text = inject(text, '</main>', more_products(pid, region))
     return text.replace('</head>', STYLE + '</head>', 1)
 
 
-def legacy_page(text):
+def legacy_page(text, region=''):
     text = clean(text)
     items = [('finish-details', 'Overview'), ('finish-combinations', 'Options'),
              ('pd-artwork', 'File setup'), ('pd-inspiration', 'Inspiration'),
-             ('finish-faq', 'FAQ'), ('pd-related', 'Related products')]
+             ('finish-faq', 'FAQ'), ('pd-related', 'Related products'), ('pd-more-products', 'More to print')]
     text = inject(text, '<section id="finish-details"', nav(items))
     text = inject(text, '<section id="finish-faq"', artwork() + cases())
     cards = ''.join(
-        f'<a class="pd-related-card" href="{shop.D[pid]["path"]}">'
+        f'<a class="pd-related-card" href="{product_link(pid, region)}">'
         f'<img src="{shop.img(pid)}" alt="{E(shop.image_alt(pid))}" loading="lazy" width="600" height="450">'
         f'<h3>{E(shop.D[pid]["name"])}</h3><p>{E(shop.COPY[pid]["use"])}</p></a>'
         for pid in ('bc-cotton', 'bc-fine', 'bc-laminated', 'bc-pvc')
@@ -106,7 +135,12 @@ def legacy_page(text):
     related = ('<section class="pd-section" id="pd-related"><div class="pd-wrap">'
                '<p class="pd-kicker">Explore more</p><h2>Compare business cards</h2>'
                f'<div class="pd-related-grid">{cards}</div></div></section>')
-    text = inject(text, '</main>', related)
+    text = inject(text, '</main>', related + more_products('bc-cotton', region))
+    return text.replace('</head>', STYLE + '</head>', 1)
+
+
+def configure_page(text):
+    text = inject(clean(text), '</main>', more_products('bc-cotton'))
     return text.replace('</head>', STYLE + '</head>', 1)
 
 
@@ -118,7 +152,7 @@ def main():
             if not path.is_file():
                 raise FileNotFoundError(path)
             original = path.read_text()
-            updated = product_page(original, pid)
+            updated = product_page(original, pid, region)
             if updated != original:
                 path.write_text(updated)
             count += 1
@@ -128,11 +162,16 @@ def main():
             if not path.is_file():
                 raise FileNotFoundError(path)
             original = path.read_text()
-            updated = legacy_page(original)
+            updated = legacy_page(original, region)
             if updated != original:
                 path.write_text(updated)
             count += 1
-    print(f'Updated {count} product pages.')
+    path = PUBLIC / 'configure' / 'index.html'
+    original = path.read_text()
+    updated = configure_page(original)
+    if updated != original:
+        path.write_text(updated)
+    print(f'Updated {count} product pages and the shared business-card configurator.')
 
 
 if __name__ == '__main__':

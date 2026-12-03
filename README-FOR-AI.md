@@ -72,11 +72,15 @@ Reset selections clears options and artwork state within the selected material, 
 ## Product detail sections
 `python3 scripts/build-product-details.py` refreshes the overview, artwork guidance, archive examples and
 section navigation on 38 catalogue products and five legacy business-card pages, including the four English
-region variants (215 pages). It uses existing catalogue copy and owned images, retaining the published
-pricing, options, specifications and FAQs. `npm run content` runs this enhancement last.
-`python3 scripts/verify-product-details.py` checks links, images, anchors and regeneration.
+region variants (215 pages). Each has a separate, visible **More to print** grid immediately before the
+footer, in addition to existing related products. The shared `/configure/` page includes this grid too
+(216 pages total). Category-aware recommendations use actual product images, names and short catalogue
+descriptions, exclude the current category, retain regional product URLs and do not display prices.
+Published pricing, options, specifications and FAQs are retained. `npm run content` runs this enhancement last.
+`python3 scripts/verify-product-details.py` checks complete card coverage, regional links, images, anchors and regeneration.
 With a local Worker running, `node scripts/verify-product-details.mjs` checks representative desktop/mobile
-pages and that navigation targets remain below the live header; set `PRODUCT_TEST_URL` for another preview.
+pages, actual image loads (including the original related-product cards), bottom placement and navigation
+below the live header; set `PRODUCT_TEST_URL` for another preview.
 
 ## Secrets / owner settings
 - Shipping: carts containing cotton configurator cards use the site's own estimated rates, not a carrier quote.

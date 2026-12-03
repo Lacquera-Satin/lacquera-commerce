@@ -20,6 +20,17 @@ Object.assign(words,{'Printing':'Impression','Add a finish':'Ajouter une finitio
 'Upload artwork':'Importer une création','Foil, impression, edges and more':'Dorure, relief, tranches et plus',
 'Ink & coverage guidance':'Conseils sur les encres et les aplats','On the design':'Sur le visuel','On the whole card':'Sur toute la carte'});
 Object.assign(words,{
+'Explore more':'À découvrir','More to print':'D’autres idées à imprimer',
+'Discover other printed pieces for your project.':'Découvrez d’autres imprimés pour votre projet.','Explore product →':'Découvrir le produit →',
+'Cards & postcards':'Cartes et cartes postales','Stickers & labels':'Autocollants et étiquettes','Flyers & brochures':'Dépliants et brochures',
+'Card sleeves, envelopes & invitations':'Étuis pour cartes, enveloppes et invitations',
+'Invitation Cards':'Cartes d’invitation','Logo Stickers':'Autocollants avec logo','Flyers':'Dépliants','Card Sleeves':'Étuis pour cartes',
+'Weddings, birthdays, corporate events, launches and save-the-dates.':'Mariages, anniversaires, événements professionnels, lancements et annonces.',
+'Packaging seals, bags, boxes, coffee cups and giveaways.':'Fermetures d’emballages, sacs, boîtes, gobelets et cadeaux promotionnels.',
+'Events, promotions, handouts, price lists and leaflets.':'Événements, promotions, documents à distribuer et listes de prix.',
+'Business cards, product cards, membership cards and presentation pieces.':'Cartes de visite, fiches produit, cartes de membre et supports de présentation.'
+});
+Object.assign(words,{
 'A metallic accent':'Un accent métallique','An uninked impression':'Une impression sans encre','A raised detail':'Un détail en relief','Colour in the profile':'Couleur sur la tranche','Two surfaces, joined':'Deux surfaces assemblées','A different silhouette':'Une silhouette différente','Metallic detail, in colour':'Un détail métallique coloré','Gloss with dimension':'Un brillant en relief','A selective gloss':'Un brillant sélectif','A clear dimensional accent':'Un accent transparent en relief','A fine cut outline':'Un contour finement découpé','A digital connection':'Une connexion numérique','A precise surface mark':'Une marque précise en surface','A recessed metal detail':'Un détail creusé dans le métal','Colour on a rigid surface':'De la couleur sur une surface rigide','A deliberate colour layer':'Une couche de couleur choisie','An overall colour direction':'Une teinte générale','Each card, identified':'Une identification pour chaque carte','Variable identifiers':'Identifiants variables',
 'No ink':'Sans encre','1 spot colour':'1 couleur Pantone','2 spot colours':'2 couleurs Pantone','3 spot colours':'3 couleurs Pantone','No printed colour':'Sans couleur imprimée','Full-colour printing':'Impression quadrichromie','Screen colour':'Couleur sérigraphiée',
 'Submit to the studio to save your brief and chat here, or open WhatsApp / email to send it through your preferred app.':'Envoyez votre descriptif au studio ici, ou utilisez WhatsApp ou votre messagerie.','Your file has not been uploaded. Remove it and share a link or send it later.':'Votre fichier n’a pas été importé. Retirez-le et partagez un lien ou envoyez-le plus tard.','Could not save your cart. Please check browser storage and try again.':'Impossible d’enregistrer votre panier. Vérifiez le stockage du navigateur et réessayez.','Artwork links must start with https://.':'Les liens vers les créations doivent commencer par https://.'
