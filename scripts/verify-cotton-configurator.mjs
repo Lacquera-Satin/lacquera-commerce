@@ -85,7 +85,7 @@ try {
     await checkCompactHeading(page);
     assert.equal(await page.locator('.cfg-cotton-card').count(),6);
     assert.equal(await page.locator('[name=material]').inputValue(),'cotton');
-    assert.equal(await page.locator('[data-price-total]').innerText(),'Let’s confirm');
+    assert.equal(await page.locator('[data-price-total]').innerText(),'$56.00');
     assert.equal(await page.locator('.cfg-cotton-number').count(),0);
     assert.equal(await page.locator('.cfg-cotton-options .is-required').count(),4);
     assert.equal(await page.locator('[data-cfg-panel=finishes] .cfg-requirement').innerText(),'Optional');

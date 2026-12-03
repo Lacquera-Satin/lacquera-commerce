@@ -68,6 +68,10 @@ The desktop left column is sticky only through the fifth panel and scrolls inter
 when necessary so price/artwork controls cannot be clipped; mobile uses normal document flow,
 with the five option panels before the full quotation and artwork actions.
 Reset selections clears options and artwork state within the selected material, retaining the French locale.
+Cotton stock and finishing use the supplied workbook rates in `public/cotton-pricing.js`, with a single
+12% markup before rounding the configured product total. Unsupported combinations still need a quote.
+Sticker quotes require an explicit combined-quantity tier; coated-paper gloss/matte film is included,
+and sparkle film is unavailable. Shipping and tax do not receive the product markup.
 The cotton preview fits its entire 3D card and shadow inside a reserved stage between the label and flip
 controls. Size/viewport changes recompute the scale; every flip and gentle hover tilt stays inside that
 stage without changing the card's aspect ratio. Switching material restores the original preview DOM.

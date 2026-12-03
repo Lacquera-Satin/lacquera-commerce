@@ -10,16 +10,26 @@ if '/configure-fr.js' not in page:
     page = page.replace('</body>', '<script src="/configure-fr.js?v=1" defer></script></body>', 1)
 page = re.sub(r'/configure-simple\.css\?v=\d+', '/configure-simple.css?v=5', page)
 page = re.sub(r'/configure-fr\.js\?v=\d+', '/configure-fr.js?v=4', page)
-for asset, version in [('pricing.js', 36), ('configure.js', 40), ('configure-simplify.js', 49), ('configure-pay.js', 46), ('project-start.js', 37)]:
+if '/cotton-pricing.js' not in page:
+    assert '<script src="/pricing.js' in page, 'Missing configurator pricing dependency'
+    page = page.replace('<script src="/pricing.js', '<script src="/cotton-pricing.js?v=1" defer></script><script src="/pricing.js', 1)
+for asset, version in [('pricing.js', 37), ('configure.js', 40), ('configure-simplify.js', 49), ('configure-pay.js', 46), ('project-start.js', 37)]:
     page = re.sub(re.escape('/' + asset) + r'\?v=\d+', '/' + asset + '?v=' + str(version), page)
 path.write_text(page)
 
 checkout = path.parents[1] / 'checkout/index.html'
-checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=52', checkout.read_text())
+checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=53', checkout.read_text())
 checkout_html = re.sub(r'/shop/shop\.css\?v=\d+', '/shop/shop.css?v=45', checkout_html)
 checkout.write_text(checkout_html)
 admin = path.parents[1] / 'admin/index.html'
 admin.write_text(re.sub(r'/admin/admin\.js\?v=\d+', '/admin/admin.js?v=50', admin.read_text()))
+
+for shop_page in path.parents[1].rglob('index.html'):
+    html = shop_page.read_text()
+    version = 53 if shop_page.parent.name == 'checkout' else 46
+    refreshed = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=' + str(version), html)
+    if refreshed != html:
+        shop_page.write_text(refreshed)
 
 # Only refresh existing French links; avoid rebuilding unrelated region pages.
 for page_path in (path.parents[1] / 'fr').rglob('index.html'):
