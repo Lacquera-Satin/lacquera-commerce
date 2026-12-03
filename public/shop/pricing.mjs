@@ -349,8 +349,10 @@ function quoteSticker(c, p, sel) {
   const errors = [], warnings = [], lines = [];
   const mat = s.materials.find(m => m.id === sel.material && pr.materials.allow.includes(m.id));
   if (!mat) return {errors: ['Choose a material.'], lines, warnings};
-  const qty = Number(sel.qty), designs = Math.max(1, Math.min(50, parseInt(sel.designs) || 1));
+  const qty = Number(sel.qty), designs = sel.designs == null ? 1 : Number(sel.designs);
   if (!pr.quantities.allow.includes(qty)) errors.push(`Choose ${pr.quantities.allow.join(', ')} per design.`);
+  if (!Number.isSafeInteger(designs) || designs < 1 || designs > 50) errors.push('Choose between 1 and 50 designs.');
+  if (errors.length) return {errors, warnings, lines};
   let w, h, label, sheet = false;
   if (sel.size === 'custom') {
     w = +sel.custom?.w; h = sel.shape === 'circle' ? w : +sel.custom?.h; label = sel.shape === 'circle' ? `${w} mm diameter` : `${w} × ${h} mm`;
@@ -364,11 +366,13 @@ function quoteSticker(c, p, sel) {
   }
 
   const area = (w * h) / 1e6, total = qty * designs;
-  const tiers = Object.keys(s.coef).map(Number).sort((a, b) => a - b);
-  const tier = tiers.filter(t => t <= total).pop() || tiers[0];
+  if (s.coef[String(total)] == null) {
+    errors.push('This total quantity needs a custom quotation. Please contact us.');
+    return {errors, warnings, lines, qty: total};
+  }
   const rate = s.bands[mat.band].rate;
   const shape = {square: 'square corners', rounded: 'rounded corners', circle: 'circle', custom: 'custom shape'}[sel.shape] || '';
-  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: round2(area * total * rate * s.coef[String(tier)])});
+  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: round2(area * total * rate * s.coef[String(total)])});
   if (sel.lamination && sel.lamination !== 'none') {
     if (!mat.laminate) errors.push('Only coated paper can be laminated. Choose Coated Paper 128 or 157 gsm.');
     else lines.push({label: {gloss: 'Gloss', matte: 'Matte', sparkle: 'Sparkle'}[sel.lamination] + ' lamination', amount: null});
