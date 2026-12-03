@@ -62,10 +62,10 @@ ignored, duplicate submit returns the same order, Stripe webhook rejects bad sig
 Pages checked in Chromium at 1440 px and 390 px: no JS errors; configurator, finishes, cart, checkout render.
 
 ## Secrets / owner settings
-- Shipping: configured free-shipping thresholds or `zones[].rates` still apply. Otherwise checkout requests a 4PX
-  estimate using the combined paper weight plus 300 g packaging once per parcel, rounded up to whole grams.
-  Stickers use 157 g/m²; other supported paper products use their catalog weight. Unsupported weights or unavailable
-  rates block ordering. The 4PX response is a total CNY fee, not a country-specific price per unit of weight.
+- Shipping: carts containing cotton configurator cards use the site's own estimated rates, not a carrier quote.
+  Combined paper weight includes 300 g packaging once; stickers use 157 g/m². Billable weight rounds up to 50 g,
+  with a 3 kg maximum. Parcel dimensions are unavailable, so volumetric weight is not included. Unsupported
+  destinations or weights block the quote. Other carts retain their existing free-shipping, zone-rate and 4PX paths.
 - Checkout artwork: PDF, PNG and JPEG files up to 4 MiB each are stored in D1. Front and optional back files and
   notes are associated with the order; authenticated administrators can download them from the order list.
 - Stripe (optional): Cloudflare secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`; webhook endpoint

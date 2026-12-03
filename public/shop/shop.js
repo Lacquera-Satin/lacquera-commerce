@@ -313,6 +313,7 @@ async function initCheckout() {
     });
   }
   function baseShipping(subtotal) {
+    if (cart.get().some(it => it.id === 'card-config' && window.LacqueraCatalog?.papers.some(p => p.id === it.sel?.paper && p.family === 'cotton'))) return null;
     const s = settings.shipping;
     const speed = form.elements.speed?.value || 'standard';
     if (speed === 'standard' && s.freeOver && subtotal >= s.freeOver) return 0;
@@ -341,9 +342,10 @@ async function initCheckout() {
     timer=setTimeout(async()=>{
       try{
         const res=await fetch('/api/shop/freight',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-        if(!res.ok)throw Error('Unable to retrieve the shipping rate.');
-        const data=await res.json();if(!data.quote)throw Error('Shipping cannot be calculated for this selection.');if(key===freightKey)freight=data.quote;
-      }catch{if(key===freightKey)freightError='Shipping quote unavailable.';}
+        const data=await res.json();
+        if(!res.ok)throw Error(data.error||'Unable to retrieve the shipping rate.');
+        if(key===freightKey)freight=data.quote;
+      }catch(error){if(key===freightKey)freightError=error.message||'Shipping quote unavailable.';}
       if(key===freightKey){freightPending=false;render();}
     },400);
   }
@@ -361,7 +363,7 @@ async function initCheckout() {
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
     freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
-    freightNote.textContent=freightPending?'Calculating shipping…':freightError||(freight?'4PX '+freight.channel+' · '+freight.weight+' g estimated, including 300 g packaging':ship==null?(waiting?'Enter your postal code for shipping.':'Shipping billed separately after proof.'):'');
+    freightNote.textContent=freightPending?'Calculating shipping…':freightError||(freight?(freight.source==='site'?'Site shipping estimate':'4PX '+freight.channel)+' · '+freight.weight+' g estimated'+(freight.source==='site'?', including 300 g packaging; volumetric weight is not included':', including packaging'):ship==null?(waiting?'Enter your postal code for shipping.':'Shipping billed separately after proof.'):'');
     if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
@@ -493,7 +495,7 @@ async function initCheckout() {
     const err = $('#lqx-co-error'); err.hidden = true;
     if (lines().some(x => !x.q.ok)) { err.textContent = 'Remove or update the items that need attention before continuing.'; err.hidden = false; return; }
     if(form.elements.artwork.value==='upload'&&!uploadReady()){err.textContent='Finish uploading your artwork before continuing.';err.hidden=false;openUpload();return;}
-    if (!form.reportValidity() || freightPending || freightError || (shipping(lines().reduce((sum,x)=>sum+x.q.total,0))===null)) return;
+    if (!form.reportValidity() || freightPending || freightError) return;
     const fd = Object.fromEntries(new FormData(form));
     try { localStorage.setItem('lqx-buyer', JSON.stringify({name: fd.name, email: fd.email, country: fd.country, address: fd.address, city: fd.city, postcode: fd.postcode, phone: fd.phone})); } catch {}
     btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';

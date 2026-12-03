@@ -76,6 +76,9 @@ function shippingFor(country: string, speed: string, subtotal: number, freeOver:
 }
 
 type CartLine={id:string;sel:any};
+function hasCotton(items:CartLine[]):boolean {
+  return items.some(item=>item?.id===CONFIG_ID && (globalThis as any).LacqueraCatalog.papers.some((p:any)=>p.id===item.sel?.paper&&p.family==='cotton'));
+}
 export function paperMass(item:CartLine):number|null {
   const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
   let width=0,height=0,gsm=0,count=Number(s.qty);
@@ -83,7 +86,8 @@ export function paperMass(item:CartLine):number|null {
   if(item.id===CONFIG_ID){
     const paper=(globalThis as any).LacqueraCatalog.papers.find((v:any)=>v.id===s.paper);
     if(!paper||['metal','pvc','nfc'].includes(paper.family))return null;
-    gsm=Number(paper.paperProfiles?.find((profile:any)=>profile.name===s.surface)?.weight??paper.weight);count=Number(s.quantity)*Number(s.designs||1);
+    if(!Number.isSafeInteger(Number(s.quantity))||Number(s.quantity)<=0||!Number.isSafeInteger(Number(s.designs))||Number(s.designs)<=0)return null;
+    gsm=Number(paper.paperProfiles?.find((profile:any)=>profile.name===s.surface)?.weight??paper.weight);count=Number(s.quantity)*Number(s.designs);
     width=s.size==='square'?65.024:s.size==='standard'?88.9:Number(s.width);
     height=s.size==='square'?65.024:s.size==='standard'?50.8:Number(s.height);
     if(s.finishes?.includes('duplex'))return null;
@@ -97,15 +101,76 @@ export function paperMass(item:CartLine):number|null {
     width=Number(size?.w);height=Number(s.shape==='circle'?size?.w:size?.h);
     if(p.engine==='card')gsm=grams(group.variants.find((v:any)=>v.id===s.variant));
     else if(p.engine==='flyer')gsm=group.papers.find((v:any)=>v.id===s.paper)?.gsm;
-    else {gsm=157;count*=Math.max(1,Math.min(50,parseInt(s.designs)||1));}
+    else {
+      if(!Number.isSafeInteger(count)||count<=0||!Number.isSafeInteger(Number(s.designs))||Number(s.designs)<=0)return null;
+      gsm=157;count*=Number(s.designs);
+    }
   }
   const mass=width*height*gsm*count/1e6;
   return Number.isFinite(mass)&&width>0&&height>0&&gsm>0&&Number.isSafeInteger(count)&&count>0?mass:null;
 }
+function legacyPaperMass(item:CartLine):number|null {
+  const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
+  let area=0,gsm=0,count=Number(s.qty);
+  const grams=(variant:any)=>Number(/([0-9.]+)\s*gsm/i.exec(variant?.thickness||'')?.[1]);
+  if(item.id===CONFIG_ID){
+    const paper=(globalThis as any).LacqueraCatalog.papers.find((v:any)=>v.id===s.paper);
+    if(!paper||['metal','pvc','nfc'].includes(paper.family))return null;
+    gsm=Number(paper.weight);count=Number(s.quantity)*Number(s.designs||1);
+    area=s.size==='square'?65.024**2:s.size==='standard'?88.9*50.8:Number(s.width)*Number(s.height);
+    if(s.finishes?.includes('duplex'))return null;
+  }else if(p?.engine==='bc'){
+    gsm=grams(c.businessCards[p.line!].variants.find((v:any)=>v.id===s.variant));
+    area=s.size==='sq'?65.024**2:88.9*50.8;
+  }else if(p?.engine==='card'||p?.engine==='flyer'||p?.engine==='sticker'){
+    const group=p.engine==='card'?c.cards:p.engine==='flyer'?c.flyers:c.stickers;
+    const size=s.size==='custom'?s.custom:group.sizes.find((v:any)=>v.id===s.size);
+    area=Number(size?.w)*Number(s.shape==='circle'?size?.w:size?.h);
+    if(p.engine==='card')gsm=grams(group.variants.find((v:any)=>v.id===s.variant));
+    else if(p.engine==='flyer')gsm=group.papers.find((v:any)=>v.id===s.paper)?.gsm;
+    else {gsm=Number(/([0-9.]+)\s*gsm/i.exec(group.materials.find((v:any)=>v.id===s.material)?.name||'')?.[1]);count*=Number(s.designs||1);}
+  }
+  const mass=area*gsm*count/1e6;
+  return Number.isFinite(mass)&&mass>0&&count>0&&area>0?mass:null;
+}
+
+export function siteFreightCny(grams:number,country:string) {
+  if(!Number.isFinite(grams)||grams<=0||!settings.countries.some(c=>c.code===country&&c.code!=='OTHER'))return null;
+  const weight=Math.max(50,Math.ceil(grams/50)*50);
+  if(weight>3000)return null;
+  const bands=[{below:100,rate:162,fee:25},{below:200,rate:161,fee:25},
+    {below:340,rate:163,fee:27},{below:450,rate:163,fee:28},
+    {below:700,rate:164,fee:38},{below:1000,rate:163,fee:38},
+    {below:2000,rate:163,fee:38},{below:3001,rate:163,fee:38}];
+  const band=bands.find(b=>weight<b.below)!;
+  const cny=Math.round((weight*band.rate+band.fee*1000)*(country==='US'?100:105)/1000)/100;
+  return {weight,cny};
+}
 async function cartFreight(env:ShopEnv,items:CartLine[],country:string,postcode:string){
-  if(!Array.isArray(items)||!items.length||items.length>20||!/^[A-Z]{2}$/.test(country)||!postcode.trim())return null;
-  let weight=300;
-  for(const line of items){const grams=line&&paperMass(line);if(!grams)return null;weight+=grams;}
+  if(!Array.isArray(items)||!items.length||items.length>20)return null;
+  if(hasCotton(items)){
+    if(!postcode.trim())throw new HttpError(422,'Enter a postal code for shipping.');
+    let grams=300;
+    for(const line of items){
+      if(!line||typeof line.id!=='string')throw new HttpError(422,'Shipping cannot be calculated for this selection.');
+      const config=line.id===CONFIG_ID?priceConfig(line.sel):null;
+      const valid=config ? config.ok||config.errors[0]==='This selection needs a quotation first.' : !!PRODUCTS[line.id]&&quote(catalog,line.id,line.sel||{}).ok;
+      const mass=valid&&paperMass(line);
+      if(!mass)throw new HttpError(422,'Shipping cannot be calculated for this selection.');
+      grams+=mass;
+    }
+    const estimate=siteFreightCny(grams,country);
+    if(!estimate)throw new HttpError(422,'Shipping is unavailable for this destination or parcel weight.');
+    try{
+      const fx=await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY',{cf:{cacheTtl:3600,cacheEverything:true},signal:AbortSignal.timeout(7000)});
+      const rate=(await fx.json<{rates:{CNY:number}}>()).rates.CNY;
+      if(!fx.ok||!Number.isFinite(rate)||rate<=0)throw Error('Invalid exchange rate');
+      return {usd:Math.ceil(estimate.cny/rate*100)/100,weight:estimate.weight,channel:'Site estimate',source:'site'};
+    }catch(error){console.error('Site shipping exchange rate unavailable',error);throw new HttpError(503,'Shipping exchange rate is temporarily unavailable. Please try again.');}
+  }
+  if(!/^[A-Z]{2}$/.test(country))return null;
+  let weight=50;
+  for(const line of items){const grams=line&&legacyPaperMass(line);if(!grams)return null;weight+=grams;}
   weight=Math.ceil(weight);if(weight>=1000000)return null;
   try{
     const [rates,fx]=await Promise.all([estimateFreight(env,{country_code:country,recipient_post_code:postcode,weight:String(weight),cargocode:'P'}),
@@ -113,7 +178,7 @@ async function cartFreight(env:ShopEnv,items:CartLine[],country:string,postcode:
     const rate=(await fx.json<{rates:{CNY:number}}>()).rates.CNY;
     const best=rates?.filter(r=>r.cny>0).sort((a,b)=>a.cny-b.cny)[0];
     if(!best||!fx.ok||!(rate>0))throw Error();
-    return {usd:Math.ceil(best.cny/rate*100)/100,weight,channel:best.channel,days:best.days};
+    return {usd:Math.ceil(best.cny/rate*100)/100,weight,channel:best.channel,days:best.days,source:'4px'};
   }catch{console.error('Freight quote unavailable');throw new HttpError(503,'4PX rates are temporarily unavailable. Please try again.');}
 }
 
@@ -171,6 +236,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientId)) throw new HttpError(400, 'Invalid checkout request. Please reload the page.');
   const requestHash = await sha(clientId);
   const requestDigest = await sha(JSON.stringify(b));
+  if(Array.isArray(b.items)&&b.items.length>20&&hasCotton(b.items))throw new HttpError(400,'Please split this order into smaller carts.');
   const items = Array.isArray(b.items) ? b.items.slice(0, 20) : [];
   if (!items.length) throw new HttpError(400, 'Your cart is empty.');
 
@@ -195,11 +261,13 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const threshold = await db.prepare("SELECT value FROM studio_settings WHERE key='free_shipping'").first<{value:string}>();
   const freeOver = threshold ? (threshold.value ? Number(threshold.value) : null) : (settings.shipping.freeOver as number | null);
   if (freeOver !== null && (!Number.isFinite(freeOver) || freeOver <= 0)) throw new HttpError(503, 'Shipping settings are unavailable. Please contact the studio.');
-  let ship = shippingFor(customer.country, customer.speed, subtotal, freeOver);
+  const cotton=hasCotton(items);
+  let ship = cotton ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
   let freight=null;
   if(ship===null){freight=await cartFreight(env,items,customer.country,customer.postcode);if(freight)ship=freight.usd;}
-  if(ship===null)throw new HttpError(422,'Shipping cannot be calculated for this selection. Please contact the studio.');
+  if(cotton&&ship===null)throw new HttpError(422,'Shipping cannot be calculated for this selection. Please contact the studio.');
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
+  if (cotton && (b.expectedTotal === undefined || b.expectedShipping === undefined)) throw new HttpError(409, 'Please review your shipping quote before ordering.');
   if (b.expectedTotal !== undefined && (typeof b.expectedTotal !== 'number' || !Number.isFinite(b.expectedTotal) || Math.round(b.expectedTotal*100)!==Math.round(total*100))) throw new HttpError(409, 'Shipping or pricing changed. Please reload checkout and review the total.');
   if (b.expectedShipping !== undefined && (b.expectedShipping !== null && (typeof b.expectedShipping !== 'number' || !Number.isFinite(b.expectedShipping)) || b.expectedShipping !== ship)) throw new HttpError(409, 'Shipping changed. Please reload checkout and review the delivery terms.');
   const mode = b.mode === 'pay' ? 'pay' : 'proof';
@@ -231,7 +299,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}`, ...p.q.lines.map((l: any) => `   - ${l.label}: ${l.amount == null ? 'price at proof' : money(l.amount)}`)]),
     ...priced.filter(p => p.id === CONFIG_ID).flatMap(p => [p.sel?.tone ? `Paper colour: ${str(p.sel.tone, 80)}` : '', p.sel?.artworkLink ? `Artwork link: ${str(p.sel.artworkLink, 500)}` : '', p.sel?.notes ? `Project notes: ${str(p.sel.notes, 2000)}` : ''].filter(Boolean)),
     `Products: ${money(subtotal)}`,
-    `Shipping (${freight ? "4PX "+freight.channel+" / "+freight.weight+" g" : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
+    `Shipping (${freight ? (freight.source==='site' ? 'Site estimate' : '4PX '+freight.channel)+" / "+freight.weight+" g" : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
     `Total due now: ${money(total)}${quoted || ship == null ? ' (known items only; the rest is billed after proof)' : ''}`,
     '',
     `Ship to: ${customer.name}, ${customer.address}, ${customer.city} ${customer.postcode}, ${customer.country}${customer.phone ? ' · ' + customer.phone : ''}`,
