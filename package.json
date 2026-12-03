@@ -10,7 +10,7 @@
     "dev": "wrangler dev --ip 127.0.0.1 --port 8788 --inspector-port 0",
     "build": "wrangler deploy --dry-run --outdir dist",
     "deploy": "wrangler deploy",
-    "content": "python3 scripts/build-commerce.py && python3 scripts/build-cotton-review.py && python3 scripts/refine-studio.py && python3 scripts/build-portable.py && python3 scripts/build-showroom.py && python3 scripts/english-interface.py && python3 scripts/build-redesign.py && python3 scripts/apply-v41.py && python3 scripts/build-editorial-content.py",
+    "content": "python3 scripts/build-commerce.py && python3 scripts/build-cotton-review.py && python3 scripts/refine-studio.py && python3 scripts/build-portable.py && python3 scripts/build-showroom.py && python3 scripts/english-interface.py && python3 scripts/build-redesign.py && python3 scripts/apply-v41.py && python3 scripts/build-editorial-content.py && python3 scripts/build-product-details.py",
     "check": "tsc --noEmit",
     "audit:version": "node scripts/audit-current-version.mjs",
     "audit:catalog": "python3 scripts/audit-price-books.py",

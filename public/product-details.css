@@ -1,0 +1,32 @@
+.pd-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.pd-nav{border-top:1px solid #dedbd4;border-bottom:1px solid #dedbd4;background:#fff}
+.pd-nav .pd-wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:thin}
+.pd-nav a{flex:none;padding:18px 0;color:#34312e;text-decoration:none;font-size:14px}
+.pd-nav a:hover,.pd-nav a:focus-visible{color:#8b623b;text-decoration:underline}
+.pd-section{padding:72px 0;border-top:1px solid #dedbd4;color:#252525}
+.pd-section,#price,#specs,#options,#faq,#finish-details,#finish-combinations,#finish-faq{scroll-margin-top:100px}
+.pd-section h2{font:500 clamp(30px,3vw,42px)/1.1 Georgia,serif;margin:0 0 18px}
+.pd-section h3{font-size:18px;margin:0 0 12px}
+.pd-section p,.pd-section li{line-height:1.75;color:#5a5855}
+.pd-section p{max-width:70ch}
+.pd-section ul{padding-left:20px;margin:0 0 22px}
+.pd-kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#8b623b!important;margin:0 0 12px}
+.pd-columns{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.pd-overview-image{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#f1eee8}
+.pd-link{display:inline-block;color:#79522e;text-decoration:underline;text-underline-offset:4px;margin-top:12px}
+.pd-cases,.pd-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0}
+.pd-case,.pd-related-card{color:inherit;text-decoration:none;min-width:0}
+.pd-case img,.pd-related-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#f1eee8}
+.pd-case span{display:block;margin-top:12px;font-weight:600}
+.pd-case:hover span,.pd-related-card:hover h3{text-decoration:underline}
+.pd-related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pd-related-card h3{margin:12px 0 6px}
+.pd-related-card p{font-size:14px;margin:4px 0}
+@media(max-width:700px){
+  .pd-wrap{width:calc(100% - 36px)}
+  .pd-nav .pd-wrap{gap:22px}
+  .pd-section{padding:48px 0}
+  .pd-section,#price,#specs,#options,#faq,#finish-details,#finish-combinations,#finish-faq{scroll-margin-top:220px}
+  .pd-columns{grid-template-columns:1fr;gap:24px}
+  .pd-cases,.pd-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+}
