@@ -45,13 +45,6 @@ export default {
       const {grams,country,inclusiveUpperBounds}=await request.json<{grams:number;country:string;inclusiveUpperBounds?:boolean}>();
       return Response.json({quote:siteFreightCny(grams,country,inclusiveUpperBounds)});
     }
-    if (url.pathname === '/test/confirm-cotton' && request.method === 'POST') {
-      const {paper,size,quantity,confirmed}=await request.json<{paper:string;size:string;quantity:string;confirmed:boolean}>();
-      const variant=(globalThis as any).LacqueraPrices.variants[paper];
-      variant.confirmed=confirmed;
-      if(confirmed)variant.tables[size]={[quantity]:100};
-      return Response.json({ok:true});
-    }
     if (url.pathname === '/test/outbox') return Response.json(await env.DB.prepare('SELECT recipient,text FROM test_outbox ORDER BY id').all());
     if (url.pathname.startsWith('/api/studio/')) return handleStudio(request, env, request.headers.get('x-test-admin')==='true'?{email:'admin@example.invalid'}:null);
     if (url.pathname.startsWith('/api/shop/')) {

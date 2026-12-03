@@ -25,7 +25,7 @@ for (const [id, p] of Object.entries(P.PRODUCTS)) {
       const qs = [...new Set(line.variants.flatMap(v => v.quantities))].sort((a, b) => a - b);
       r.tables.push({title: sz === 'sq' ? 'Square 2.56 × 2.56 in' : sz === 'std' ? 'Standard 3.5 × 2 in' : (p.line === 'pvc' ? '85.5 × 54 mm' : p.line === 'metal' ? 'Any of the three metal sizes' : 'Standard 3.5 × 2 in or square'),
         note: p.line === 'cotton' ? 'Includes one letterpress ink colour on the front.' : p.line === 'metal' ? 'Includes laser engraving.' : (p.line === 'laminated' ? 'Lamination included. Full colour both sides.' : p.line === 'fine' ? 'Full colour both sides.' : 'Full colour, rounded corners.'),
-        cols: r.variants.map(v => v.name), rows: qs.map(qn => [qn, ...line.variants.map(v => v.quantities.includes(qn) ? t(id, {...d, variant: v.id, size: sz, qty: qn, surface: P.options(c, id, {...d, variant: v.id}).surfaces[0], finishes: p.line === 'metal' ? d.finishes : {}, corners: ['pvc', 'metal'].includes(p.line) ? 'rounded' : 'square'}) : null)])});
+        cols: r.variants.map(v => v.name), rows: qs.map(qn => [qn, ...line.variants.map(v => v.quantities.includes(qn) ? t(id, {...d, variant: v.id, size: p.line === 'cotton' ? 'std' : sz, qty: qn, surface: P.options(c, id, {...d, variant: v.id}).surfaces[0], finishes: p.line === 'metal' ? d.finishes : {}, corners: ['pvc', 'metal'].includes(p.line) ? 'rounded' : 'square'}) : null)])});
     }
     const fv = line.variants.find(v => v.id === d.variant);
     r.finishes = Object.entries(line.availability).filter(([f]) => f !== 'backPrint').map(([f, a]) => ({id: f, name: c.finishText[f]?.name || f, text: c.finishText[f]?.text || '', on: line.variants.filter(v => a[v.id]?.state === 'yes').map(v => P.variantName(p.line, v))}));

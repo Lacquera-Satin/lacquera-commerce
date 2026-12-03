@@ -1,5 +1,5 @@
 // Lacquera shop v42 client: mega menu, search, cart, product configurator, checkout.
-import * as P from '/shop/pricing.mjs?v=42';
+import * as P from '/shop/pricing.mjs?v=43';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const REG = document.documentElement.dataset, REGSYM = {GBP: '£', AUD: 'A$', CAD: 'C$'};
@@ -196,7 +196,7 @@ async function initConfigurator() {
       h += field('Material', o.materials.length > 4 ? select('material', o.materials.map(m => ({v: m.id, t: m.name})), sel.material) : `<div class="lqx-pills">${o.materials.map(m => pill('material', m.id, esc(m.name), sel.material === m.id)).join('')}</div>`);
       h += qtyBlock(o);
       h += field('Number of designs', `<input type="number" name="designs" min="1" max="50" value="${sel.designs}" style="max-width:120px">`, 'price uses the total across all designs');
-      if (o.laminations.length > 1) h += `<details class="lqx-more"${sel.lamination !== 'none' ? ' open' : ''}><summary>Lamination (optional)</summary>${field('', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l, {none: 'None', gloss: 'Gloss', matte: 'Matte', sparkle: 'Sparkle'}[l], sel.lamination === l)).join('')}</div>`)}<p class="lqx-note">Lamination is priced by the studio with your proof.</p></details>`;
+      if (o.laminations.length > 1) h += `<details class="lqx-more"${sel.lamination !== 'none' ? ' open' : ''}><summary>Lamination (optional)</summary>${field('', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l, {none: 'None', gloss: 'Gloss', matte: 'Matte'}[l], sel.lamination === l)).join('')}</div>`)}<p class="lqx-note">Gloss and matte lamination are included at no extra charge.</p></details>`;
     }
     if (prod.engine === 'sleeve') {
       h += field('Project details', `<div class="lqx-pills">${o.variants.map(v => pill('option', v, esc(v), sel.option === v)).join('')}</div>`, 'Custom dimensions, paper and finishing are confirmed with the proof');
@@ -253,7 +253,7 @@ async function initCheckout() {
     try {
       await import('/catalog.js');
       await import('/retail-prices.js');
-      await import('/pricing.js?v=36');
+      await import('/pricing.js?v=37');
       configPricing = window.LacqueraPricing;
     } catch (error) {
       console.error('Unable to load card pricing', error);

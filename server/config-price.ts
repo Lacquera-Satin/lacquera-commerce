@@ -4,6 +4,8 @@ import '../public/catalog.js';
 // @ts-ignore
 import '../public/retail-prices.js';
 // @ts-ignore
+import '../public/cotton-pricing.js';
+// @ts-ignore
 import '../public/pricing.js';
 
 export const CONFIG_ID = 'card-config';

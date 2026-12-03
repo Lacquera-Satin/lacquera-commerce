@@ -23,7 +23,7 @@ for(const [grams,cny] of [[100,41.2],[200,57.2],[450,101.35],[700,152.8],[3000,5
 for(const [grams,country] of [[0,'US'],[-1,'US'],[3000.01,'US'],[100,'OTHER'],[100,'ZZ'],[100,'']])
   assert.equal(await calc(grams,country),null);
 
-const browser=await chromium.launch({channel:'chromium'});
+const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL || 'chromium'});
 try{
   const page=await browser.newPage();
   await page.goto(base+'/configure/?material=cotton',{waitUntil:'networkidle'});
@@ -59,16 +59,15 @@ try{
 
   const customer={email:'test@example.invalid',name:'Test',country:'US',address:'Test',city:'Test',postcode:'10001'};
   const order=(extra={})=>post('/api/shop/order',{clientId:randomUUID(),customer,items,expectedShipping:estimate.usd,...extra},{'x-test-stripe':'true'});
-  await post('/test/confirm-cotton',{paper:sel.paper,confirmed:false});
-  assert.equal((await order({mode:'pay',expectedTotal:100+estimate.usd})).status,400);
-
-  // Only the local fixture marks a synthetic cotton price as confirmed.
-  await post('/test/confirm-cotton',{paper:sel.paper,size:sel.size,quantity:String(sel.quantity),confirmed:true});
-  assert.equal((await order({mode:'pay',expectedTotal:100+estimate.usd+1})).status,409);
-  const paid=await order({mode:'pay',expectedTotal:100+estimate.usd});
+  const price=await page.evaluate(s=>window.LacqueraPricing.calculate(s),sel);
+  assert.equal(price.complete,true,JSON.stringify(price));
+  assert.equal((await order({mode:'pay',expectedTotal:price.subtotal+estimate.usd+1})).status,409);
+  const pendingItems=[{...item,sel:{...sel,front:'1',back:'1'}}];
+  assert.equal((await post('/api/shop/order',{clientId:randomUUID(),customer,items:pendingItems,mode:'pay',expectedShipping:estimate.usd,expectedTotal:price.subtotal+estimate.usd},{'x-test-stripe':'true'})).status,400);
+  const paid=await order({mode:'pay',expectedTotal:price.subtotal+estimate.usd});
   assert.equal(paid.status,201,await paid.clone().text());
   const result=await paid.json();
-  assert.equal(result.total,Math.round((100+estimate.usd)*100)/100);
+  assert.equal(result.total,Math.round((price.subtotal+estimate.usd)*100)/100);
   assert.equal(Number(new URL(result.payUrl).searchParams.get('cents')),Math.round(result.total*100));
   const paypal=await post('/api/shop/order',{clientId:randomUUID(),customer,items,mode:'pay',provider:'paypal',expectedShipping:estimate.usd,expectedTotal:result.total},{'x-test-paypal':'true'});
   assert.equal(paypal.status,201,await paypal.clone().text());
@@ -80,8 +79,6 @@ try{
   const thread=await fetch(base+'/api/studio/admin/threads/'+saved.thread_id,{headers:{'x-test-admin':'true'}});
   assert.match((await thread.json()).thread.context,new RegExp(`Shipping \\(Site estimate.*\\): \\$${estimate.usd.toFixed(2).replace('.', '\\.')}`));
 
-  const prices=await (await fetch(base+'/retail-prices.js')).text();
-  await page.route('**/retail-prices.js',route=>route.fulfill({contentType:'application/javascript',body:prices+`;window.LacqueraPrices.variants[${JSON.stringify(sel.paper)}].confirmed=true;window.LacqueraPrices.variants[${JSON.stringify(sel.paper)}].tables[${JSON.stringify(sel.size)}]={[${JSON.stringify(String(sel.quantity))}]:100};`}));
   await page.evaluate(item=>localStorage.setItem('lqx-cart-v1',JSON.stringify([{...item,key:'test',name:'Cotton card'}])),item);
   await page.setExtraHTTPHeaders({'x-test-stripe':'true','x-test-ip':randomUUID()});
   await page.goto(base+'/checkout/',{waitUntil:'networkidle'});

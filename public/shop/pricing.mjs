@@ -2,6 +2,8 @@
 // the checkout page and the Worker (server/shop.ts) so the price a customer
 // pays is always recomputed from catalog.json on the server.
 
+import '../cotton-pricing.js';
+
 export const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
 const money = n => '$' + n.toFixed(2);
 
@@ -184,7 +186,7 @@ function stickerOptions(c, p, sel) {
   const sizes = s.sizes.filter(z => pr.sizes.allow.includes(z.id) && (sel.shape !== 'circle' || z.w === z.h) && (z.sheet ? sel.shape === 'custom' : true));
   return {
     materials: mats, shapes, sizes, custom: pr.sizes.allow.includes('custom'), quantities: pr.quantities.allow,
-    laminations: pr.laminations.allow.filter(l => l === 'none' || mat.laminate), delivery: pr.delivery.allow, warning: mat.warning,
+    laminations: pr.laminations.allow.filter(l => l === 'none' || (mat.laminate && ['gloss', 'matte'].includes(l))), delivery: pr.delivery.allow, warning: mat.warning,
   };
 }
 
@@ -219,18 +221,29 @@ function quoteBC(c, p, sel) {
   if (!v) return {errors: ['Choose a card thickness.'], lines, warnings};
   const qty = Number(sel.qty);
   if (!v.quantities.includes(qty)) errors.push(`${variantName(p.line, v)} is sold in quantities of ${v.quantities.join(', ')}.`);
+  if (p.line === 'cotton' && !['std', 'sq'].includes(sel.size || 'std')) errors.push('Choose a supported card size.');
   const size = ['pvc', 'metal', 'cotton'].includes(p.line) ? 'any' : (sel.size || 'std');
-  const base = tableLookup(line.base[v.id]?.[size] || line.base[v.id]?.any, qty);
+  const cotton = globalThis.LacqueraCottonPricing;
+  const cottonBase = p.line === 'cotton' ? cotton.base(v.id, qty) : null;
+  const base = p.line === 'cotton' ? (cottonBase == null ? null : cottonBase * qty * cotton.markup) : tableLookup(line.base[v.id]?.[size] || line.base[v.id]?.any, qty);
   const sizeLabel = p.line === 'pvc' ? BC_SIZES.pvc : p.line === 'metal' ? (sel.metalSize || BC_SIZES.metal[0]) : BC_SIZES[sel.size || 'std'];
   lines.push({label: `${qty} × ${variantName(p.line, v)}${sel.surface ? ', ' + sel.surface : ''}, ${sizeLabel}`, amount: base});
   const find = f => line.finishPrices.filter(x => x.finish === f && x.variants.includes(v.id))
     .sort((a, b) => (b.size === size) - (a.size === size))[0];
-  const priceOf = (f, mult = 1) => { const e = find(f); const t = e && tableLookup(e.totals, qty); return t == null ? null : round2(t * mult); };
+  const cottonFinish = {hotFoil: 'foil', dieCut: 'diecut', laserCut: 'laser', paintedEdges: 'edge'};
+  const priceOf = (f, mult = 1) => {
+    if (p.line === 'cotton') {
+      const unit = cotton.finish(cottonFinish[f] || f, qty);
+      return unit == null ? null : unit * qty * mult * cotton.markup;
+    }
+    const e = find(f), t = e && tableLookup(e.totals, qty);
+    return t == null ? null : round2(t * mult);
+  };
   // letterpress ink colours
   if (p.line === 'cotton') {
-    const front = +sel.ink?.front || 0, back = +sel.ink?.back || 0;
-    if (front + back > 0) lines.push({label: `Letterpress ink: ${front} colour${front === 1 ? '' : 's'} front` + (back ? `, ${back} back` : ''), amount: priceOf('spot', front + back)});
-    if (front > 3 || back > 3) errors.push('Letterpress allows up to 3 ink colours per side.');
+    const front = Number(sel.ink?.front ?? 0), back = Number(sel.ink?.back ?? 0);
+    if (![front, back].every(n => Number.isInteger(n) && n >= 0 && n <= 3)) errors.push('Letterpress allows up to 3 ink colours per side.');
+    else if (front + back > 0) lines.push({label: `Letterpress ink: ${front} colour${front === 1 ? '' : 's'} front` + (back ? `, ${back} back` : ''), amount: front && back ? null : priceOf('spot', front + back)});
     const flood = sel.finishes?.flood;
     if (flood?.sides) {
       if (line.availability.flood?.[v.id]?.state !== 'yes') errors.push('Wilde paper is soft with an uneven surface, so full-bleed colour prints unevenly. Choose Montericca or Sumi.');
@@ -352,6 +365,8 @@ function quoteSticker(c, p, sel) {
   const qty = Number(sel.qty), designs = sel.designs == null ? 1 : Number(sel.designs);
   if (!pr.quantities.allow.includes(qty)) errors.push(`Choose ${pr.quantities.allow.join(', ')} per design.`);
   if (!Number.isSafeInteger(designs) || designs < 1 || designs > 50) errors.push('Choose between 1 and 50 designs.');
+  if (!pr.shapes.allow.includes(sel.shape)) errors.push('Choose an available sticker shape.');
+  if (sel.size === 'custom' && !pr.sizes.allow.includes('custom')) errors.push('Custom dimensions are not available for this product.');
   if (errors.length) return {errors, warnings, lines};
   let w, h, label, sheet = false;
   if (sel.size === 'custom') {
@@ -363,6 +378,7 @@ function quoteSticker(c, p, sel) {
     if (!z) return {errors: ['Choose a size.'], lines, warnings};
     w = z.w; h = z.h; label = z.label; sheet = z.sheet;
     if (sel.shape === 'circle' && w !== h) errors.push('Circles need a square size.');
+    if (sheet && sel.shape !== 'custom') errors.push('Sticker sheets require a custom shape.');
   }
 
   const area = (w * h) / 1e6, total = qty * designs;
@@ -372,10 +388,10 @@ function quoteSticker(c, p, sel) {
   }
   const rate = s.bands[mat.band].rate;
   const shape = {square: 'square corners', rounded: 'rounded corners', circle: 'circle', custom: 'custom shape'}[sel.shape] || '';
-  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: round2(area * total * rate * s.coef[String(total)])});
+  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: round2(area * total * rate * s.coef[String(total)] * 1.12)});
   if (sel.lamination && sel.lamination !== 'none') {
-    if (!mat.laminate) errors.push('Only coated paper can be laminated. Choose Coated Paper 128 or 157 gsm.');
-    else lines.push({label: {gloss: 'Gloss', matte: 'Matte', sparkle: 'Sparkle'}[sel.lamination] + ' lamination', amount: null});
+    if (!mat.laminate || !pr.laminations.allow.includes(sel.lamination) || !['gloss', 'matte'].includes(sel.lamination)) errors.push('Only gloss or matte lamination on coated paper is available.');
+    else lines.push({label: {gloss: 'Gloss', matte: 'Matte'}[sel.lamination] + ' lamination', amount: 0});
   }
   if (mat.warning) warnings.push(mat.warning);
   warnings.push('Stickers are laser cut, so light materials can show a faint warm edge.');
@@ -407,7 +423,7 @@ export function minPrice(catalog, id) {
   let best = null;
   const tryQ = s => { const q = quote(catalog, id, s); if (q.ok && !q.quoted.length && (best == null || q.total < best.total)) best = {total: q.total, qty: q.qty, sel: s}; };
   if (p.engine === 'bc') {
-    for (const v of catalog.businessCards[p.line].variants) for (const qn of v.quantities.slice(0, 1)) for (const sz of (['pvc', 'metal', 'cotton'].includes(p.line) ? ['any'] : ['std'])) tryQ({...d, variant: v.id, qty: qn, size: sz, finishes: p.line === 'metal' ? d.finishes : {}, ink: p.line === 'cotton' ? {front: 1, back: 0} : d.ink, corners: ['pvc', 'metal'].includes(p.line) ? 'rounded' : 'square'});
+    for (const v of catalog.businessCards[p.line].variants) for (const qn of v.quantities.slice(0, 1)) for (const sz of (['pvc', 'metal'].includes(p.line) ? ['any'] : ['std'])) tryQ({...d, variant: v.id, qty: qn, size: sz, finishes: p.line === 'metal' ? d.finishes : {}, ink: p.line === 'cotton' ? {front: 1, back: 0} : d.ink, corners: ['pvc', 'metal'].includes(p.line) ? 'rounded' : 'square'});
   } else if (p.engine === 'card') {
     for (const v of o.variants) for (const s of o.sizes) { const vv = catalog.cards.variants.find(x => x.id === v.id); const lam = catalog.cards.products.find(x => x.name === p.preset).laminations.allow.find(l => catalog.cards.laminationVariants[l].includes(v.id)); tryQ({...d, variant: v.id, size: s.id, qty: vv.quantities[0], lamination: lam, corners: 'square', finishes: {}}); }
   } else if (p.engine === 'flyer') {

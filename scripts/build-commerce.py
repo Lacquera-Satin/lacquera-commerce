@@ -140,7 +140,7 @@ for p in public.rglob('index.html'):
  if p.parent.name=='configure':
   panel='''<section id="live-price" class="live-price" aria-label="Configuration pricing"><span class="kicker" data-price-label></span><strong data-price-total></strong><p data-price-caption></p><label class="quick-quantity">Cards per design<select id="price-quantity" aria-label="Quick quantity selection"></select></label><details open><summary>Price breakdown <span>＋</span></summary><div data-price-lines></div></details><small>USD · tax and shipping excluded.<br>Final artwork and production suitability are reviewed before order confirmation.</small><a class="mini-link" href="/pricing/">How pricing works ↗</a></section>'''
   s=s.replace('<button type="button" class="reset-config"',panel+'<button type="button" class="reset-config"')
-  s=s.replace('<script src="/configure.js', '<script src="/retail-prices.js?v=13" defer></script><script src="/pricing.js?v=13" defer></script><script src="/configure.js')
+  s=s.replace('<script src="/configure.js', '<script src="/retail-prices.js?v=13" defer></script><script src="/cotton-pricing.js?v=1" defer></script><script src="/pricing.js?v=37" defer></script><script src="/configure.js')
   s=s.replace('65 × 65 mm','65.024 × 65.024 mm').replace('Surface preference','Paper texture / surface')
   s=s.replace('Choose the details. We’ll consider the paper,<br>artwork and finish together in your quotation.','Choose the details. See the price breakdown,<br>then send your configuration to the studio.')
  if 'data-print-kind' in s:s=s.replace('</body>','<script src="/print-prices.js?v=13" defer></script></body>')
