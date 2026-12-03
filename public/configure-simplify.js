@@ -79,46 +79,111 @@ function layoutCotton(){
  if(cotton===!!cottonLayout)return;
  if(!cotton){
   cottonLayout.headerObserver.disconnect();
-  for(const [node,anchor] of cottonLayout.moves)anchor.replaceWith(node);
+  cottonLayout.cleanups.forEach(cleanup=>cleanup());
+  for(const [node,anchor] of [...cottonLayout.moves].reverse())anchor.replaceWith(node);
   cottonLayout.workspace.remove();
   cottonLayout.cards.forEach(card=>card.remove());
   paper.open=cottonLayout.paperOpen;craftGroup.open=cottonLayout.craftOpen;
   document.body.classList.remove('cfg-cotton');cottonLayout=null;return;
  }
- const state={moves:[],cards:[],paperOpen:paper.open,craftOpen:craftGroup.open};
- const card=(parent,before,title,number)=>{
+ const state={moves:[],cards:[],cleanups:[],choices:[],paperOpen:paper.open,craftOpen:craftGroup.open};
+ const card=(parent,before,title,panel,requirement)=>{
   const box=make('section','cfg-cotton-card');
+  box.dataset.cfgPanel=panel;
   const heading=make('h3','cfg-cotton-heading',title);
-  heading.prepend(make('span','cfg-cotton-number',String(number)));
+  if(requirement)heading.append(make('span','cfg-requirement'+(requirement==='Required'?' is-required':''),requirement));
   box.append(heading);parent.insertBefore(box,before);state.cards.push(box);return box;
  };
  const move=(node,target)=>{const anchor=document.createComment('cotton layout');node.before(anchor);state.moves.push([node,anchor]);target.append(node);};
- const sizeCard=card(first,size,'Finished size',1);move(size,sizeCard);move(custom,sizeCard);
- const paperCard=card(paper,paper.children[1],'Paper',2);
+ const choices=(name,title)=>{
+  const select=field(name),label=select.closest('label'),tabIndex=select.tabIndex;
+  const group=make('fieldset','cfg-choice-group');group.append(make('legend','',title));
+  label.after(group);label.classList.add('cfg-native-control');label.setAttribute('aria-hidden','true');select.tabIndex=-1;
+  const sync=()=>{
+   const options=[...select.options];
+   if(group.dataset.options!==options.map(o=>o.value).join('|')){
+    group.querySelectorAll('label').forEach(e=>e.remove());
+    for(const option of options){
+     const choice=make('label','cfg-choice'),input=document.createElement('input');
+     input.type='radio';input.name='cfg-'+name;input.value=option.value;input.required=true;
+     const text=make('span','',option.textContent);
+     choice.append(input,text);group.append(choice);
+     input.addEventListener('change',()=>{if(input.checked){select.value=input.value;select.dispatchEvent(new Event('change',{bubbles:true}));}});
+    }
+    group.dataset.options=options.map(o=>o.value).join('|');
+   }
+   group.querySelectorAll('input').forEach(input=>{input.checked=input.value===select.value;input.disabled=select.disabled||options.find(o=>o.value===input.value).disabled;});
+  };
+  state.choices.push(sync);
+  state.cleanups.push(()=>{group.remove();label.classList.remove('cfg-native-control');label.removeAttribute('aria-hidden');select.tabIndex=tabIndex;});
+  sync();
+ };
+ const sizeCard=card(first,size,'Finished size','size','Required');move(size,sizeCard);move(custom,sizeCard);
+ const paperCard=card(paper,paper.children[1],'Paper','paper','Required');
  const corners=field('corners').closest('label');
  for(const node of [...paper.children])if(node!==paperCard&&node!==corners&&!node.matches('summary'))move(node,paperCard);
- const cornerCard=card(paper,null,'Corners',3);move(corners,cornerCard);
+ const paperDetails=make('details','cfg-paper-details');paperDetails.append(make('summary','','Paper details & materials'));paperCard.append(paperDetails);
+ for(const node of [$('#paper-hint'),paperCard.querySelector('.mini-link'),field('surface').closest('label'),tones.querySelector('.field-hint')])move(node,paperDetails);
+ const cornerCard=card(paper,null,'Corners','corners','Required');move(corners,cornerCard);choices('corners','Corners');
  const printPair=craft.querySelector('.field-pair'),printHint=$('#print-hint');
- const printCard=card(craft,printPair,'Printing',4);move(printPair,printCard);move(printHint,printCard);
- const finishCard=card(craft,printCard.nextSibling,'Additional finishes',5);
- const finishDetails=make('details','cfg-cotton-finishes'),finishSummary=make('summary','','Add a finish');
+ const printCard=card(craft,printPair,'Printing','printing','Required');move(printPair,printCard);move(printHint,printCard);
+ choices('front','Front');choices('back','Reverse');
+ const inkDetails=make('details','cfg-paper-details');inkDetails.append(make('summary','','Ink & coverage guidance'));printCard.append(inkDetails);move(printHint,inkDetails);
+ const finishCard=card(craft,printCard.nextSibling,'Additional finishes','finishes','Optional');
+ const finishDetails=make('details','cfg-cotton-finishes'),finishSummary=make('summary');
+ const finishIntro=make('span','cfg-finish-intro');finishIntro.append(make('strong','','Add a finish'),make('small','','Foil, impression, edges and more'));
+ const finishMark=make('span','cfg-finish-mark');finishMark.setAttribute('aria-hidden','true');
+ const finishSymbol=make('span','cfg-symbol','+');finishSymbol.setAttribute('aria-hidden','true');
+ finishSummary.append(finishMark,finishIntro,finishSymbol);
  finishDetails.append(finishSummary);finishCard.append(finishDetails);
  for(const node of [...craft.children])if(node!==printCard&&node!==finishCard&&!node.matches('.kicker,h2'))move(node,finishDetails);
+ const finishOptions=finishDetails.querySelector('.finish-options');
+ for(const [title,ids] of [['On the design',['foil','deboss','emboss','doming']],['On the whole card',['edge','duplex','diecut','laser']]]){
+  const group=make('div','cfg-finish-group'),grid=make('div','cfg-finish-grid');
+  group.append(make('h4','',title),grid);finishOptions.append(group);
+  for(const id of ids)move(finishOptions.querySelector(`[data-finish-option="${id}"]`),grid);
+  state.cleanups.push(()=>group.remove());
+ }
  const price=$('#live-price'),quick=price.querySelector('.quick-quantity');
- const quantityCard=card(price,price.firstChild,'Cards per design',6);
- move(quick,quantityCard);move(quantity,quantityCard);move(note,quantityCard);
- move(price,form);art.before(price);
- // Bound the sticky preview to the first five option cards, not the quotation.
+ const quantityCard=card(price,price.firstChild,'Quantity','quantity');
+ move(quick,quantityCard);move(quantity,quantityCard);move($('#custom-quantity'),quantityCard);move(note,quantityCard);
+ const preview=$('.config-preview'),specification=make('details','cfg-paper-details cfg-selected-details');
+ specification.append(make('summary','','Selected specification'));preview.querySelector('.preview-summary').before(specification);
+ move(preview.querySelector('.preview-summary'),specification);state.cleanups.push(()=>specification.remove());
+ const previewTools=make('div','cfg-preview-tools');specification.before(previewTools);previewTools.append(specification);
+ move($('#reset-config'),previewTools);state.cleanups.push(()=>previewTools.remove());
+ move(price,preview);
+ const breakdown=price.querySelector('details'),priceOpen=breakdown.open;breakdown.open=false;
+ state.cleanups.push(()=>{breakdown.open=priceOpen;});
+ const design=make('section','cfg-cotton-design');design.append(make('h3','cfg-cotton-heading','Your design'));
+ preview.append(design);state.cleanups.push(()=>design.remove());
+ move(designer,design);move(fileLabel,design);move(fileStatus,design);move(clear,design);
+ const artworkDetails=make('details','cfg-paper-details');artworkDetails.append(make('summary','','Artwork details'));design.append(artworkDetails);
+ move(art,artworkDetails);move(artHint,artworkDetails);move(field('artworkLink').closest('label'),artworkDetails);
+ // The left column may scroll internally on short screens, but its sticky
+ // boundary is still the fifth option, never the rest of the form.
  const workspace=make('div','cfg-cotton-workspace'),options=make('div','cfg-cotton-options');
- first.before(workspace);move($('.config-preview'),workspace);workspace.append(options);
+ first.before(workspace);move(preview,workspace);workspace.append(options);
  move(first,options);move(craftGroup,options);
  const header=$('header.commerce-header');
- const updatePreviewTop=()=>workspace.style.setProperty('--cfg-preview-top',`${Math.ceil(header.getBoundingClientRect().height)+16}px`);
- const headerObserver=new ResizeObserver(updatePreviewTop);headerObserver.observe(header,{box:'border-box'});updatePreviewTop();
+ const updatePreviewTop=()=>{
+  workspace.style.setProperty('--cfg-preview-top',`${Math.ceil(header.getBoundingClientRect().height)+16}px`);
+  workspace.style.setProperty('--cfg-options-height',`${options.getBoundingClientRect().height}px`);
+ };
+ const headerObserver=new ResizeObserver(updatePreviewTop);headerObserver.observe(header,{box:'border-box'});headerObserver.observe(options,{box:'border-box'});updatePreviewTop();
  state.workspace=workspace;state.headerObserver=headerObserver;
+ state.syncChoices=()=>state.choices.forEach(sync=>sync());
  paper.open=true;craftGroup.open=true;document.body.classList.add('cfg-cotton');cottonLayout=state;
 }
-form.addEventListener('change',e=>{if(e.target.name==='material')layoutCotton();});
-$('#reset-config').addEventListener('click',layoutCotton);
+form.addEventListener('change',e=>{if(e.target.name==='material')layoutCotton();cottonLayout?.syncChoices();});
+$('#reset-config').addEventListener('click',()=>{layoutCotton();cottonLayout?.syncChoices();});
+// Inside the form, synchronize before its input handler re-renders pricing.
+// The custom quantity now lives here too, so skip the old project-step jump.
+for(const event of ['input','change'])$('#price-quantity').addEventListener(event,e=>{
+ if(!cottonLayout)return;
+ e.stopImmediatePropagation();
+ field('quantity').value=e.target.value;
+ field('quantity').dispatchEvent(new Event('change',{bubbles:true}));
+},true);
 layoutCotton();
 })();

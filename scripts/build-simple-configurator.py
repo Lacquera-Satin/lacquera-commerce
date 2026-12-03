@@ -8,9 +8,9 @@ if '/configure-simple.css' not in page:
     page = page.replace('</head>', '<link rel="stylesheet" href="/configure-simple.css?v=1"></head>', 1)
 if '/configure-fr.js' not in page:
     page = page.replace('</body>', '<script src="/configure-fr.js?v=1" defer></script></body>', 1)
-page = re.sub(r'/configure-simple\.css\?v=\d+', '/configure-simple.css?v=3', page)
-page = re.sub(r'/configure-fr\.js\?v=\d+', '/configure-fr.js?v=2', page)
-for asset, version in [('pricing.js', 36), ('configure.js', 40), ('configure-simplify.js', 47), ('configure-pay.js', 46), ('project-start.js', 37)]:
+page = re.sub(r'/configure-simple\.css\?v=\d+', '/configure-simple.css?v=4', page)
+page = re.sub(r'/configure-fr\.js\?v=\d+', '/configure-fr.js?v=3', page)
+for asset, version in [('pricing.js', 36), ('configure.js', 40), ('configure-simplify.js', 48), ('configure-pay.js', 46), ('project-start.js', 37)]:
     page = re.sub(re.escape('/' + asset) + r'\?v=\d+', '/' + asset + '?v=' + str(version), page)
 path.write_text(page)
 

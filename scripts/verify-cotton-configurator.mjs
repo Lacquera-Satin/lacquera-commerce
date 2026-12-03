@@ -22,7 +22,7 @@ async function checkPreviewScroll(page){
   const geometry=await page.evaluate(()=>{
     const workspace=document.querySelector('.cfg-cotton-workspace');
     const preview=workspace.querySelector('.config-preview');
-    const fifth=workspace.querySelectorAll('.cfg-cotton-card')[4];
+    const fifth=workspace.querySelector('[data-cfg-panel=finishes]');
     return {
       start:workspace.getBoundingClientRect().top+scrollY,
       end:workspace.getBoundingClientRect().bottom+scrollY,
@@ -33,12 +33,14 @@ async function checkPreviewScroll(page){
   });
   assert(Math.abs(geometry.end-geometry.fifthEnd)<=16,'Sticky workspace must end at step five');
   const release=geometry.end-geometry.height-geometry.top;
-  assert(release>geometry.start-geometry.top+100,'Preview needs room to stay pinned');
-  const pinned=geometry.start-geometry.top+50;
-  await scrollTo(page,pinned);
-  assert(Math.abs((await page.locator('.config-preview').boundingBox()).y-geometry.top)<2);
-  await scrollTo(page,pinned+40);
-  assert(Math.abs((await page.locator('.config-preview').boundingBox()).y-geometry.top)<2);
+  const start=geometry.start-geometry.top;
+  assert(release>=start-2,'Left controls must not extend past the fifth panel');
+  if(release-start>8){
+    for(const fraction of [.25,.75]){
+      await scrollTo(page,start+(release-start)*fraction);
+      assert(Math.abs((await page.locator('.config-preview').boundingBox()).y-geometry.top)<2);
+    }
+  }
   await scrollTo(page,release+80);
   const preview=await page.locator('.config-preview').boundingBox();
   const workspace=await page.locator('.cfg-cotton-workspace').boundingBox();
@@ -55,12 +57,27 @@ try {
     assert.equal(await page.locator('.cfg-cotton-card').count(),6);
     assert.equal(await page.locator('[name=material]').inputValue(),'cotton');
     assert.equal(await page.locator('[data-price-total]').innerText(),'Let’s confirm');
+    assert.equal(await page.locator('.cfg-cotton-number').count(),0);
+    assert.equal(await page.locator('.cfg-cotton-options .is-required').count(),4);
+    assert.equal(await page.locator('[data-cfg-panel=finishes] .cfg-requirement').innerText(),'Optional');
+    assert.equal(await page.locator('.config-preview #live-price').count(),1);
+    assert.equal(await page.locator('.config-preview .cfg-cotton-design #cfg-file').count(),1);
+    if(viewport.width>900){
+      for(const [panel,baseline] of Object.entries({size:204,paper:578,corners:184,printing:225,finishes:145})){
+        const height=(await page.locator(`[data-cfg-panel=${panel}]`).boundingBox()).height;
+        assert(height<=baseline*.82,`${panel} should be about 20% shorter: ${height}px vs ${baseline}px`);
+      }
+      assert((await page.locator('[data-cfg-panel=printing]').boundingBox()).y<viewport.height-100,'Most primary options should be visible on entry');
+    }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     if(viewport.width<900){
       assert.equal(await page.locator('.config-preview').evaluate(e=>getComputedStyle(e).position),'static');
-      const preview=await page.locator('.config-preview').boundingBox();
-      const first=await page.locator('.cfg-cotton-card').first().boundingBox();
+      const preview=await page.locator('.preview-scene').boundingBox();
+      const first=await page.locator('[data-cfg-panel=size]').boundingBox();
       assert(preview.y+preview.height<=first.y,'Mobile preview must not cover the options');
+      const options=await page.locator('.cfg-cotton-options').boundingBox();
+      const price=await page.locator('#live-price').boundingBox();
+      assert(options.y+options.height<=price.y,'Mobile must show the choices before the full quotation');
       const action=await page.locator('.cfg-mobile-bar button').boundingBox();
       const chat=await page.locator('.chat-dock').boundingBox();
       assert(action.x+action.width<=chat.x || action.y+action.height<=chat.y || chat.y+chat.height<=action.y);
@@ -68,17 +85,42 @@ try {
     await page.locator('[name=size][value=custom]').check();
     assert(await page.locator('#custom-size').isVisible());
     await page.locator('[name=size][value=standard]').check();
-    await page.locator('[name=front]').selectOption('2');
+    await page.locator('[name=cfg-front][value="2"]').check();
+    assert.equal(await page.locator('[name=front]').inputValue(),'2');
+    await page.locator('[name=cfg-corners][value=square]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('[name=corners]').inputValue(),'rounded','Keyboard choices must update real pricing fields');
+    await page.locator('[name=back]').selectOption('3');
+    assert(await page.locator('[name=cfg-back][value="3"]').isChecked(),'Real selects must also update visual choices');
     await page.locator('.cfg-cotton-finishes summary').click();
+    assert.deepEqual(await page.locator('.finish-choice:visible input').evaluateAll(es=>es.map(e=>e.value).sort()),
+      await page.evaluate(()=>window.LacqueraCatalog.papers.find(p=>p.id===document.querySelector('[name=paper]').value).finishes.toSorted()),
+      'Finish cards must show exactly the supported catalogue options');
     if(viewport.width>900)await checkPreviewScroll(page);
     await page.locator('[name=finishes][value=foil]').check();
     assert(await page.locator('#foil-colour-field').isVisible());
+    await page.locator('.cfg-cotton-finishes summary').click();
+    await page.locator('.cfg-cotton-finishes summary').focus();
+    await page.keyboard.press('Enter');
+    assert(await page.locator('[name=finishes][value=foil]').isChecked(),'Collapsing finishes must retain the selection');
     await page.locator('#price-quantity').selectOption({index:1});
     assert.equal(await page.locator('#price-quantity').inputValue(),await page.locator('[name=quantity]').inputValue());
+    await page.locator('#price-quantity').selectOption('custom');
+    assert(await page.locator('.config-preview #custom-quantity').isVisible());
+    await page.locator('[name=customQuantity]').fill('250');
+    await page.locator('[name=designs]').fill('3');
+    assert.match(await page.locator('#quantity-note').innerText(),/250 cards × 3 designs = 750 cards total/);
+    assert.equal(await page.evaluate(()=>window.LacqueraPricing.calculate(window.LacqueraPricing.snapshot(document.querySelector('#config-form'))).complete),false);
+    await page.locator('.cfg-add').click();
+    assert.match(await page.locator('.cfg-action-status').innerText(),/needs a quotation/);
+    await page.locator('.cfg-cotton-design .cfg-paper-details summary').click();
+    assert(await page.locator('.cfg-cotton-design [name=artworkLink]').isVisible());
     await page.locator('.cfg-ask').click();
     assert(await page.locator('#cfg-project').evaluate(e=>e.open));
     await page.locator('[name=material]').selectOption('laminated');
     assert.equal(await page.locator('.cfg-cotton-card').count(),0);
+    assert.equal(await page.locator('.cfg-native-control,.cfg-choice-group,.cfg-cotton-design').count(),0);
+    assert.equal(await page.locator('#custom-quantity').evaluate(e=>e.closest('[data-step]').dataset.step),'2');
     assert.equal(await page.locator('#live-price').evaluate(e=>e.parentElement.className),'config-preview');
     await page.locator('#cfg-paper').evaluate(e=>{e.open=true;});
     await page.locator('[name=material]').selectOption('cotton');
@@ -97,6 +139,8 @@ try {
     assert.equal(await page.locator('.cfg-cotton-workspace').count(),1);
     assert.equal(await page.locator('.cfg-cotton-card').count(),6);
     assert.equal(await page.locator('[name=front]').inputValue(),'1');
+    assert(await page.locator('[name=cfg-front][value="1"]').isChecked());
+    assert(await page.locator('[name=cfg-corners][value=square]').isChecked());
     assert.equal(await page.locator('[name=finishes]:checked').count(),0);
     assert.equal(await page.locator('#cfg-file').evaluate(e=>e.files.length),0);
     assert.equal(await page.locator('#cfg-file').getAttribute('data-uploaded'),null);
@@ -127,6 +171,9 @@ try {
   await checkCompactHeading(fr);
   assert.match(await fr.locator('.cfg-cotton-finishes summary').innerText(),/Ajouter une finition/);
   assert.match(await fr.locator('.cfg-add').innerText(),/Ajouter au panier/);
+  assert.equal(await fr.locator('.is-required').first().innerText(),'Obligatoire');
+  assert.equal(await fr.locator('[data-cfg-panel=finishes] .cfg-requirement').innerText(),'Facultatif');
+  assert.match(await fr.locator('.cfg-cotton-design').innerText(),/Importer une création/);
   assert(await fr.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await fr.locator('#reset-config').click();
   assert.equal(new URL(fr.url()).searchParams.get('lang'),'fr');
