@@ -49,7 +49,7 @@ for path in paths:
     page.feed(parts[0])
     full.feed(text)
     assert all(full.ids.count(ident) == 1 for ident in page.ids), f'Duplicate new ID in {path}'
-    assert {'pdx-design', 'pd-more-products'} <= set(full.ids)
+    assert {'pdx-design', 'pdx-guides', 'pdx-services', 'pd-more-products'} <= set(full.ids)
     if path.name == 'index.html' and path.parent.name == 'configure':
         assert {'pdx-finishes', 'pdx-templates', 'pdx-faq'} <= set(full.ids)
     for link in page.refs:
@@ -64,3 +64,23 @@ for path in paths:
     for image in page.images:
         assert (details.PUBLIC / image.lstrip('/')).is_file(), (path, image)
 print('Verified links, unique anchors and idempotence on 216 product/configurator pages.')
+
+guide_for_category = {
+    'business-cards': 'business-card-thickness',
+    'cards-and-postcards': 'postcard-sizes',
+    'stickers-and-labels': 'sticker-materials',
+    'flyers-and-brochures': 'flyer-sizes',
+    'sleeves-envelopes-invitations': 'paper-weight-gsm-lb',
+}
+for region in details.REGIONS:
+    prefix = '/' + region if region else ''
+    for pid, product in details.shop.D.items():
+        path = details.PUBLIC / region / product['path'].strip('/') / 'index.html'
+        text = path.read_text()
+        guide = 'pvc-and-metal-cards' if pid in ('bc-pvc', 'bc-metal') else guide_for_category[product['category']]
+        guides = re.search(r'<section[^>]*id="pdx-guides".*?</section>', text, re.S).group()
+        services = re.search(r'<section[^>]*id="pdx-services".*?</section>', text, re.S).group()
+        assert f'href="{prefix}/guides/{guide}/"' in guides, path
+        assert f'href="{prefix}/sample-kit/"' in services, path
+        assert services.count(f'href="{prefix}/contact/"') == 3, path
+print('Verified category-specific guides and four service destinations in every product region.')

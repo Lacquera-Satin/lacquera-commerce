@@ -15,6 +15,19 @@ try {
       assert.equal((await page.goto(base + path, { waitUntil: 'domcontentloaded' })).status(), 200);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
       assert.equal(await page.locator('#pdx-design').count(), 1, path);
+      assert((await page.locator('#pdx-guides li a').count()) >= 2, path);
+      assert.equal(await page.locator('#pdx-services a').count(), 4, path);
+      const region = path.match(/^\/(en-(?:gb|ca|us|au))\//)?.[1];
+      if (region) {
+        assert((await page.locator('#pdx-guides a').first().getAttribute('href')).startsWith(`/${region}/guides/`));
+        assert.equal(await page.locator('#pdx-services a').first().getAttribute('href'), `/${region}/sample-kit/`);
+      }
+      if (path.includes('/stickers-and-labels/'))
+        assert.equal(await page.locator('#pdx-guides a[href$="/sticker-materials/"]').count(), 1);
+      if (path.includes('/pvc/')) {
+        assert.equal(await page.locator('#pdx-guides a[href$="/pvc-and-metal-cards/"]').count(), 1);
+        assert.equal(await page.locator('#pdx-guides a[href$="/letterpress-business-cards/"]').count(), 0);
+      }
       assert.equal(await page.locator('#pd-more-products .pd-product-card').count(), 4, path);
       assert((await page.locator('#pdx-related .pdx-card').count()) >= 4, path);
       if (path.includes('/pvc/') || !path.includes('/business-cards/')) {
@@ -27,7 +40,7 @@ try {
     }
     await page.goto(base + '/configure/?material=cotton&artwork=ready', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('[data-price-total]').innerText(), '$56.00');
-    assert.equal(await page.locator('[data-cotton-scroll]:visible').count(), 4);
+    assert.equal(await page.locator('[data-cotton-scroll]:visible').count(), 6);
     await page.locator('#pdx-design a[href="#cfg-file"]').click();
     assert(await page.locator('#cfg-file').isVisible());
     await page.locator('#pdx-templates details').nth(1).locator('summary').click();
@@ -38,7 +51,7 @@ try {
     await page.locator('#cfg-paper').evaluate(e => { e.open = true; });
     await page.locator('[name=material]').selectOption('cotton');
     await page.locator('#reset-config').click();
-    assert.equal(await page.locator('[data-cotton-scroll]:visible').count(), 4);
+    assert.equal(await page.locator('[data-cotton-scroll]:visible').count(), 6);
     assert.equal(await page.locator('[data-price-total]').innerText(), await page.evaluate(() => {
       const pricing = window.LacqueraPricing;
       return pricing.money(pricing.calculate(pricing.snapshot(document.querySelector('#config-form'))).subtotal);
@@ -50,6 +63,10 @@ try {
     await page.goto(base + '/configure/?material=cotton&lang=fr', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('#pdx-templates h2').innerText(), 'Formats et gabarits de création');
     assert.equal(await page.locator('#pdx-faq h2').innerText(), 'Questions sur vos cartes');
+    assert.equal(await page.locator('#pdx-guides h2').innerText(), 'Guides pratiques');
+    assert.equal(await page.locator('#pdx-guides a').first().innerText(), 'Préparer un fichier prêt à imprimer →');
+    assert.equal(await page.locator('#pdx-services h2').innerText(), 'Un accompagnement pour votre projet');
+    assert.equal(await page.locator('#pdx-services a').first().innerText(), 'Découvrir les échantillons\nDécouvrez les options d’échantillons disponibles.');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.close();
   }

@@ -13,7 +13,7 @@ details = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(details)
 shop, PUBLIC, E = details.shop, details.PUBLIC, html.escape
 START, END = '<!-- product-scroll:start -->', '<!-- product-scroll:end -->'
-STYLE = '<link rel="stylesheet" href="/product-scroll.css?v=1" data-product-scroll-style>'
+STYLE = '<link rel="stylesheet" href="/product-scroll.css?v=2" data-product-scroll-style>'
 SCRIPT = '<script src="/product-scroll.js?v=1" defer data-product-scroll-script></script>'
 STANDARD_PRODUCTS = {'bc-cotton', 'bc-fine', 'bc-laminated'}
 STICKER_IMAGES = {
@@ -133,10 +133,58 @@ def configurator_faq():
                    content, 'pdx-faq', True)
 
 
+def guides_section(category, region='', cotton=False, pid=None):
+    choices = {
+        'business-cards': [
+            ('business-card-thickness', 'Business card thickness'),
+            ('letterpress-business-cards', 'Letterpress business cards'),
+            ('foil-colours', 'Foil colours'),
+        ],
+        'cards-and-postcards': [
+            ('postcard-sizes', 'Postcard sizes'),
+            ('coated-vs-uncoated-paper', 'Coated and uncoated paper'),
+            ('paper-weight-gsm-lb', 'Paper weight'),
+        ],
+        'stickers-and-labels': [('sticker-materials', 'Sticker materials')],
+        'flyers-and-brochures': [
+            ('flyer-sizes', 'Flyer sizes'),
+            ('brochure-folds', 'Brochure folds'),
+            ('coated-vs-uncoated-paper', 'Coated and uncoated paper'),
+        ],
+        'sleeves-envelopes-invitations': [
+            ('paper-weight-gsm-lb', 'Paper weight'),
+            ('coated-vs-uncoated-paper', 'Coated and uncoated paper'),
+        ],
+    }
+    selected = choices[category]
+    if pid in ('bc-pvc', 'bc-metal'):
+        selected = [('pvc-and-metal-cards', 'PVC and metal cards')]
+    selected = [('artwork-setup', 'Preparing print-ready artwork'), *selected]
+    prefix = '/' + region if region else ''
+    links = ''.join(f'<li><a href="{prefix}/guides/{slug}/">{E(label)} &rarr;</a></li>' for slug, label in selected)
+    return section('Helpful guides', 'Read practical information for your project.',
+                   f'<ul class="pdx-guides">{links}</ul>', 'pdx-guides', cotton)
+
+
+def services_section(region='', cotton=False):
+    prefix = '/' + region if region else ''
+    services = [
+        ('/sample-kit/', 'Explore samples', 'See the available sample options.'),
+        ('/contact/', 'Design assistance', 'Discuss your design needs with the studio.'),
+        ('/contact/', 'Larger orders', 'Ask the studio about larger quantities.'),
+        ('/contact/', 'Time-sensitive projects', 'Discuss your required date with the studio.'),
+    ]
+    cards = ''.join(f'<a href="{prefix}{url}"><strong>{E(title)}</strong><span>{E(description)}</span></a>'
+                    for url, title, description in services)
+    return section('Support for your project', 'Choose the help that fits your project.',
+                   f'<div class="pdx-actions">{cards}</div>', 'pdx-services', cotton)
+
+
 def update(path, content, config=False):
     text = path.read_text()
     text = re.sub(re.escape(START) + r'.*?' + re.escape(END), '', text, flags=re.S)
-    text = text.replace(STYLE, '').replace(SCRIPT, '')
+    text = re.sub(r'<link rel="stylesheet" href="/product-scroll\.css\?v=\d+" data-product-scroll-style>', '', text)
+    text = text.replace(SCRIPT, '')
     marker = '<!-- product-details:start --><section class="pd-section pd-more-products"'
     if marker not in text:
         marker = '<!-- product-details:start --><section class="pd-section" id="pd-related"'
@@ -165,14 +213,16 @@ def main():
             if standard:
                 content += template_section()
             content += related_section(pid, region)
+            content += guides_section(product['category'], region, pid=pid) + services_section(region)
             update(path, content)
         for slug in details.LEGACY:
             path = PUBLIC / region / 'business-cards' / slug / 'index.html'
             # Technique pages cover several stocks; guides are explicitly for standard business cards.
             update(path, craft_section() + design_section(standard=True, legacy=True) + template_section() +
-                   related_section('bc-cotton', region))
+                   related_section('bc-cotton', region) + guides_section('business-cards', region) + services_section(region))
     path = PUBLIC / 'configure' / 'index.html'
-    update(path, craft_section(True) + design_section(config=True, standard=True) + template_section(True) + configurator_faq(), config=True)
+    update(path, craft_section(True) + design_section(config=True, standard=True) + template_section(True) +
+           guides_section('business-cards', cotton=True) + services_section(cotton=True) + configurator_faq(), config=True)
     print('Updated 215 product pages and the shared configurator.')
 
 
