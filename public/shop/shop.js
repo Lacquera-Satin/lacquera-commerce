@@ -401,7 +401,7 @@ async function initCheckout() {
           onClick:(_,actions) => form.reportValidity() && lines().every(x=>x.q.ok) ? actions.resolve() : actions.reject(),
           createOrder:async () => {
             order = await submitOrder($('#lqx-co-paypal'),'paypal',true);
-            const id = order?.payUrl && new URL(order.payUrl).searchParams.get('token');
+            const id = order?.paypalOrderId;
             if (!id) throw Error('Unable to start checkout.');
             return id;
           },

@@ -243,14 +243,14 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   // Idempotency: the same checkout submitted twice returns the same order.
   const v = await visitorId(request, db, url.protocol === 'https:');
   const cookieHeaders: Record<string, string> = v.cookie ? {'Set-Cookie': v.cookie} : {};
-  const saved = await db.prepare('SELECT r.order_no,r.mode,r.provider,r.payment_url,r.request_digest,o.total,o.status FROM checkout_requests r JOIN shop_orders o ON o.order_no=r.order_no WHERE r.request_hash=?')
-    .bind(requestHash).first<{order_no: string; mode: string; provider: string; payment_url: string | null; request_digest: string; total: number; status: string}>();
+  const saved = await db.prepare('SELECT r.order_no,r.mode,r.provider,r.payment_url,r.request_digest,o.total,o.status,o.stripe_session FROM checkout_requests r JOIN shop_orders o ON o.order_no=r.order_no WHERE r.request_hash=?')
+    .bind(requestHash).first<{stripe_session: string|null; order_no: string; mode: string; provider: string; payment_url: string | null; request_digest: string; total: number; status: string}>();
   if (saved) {
     if (saved.request_digest !== requestDigest)
       return json({error: `Order ${saved.order_no} is already saved. Please contact the studio before changing it.`}, 409, cookieHeaders);
     if (saved.mode === 'pay' && !saved.payment_url)
       return json({error: `Order ${saved.order_no} is saved, but payment could not be started. Please contact the studio before placing another order.`}, 409, cookieHeaders);
-    return json({order: saved.order_no, total: saved.total, payUrl: saved.status === 'paid' ? undefined : saved.payment_url || undefined}, 200, cookieHeaders);
+    return json({order: saved.order_no, total: saved.total, paypalOrderId: saved.status !== 'paid' && saved.stripe_session?.startsWith('pp:') ? saved.stripe_session.slice(3) : undefined, payUrl: saved.status === 'paid' ? undefined : saved.payment_url || undefined}, 200, cookieHeaders);
   }
   const existing = await db.prepare('SELECT id FROM chat_threads WHERE visitor_id=? AND request_key=?').bind(v.id, 'order:' + clientId).first<{id: string}>();
   if (existing) {
@@ -297,7 +297,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   if (ctx) ctx.waitUntil(alert); else await alert;
 
   // Pay now: the known amount is charged; anything still priced at proof is billed later.
-  let payUrl: string | undefined;
+  let payUrl: string | undefined, paypalOrderId: string | undefined;
   if (mode === 'pay' && total > 0) {
     const lines = priced.map(p => ({name: `${p.name}: ${p.q.lines[0]?.label || ''}`, amount: p.q.total}));
     if (ship) lines.push({name: `Shipping (${customer.speed})`, amount: ship});
@@ -305,7 +305,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     if (provider === 'paypal') env = await checkoutEnv(env);
     if (provider === 'paypal' && paypalConfigured(env, url.origin)) {
       const pp = await paypalCreate(env, url.origin, orderNo, total);
-      if (pp) { payUrl = pp.url; await db.batch([
+      if (pp) { paypalOrderId = pp.id; payUrl = pp.url; await db.batch([
         db.prepare("UPDATE shop_orders SET status='awaiting_payment', stripe_session=? WHERE order_no=?").bind('pp:' + pp.id, orderNo),
         db.prepare('UPDATE checkout_requests SET payment_url=? WHERE request_hash=?').bind(pp.url, requestHash),
       ]); }
@@ -319,7 +319,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     } catch { console.error('Payment setup failed'); payUrl = undefined; }
     if (!payUrl) return json({error: `Order ${orderNo} is saved, but payment could not be started. Please contact the studio before placing another order.`}, 502, cookieHeaders);
   }
-  return json({order: orderNo, total, payUrl}, 201, cookieHeaders);
+  return json({order: orderNo, total, payUrl, paypalOrderId}, 201, cookieHeaders);
 }
 
 async function stripeWebhook(request: Request, env: ShopEnv, ctx?: ExecutionContext) {
