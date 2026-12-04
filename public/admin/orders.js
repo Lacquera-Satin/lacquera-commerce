@@ -40,13 +40,13 @@ async function load(append=false){
    try{stored=JSON.parse(order.items);}catch{stored=null;}
    const files=Array.isArray(stored)?stored.flatMap(item=>[
      {link:item?.sel?.artworkLink,name:item?.sel?.artworkName},
-     ...(Array.isArray(item?.checkoutArtwork)?item.checkoutArtwork.filter(f=>/^[a-f0-9-]{36}$/.test(f.id)).map(f=>({link:location.origin+'/api/studio/admin/media/'+f.id,name:(f.side==='back'?'Back: ':'Front: ')+f.name})):[])
-   ]):stored?.artwork||[];
+     ...(Array.isArray(item?.checkoutArtwork)?item.checkoutArtwork.filter(f=>f&&/^[a-f0-9-]{36}$/.test(f.id)).map(f=>({link:location.origin+'/api/studio/admin/media/'+f.id,name:(f.side==='back'?'Back: ':'Front: ')+f.name})):[])
+   ]):Array.isArray(stored?.artwork)?stored.artwork:[];
    const artwork=el('div');
    for(const file of files){
-     const match=String(file.link||'').match(new RegExp('^'+location.origin.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(/api/studio/admin/media/[a-f0-9-]{36})$'));
-     if(!match)continue;
-     const row=el('p','Artwork: '),link=el('a',file.name||'Download uploaded file');link.href=match[1];row.append(link);artwork.append(row);
+     const url=window.AdminArtwork.path(file?.link);
+     if(!url)continue;
+     const row=el('p');row.append(window.AdminArtwork.controls(url,file.name));artwork.append(row);
    }
    if(Array.isArray(stored)&&stored[0]?.checkoutArtworkNotes)artwork.append(el('p','Artwork notes: '+stored[0].checkoutArtworkNotes));
    if(order.sandbox){

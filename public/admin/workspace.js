@@ -107,14 +107,12 @@ async function loadMedia(){
  const grid=make('div',undefined,'media-grid');root.append(grid);
  for(const file of files){
    const url='/api/studio/admin/media/'+file.id,card=make('article',undefined,'media-card');
-   const preview=make('a',undefined,'media-preview');preview.href=url+'?preview';preview.target='_blank';preview.rel='noopener';preview.setAttribute('aria-label','Preview '+file.name);
-   const fallback=()=>{const tile=make('div',(file.name.split('.').pop()||'File').toUpperCase(),'media-preview media-format');preview.replaceWith(tile);};
+   const preview=make('div',undefined,'media-preview media-format');
    card.append(preview);
    if(/\.(png|jpe?g|webp|gif)$/i.test(file.name)){
-     const image=make('img');image.alt=file.name;image.loading='lazy';image.onerror=fallback;image.src=preview.href;preview.append(image);
-   }else if(/\.pdf$/i.test(file.name)){preview.textContent='Open PDF preview ↗';}else fallback();
-   const link=make('a','Download original');link.href=url;link.download=file.name;
-   card.append(make('strong',file.name),make('small',Math.ceil(file.size/1024)+' KB · '+date(file.created)),link);grid.append(card);
+     const image=make('img');image.alt=file.name;image.loading='lazy';image.onerror=()=>{preview.textContent='Preview unavailable';};image.src=url+'?preview';preview.append(image);
+   }else preview.textContent=(file.name.split('.').pop()||'File').toUpperCase();
+   card.append(window.AdminArtwork.controls(url,file.name),make('small',Math.ceil(file.size/1024)+' KB · '+date(file.created)));grid.append(card);
  }
 
 }

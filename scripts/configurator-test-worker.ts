@@ -46,7 +46,7 @@ export default {
       return Response.json({quote:siteFreightCny(grams,country,inclusiveUpperBounds)});
     }
     if (url.pathname === '/test/outbox') return Response.json(await env.DB.prepare('SELECT recipient,text FROM test_outbox ORDER BY id').all());
-    if (url.pathname.startsWith('/api/studio/')) return handleStudio(request, env, request.headers.get('x-test-admin')==='true'?{email:'admin@example.invalid'}:null);
+    if (url.pathname.startsWith('/api/studio/')) return handleStudio(request, env, request.headers.get('x-test-admin')==='true'||request.headers.get('cookie')?.split(';').some(c=>c.trim()==='artwork_test_admin=1')?{email:'admin@example.invalid'}:null);
     if (url.pathname.startsWith('/api/shop/')) {
       if(request.headers.get('x-test-paypal')==='true'){
         const headers=new Headers(request.headers);headers.set('origin','https://shop.example.invalid');

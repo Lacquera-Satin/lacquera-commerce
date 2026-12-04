@@ -121,6 +121,12 @@ export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
  if(!id)return Response.json({files:(await db.prepare('SELECT id,name,size,created FROM artwork_files ORDER BY created DESC').all()).results});
  const f=await db.prepare('SELECT name,size FROM artwork_files WHERE id=?').bind(id).first<{name:string;size:number}>();
  if(!f)return new Response('File not found',{status:404});
+ const parts=await db.prepare('SELECT count(*) AS count,coalesce(sum(length(bytes)),0) AS size,min(part) AS first,max(part) AS last,coalesce(sum(CASE WHEN length(bytes)!=min(?,?-part*?) THEN 1 ELSE 0 END),0) AS invalid FROM artwork_parts WHERE file_id=?').bind(chunkSize,f.size,chunkSize,id).first<{count:number;size:number;first:number;last:number;invalid:number}>();
+ const expected=Math.ceil(f.size/chunkSize);
+ if(!Number.isSafeInteger(f.size)||f.size<=0||!parts||parts.count!==expected||parts.size!==f.size||parts.first!==0||parts.last!==expected-1||parts.invalid!==0){
+   console.error('Artwork data is incomplete',id);
+   return new Response('The stored file is incomplete. Please contact the studio administrator.',{status:500,headers:{'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
+ }
  let type='application/octet-stream';
  if(preview){
    const head=await db.prepare('SELECT hex(substr(bytes,1,12)) AS sig FROM artwork_parts WHERE file_id=? AND part=0').bind(id).first<string>('sig')||'';
@@ -129,7 +135,7 @@ export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
    else if(/^47494638(37|39)61/.test(head))type='image/gif';
    else if(/^52494646.{8}57454250/.test(head))type='image/webp';
    else if(head.startsWith('255044462D'))type='application/pdf';
-   else return new Response('Preview unavailable',{status:415});
+   else return new Response('Preview is available only for PDF, PNG, JPEG, GIF and WebP files. Download the original instead.',{status:415,headers:{'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
  }
  let part=0;
  const stream=new ReadableStream<Uint8Array>({
@@ -140,5 +146,6 @@ export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
    if(part*chunkSize>=f.size)controller.close();
   }
  });
- return new Response(stream,{headers:{'Content-Type':type,'Content-Security-Policy':"sandbox; default-src 'none'",'Content-Disposition':(preview?'inline':'attachment')+"; filename*=UTF-8''"+encodeURIComponent(f.name),'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
+ const filename=encodeURIComponent(f.name).replace(/['()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+ return new Response(stream,{headers:{'Content-Type':type,'Content-Security-Policy':"sandbox; default-src 'none'",'Content-Disposition':(preview?'inline':'attachment')+"; filename*=UTF-8''"+filename,'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
 }
