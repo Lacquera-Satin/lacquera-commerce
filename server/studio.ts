@@ -2,6 +2,7 @@ import {uploadArtwork,mediaLibrary,artworkTransfer,uploadCheckoutArtwork,checkou
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
 import {fourPxBinding,saveFourPx,estimateFreight,fourPxEvents,NoFourPxTracking} from './four-px';
+import {paymentLog} from './payment-log';
 import {paymentSettings,sandboxTest} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
@@ -212,6 +213,7 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    const row=await db.prepare("SELECT value FROM studio_settings WHERE key='4px_tracking'").first<{value:string}>();
    const saved=await fourPxBinding(env);return json({enabled:row?.value!=='false',appKey:saved?.appKey||'',configured:!!saved});
  }
+ if(path==='admin/payment-log' && request.method==='GET')return json({events:await paymentLog(db)});
  if(path==='admin/payment-settings')return await paymentSettings(request,env,request.method==='POST'?await body(request):undefined);
  if(path==='admin/presence'&&request.method==='POST'){const b=await body(request);const online=b.available===true;await db.batch([db.prepare("INSERT INTO studio_settings(key,value) VALUES('available',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(online)),db.prepare("INSERT INTO studio_settings(key,value) VALUES('last_online',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(Date.now()))]);return json({online});}
  if(path==='admin/settings'&&request.method==='GET'){const values=await publicSettings(db);const quick=await db.prepare("SELECT value FROM studio_settings WHERE key='quick_reply'").first<{value:string}>();return json({...values,quickReply:quick?.value||''});}

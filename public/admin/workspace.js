@@ -289,6 +289,18 @@ async function loadPayments(){
    link.hidden = false;
  } catch { $('#sandbox-config-state').textContent = 'Unable to load sandbox configuration.'; }
  showPayPal(await api('admin/payment-settings'));
+ const root=extras.get('payments');
+ let log=root.querySelector('[data-payment-log]');
+ if(!log){log=make('section',undefined,'workspace-panel');log.dataset.paymentLog='';root.append(log);}
+ const list=make('div');list.setAttribute('aria-live','polite');
+ const refresh=btn('Refresh logs',async()=>{
+   refresh.disabled=true;
+   try{const {events}=await api('admin/payment-log');
+     list.replaceChildren(...events.map(e=>make('p',[new Date(e.at).toLocaleString(),e.order_no,e.stage,e.http&&'HTTP '+e.http,e.issue,e.debug_id&&'Debug ID '+e.debug_id].filter(Boolean).join(' · '))));
+     if(!events.length)list.textContent='No PayPal API events recorded yet.';
+   }catch(e){list.textContent=e.message;}finally{refresh.disabled=false;}
+ });
+ log.replaceChildren(make('h2','PayPal payment logs'),refresh,list);refresh.click();
 }
 async function updateSmtp(action) {
  const form=$('#smtp-settings'), mode=form.elements.mode, test=form.elements.test;

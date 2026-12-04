@@ -1,3 +1,4 @@
+import {logPayment} from './payment-log';
 import {checkoutEnv} from './payment-settings';
 // Lacquera shop v42: one-page checkout endpoint.
 //   POST /api/shop/order           create an order (price recomputed here, never trusted from the browser)
@@ -347,12 +348,13 @@ export async function ppToken(env: ShopEnv) {
   return (await r.json() as {access_token: string}).access_token;
 }
 async function paypalCreate(env: ShopEnv, origin: string, orderNo: string, total: number) {
-  const t = await ppToken(env); if (!t) return null;
+  const t = await ppToken(env); if (!t) { await logPayment(env.DB,orderNo,'Merchant authentication failed'); return null; }
   const r = await fetch(ppBase(env) + '/v2/checkout/orders', {method: 'POST', signal: AbortSignal.timeout(10000),
     headers: {Authorization: 'Bearer ' + t, 'Content-Type': 'application/json', 'PayPal-Request-Id': 'lq-' + orderNo},
     body: JSON.stringify({intent: 'CAPTURE', purchase_units: [{reference_id: orderNo, custom_id: orderNo, invoice_id: orderNo, description: `Lacquera order ${orderNo}`, amount: {currency_code: 'USD', value: total.toFixed(2)}}],
       payment_source: {paypal: {experience_context: {brand_name: 'Lacquera', user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING',
         return_url: `${origin}/api/shop/paypal-return?order=${encodeURIComponent(orderNo)}`, cancel_url: `${origin}/order/thanks/?order=${encodeURIComponent(orderNo)}&paid=0`}}}})});
+  await logPayment(env.DB,orderNo,'Create order',r);
   if (!r.ok) { console.error('PayPal order failed', r.status); return null; }
   const d = await r.json() as {id: string; links?: {rel: string; href: string}[]};
   const href = d.links?.find(l => l.rel === 'payer-action' || l.rel === 'approve')?.href;
@@ -391,6 +393,7 @@ async function reconcilePayPal(env: ShopEnv, ctx: ExecutionContext | undefined, 
   const endpoint = `${ppBase(env)}/v2/checkout/orders/${encodeURIComponent(ppId)}`;
   const lookup = async () => {
     const r = await fetch(endpoint, {headers: {Authorization: 'Bearer ' + token}, signal: AbortSignal.timeout(10000)});
+    await logPayment(env.DB,o.order_no,'Look up order',r);
     if (!r.ok) throw new Error('PayPal order lookup failed');
     return await r.json() as PayPalOrder;
   };
@@ -406,8 +409,10 @@ async function reconcilePayPal(env: ShopEnv, ctx: ExecutionContext | undefined, 
     try {
       const r = await fetch(endpoint + '/capture', {method: 'POST', signal: AbortSignal.timeout(15000),
         headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'PayPal-Request-Id': 'cap-' + o.order_no, Prefer: 'return=representation'}, body: '{}'});
+      await logPayment(env.DB,o.order_no,'Capture payment',r);
       d = r.ok ? await r.json() as PayPalOrder : await lookup();
     } catch {
+      await logPayment(env.DB,o.order_no,'Capture request interrupted');
       console.error('PayPal capture request failed; checking order');
       d = await lookup();
     }
