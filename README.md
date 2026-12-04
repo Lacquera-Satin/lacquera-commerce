@@ -19,6 +19,14 @@ Studio 的隔离数据库预览、工作流和迁移注意事项见 [后台说�
 
 现有页面在 `public/`。产品、价格和案例的源数据分别在 `catalog.json`、`print-prices.json`、`retail-prices.json`、`case-studies.json` 和 `brand-experience.json`。修改源数据后运行 `npm run content` 生成相关页面，再运行 `npm run check`、`npm run test`。图片保留在 `public/` 内，整站部署时一起上传。
 
+## 不干胶分类与素材
+
+分类、页面预选参数和分组导航来自 `public/shop/sticker-experience.json`；仍使用 `public/shop/catalog.json` 与现有报价引擎，不另建价格。场景缩略图只浏览图片，材质按钮才更改订单材质。缺失的精确棉纸照片明确标示；牛皮洒金未列价，只提供咨询，不以其他材料价格购买。
+
+原始素材保持只读。完整逐文件清单在 `content/sticker-source-audit.json`，列出复用、重复、排除原因及源文件校验值。需要重新导入时，在隔离 Python 环境安装 Pillow，再执行 `python scripts/audit-sticker-source.py /path/to/originals`；已存在的 WebP 保留复用，新增图片不放大。带竞品标识的四张图不使用，也不裁掉标识；CARD 尺寸示意图不作为贴纸规格。
+
+页面生成顺序：`python3 scripts/build-sticker-pages.py` → `python3 scripts/build-product-directory.py` → `python3 scripts/build-regions.py --only /stickers-and-labels/ --only /products/` → `python3 scripts/site_navigation.py --include-regions`。局部区域生成保留其他商品的页面、价格与 SEO，不触发全站价格内容重建。应在其他产品页面生成器之后执行，避免覆盖分类页面。使用本地预览执行 `STICKER_TEST_URL=http://127.0.0.1:8788 PLAYWRIGHT_CHANNEL=chrome node scripts/verify-sticker-artwork.mjs`；脚本不创建订单。
+
 ## 发布
 
 Cloudflare Worker 名称：`lacquera-studio`；D1 数据库：`lacquera-studio-db`。域名 `lacqueras.com` 与 `www.lacqueras.com` 已绑定到此 Worker，`www` 会转到不带 `www` 的正式地址。Cloudflare 账户所有者可以在本目录执行 `npm run deploy` 发布更新。首次本地执行 Wrangler 时需要登录自己的 Cloudflare 账户；Cloudflare 控制台中的 Worker、D1 和域名所有权始终属于该账户。

@@ -98,6 +98,18 @@ async function initConfigurator() {
   const root = $('#lqx-config'); if (!root) return;
   const id = root.dataset.product, c = await catalog(), prod = P.PRODUCTS[id];
   let sel = P.defaults(c, id);
+  let sticker;
+  if (prod.engine === 'sticker' && root.dataset.stickerProfile) {
+    try {
+      const {stickerExperience} = await import('/shop/sticker-experience.js?v=1');
+      sticker = await stickerExperience(root, c);
+      Object.assign(sel, sticker.defaults);
+    } catch (error) {
+      console.error('Unable to load sticker experience', error);
+      root.innerHTML = '<p class="lqx-msg is-err">Unable to load sticker options. Please reload this page or contact the studio.</p>';
+      return;
+    }
+  }
   // URL presets, e.g. ?size=5x7&qty=100
   const qp = new URLSearchParams(location.search);
   for (const k of ['size', 'qty', 'variant', 'paper', 'material', 'fold', 'shape', 'lamination']) if (qp.get(k)) sel[k] = k === 'qty' ? Number(qp.get(k)) : qp.get(k);
@@ -187,13 +199,13 @@ async function initConfigurator() {
       h += qtyBlock(o);
     }
     if (prod.engine === 'sticker') {
+      h += field('Material', sticker ? sticker.materials(o, sel) : (o.materials.length > 4 ? select('material', o.materials.map(m => ({v: m.id, t: m.name})), sel.material) : `<div class="lqx-pills">${o.materials.map(m => pill('material', m.id, esc(m.name), sel.material === m.id)).join('')}</div>`));
       const shapeName = {square: 'Square corners', rounded: 'Rounded corners', circle: 'Circle', custom: 'Custom shape'};
       if (o.shapes.length > 1) h += field('Shape', `<div class="lqx-pills">${o.shapes.map(s => pill('shape', s, shapeName[s], sel.shape === s)).join('')}</div>`, 'same price for every shape');
       const sizes = o.sizes.map(z => ({v: z.id, t: z.label + (z.sheet ? ' sheet' : '')}));
       if (o.custom) sizes.push({v: 'custom', t: 'Custom size…'});
       h += field('Size', sizes.length > 6 ? select('size', sizes, sel.size) : `<div class="lqx-pills">${sizes.map(s => pill('size', s.v, esc(s.t), sel.size === s.v)).join('')}</div>`);
       if (sel.size === 'custom') h += `<div class="lqx-row"><label>${sel.shape === 'circle' ? 'Diameter' : 'Width'} (mm)<input type="number" min="18" max="430" name="cw" value="${sel.custom.w}"></label>${sel.shape === 'circle' ? '' : `<label>Height (mm)<input type="number" min="18" max="430" name="ch" value="${sel.custom.h}"></label>`}</div>`;
-      h += field('Material', o.materials.length > 4 ? select('material', o.materials.map(m => ({v: m.id, t: m.name})), sel.material) : `<div class="lqx-pills">${o.materials.map(m => pill('material', m.id, esc(m.name), sel.material === m.id)).join('')}</div>`);
       h += qtyBlock(o);
       h += field('Number of designs', `<input type="number" name="designs" min="1" max="50" value="${sel.designs}" style="max-width:120px">`, 'price uses the total across all designs');
       if (o.laminations.length > 1) h += `<details class="lqx-more"${sel.lamination !== 'none' ? ' open' : ''}><summary>Lamination (optional)</summary>${field('', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l, {none: 'None', gloss: 'Gloss', matte: 'Matte'}[l], sel.lamination === l)).join('')}</div>`)}<p class="lqx-note">Gloss and matte lamination are included at no extra charge.</p></details>`;
@@ -228,6 +240,7 @@ async function initConfigurator() {
     else if (n) sel[n] = t.value;
     if (sel.finishes?.hotFoil && !sel.finishes.hotFoil.colourNames) sel.finishes.hotFoil.colourNames = [c.businessCards.foilColours[2]];
     render();
+    if (n === 'material') sticker?.materialChanged(sel.material);
     // keep the focused control in view after re-render
     const again = n ? root.querySelector(`[name="${n}"][value="${CSS.escape(t.value)}"]`) || root.querySelector(`[name="${n}"]`) : t.dataset.fin && root.querySelector(`[data-fin="${t.dataset.fin}"]`);
     again?.focus({preventScroll: true});
@@ -241,6 +254,7 @@ async function initConfigurator() {
     else toast(`Added to cart: ${esc(prod.name)} <a href="${checkoutUrl}">Checkout</a>`);
   });
   render();
+  if (sticker) sticker.materialChanged(sel.material);
 }
 
 // ---------------------------------------------------------------- checkout

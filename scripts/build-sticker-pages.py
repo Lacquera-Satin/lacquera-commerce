@@ -1,185 +1,183 @@
 #!/usr/bin/env python3
-"""Add catalogue-linked sticker artwork to the existing regional pages."""
+"""Build sticker category routes and configurator galleries from reviewed artwork.
+
+Run after shop/product-detail generation and before build-regions.py.
+Existing pricing product IDs and presets are preserved; new routes are views,
+not new price books. audit-sticker-source.py records all originals separately.
+"""
 import html
+import json
 import re
 from pathlib import Path
+from site_navigation import NAV_VERSION, visitor_header
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / 'public'
-REGIONS = ('', 'en-us', 'en-gb', 'en-au', 'en-ca')
-STYLE = '<link rel="stylesheet" href="/sticker-artwork.css?v=1" data-sticker-artwork-style>'
-START, END = '<!-- sticker-artwork:start -->', '<!-- sticker-artwork:end -->'
+DATA = json.loads((PUBLIC / 'shop/sticker-experience.json').read_text())
+ASSETS = json.loads((PUBLIC / 'shop/sticker-artwork.json').read_text())
+PROFILES = DATA['profiles']
 E = html.escape
-
-# These are illustrations, not claims about specific orders or manufacturing options.
-GROUPS = [
-    ('product', 'Product packaging', 'paper', (1, 2, 3, 4, 5, 6)),
-    ('waterproof', 'Waterproof label ideas', 'waterproof-labels', (1, 2, 3, 4, 5, 6)),
-    ('jar', 'Jars and pantry', 'waterproof-labels', (1, 2, 3, 4, 5, 6)),
-    ('bottle', 'Bottles', 'clear-labels', (1, 2, 3, 4, 5, 6)),
-    ('soap', 'Soap and body care', 'waterproof-labels', (1, 2, 3, 4, 5, 6)),
-    ('cosmetic', 'Cosmetics', 'clear-labels', (1, 2, 3, 4, 5, 6)),
-    ('coffee', 'Coffee bags', 'paper', (1, 2, 3, 4, 5, 6)),
-    ('candle', 'Candles', 'candle-wine-labels', (1, 2, 3, 4, 5, 6)),
-    ('chocolate', 'Chocolate packaging', 'paper', (1, 2, 3, 4, 5, 6)),
-    ('envelope', 'Envelope seals', 'envelope-seals', (1, 2, 3, 5)),
-    ('skincare', 'Skincare', 'clear-labels', (1, 2, 3, 4, 5, 6)),
-    ('wedding', 'Wedding stationery', 'envelope-seals', (2, 3, 4, 5)),
-    ('wine', 'Wine bottles', 'candle-wine-labels', (1, 2, 3, 4, 5, 6)),
-]
-PRODUCTS = {
-    'paper': ('Paper stickers', ['material-0', 'product-1', 'product-2', 'coffee-1', 'coffee-2', 'chocolate-3']),
-    'fine-paper': ('Fine paper stickers', ['material-6', 'material-10', 'material-11', 'wine-1', 'candle-3', 'wedding-2']),
-    'clear-waterproof': ('Clear and waterproof stickers', ['material-17', 'material-18', 'waterproof-1', 'bottle-2', 'cosmetic-2', 'waterproof-5']),
-    'logo-stickers': ('Logo stickers', ['logo', 'packaging', 'seal', 'product-1', 'coffee-2', 'product-5']),
-    'circle-stickers': ('Circle stickers', ['material-0', 'product-2', 'product-6', 'envelope-1', 'coffee-3', 'seal']),
-    'custom-sticker-sheets': ('Custom sticker sheets', ['sheet', 'waterproof-4', 'logo', 'material-1']),
-    'thank-you-stickers': ('Thank you stickers', ['gift', 'gift2', 'envelope-1', 'packaging', 'seal']),
-    'envelope-seals': ('Envelope seals', ['seal', 'weddingSeal', 'envelope-1', 'envelope-2', 'wedding-2', 'wedding-4']),
-    'return-address-labels': ('Return address labels', ['address', 'address2', 'address3', 'address4']),
-    'candle-wine-labels': ('Candle and wine labels', ['candle-1', 'candle-2', 'candle-3', 'wine-1', 'wine-3', 'candleSet']),
-    'clear-labels': ('Clear labels', ['clearBottle', 'clearEnvelope', 'bottle-2', 'bottle-4', 'cosmetic-2', 'skincare-2']),
-    'waterproof-labels': ('Waterproof labels', ['material-17', 'waterproof-1', 'waterproof-2', 'waterproof-3', 'soap-1', 'cosmetic-1']),
-}
-MATERIALS = [
-    ('Coated paper 128 gsm', 'material-0'), ('Coated paper 157 gsm', 'material-1'),
-    ('White label paper', 'material-2'), ('Light kraft', 'material-3'),
-    ('Brown kraft', 'material-4'), ('Writable paper', 'material-5'),
-]
-FINE_MATERIALS = [
-    ('Off-white grass fiber', 'material-6'), ('Dark yellow grass fiber', 'material-8'),
-    ('Woodgrain', 'material-9'), ('Linen, bright white', 'material-10'),
-    ('Pearl shimmer, bright white', 'material-11'), ('Laid, bright white', 'material-12'),
-    ('Washi', 'material-13'), ('Red with gold flakes', 'material-14'),
-    ('Washi with gold flakes', 'material-15'), ('Gold shimmer', 'material-16'),
-]
-FILMS = [('White waterproof PP', 'material-17'), ('Clear film', 'material-18'),
-         ('Matte silver film', 'material-19')]
-SHAPES = [('Square corners', 'square'), ('Rounded corners', 'rounded'),
-          ('Circle', 'circle'), ('Custom shape', 'custom')]
+START, END = '<!-- sticker-artwork:start -->', '<!-- sticker-artwork:end -->'
+STYLE = '<link rel="stylesheet" href="/sticker-artwork.css?v=2" data-sticker-artwork-style>'
+BASE = '/stickers-and-labels/'
 
 
 def image(name, alt, eager=False):
-    path = f'/sticker-artwork/{name}.webp'
-    if not (PUBLIC / path.lstrip('/')).is_file():
-        raise FileNotFoundError(path)
+    a = ASSETS[name]
+    if not (PUBLIC / 'sticker-artwork' / (name + '.webp')).is_file():
+        raise FileNotFoundError(name)
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img src="{path}" alt="{E(alt)}" width="1200" height="900" '
+    scale = min(1, 1200 / max(a['width'], a['height']))
+    return (f'<img src="/sticker-artwork/{name}.webp" alt="{E(alt)}" '
+            f'width="{round(a["width"] * scale)}" height="{round(a["height"] * scale)}" '
             f'{loading} decoding="async">')
 
 
-def wrap(content):
-    return START + content + END
-
-
-def card(label, name, href):
-    return (f'<a class="sticker-card" href="{E(href)}">{image(name, label)}'
-            f'<span>{E(label)} <span aria-hidden="true">&rarr;</span></span></a>')
-
-
-def section(title, text, content, ident=''):
-    attr = f' id="{ident}"' if ident else ''
-    return (f'<section class="sticker-section"{attr}><div class="sticker-wrap">'
-            f'<h2>{E(title)}</h2><p>{E(text)}</p>{content}</div></section>')
+def scenes(profile):
+    names = [name for name, a in ASSETS.items() if a['group'] in profile['groups']]
+    material = profile.get('defaults', {}).get('material')
+    if material:
+        names.sort(key=lambda name: ASSETS[name].get('material') != material)
+    return names
 
 
 def gallery(slug):
-    title, pictures = PRODUCTS[slug]
-    cards = ''.join(f'<figure>{image(p, title + " illustration " + str(i + 1))}'
-                    f'<figcaption>{E(title)} &middot; {i + 1}</figcaption></figure>'
-                    for i, p in enumerate(pictures))
-    return section('Explore ' + title.lower(),
-                   'Illustrative designs and applications. Check the configurator for the options available for your order.',
-                   f'<div class="sticker-photo-grid">{cards}</div>', 'sticker-gallery')
+    p = PROFILES[slug]
+    names = scenes(p)
+    first = names[0]
+    buttons = ''.join(
+        f'<button type="button" data-scene="{name}" data-material="{E(ASSETS[name].get("material") or "")}" '
+        f'aria-pressed="{str(i == 0).lower()}" aria-label="View {E(ASSETS[name]["label"])}">'
+        + image(name, '') + f'<span>{E(ASSETS[name]["label"])}</span></button>'
+        for i, name in enumerate(names))
+    return (f'<div class="lqx-gallery sticker-viewer" data-sticker-gallery>'
+            f'<button class="sticker-zoom" type="button" aria-label="Enlarge selected label image">'
+            + image(first, ASSETS[first]['label'], True) + '<span>A closer look +</span></button>'
+            f'<p data-scene-caption aria-live="polite">{E(ASSETS[first]["label"])}</p>'
+            '<p class="sticker-gallery-note">Illustrative scenes, not a specification. Browsing images does not change your order.</p>'
+            f'<div class="sticker-thumbnails" role="group" aria-label="Label application images">{buttons}</div>'
+            '<dialog class="sticker-lightbox" aria-label="Label image detail"><button type="button" data-close>Close</button>'
+            '<img alt=""><p></p></dialog></div>')
 
 
-def paper_options(region):
-    material = ''.join(card(label, name, '#lqx-config') for label, name in MATERIALS)
-    shapes = ''.join(card(label, name, '#lqx-config') for label, name in SHAPES)
-    sizes = ''.join(f'<div class="sticker-size"><span aria-hidden="true"></span><strong>{size} in</strong></div>'
-                    for size in ('1 × 1', '1.5 × 1.5', '2 × 2', '2.5 × 2.5', '3 × 3'))
-    return (section('Explore paper materials', 'See the six paper choices available in the configurator.',
-                    f'<div class="sticker-option-grid">{material}</div>') +
-            section('Explore shapes', 'Choose the shape in the configurator above.',
-                    f'<div class="sticker-option-grid">{shapes}</div>') +
-            section('Explore sizes', 'Illustrative diagrams, not shown to scale. Select a size in the configurator above.',
-                    f'<div class="sticker-size-grid">{sizes}</div>'))
+def category_links():
+    return '<div class="sticker-category-groups">' + ''.join(
+        f'<section><h2>{E(title)}</h2>' + ''.join(
+            f'<a href="{BASE}{slug}/">{E(PROFILES[slug]["title"])}</a>' for slug in slugs
+        ) + '</section>' for title, slugs in DATA['navigation']) + '</div>'
 
 
-def material_options(title, entries, note):
-    cards = ''.join(card(label, name, '#lqx-config') for label, name in entries)
-    return section(title, note, f'<div class="sticker-option-grid">{cards}</div>')
+def extras(slug):
+    p = PROFILES[slug]
+    # Keep every accepted sample in use, including the shape outlines, without
+    # presenting them as dimensions or making scene browsing change the order.
+    shapes = ''.join('<figure>' + image(name, a['label']) + f'<figcaption>{E(a["label"])}</figcaption></figure>'
+                     for name, a in ASSETS.items() if a['group'] == 'shape')
+    consultation = ('<section class="sticker-section"><div class="sticker-wrap"><h2>Another material?</h2>'
+                    '<div class="sticker-consultation">' + image('kraft-gold', 'Kraft with gold flakes printed sample') +
+                    '<div><h3>Kraft with gold flakes</h3><p>This sample is not in the priced material list. '
+                    'Ask the studio for availability and a quotation; it cannot be purchased at a substitute price.</p>'
+                    '<a href="/contact/?subject=kraft-gold-stickers">Ask about this material</a></div></div></div></section>')
+    return (START + '<section class="sticker-section" id="sticker-gallery"><div class="sticker-wrap">'
+            f'<h2>Explore {E(p["title"].lower())}</h2><p>{E(p["intro"])}</p>'
+            '<p>Choose a material above to see its printed sample or a matching scene. '
+            'Material samples are references; their printed graphics are not your artwork.</p>'
+            f'<div class="sticker-outline-grid">{shapes}</div></div></section>' + consultation +
+            '<section class="sticker-section"><div class="sticker-wrap"><h2>All sticker categories</h2>' +
+            category_links() + '</div></section>' + END)
 
 
-def category(region):
-    prefix = '/' + region if region else ''
-    material = ''.join(card(label, name, prefix + '/stickers-and-labels/' + slug + '/') for label, name, slug in [
-        ('Paper stickers', 'material-0', 'paper'), ('Fine paper stickers', 'material-6', 'fine-paper'),
-        ('Clear and waterproof stickers', 'material-17', 'clear-waterproof')])
-    shapes = ''.join(card(label, name, prefix + '/stickers-and-labels/' + slug + '/') for label, name, slug in [
-        ('Square corners', 'square', 'paper'), ('Rounded corners', 'rounded', 'paper'),
-        ('Circle', 'circle', 'circle-stickers'), ('Custom shape', 'custom', 'paper')])
-    groups = []
-    for group, title, slug, numbers in GROUPS:
-        photos = ''.join(f'<figure>{image(f"{group}-{number}", title + " label illustration")}</figure>' for number in numbers)
-        link = prefix + '/stickers-and-labels/' + slug + '/'
-        groups.append(f'<details class="sticker-use"><summary>{E(title)}</summary>'
-                      f'<div class="sticker-photo-grid">{photos}</div>'
-                      f'<a class="sticker-link" href="{link}">Explore related stickers &rarr;</a></details>')
-    return (section('Shop by material', 'Explore paper, textured papers and films.',
-                    f'<div class="sticker-option-grid">{material}</div>', 'sticker-materials') +
-            section('Browse by shape', 'Find a shape for your design.',
-                    f'<div class="sticker-option-grid">{shapes}</div>', 'sticker-shapes') +
-            section('Ideas by application', 'Illustrative examples. Material and product options vary; check the linked configurator.',
-                    ''.join(groups), 'sticker-ideas'))
+def style(text):
+    text = re.sub(r'<link[^>]*data-sticker-artwork-style[^>]*>', '', text)
+    head, tail = text.split('</head>', 1)
+    return re.sub(r'\n{3,}', '\n\n', head) + STYLE + '</head>' + tail
 
 
-def update(path, content, hero=None):
+def update_existing(path, slug):
+    p = PROFILES[slug]
     text = path.read_text()
     text = re.sub(re.escape(START) + r'.*?' + re.escape(END), '', text, flags=re.S)
-    text = text.replace(STYLE, '')
-    if hero:
-        pattern = r'(<div class="lqx-gallery">)\s*<img [^>]+>'
-        text, count = re.subn(pattern, lambda _: '<div class="lqx-gallery">' + image(hero[0], hero[1], eager=True), text, count=1)
-        if count != 1:
-            raise ValueError(f'Missing product hero: {path}')
-        marker = '<!-- product-details:start --><nav class="pd-nav"'
-    else:
-        for slug, (title, pictures) in PRODUCTS.items():
-            pattern = (r'(<a class="lqx-tile" href="/(?:en-(?:us|gb|au|ca)/)?'
-                       + re.escape('stickers-and-labels/' + slug + '/')
-                       + r'">)\s*<img [^>]+>')
-            text, count = re.subn(pattern, lambda m: m.group(1) + image(pictures[0], title + ' illustration'), text, count=1)
-            if count != 1:
-                raise ValueError(f'Missing category tile for {slug}: {path}')
-        marker = '<section class="lqx-section" style="border-top:0;padding-top:36px">'
+    text, count = re.subn(r'<div class="lqx-gallery">.*?</div>', lambda _: gallery(slug), text, count=1, flags=re.S)
+    # Idempotently replace the whole viewer, including its nested elements.
+    if not count:
+        text, count = re.subn(r'<div class="lqx-gallery sticker-viewer".*?</dialog></div>',
+                              lambda _: gallery(slug), text, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError(f'Missing gallery: {path}')
+    text = re.sub(r'(<div class="lqx-config"[^>]*)(>)',
+                  lambda m: re.sub(r' data-sticker-profile="[^"]*"', '', m[1]) +
+                  f' data-sticker-profile="{slug}">', text, count=1)
+    marker = '<!-- product-details:start -->'
     if marker not in text:
-        raise ValueError(f'Missing insertion marker: {path}')
-    text = text.replace(marker, wrap(content) + marker, 1)
-    if '<link rel="stylesheet" href="/product-details.css?v=2" data-product-details-style>' in text:
-        text = text.replace('<link rel="stylesheet" href="/product-details.css?v=2" data-product-details-style>',
-                            STYLE + '<link rel="stylesheet" href="/product-details.css?v=2" data-product-details-style>', 1)
-    else:
-        text = text.replace('</head>', STYLE + '</head>', 1)
-    path.write_text(text)
+        raise ValueError(f'Missing product details marker: {path}')
+    text = text.replace(marker, extras(slug) + marker, 1)
+    text = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=56', text)
+    path.write_text(style(text))
+
+
+def new_page(slug):
+    p = PROFILES[slug]
+    title = E(p['title'])
+    first = scenes(p)[0]
+    url = 'https://lacqueras.com' + BASE + slug + '/'
+    schema = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': p['title'],
+              'description': p['intro'], 'url': url, 'image': 'https://lacqueras.com/sticker-artwork/' + first + '.webp'}
+    footer = re.search(r'<footer\b.*?</footer>', (PUBLIC / BASE.lstrip('/') / 'paper/index.html').read_text(), re.S)
+    if not footer:
+        raise ValueError('Missing shared product footer')
+    text = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} | Lacquera</title><meta name="description" content="{E(p['intro'])}"><link rel="canonical" href="{url}">
+<meta name="theme-color" content="#121831"><link rel="icon" type="image/svg+xml" href="/icons/crane-blue.svg?v=13">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/shop/shop.css?v=43"><link rel="stylesheet" href="/site-navigation.css?v={NAV_VERSION}"><script type="application/ld+json">{json.dumps(schema)}</script></head>
+<body class="lqx"><a class="lqx-skip" href="#main">Skip to content</a>{visitor_header()}<main id="main"><div class="lqx-wrap">
+<nav class="lqx-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="{BASE}">Stickers &amp; labels</a></li><li aria-current="page">{title}</li></ol></nav>
+<div class="lqx-product">{gallery(slug)}<div><h1>{title}</h1><p class="lqx-sum">{E(p['intro'])}</p>
+<div class="lqx-config" id="lqx-config" data-product="{p['product']}" data-sticker-profile="{slug}" data-image="/sticker-artwork/{first}.webp"><p>Loading available options and prices...</p></div></div></div></div>
+{extras(slug)}</main>{footer[0]}
+<script type="module" src="/shop/shop.js?v=56"></script><script src="/home-navigation.js?v={NAV_VERSION}" defer></script></body></html>'''
+    path = PUBLIC / BASE.lstrip('/') / slug / 'index.html'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(style(text))
 
 
 def main():
-    for region in REGIONS:
-        base = PUBLIC / region / 'stickers-and-labels'
-        update(base / 'index.html', category(region))
-        for slug, (title, pictures) in PRODUCTS.items():
-            content = gallery(slug)
-            if slug == 'paper':
-                content = paper_options(region) + content
-            elif slug == 'fine-paper':
-                content = material_options('Explore fine papers', FINE_MATERIALS,
-                    'Select a material in the configurator. Off-white cotton is also available; its sample image is not shown here.') + content
-            elif slug == 'clear-waterproof':
-                content = material_options('Explore films', FILMS,
-                    'Select a material in the configurator above.') + content
-            update(base / slug / 'index.html', content, (pictures[0], title + ' illustration'))
-    print('Updated five category pages and 60 product pages.')
+    # Existing products keep their authored detail pages, price tables and SEO.
+    original = {'paper', 'fine-paper', 'clear-waterproof', 'logo-stickers', 'circle-stickers',
+                'custom-sticker-sheets', 'thank-you-stickers', 'envelope-seals',
+                'return-address-labels', 'candle-wine-labels', 'clear-labels', 'waterproof-labels'}
+    for slug in PROFILES:
+        if slug in original:
+            update_existing(PUBLIC / BASE.lstrip('/') / slug / 'index.html', slug)
+        else:
+            new_page(slug)
+    category = PUBLIC / BASE.lstrip('/') / 'index.html'
+    text = category.read_text()
+    text = re.sub(re.escape(START) + r'.*?' + re.escape(END), '', text, flags=re.S)
+    marker = '<section class="lqx-section" style="border-top:0;padding-top:36px">'
+    if marker not in text:
+        raise ValueError('Missing category insertion marker')
+    block = START + '<section class="sticker-section"><div class="sticker-wrap"><h2>Find your sticker</h2>' + category_links() + '</div></section>' + END
+    category.write_text(style(text.replace(marker, block + marker, 1)))
+    # Keep discovery sources complete; regional generation consumes sitemap.xml.
+    for filename in ['sitemap.xml', 'sitemap-shop.xml']:
+        path = PUBLIC / filename
+        text = path.read_text()
+        for slug in PROFILES:
+            url = 'https://lacqueras.com' + BASE + slug + '/'
+            if '<loc>' + url + '</loc>' not in text:
+                text = text.replace('</urlset>', f'<url><loc>{url}</loc></url></urlset>')
+        path.write_text(text)
+    index = PUBLIC / 'shop/search-index.json'
+    entries = json.loads(index.read_text())
+    paths = {BASE + slug + '/' for slug in PROFILES}
+    entries = [e for e in entries if e['u'] not in paths]
+    entries += [{'t': p['title'], 'u': BASE + slug + '/', 'c': 'Stickers & Labels', 'k': p['title'].lower(),
+                 'image': '/sticker-artwork/' + scenes(p)[0] + '.webp', 'alt': p['title'] + ' illustration'}
+                for slug, p in PROFILES.items()]
+    index.write_text(json.dumps(entries, ensure_ascii=False))
+    print(f'Built {len(PROFILES)} canonical sticker routes; follow the scoped regional build in README.md.')
 
 
 if __name__ == '__main__':

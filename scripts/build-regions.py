@@ -5,7 +5,7 @@ Idempotent. Run after any content generator:  python3 scripts/build-regions.py
 Prices stay USD at checkout; regional pages show fixed-rate reference prices.
 French text comes from scripts/fr-map.json (English string -> French).
 """
-import html, json, re, runpy, shutil
+import argparse, html, json, re, runpy, shutil
 from pathlib import Path
 from site_navigation import refresh_navigation, place_locale_switcher
 from work_library import refresh_assets
@@ -43,7 +43,7 @@ def clean(s):
     """Remove anything this script injected earlier."""
     s = re.sub(r'<div class="compact-locale compact-nav-group">.*?</div></div></div>', '', s, flags=re.S)
     s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*" ' + MARK + r'>\n?', '', s)
-    s = re.sub(r'<link rel="stylesheet" href="/lang\.css[^"]*" ' + MARK + r'>', '', s)
+    s = re.sub(r'<link rel="stylesheet" href="/lang\.css[^"]*" ' + MARK + r'>\n?', '', s)
     s = re.sub(r'<div class="lang-switch" ' + MARK + r'[\s\S]*?</div>\s*', '', s)
     return s
 
@@ -233,20 +233,34 @@ def regionalize(s, url, code, pageset, fr_set):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--only', action='append', default=[], metavar='ROUTE_PREFIX',
+                        help='Rebuild matching routes without deleting other regional pages or refreshing their prices.')
+    args = parser.parse_args()
     fr = json.loads((ROOT / 'scripts' / 'fr-map.json').read_text()) if (ROOT / 'scripts' / 'fr-map.json').exists() else {}
     allp = pages()
     pageset = set(allp)
     fr_set = {u for u in FR_PAGES if u in pageset}
-    for code, (d, *_r) in REGIONS.items():
-        shutil.rmtree(P / d, ignore_errors=True)
+    if args.only:
+        selected = {u for u in allp if any(u.startswith(prefix) for prefix in args.only)}
+        if not selected:
+            parser.error('No sitemap routes match --only.')
+        # Do not introduce links to unrelated pages that have not been regionalized.
+        pageset = {u for u in pageset if u in selected or
+                   all(src('/' + d + u).is_file() for d, *_ in REGIONS.values() if d != 'fr')}
+        allp = [u for u in allp if u in selected]
+    else:
+        for code, (d, *_r) in REGIONS.items():
+            shutil.rmtree(P / d, ignore_errors=True)
 
     base = {}
     for u in allp:
         f = src(u)
         if f.exists():
             base[u] = clean(f.read_text())
-    pageset = set(base)
-    fr_set &= pageset
+    if not args.only:
+        pageset = set(base)
+        fr_set &= pageset
 
     geo_data = json.loads((ROOT / 'scripts' / 'geo-copy.json').read_text())
     for u in list(base):
@@ -257,7 +271,7 @@ def main():
 
     made = {k: [] for k in REGIONS}
     for code, (d, *_r) in REGIONS.items():
-        for u in (sorted(fr_set) if code == 'fr' else sorted(pageset)):
+        for u in sorted(set(base) & (fr_set if code == 'fr' else pageset)):
             s = base[u]
             if code == 'fr':
                 s = translate(s, fr)
@@ -271,9 +285,12 @@ def main():
             made[code].append(f'/{d}{u}')
 
     urls = [f'{ORIGIN}{u}' for v in made.values() for u in v]
+    if args.only:
+        urls += re.findall(r'<loc>([^<]+)</loc>', (P / 'sitemap-regions.xml').read_text())
     (P / 'sitemap-regions.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-                                            ''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(urls)) + '</urlset>\n')
-    runpy.run_path(str(ROOT / 'scripts' / 'build-ready-stock.py'), run_name='__main__')
+                                            ''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(set(urls))) + '</urlset>\n')
+    if not args.only:
+        runpy.run_path(str(ROOT / 'scripts' / 'build-ready-stock.py'), run_name='__main__')
     print({k: len(v) for k, v in made.items()}, 'pages;', len(fr), 'fr strings')
 
 

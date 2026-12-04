@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import re
 from urllib.parse import quote
+from site_navigation import NAV_VERSION
 
 PUBLIC = Path(__file__).resolve().parent.parent / 'public'
 
@@ -136,13 +137,13 @@ def build(region):
 <link rel="icon" type="image/svg+xml" href="/icons/crane-blue.svg?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/shop/shop.css?v=43"><link rel="stylesheet" href="/site-navigation.css?v=7"><link rel="stylesheet" href="/lang.css?v=9"><link rel="stylesheet" href="/ready-stock.css?v=2"></head>
+<link rel="stylesheet" href="/shop/shop.css?v=43"><link rel="stylesheet" href="/site-navigation.css?v={NAV_VERSION}"><link rel="stylesheet" href="/lang.css?v=9"><link rel="stylesheet" href="/ready-stock.css?v=2"></head>
 <body class="lqx"><a class="lqx-skip" href="#main">{'Aller au contenu' if french else 'Skip to content'}</a>{header}{menu}
 <main id="main" class="ready-page"><div class="ready-intro"><p>Ready Stock</p><h1>{escape(title)}</h1><p>{escape(intro)}</p></div>
 <button type="button" class="ready-toggle" aria-expanded="false" aria-controls="ready-filters" hidden>{labels['filters']}</button>
 <div class="ready-layout">{sidebar}<section class="ready-results" aria-label="{labels['all']}"><p class="ready-count" aria-live="polite">{labels['count']}</p>
 <div class="ready-grid">{"".join(entries)}</div><p class="ready-empty" hidden>{labels['empty']}</p></section></div></main>
-{footer}<script src="/home-navigation.js?v=7" defer></script><script src="/ready-stock.js?v=1" defer></script></body></html>'''
+{footer}<script src="/home-navigation.js?v={NAV_VERSION}" defer></script><script src="/ready-stock.js?v=1" defer></script></body></html>'''
     output = PUBLIC / region / 'ready-stock/index.html'
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html)

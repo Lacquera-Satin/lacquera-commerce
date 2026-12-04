@@ -1,0 +1,1631 @@
+[
+  {
+    "source": ".DS_Store",
+    "sha256": "2f69d50793d0628dbd0ab58787c9a6135677a42676ac61ce304f779a0aca3f92",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": ".WeDrive",
+    "sha256": "21237f745f589652b391037812de0f479d2a2ec6ef4f4d53421f4366ec4605d3",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "1 x 2 in.png",
+    "sha256": "2848db75ce798292f59c44bb006763b4be56a218504f1fae739dfdd739c57bac",
+    "status": "excluded",
+    "reason": "CARD-labelled diagram, not a sticker specification; existing sticker size rules retained."
+  },
+  {
+    "source": "1 x 2.8 in.png",
+    "sha256": "87aa3728173c7f1467e787d1521c09e5a924a09812e7a04dc995ca6376298db5",
+    "status": "excluded",
+    "reason": "CARD-labelled diagram, not a sticker specification; existing sticker size rules retained."
+  },
+  {
+    "source": "1.5 x 5.5 in.png",
+    "sha256": "353188c0b8ff24527f8b15a448dc66aa2fd33486f6b1ded94e384a817777c3d9",
+    "status": "excluded",
+    "reason": "CARD-labelled diagram, not a sticker specification; existing sticker size rules retained."
+  },
+  {
+    "source": "128g铜板不干胶.png",
+    "sha256": "9aa0e988246c089fe366617635d69aa39cd542cdcdead2f9045938b3934290f3",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "material-0",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "157克铜版纸不干胶.png",
+    "sha256": "0adf8853828f7d28e45b91449d5989e4587ce12c14ee3f063e6d06b4a1f7d097",
+    "width": 2400,
+    "height": 1792,
+    "status": "used",
+    "asset": "material-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "2 x 3 in.png",
+    "sha256": "6d5b20eaf080264650d748fdc1dafc1c46a4bc3cd3fadbe38b5b2a76ab3489ff",
+    "status": "excluded",
+    "reason": "CARD-labelled diagram, not a sticker specification; existing sticker size rules retained."
+  },
+  {
+    "source": "3 x 4 in.png",
+    "sha256": "11565b015e1501ec0e4b9865f4ec6f925a8accf22a7b150f2ad61486387bab8a",
+    "status": "excluded",
+    "reason": "CARD-labelled diagram, not a sticker specification; existing sticker size rules retained."
+  },
+  {
+    "source": "4 x 6 in.png",
+    "sha256": "b07d009149791421c7cc499f4f904a1a5345176d70674170c57e906d8aa88359",
+    "status": "excluded",
+    "reason": "CARD-labelled diagram, not a sticker specification; existing sticker size rules retained."
+  },
+  {
+    "source": "5cccba1e-0a35-4499-a7b8-93d231c75c17.png",
+    "sha256": "fb01e2e05e2cfda2de10aec94eff18d70ae93b8c6c85a251be6cca2bc7438457",
+    "status": "excluded",
+    "reason": "Foreign studio promotional graphic; not product artwork."
+  },
+  {
+    "source": "5丝哑银.png",
+    "sha256": "dab2a22b2384c4778d71536de5332566a4ba2ce6ac6b670692c61c46690cc784",
+    "width": 2400,
+    "height": 1792,
+    "status": "used",
+    "asset": "material-19",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "5丝透明.png",
+    "sha256": "f6c55672cbbf9f5592e4df097db15ee53f02b776b93751ee59b830350a0e7da7",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-18",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "banna1.png",
+    "sha256": "87896a7e9a25dfec021c531f11aae664c8230dfdb4fea217d52580927644b7ff",
+    "width": 1778,
+    "height": 885,
+    "status": "used",
+    "asset": "banner-body",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "banna2.png",
+    "sha256": "d75e11d5686a87e783d00bea1973217f7539093efa41402693e6630adb6d4898",
+    "width": 1414,
+    "height": 1112,
+    "status": "used",
+    "asset": "banner-boxes",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "banna3.png",
+    "sha256": "77f68377e8a18cf95904fcd4650f119b92b7f45afa64e399fee62fc0c1126aee",
+    "width": 1388,
+    "height": 1133,
+    "status": "used",
+    "asset": "banner-sheets",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "banna4.png",
+    "sha256": "2e3429362c877ae5dfa998ddf710cdcbb19f2522476cd07cc94e5b5ed1cd2499",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "banner-bottle",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "banna图.png",
+    "sha256": "313f7cb93492f8f6a3ff4fdc3ae875d92d01a0ceea44c8d90b68895edaf39900",
+    "width": 1983,
+    "height": 793,
+    "status": "used",
+    "asset": "sheet",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶.xlsx",
+    "sha256": "415e3a032780b1b9a2a2f123f19363a36524c47d219d93bf60bae95dbbe5b79c",
+    "status": "reference",
+    "reason": "Reference document; no pricing changes in this feature."
+  },
+  {
+    "source": "不干胶分类图/.DS_Store",
+    "sha256": "4e091faab8db67b39cc5e5c30b67688dcce58b97ca13d6094a0babe68d5004ac",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/.WeDrive",
+    "sha256": "e91f43bc1f7fe0dfcba66db513a77f301ff080bf7d64058591666f63b788ea75",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/01_Product_Labels/.WeDrive",
+    "sha256": "43017985b470cab02fb5d01a9634df9411c5ab7167b6a52c29c9663b5be65c98",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/01_Product_Labels/01_128gsm_Coated_Paper_Matte.jpg",
+    "sha256": "ab90cffb881004d5465b7b6f91b86926fcf3a2ad9bf42cc7d4f196ab794b945f",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "product-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/01_Product_Labels/02_157gsm_Coated_Paper_Gloss.jpg",
+    "sha256": "253109b730d07962c4dc7b16c1552e403d472c848b9cfd1e800173d757d86641",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "product-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/01_Product_Labels/03_White_Label_Paper.jpg",
+    "sha256": "148712c0719e4c1dcbb4f9dba77a592280fcfbbdce58d8e3eeef27a33055b9cb",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "product-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/01_Product_Labels/04_Light_Kraft.jpg",
+    "sha256": "e22bc935bb158a320e5adc463c7e885746d2aa822027eed60a66cb5909c80fb3",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "product-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/01_Product_Labels/05_Brown_Kraft.jpg",
+    "sha256": "c7150c01100e5903cf010a6c88d2309c6a9488f54260e6d0476afab1cd97da16",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "product-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/01_Product_Labels/06_157gsm_Coated_Paper_Matte_Circle.jpg",
+    "sha256": "3a1249e0795dc23515df11a53398633708dd6c625094d951297a1749e5aca6eb",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "product-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/02_Waterproof_Labels/.WeDrive",
+    "sha256": "a0b36836e7b5a02333569d650a3d841c076de1dabc56dee7cc365b00cbc58f13",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/02_Waterproof_Labels/01_White_PP_Drink.jpg",
+    "sha256": "0cec48bb346a5c0295818e246ab910a92faeb77bab5e80f92f1c3bb4f13d9d8a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "waterproof-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/02_Waterproof_Labels/02_White_PP_Bath.jpg",
+    "sha256": "2e979a673856ea6054f5ea47916cd401f56b79829e77ffcf640e9bae8505ee92",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "waterproof-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/02_Waterproof_Labels/03_White_PP_Jar.jpg",
+    "sha256": "e1029e5ef6d51a4bd9685244bd3fa8e6867971d7e2a0f573370e0875a3abf1fc",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "waterproof-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/02_Waterproof_Labels/04_White_PP_Label_Sheet.jpg",
+    "sha256": "a7160c1cbdc825dc1a8d5a9b421da4abd066cb61f05f969dcb4945648a664b77",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "waterproof-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/02_Waterproof_Labels/05_White_PP_Outdoor.jpg",
+    "sha256": "0180d3f7c8fd3db62f1838ac7dfec39072ad5488eae50acb0d5b6fa817b1b74a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "waterproof-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/02_Waterproof_Labels/06_White_PP_Cleaner.jpg",
+    "sha256": "b7260b9dab20efce8fc6f183225af8d4a743f22361da88f30d5a827e55a45a24",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "waterproof-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/03_Jar_Labels/.WeDrive",
+    "sha256": "b814dbca2fd99a0a49e63fe5fc16967bbdc2b043dc08b9e4c8fe160f9c54fe26",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/03_Jar_Labels/01_White_PP_Jam.jpg",
+    "sha256": "092b1cae46815315e2972b56c39c0c7b4fc6db946ce4eb025ce57f95947ad240",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "jar-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/03_Jar_Labels/02_Clear_Honey.jpg",
+    "sha256": "32b1af16bb194684fda62af09664e03c9c2fe09847aff872c384d46d2eee424a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "jar-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/03_Jar_Labels/03_White_PP_Spice.jpg",
+    "sha256": "490ca6cf8ce5bba54d363d373cf279418bcd29d3a090c52ec4c3eac086a4b2fb",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "jar-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/03_Jar_Labels/04_Clear_Pickles.jpg",
+    "sha256": "0aade9f0b6434472cb12b78ef8d26114109db8d954ab2f8afd40aa6be112d301",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "jar-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/03_Jar_Labels/05_White_PP_Nut_Butter.jpg",
+    "sha256": "de1002ae413f1529585ad330bcbdb832461d2f9ddd7961c0068fc341f97ddce9",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "jar-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/03_Jar_Labels/06_Clear_Granola.jpg",
+    "sha256": "d76c70ac465c214f6ee264949b2d3d066c3711e4848d01e1a0f0de2b59ec5783",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "jar-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/04_Bottle_Labels/.WeDrive",
+    "sha256": "a1709b75444f097b7152f11f772205306350e0c6f2021f2a833d98a187886f8c",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/04_Bottle_Labels/01_White_PP_Hot_Sauce.jpg",
+    "sha256": "af5d05f350f5762b67add5573b8e016d96607612bd4238b99746ce5b788a7ea9",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "bottle-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/04_Bottle_Labels/02_Clear_Kombucha.jpg",
+    "sha256": "c6c32d59e6d9fd1060146e49c3bd937ef361802bfcd138c5d4b40db6a2ece359",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "bottle-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/04_Bottle_Labels/03_White_PP_Cold_Brew.jpg",
+    "sha256": "57f0ce51fa18bb14c1cb9a61de30ac19701d0582d48ac8d0fb80e983ca301461",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "bottle-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/04_Bottle_Labels/04_Clear_Citrus_Juice.jpg",
+    "sha256": "2554671862717b6024d5fe5fcd7a3136406217cf10d1d265c5c49819f78cee56",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "bottle-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/04_Bottle_Labels/05_White_PP_Olive_Oil.jpg",
+    "sha256": "9355572d5bd3ab54cf97b201421fa1cf3e6ada9b133219cba162656ff0d876b9",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "bottle-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/04_Bottle_Labels/06_Clear_Vanilla_Syrup.jpg",
+    "sha256": "f3dad9648bcd134d75255b09571933c9ef02367cf90f9839db2b3018b0472a53",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "bottle-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/05_Soap_Labels/.WeDrive",
+    "sha256": "5ece8ffa48aaddea073e2f055de757993eb7ee2cdb40ee950be7806e8ef2ba14",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/05_Soap_Labels/01_White_PP_Oat_Soap.jpg",
+    "sha256": "25ff5f398787a3f4812111ce9037ada0b5f9c62cb8f05df204ff765e2d825cca",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "soap-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/05_Soap_Labels/02_Clear_Lavender_Soap.jpg",
+    "sha256": "c85e1dfa6b47eafcd89d15b5a7a218d2127697fe6825736d3caaa5fe8fd6c0da",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "soap-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/05_Soap_Labels/03_White_PP_Charcoal_Soap.jpg",
+    "sha256": "7a402818d5cef26780afa33a5a02a49d8b62156cf06953089f22da0d3fe47643",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "soap-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/05_Soap_Labels/04_Clear_Citrus_Soap.jpg",
+    "sha256": "48163f063dc18ed914d2e22c9ad9fe43568d4be136381dda70aea172344ca0b9",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "soap-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/05_Soap_Labels/05_White_PP_Liquid_Hand_Soap.jpg",
+    "sha256": "162384871f7ad5ce9b01d6c37f288af624a05a7849b304e975a1bcd93eb820f5",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "soap-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/05_Soap_Labels/06_Clear_Rose_Soap.jpg",
+    "sha256": "4f35a3b796335b709359b3d59776bc43217b58c208fe4d0132e31f54890099c5",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "soap-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/06_Cosmetic_Labels/.WeDrive",
+    "sha256": "4dbf18a37cda683fc0c0004421e5be87e20580d1ef356d3d60f663691ec9d172",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/06_Cosmetic_Labels/01_White_PP_Serum.jpg",
+    "sha256": "8b24e08a1d17fa19b9482100d7233f675923d27c303e3ec0cdae975a99972fcc",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "cosmetic-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/06_Cosmetic_Labels/02_Clear_Facial_Mist.jpg",
+    "sha256": "5ddb200866cbdf97b0fe92f03094ff2f936632b805ba2ccd3ef16fd6d6e02b9b",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "cosmetic-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/06_Cosmetic_Labels/03_White_PP_Balm.jpg",
+    "sha256": "db49d2ce6db727a2a0d02d8caf2ce9883d62951a8ab74f2ee0e83104f2c8d114",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "cosmetic-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/06_Cosmetic_Labels/04_Clear_Perfume.jpg",
+    "sha256": "412d45bb6f733ed69ba49ec83005a1b484405a5c80daf1c5563b190467cef9be",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "cosmetic-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/06_Cosmetic_Labels/05_White_PP_Cream.jpg",
+    "sha256": "262f7125829d653c1efc036ddc8e4f44f1d0c70e3d44e65dbbb9a23d15f4f3a7",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "cosmetic-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/06_Cosmetic_Labels/06_Clear_Body_Oil.jpg",
+    "sha256": "2cc01a128beabe0ab6b6759765c752e77bee49f07f44f9b5ce40ef50148cb649",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "cosmetic-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/07_Coffee_Bag_Labels/.WeDrive",
+    "sha256": "b4dea97531d15af17fdce228c332f8cfb4a984552cf56f15f186047d05434207",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/07_Coffee_Bag_Labels/01_128gsm_Coated_Paper_Gloss.jpg",
+    "sha256": "80a003ee126c345c7ace21734c63cbb84c530bef0ebe651e97ede07d5b76e7bf",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "coffee-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/07_Coffee_Bag_Labels/02_157gsm_Coated_Paper_Matte.jpg",
+    "sha256": "c565bbcc4733c13467316f4420ae7165f57b55f3f1c97fa47b2e3f2d5a22138a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "coffee-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/07_Coffee_Bag_Labels/03_White_Label_Paper.jpg",
+    "sha256": "6c8295a3b7b56b2bc7e2c28d875421d4765243f53d0dc4c68d522df5dd207453",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "coffee-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/07_Coffee_Bag_Labels/04_Light_Kraft.jpg",
+    "sha256": "33d538dfa68316f776123afabd2f334452271b2d1018014795afe8455e0abc9e",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "coffee-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/07_Coffee_Bag_Labels/05_Brown_Kraft.jpg",
+    "sha256": "e2a8dc5fef78a46b6a080e4210a6fba86dd32d8358edf6281ebb36bca57f3b49",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "coffee-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/07_Coffee_Bag_Labels/06_Writable_Uncoated.jpg",
+    "sha256": "4fcfb4fcc503c421228067d4b3699384c265adae7668dfb1efcd8a821e639a61",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "coffee-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Candle/.WeDrive",
+    "sha256": "123b34ee29ab476304e1300b3edf78a0d2dd578294b28d0609311b9dd0bfa812",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/Candle/01_matte_white_coated_paper.jpg",
+    "sha256": "485bb2337db7422a3be802985178ceb1caa162b7f909a1e06f6a415bf1902cb8",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "candle-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Candle/02_brown_kraft_paper.jpg",
+    "sha256": "6b96f7993048650fd04c186d1b52480197473fa7566da053fd6e536950795f6a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "candle-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Candle/03_cotton_textured_paper.jpg",
+    "sha256": "f200be12bc823a3f5dc5fd43c8c85b44240f5dfe18c9d171117a3d78f829aff3",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "candle-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Candle/04_linen_paper.jpg",
+    "sha256": "d7260659f15aa0a5f8463d8b66f55a411bf0dbcd089685fd3394c613d0da1d00",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "candle-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Candle/05_clear_film.jpg",
+    "sha256": "0007b40a614781bf49db18c68461a4f74e05b1167894910c2af4caa5076780c9",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "candle-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Candle/06_matte_silver_film.jpg",
+    "sha256": "30bcb1e56fba006cf681aba4fea093d72f341398041fdf2f475cf8f2354e12b7",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "candle-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Chocolate/.WeDrive",
+    "sha256": "230879bf14e209fdac9935dde1809b6024ca19995f794e966f99df76dc0c8f6b",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/Chocolate/01_brown_kraft_paper.jpg",
+    "sha256": "74d603a54fa5930dd4c66c951dc6f4a99661086608db086f8ec736bf8e028abb",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "chocolate-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Chocolate/02_light_kraft_paper.jpg",
+    "sha256": "36b640e52fc6cd1d74446f2995f589b1644815cfb1a42c15f4f2b3771af25e56",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "chocolate-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Chocolate/03_matte_coated_paper.jpg",
+    "sha256": "c0b582a3f351891ca538dadfdaaafa080da32d8935c925bee5a98f61324a852a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "chocolate-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Chocolate/04_gloss_coated_paper.jpg",
+    "sha256": "94a74bd9d4fc89772dd7b11ac0dce0887423d5070f74fd73f6b3d7d737efb866",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "chocolate-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Chocolate/05_gold-flake_paper.jpg",
+    "sha256": "500dbea7360ecbe56c3c1a0ec3dedaebb8c66c9dffa4990e3e1b275a77765122",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "chocolate-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Chocolate/06_cotton_paper.jpg",
+    "sha256": "db2897c76d5b788fedd30567d36cb6e8dcee26322cfbd98e2105d4d6e1e7bc6a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "chocolate-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Envelope/.WeDrive",
+    "sha256": "92bd197482743740506bea1f27f935fcafb850c19b5a1b31d8a8057874343a1c",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/Envelope/01_white_label_paper.jpg",
+    "sha256": "f36fd13055e93842529abd3cd310c6c6792ee056e866c81d60b4a51cdf2e2bfa",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "envelope-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Envelope/02_brown_kraft_paper.jpg",
+    "sha256": "a4e0a33513473b18a239c9fff48b7442659928aaeda46dad7b6f07a08e139def",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "envelope-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Envelope/03_light_kraft_paper.jpg",
+    "sha256": "81dbbc5fa9d90055a164a712ad5c0b98d85502a9e6b6df162f8c26ace025e91c",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "envelope-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Envelope/04_washi_paper.jpg",
+    "sha256": "33012d313c8391772a110f94b5648427b56a7df67a362c4388bab257bce0f8ee",
+    "status": "excluded",
+    "reason": "Visible InkPavo competitor branding; excluded intact, no logo removal."
+  },
+  {
+    "source": "不干胶分类图/Envelope/05_pearl_shimmer_paper.jpg",
+    "sha256": "9d41f89dc2d39954cb777b176dd9d95499dea07c033b2831d9cb63aff1a0cbd4",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "envelope-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Envelope/06_clear_film.jpg",
+    "sha256": "aea975ebbcc6686b99c737df80039ce58b9f2211bedaa13895125ece4c5721b8",
+    "status": "excluded",
+    "reason": "Visible InkPavo competitor branding; excluded intact, no logo removal."
+  },
+  {
+    "source": "不干胶分类图/Skincare/.WeDrive",
+    "sha256": "8f25b42055c3d7bc90a24f0fcdebda16a014b5c4b4d994ac63f9d03879bc0608",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/Skincare/01_white_waterproof_PP_film.jpg",
+    "sha256": "1977bf536c40ac56dae6993c7d790797c0a0ab906ac49831ec5ddb59219c04a7",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "skincare-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Skincare/02_clear_film.jpg",
+    "sha256": "e2b61fb9b7854c539780fee98c33b4023dd7cdb9350dad99de91b6bd9811489f",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "skincare-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Skincare/03_matte_silver_film.jpg",
+    "sha256": "15423c2333e3d0ca3ec32215f79752f2f7b495e97b9785c8505770927802f772",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "skincare-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Skincare/04_white_coated_paper.jpg",
+    "sha256": "c86ecf22a7ff639c1d8095d608278199cf1a66240417cb2da2b082b17a4dffad",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "skincare-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Skincare/05_washi_paper.jpg",
+    "sha256": "67054bec3d20b69009bc62ca9d11fbde3d5460bf2ce4b125369ac08f3202bd7b",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "skincare-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Skincare/06_linen_paper.jpg",
+    "sha256": "e4aecd7c6ab53a4a34eb3acce783bb73da863f1d388c0b21380029d2f9c7cdcf",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "skincare-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wedding/.WeDrive",
+    "sha256": "47e6c3427e500d3cff83b14ca8dce58bec710524550398c015101b090073206f",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/Wedding/01_cotton_paper.jpg",
+    "sha256": "896a14449b68cb284a6b832c527fbb18d1e9d7043b17b3a5a03225ee940d41ae",
+    "status": "excluded",
+    "reason": "Visible InkPavo competitor branding; excluded intact, no logo removal."
+  },
+  {
+    "source": "不干胶分类图/Wedding/02_linen_paper.jpg",
+    "sha256": "d4045e5c25baff586b2e248a743b5d735b2db0af2d49b1597e568adce8392e75",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wedding-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wedding/03_laid_paper.jpg",
+    "sha256": "e9d2acac7d0949a8fde7b904e7784a1f23443e337f1dad1a0cd4d69130bab72d",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wedding-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wedding/04_washi_paper.jpg",
+    "sha256": "25b542e2d853e6c8911952d26dce12279f11c549129ba51f5cfb72cee82a5a86",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wedding-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wedding/05_pearl_shimmer_paper.jpg",
+    "sha256": "bf3fb2dc91cde557462dae269565c59c062d88d56823f2f4a663c2cbf000333b",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wedding-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wedding/06_gold-flake_paper.jpg",
+    "sha256": "b1b845cca87f500ced26f1eed56008e22e84f9e0ffb284ebf840df305b260bc4",
+    "status": "excluded",
+    "reason": "Visible InkPavo competitor branding; excluded intact, no logo removal."
+  },
+  {
+    "source": "不干胶分类图/Wine/.WeDrive",
+    "sha256": "a3484f32758d9033d5da5cb10a9adbbcbfaf29720551e192291fb34540985c31",
+    "status": "excluded",
+    "reason": "Filesystem metadata, not artwork."
+  },
+  {
+    "source": "不干胶分类图/Wine/01_laid_paper.jpg",
+    "sha256": "ba79b666cfcf6b0c404632ad08a699ddab99f3fa075736a974f5bca5b0d3b7b1",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wine-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wine/02_cotton_paper.jpg",
+    "sha256": "40a2fc5fc9ec3999b6f43f7ca0127530a7af8bd8369121b5c28238389d8afe9c",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wine-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wine/03_linen_paper.jpg",
+    "sha256": "b8cbd17e693e8b093d23a7e601b133a9515f8f7a141656ffbf928a92c9f1dec6",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wine-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wine/04_gold-flake_paper.jpg",
+    "sha256": "32c6414e15bb49abe802795912649fe01f73076ced245851d5bf49001f8fd4fa",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wine-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wine/05_white_coated_paper.jpg",
+    "sha256": "7b1f59416400b34fdd3e1fec629b77abbd4a321fcbbbf417596af0dc9b0bbc92",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wine-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/Wine/06_pearl_shimmer_paper.jpg",
+    "sha256": "ec4aad0cdf48ae9cb61d1222fb8ee02f49b682b4792c98437be899512129e04a",
+    "width": 1600,
+    "height": 1200,
+    "status": "used",
+    "asset": "wine-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/logo贴纸.png",
+    "sha256": "3aabdded76256e5e06035227ce00feecbf7fa9938db1204d536be2213b8db399",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "logo",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/伴手礼贴纸.png",
+    "sha256": "ce7637255feb4b08fd1a51ad46a977a2ba82138246e36bf64b3da61d68b31a49",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "gift",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/伴手礼贴纸2.png",
+    "sha256": "44a968b140e89faf173351d0f2f752c5d8079521cb6a46326ec94b4f403479ff",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "gift2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/信封logo贴纸.png",
+    "sha256": "3c0f2c110341e4a94f4d3d7d3171fd15cf9f6a9870dc518cab9a9c2078be6051",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "seal",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/信封回邮贴纸.png",
+    "sha256": "18ec600a1e0790f5ad4e65279257b30eb69e5916c53ebfa3a463fa825bf2f1c0",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "address",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/信封回邮贴纸1.png",
+    "sha256": "49b50c389a51bb29d5d8a52757637d88ab4a8de0260f9e71394b4e7ba991dc15",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "address2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/信封回邮贴纸2.png",
+    "sha256": "8a63865a13af52c26a493ed58c4ac66a4ad105d70a59e9d733242105e6b89e85",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "address3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/信封回邮贴纸5.png",
+    "sha256": "3cf3d926c36bcfc0b216f705e7b8e82e9e7d7ee5da4bf3f114208265fe67b006",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "address5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/信封透明贴纸.png",
+    "sha256": "9cf3ad4a631f4b103020e4ed4afea0b319ef91b4006c231c4126504a4acf8d0b",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "clearEnvelope",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/修正纸盒上的矩形标签.png",
+    "sha256": "f60a6fabbcf8a16569a2ba757b558b6611f9fcc91a83d6759d69dd4a63578d5b",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "product-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/包装盒贴纸.jpg",
+    "sha256": "f30740f1fc6e5b4fadda35105cddda1bfdd50e830d2b5711220e7d0d7c9cfd83",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "product-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/包装盒贴纸317.png",
+    "sha256": "5225c9e83d546736d34b7cd8fb6a374f66139f281c2821ea49b8a52c2dabc7df",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "product-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/包装贴纸.png",
+    "sha256": "956436331f380dcda25dbbb061202ffb3621367d852b73e9d6f66623762c58a0",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "packaging",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/包装贴纸5.png",
+    "sha256": "f19a4f0182971e2d50cf048cd939a3054759b46a84c6a0a1a2930cc3378bb194",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "packaging-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/咖啡豆中度烘焙暖调静物-16.png",
+    "sha256": "cce065f94ab68ad9fa6745965be750f04629cc692c00b2e4f20d38fe515e00ad",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "coffee-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/咖啡豆中度烘焙暖调静物-25.png",
+    "sha256": "cce065f94ab68ad9fa6745965be750f04629cc692c00b2e4f20d38fe515e00ad",
+    "width": 1448,
+    "height": 1086,
+    "status": "duplicate",
+    "asset": "coffee-extra-1",
+    "reason": "Pixel-identical source; shared derivative."
+  },
+  {
+    "source": "不干胶分类图/回邮贴纸4.png",
+    "sha256": "d64045945d0a1a3967f5c236b5f32b7a5f8fd38d9cfcd4ed886c46c9d69cfa7a",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "address4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/天然温柔手工皂静物-11.png",
+    "sha256": "ea4cba822daef0115a463e2e563da4638f697ffed3507efb1f0efe2deffe64da",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "soap-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/奢华护肤标签产品陈列-12.png",
+    "sha256": "9e0df978a55afa13b232e7d1b34e58f4bb71d56bf8605144a300094295834c35",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "cosmetic-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/奢华玫瑰保湿面霜静物-13.png",
+    "sha256": "4d1587800166c76f693298691e288d081beee95022bd0b43597e4365bfc61fb4",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "skincare-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/奢华美妆护肤静物陈列-23.png",
+    "sha256": "fa1cc633102a21ace6e5b11bbc03ad9eb0a534886d78c0c17b555146a74c9e77",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "cosmetic-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/手工包装贴纸.png",
+    "sha256": "76ed7389f86b13e4f16f08c4f0d950566556535a842916a2277da7d637b2faed",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "packaging-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/手工草莓果酱瓶标签特写-5.png",
+    "sha256": "855715acf52f8086c71d52e2327e3dbc5e72112838da3780ad3380f4581274c8",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "jar-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/手工香皂标签的温馨水疗静物-18.png",
+    "sha256": "aa207e83e6f64681a627b2a651549bc3aecd53996ae82142542afc752cf23249",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "soap-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/植物护肤瓶标签静物集萃-6.png",
+    "sha256": "bdb24891ab8e1418e017f8359a2a8171f8391be0d77535060a2b4a8992a8ece4",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "cosmetic-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/橄榄油植物精华洗手液-8.png",
+    "sha256": "d276d0f073f6974adb9cc981ec427bb3d285c1e3f0e0a3cd90bab19495e251b3",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "soap-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/温暖厨房中的精致罐装标签展示-8.png",
+    "sha256": "710b7cd6647350d6a035285dbd44d36bb1f5802cca573c5c6e8eea7827786b6a",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "jar-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/温暖植物香薰蜡烛静物-4.png",
+    "sha256": "8a00f57c2900e27223d0fbb6877df42cb8b94e3cbbf79eb20c26ff9bbd273d7d",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "candle-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/温暖阳光下的高端瓶标陈列-12.png",
+    "sha256": "7e227a95177e4fe12ab34f5c3f926f7008588d5e066353ef6c9c2a746340e641",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "bottle-extra-1",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/琥珀玻璃香薰蜡烛静物-3.png",
+    "sha256": "c5e120b2c733049fd7ac0a82c3b6c5e10e318644cb47221e9612a24d01f688b3",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "candle-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/精品咖啡包装与拿铁静物ավետ-27.png",
+    "sha256": "555e7952fa3c1c220b0a7cc57213c6cddd5aea91265d009b5fcc118e54de4372",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "coffee-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/精品咖啡包装标签陈列-28.png",
+    "sha256": "1c2f00ee500be91d80011efec3320badd0e0e3ec872d9b3e7a5504fcfe759c13",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "coffee-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/精品咖啡袋标签展示-15.png",
+    "sha256": "71911bacc7e332f994a52fa0f7e99d20f904ffcd37726e2f7c4ee8488003185e",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "coffee-extra-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/精品咖啡豆包装静物-17.png",
+    "sha256": "8a6e7e9e30860f02350c30536feea916d1d059180aee3160c873f1d11dd28758",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "coffee-extra-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/精油贴纸.jpg",
+    "sha256": "67188afd24e8fe1cf18634c7730072199b3c9a06893effb800950c296cd2e028",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "bottle-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/精油透明贴纸.png",
+    "sha256": "4bca1d6aa2b6c91ff80c697a9c2b8e9859490f739df273881f38c14aac17f512",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "clearBottle",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/结婚请柬贴纸.png",
+    "sha256": "2a7e35e6475abe4e770b7dba414eb70c73b97f17cbef5219c9b5a7fe4b93d0b2",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "weddingSeal",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/绿色封口的有机咖啡袋.png",
+    "sha256": "3ab3c568a7695dd57bc9b17c16886fc44e49b6fdfbffaa29a7d1bcb437c14058",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "coffee-extra-7",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/芦荟精油手工皂礼盒-10.png",
+    "sha256": "d00113eafde11ae331172089b40a438e38a655e09725c1d521f5980ba64dffef",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "soap-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/芦荟透明洗手液瓶静物照-7.png",
+    "sha256": "26b0904eed338c2bf3884f2329b524d7bb45d85107c73d2f2897dbf057f1a88e",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "soap-extra-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/花卉奢华护手霜静物-11.png",
+    "sha256": "a78835107e9c841ff472cbfdbaa072707cccfe1b1ba24e32d4f81a1100aea747",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "cosmetic-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/花茶包装贴纸.png",
+    "sha256": "715a1cad4c4b5b33bce367d80dca9a7db6c4b82a63ad6d2f9672e4e42c6d5e8b",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "packaging-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/草莓果酱罐与新鲜草莓-2.png",
+    "sha256": "326af4ac14f1bda934be965aca5fbfa3ecbbfba3d4a96e9586a9f4aad3763e9e",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "jar-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/薰衣草手工皂标签静物展示-9.png",
+    "sha256": "83e1daabef68f18a93ee345e22885f0787db3a4df6eeefe1b30bd7499acb60d1",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "soap-extra-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/薰衣草滋养护肤霜静物-14.png",
+    "sha256": "64cbccf318e544fa1fe83dd4c8a795b3327a3b41881a1409d5ae54714dd76b90",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "skincare-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/蜡烛1.jpg",
+    "sha256": "fa754f1b67ba59fe844b0e678823fefa90c742d1755bca74281cb5187761e377",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "candle-extra-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/蜡烛精油包装组合贴纸.jpg",
+    "sha256": "fd1c0406e4da16a35da3a96e3fa49702d0ae48400701d7754e7630be2ed754d1",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "candleSet",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/蜡烛贴纸.jpg",
+    "sha256": "05734f19edbc7c751afe393790421ca5eb5e64e2c98b72ea2322f5bac3a049a9",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "candle-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/蜡烛贴纸3.png",
+    "sha256": "000c044a47b3c745a18d958165a3ac91a061e499492e7f37cfd5bd03dc43435b",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "candle-extra-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/金黄色定制包装标签特写.png",
+    "sha256": "fc003d379ce1b68aeef993ed9ae8f44fdcd0c03d61644e3607d6490fb1c6c487",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "product-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/香氛瓶贴纸.png",
+    "sha256": "9c7218cf726a83aec446387bfbfe4f0127bcbdccd8cf90f6231d4dc71468ccc3",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "bottle-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/香薰瓶贴纸.jpg",
+    "sha256": "a4646c775af0306d479139b6a6a156f5239c8b2bf2c1b5edff937b5ff61c7c38",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "bottle-extra-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/高端手工果酱与蜂蜜罐标签陈列-1.png",
+    "sha256": "0bc50f738c76098705c342a173fafed087dbe031fd231bd22577bd7ecdc50746",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "jar-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/高端瓶身标签静物陈列-13.png",
+    "sha256": "9db92b4233196336d44158e44a2222d918a56fa54707a69435ad07263daa0622",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "bottle-extra-2",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶分类图/鼠尾草绿纸巾封口贴.png",
+    "sha256": "31438a87b3c5bb8c1154748ea771b3ca63d14d9d06c83261c17b6515f6251a6c",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "packaging-extra-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶场景图.png",
+    "sha256": "db13e67f1b0b2027d8e76a6761769333d1a87b9fb667bdd4e62aaf4b301ddc6d",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "scene-box",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶场景图1.png",
+    "sha256": "8148027349a7e6fb1d759e5c5c49996baf6974fd5d5e8eed78849177ab288874",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "scene-bottles",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶场景图2.png",
+    "sha256": "e89261dcbc04dc5d6e2a70b9db4bc0baefc20de2fab19f8f530b1c91421d31af",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "scene-packaging",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "不干胶贴纸页面及知识.docx",
+    "sha256": "629569e48c783dbbd5020f73f330f102d33fbd10ace1f6f0af314658e0785e0d",
+    "status": "reference",
+    "reason": "Reference document; no pricing changes in this feature."
+  },
+  {
+    "source": "书写纸不干胶.png",
+    "sha256": "ad1f5bd2c6141380d7f62b6bf3d726b320cb9d2b7b431dd69e39691207a26ebf",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-5",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "任意形状.png",
+    "sha256": "96c351871c1b7960ac8194ee83327650febc8bb07fb43ae055641a67ad8c55e0",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "custom",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "刚古水纹超白不干胶.png",
+    "sha256": "78be81bd2ede742204eb49fc012f779cbc53334b303ed547993b965a0c157664",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-12",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "厚底PP合成纸.png.png",
+    "sha256": "8d4bd012ae950e24f41d753f9c2576fe11f8e9e6642ce424f3ff3f85019964c4",
+    "width": 2400,
+    "height": 1792,
+    "status": "used",
+    "asset": "material-17",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "圆形.png",
+    "sha256": "65fb88efb99f55df16d2559728c19a1f31060546ab3868869416fcecaf8681c6",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "circle",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "圆角.png",
+    "sha256": "2303260189c525e7ea7bf54f607b69c0520176ea896d97136b31c252d754f4ae",
+    "width": 2160,
+    "height": 1616,
+    "status": "used",
+    "asset": "rounded",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "大红洒金不干胶.png",
+    "sha256": "672fef41c812abbf7d128b6991cf1fe04bb08903d8743bb870ff6fd28aaba0b9",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-14",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "布纹纸超白不干胶.png",
+    "sha256": "b61fe9dffa6d1866af889efc3945adcdf8a88c3df747fe972c90249f73aa62d7",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-10",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "树纹纸不干胶.png",
+    "sha256": "0b6868480b91214c10d0ca8a11754f81926cff5e95f3517d312eb3b4873a1bb3",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-9",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "流金珠光不干胶.png",
+    "sha256": "d0ea21c4f73d882f128c0ada7ca1a52d9278f4427154fe06ea6122cf8b2b9da1",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-16",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "浅色牛皮纸不干胶.png",
+    "sha256": "3b9f431ad7d239a22941c3a53ad9a819bd273a70e7641a6bf8df7bc59e27a178",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "material-3",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "深色牛皮纸不干胶.png",
+    "sha256": "7bf077ee4af1db324bf14a601c94a05b777df09d439388f223496e372430cdcc",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "material-4",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "深黄草香纸不干胶.png",
+    "sha256": "0f6152f5fe76fea250f30abc322b8bc10d4b8ba09f511fc478948525aa37b7cb",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-8",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "牛皮洒金不干胶.png",
+    "sha256": "45bf63fb57d47c32fe8705698dfb2a976784a60db0ae10245852d4400d1ef946",
+    "width": 2400,
+    "height": 1792,
+    "status": "used",
+    "asset": "kraft-gold",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "珠光超白不干胶.png",
+    "sha256": "24cf123500d855f1ccc4e59b81da958d8c159c0e5c48a46a2022e931707ac34b",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-11",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "直角.png",
+    "sha256": "84996e76c24df74568bc2217f7489e49011860851b01538c1af4b260508b4de5",
+    "width": 1448,
+    "height": 1086,
+    "status": "used",
+    "asset": "square",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "米白草香纸不干胶.png",
+    "sha256": "0b5900918170037b7183785c50629c5b0813b70c1416eb5f59af76da6563bb74",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-6",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "美纹洒金不干胶.png",
+    "sha256": "7a55a1563a48fe66a312608dd9e7348866f756728ffef4cc3ae5c70718b9bd9b",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-15",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "美纹纸不干胶.png",
+    "sha256": "7a3173aa655de37cef9b3bb5c4646df3305d3700d29fa9155c33d1b806289656",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-13",
+    "reason": "Reviewed product illustration."
+  },
+  {
+    "source": "艾利不干胶.png",
+    "sha256": "b552ca4094d3e24ca31f52edd716ae28c62ca2531702087651c27902e9e64b05",
+    "width": 3072,
+    "height": 2304,
+    "status": "used",
+    "asset": "material-2",
+    "reason": "Reviewed product illustration."
+  }
+]

@@ -1,9 +1,9 @@
 """Shared visitor navigation, used before regional translation and link rewriting."""
 from pathlib import Path
-import html, re
+import html, json, re
 
 E=html.escape
-NAV_VERSION='10'
+NAV_VERSION='11'
 REGION_DIRS={'en-us','en-gb','en-au','en-ca','fr'}
 
 HOME_PRODUCT_NAV=[
@@ -33,6 +33,12 @@ HOME_PRODUCT_NAV=[
         ('Invitation sets',[('Invitation suites','/sleeves-envelopes-invitations/invitation-suites/'),('Wedding invitations','/sleeves-envelopes-invitations/wedding-invitations/'),('All sleeves & envelopes','/sleeves-envelopes-invitations/')]),
     ],'/shop/img/card-sleeves.png','Printed card sleeves.'),
 ]
+
+_stickers=json.loads((Path(__file__).resolve().parent.parent/'public/shop/sticker-experience.json').read_text())
+HOME_PRODUCT_NAV[3]=(HOME_PRODUCT_NAV[3][0],HOME_PRODUCT_NAV[3][1],[
+    (heading,[(_stickers['profiles'][slug]['title'],f'/stickers-and-labels/{slug}/') for slug in slugs])
+    for heading,slugs in _stickers['navigation']
+],HOME_PRODUCT_NAV[3][3],HOME_PRODUCT_NAV[3][4])
 
 HOME_HELP_NAV=[
     ('Printing techniques','/craft/'),('Design online','/design/'),
@@ -121,15 +127,36 @@ def place_locale_switcher(text,current):
 
 
 if __name__=='__main__':
+    import argparse, runpy
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--include-regions',action='store_true',help='Refresh existing regional navigation only, without regenerating product content or prices.')
+    args=parser.parse_args()
     public=Path(__file__).resolve().parent.parent/'public'
+    if args.include_regions:
+        region=runpy.run_path(str(Path(__file__).with_name('build-regions.py')))
+        fr=json.loads(Path(__file__).with_name('fr-map.json').read_text())
+        regional_codes={d:code for code,(d,*_) in region['REGIONS'].items()}
+        available={u for u in region['pages']() if all(region['src']('/'+d+u).is_file() for d in REGION_DIRS if d!='fr')}
+        fr_set=set(region['FR_PAGES'])
     changed=0
     for path in public.rglob('*.html'):
         relative=path.relative_to(public)
-        if relative.parts[0] in REGION_DIRS:continue
+        is_region=relative.parts[0] in REGION_DIRS
+        if is_region and not args.include_regions:continue
         original=path.read_text()
         updated=refresh_navigation(original,relative)
+        if is_region:
+            code=regional_codes[relative.parts[0]]
+            def localize_header(match):
+                fragment=match[0]
+                locale=re.search(r'<div class="compact-locale compact-nav-group">.*?</div></div></div>',fragment,re.S)
+                if locale:fragment=fragment.replace(locale[0],'<!-- existing-locale -->',1)
+                if code=='fr':fragment=region['translate'](fragment,fr)
+                fragment=region['regionalize'](fragment,'/',code,available,fr_set)
+                return fragment.replace('<!-- existing-locale -->',locale[0]) if locale else fragment
+            updated=re.sub(r'<header\b.*?</header>|<nav id="home-menu".*?</nav>',localize_header,updated,flags=re.S)
         if updated!=original:
             path.write_text(updated)
             changed+=1
-    print(f'Updated {changed} canonical visitor headers; run build-regions.py for regional pages.')
+    print(f'Updated {changed} visitor headers.')
 

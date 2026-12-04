@@ -1,69 +1,177 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { chromium } from 'playwright';
+import {readFile, access} from 'node:fs/promises';
+import path from 'node:path';
+import {chromium} from 'playwright';
+import {defaults, options, quote, preset, PRODUCTS} from '../public/shop/pricing.mjs';
+import catalog from '../public/shop/catalog.json' with {type:'json'};
+import experience from '../public/shop/sticker-experience.json' with {type:'json'};
+import artwork from '../public/shop/sticker-artwork.json' with {type:'json'};
+import audit from '../content/sticker-source-audit.json' with {type:'json'};
 
 const base = process.env.STICKER_TEST_URL || 'http://127.0.0.1:19248';
+assert.match(base, /^http:\/\/127\.0\.0\.1:\d+$/, 'Use local preview only; no orders are created.');
 const regions = ['', '/en-us', '/en-gb', '/en-ca', '/en-au'];
-const products = ['paper', 'fine-paper', 'clear-waterproof', 'logo-stickers',
-  'circle-stickers', 'custom-sticker-sheets', 'thank-you-stickers', 'envelope-seals',
-  'return-address-labels', 'candle-wine-labels', 'clear-labels', 'waterproof-labels'];
-const browser = await chromium.launch({ channel: 'chromium' });
+const route = (slug, region = '') => `${region}/stickers-and-labels/${slug}/`;
+const file = url => {
+  const pathname = new URL(url, base).pathname;
+  return path.join('public', pathname, pathname.endsWith('/') ? 'index.html' : '');
+};
+const used = new Set();
+const defaultFor = p => ({...defaults(catalog,p.product),...p.defaults});
+for (const region of regions) {
+  const category = await readFile(`public${region}/stickers-and-labels/index.html`,'utf8');
+  for (const [heading, slugs] of experience.navigation) {
+    assert(category.includes(heading), heading);
+    for (const slug of slugs) assert(category.includes(`href="${route(slug,region)}"`), route(slug,region));
+  }
+  for (const [slug, p] of Object.entries(experience.profiles)) {
+    const url = route(slug,region), html = await readFile(file(url),'utf8');
+    assert(html.includes(`data-product="${p.product}"`), url);
+    assert(html.includes(`data-sticker-profile="${slug}"`), url);
+    const selection = defaultFor(p), q = quote(catalog,p.product,selection);
+    assert(q.ok && !q.quoted.length, `${slug}: ${JSON.stringify(q.errors)}`);
+    const o = options(catalog,p.product,selection);
+    assert(o.materials.some(m => m.id === selection.material), slug);
+    for (const match of html.matchAll(/href="(\/[^"]+)"/g)) await access(file(match[1]));
+    for (const match of html.matchAll(/src="(\/sticker-artwork\/([^"]+)\.webp)"/g)) {
+      await access(file(match[1]));
+      used.add(match[2]);
+    }
+    assert(html.includes('Browsing images does not change your order.'), url);
+  }
+}
+assert.equal(Object.keys(artwork).length,160);
+for (const [name] of Object.entries(artwork)) {
+  if (name.startsWith('material-')) continue; // Material photos are selected dynamically.
+  assert(used.has(name), `Reviewed image not reachable from any page: ${name}`);
+}
+for (const record of audit) {
+  assert(record.status && record.sha256 && record.reason, record.source);
+  if (['used','duplicate'].includes(record.status)) assert(artwork[record.asset], record.source);
+  else assert(!record.asset, record.source);
+}
+assert.equal(audit.filter(a=>a.status==='used').length,160);
+assert.equal(audit.filter(a=>a.status==='duplicate').length,1);
+assert.equal(audit.filter(a=>a.reason.includes('InkPavo')).length,4);
+
+const browser = await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL || 'chromium'});
 try {
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const region of regions) {
-      for (const slug of ['', ...products]) {
-        const path = `${region}/stickers-and-labels/${slug ? slug + '/' : ''}`;
-        assert.equal((await page.goto(base + path, { waitUntil: 'domcontentloaded' })).status(), 200, path);
-        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
-        if (slug) {
-          assert.equal(await page.locator('#lqx-config').count(), 1, path);
-          assert.equal(await page.locator('#pd-more-products .pd-product-card').count(), 4, path);
-          assert(await page.locator('#sticker-gallery figure').count() >= 4, path);
-          const hero = page.locator('.lqx-gallery img');
-          await hero.waitFor({ state: 'visible' });
-          await page.waitForFunction(e => e.complete && e.naturalWidth > 0, await hero.elementHandle());
-          await page.locator('#lqx-config [data-go=cart]').waitFor();
-        } else {
-          assert.equal(await page.locator('.sticker-use').count(), 13, path);
-          assert.equal(await page.locator('.lqx-tile').count(), 12, path);
-          for (const link of await page.locator('.sticker-section a').all()) {
-            const href = await link.getAttribute('href');
-            assert(href.startsWith(`${region}/stickers-and-labels/`), `${path}: ${href}`);
-          }
-        }
-      }
+  const page = await browser.newPage({reducedMotion:'reduce'});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+  const ready = async slug => {
+    await page.goto(base+route(slug), {waitUntil:'domcontentloaded'});
+    await page.locator('#lqx-config .sticker-material-options').waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), slug);
+  };
+  for (const width of [1440,390]) {
+    await page.setViewportSize({width,height:960});
+    for (const [slug,p] of Object.entries(experience.profiles)) {
+      await ready(slug);
+      const root = page.locator('#lqx-config'), expected = defaultFor(p);
+      assert.equal(await root.locator('[name=material]:checked').inputValue(),expected.material,slug);
+      assert.equal(await root.locator('.sticker-material').count(),preset(catalog,PRODUCTS[p.product]).materials.allow.length,slug);
+      assert.equal(await root.locator('[data-go=cart]').isEnabled(),true,slug);
+      const image = page.locator('.sticker-zoom img');
+      await page.waitForFunction(e=>e.complete && e.naturalWidth>0,await image.elementHandle());
     }
-    await page.goto(base + '/stickers-and-labels/', { waitUntil: 'domcontentloaded' });
-    for (const group of await page.locator('.sticker-use').all()) {
-      await group.locator('summary').click();
-      assert(await group.evaluate(e => e.open));
-      for (const image of await group.locator('img').all()) {
-        await image.scrollIntoViewIfNeeded();
-        await page.waitForFunction(e => e.complete && e.naturalWidth > 0, await image.elementHandle());
-      }
-      await group.locator('summary').click();
-    }
-    await page.goto(base + '/stickers-and-labels/paper/', { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.locator('.sticker-option-grid').first().locator('a').count(), 6);
-    assert.equal(await page.locator('.sticker-size').count(), 5);
-    for (const image of await page.locator('.sticker-section img').all()) {
-      await image.scrollIntoViewIfNeeded();
-      await page.waitForFunction(e => e.complete && e.naturalWidth > 0, await image.elementHandle());
-    }
-    const root = page.locator('#lqx-config');
-    await root.locator('[name=qty][value="50"]').check();
-    assert.equal(await root.locator('.lqx-price-total').innerText(), '$17.34');
+    await ready('product-labels');
+    const root = page.locator('#lqx-config'), gallery = page.locator('[data-sticker-gallery]');
     await root.locator('[name=qty][value="100"]').check();
-    assert.equal(await root.locator('.lqx-price-total').innerText(), '$20.23');
-    if (process.env.STICKER_SCREENSHOT_DIR) {
-      await page.screenshot({ path: `${process.env.STICKER_SCREENSHOT_DIR}/sticker-paper-${width}.png`, fullPage: true });
+    const before = await root.locator('.lqx-price-total').innerText();
+    const thumb = gallery.locator('[data-scene]').nth(2);
+    await thumb.click();
+    assert.equal(await thumb.getAttribute('aria-pressed'),'true');
+    assert.equal(await root.locator('.lqx-price-total').innerText(),before);
+    assert.equal(await root.locator('[name=material]:checked').inputValue(),'m1');
+    await thumb.press('ArrowRight');
+    assert.equal(await gallery.locator('[data-scene]').nth(3).getAttribute('aria-pressed'),'true');
+    await gallery.locator('.sticker-zoom').click();
+    assert.equal(await gallery.locator('dialog').evaluate(e=>e.open),true);
+    await gallery.locator('[data-close]').press('Escape');
+    assert.equal(await gallery.locator('dialog').evaluate(e=>e.open),false);
+    assert.equal(await gallery.locator('.sticker-zoom').evaluate(e=>e===document.activeElement),true);
+    await root.locator('[name=material][value="m4"]').check();
+    assert.equal(await root.locator('[name=qty]:checked').inputValue(),'100');
+    assert.equal(await root.locator('[name=shape]:checked').inputValue(),'rounded');
+    assert.equal(await root.locator('[name=size]').inputValue(),'s2x3');
+    assert.match(await gallery.locator('.sticker-zoom img').getAttribute('src'),/product-5/);
+    await root.locator('[data-go=cart]').click();
+    const cart = await page.evaluate(()=>JSON.parse(localStorage.getItem('lqx-cart-v1')));
+    const item = cart.at(-1);
+    assert.equal(item.id,'paper-stickers');
+    assert.deepEqual(item.sel,{...defaults(catalog,'paper-stickers'),...experience.profiles['product-labels'].defaults,qty:100,material:'m4'});
+    assert.equal(item.total,quote(catalog,item.id,item.sel).total);
+    await ready('paper');
+    await root.locator('[name=qty][value="50"]').check();
+    assert.equal(await root.locator('.lqx-price-total').innerText(),'$17.34');
+    await root.locator('[name=qty][value="100"]').check();
+    assert.equal(await root.locator('.lqx-price-total').innerText(),'$20.23');
+    await root.locator('[name=qty][value="200"]').check();
+    await root.locator('[name=designs]').fill('2');
+    await root.locator('[name=designs]').dispatchEvent('change');
+    assert.equal(await root.locator('[data-go=cart]').isDisabled(),true);
+    await ready('cotton-paper-stickers');
+    assert.equal(await root.locator('[name=material]:checked').inputValue(),'m7');
+    assert.match(await root.locator('.sticker-material:has([name=material]:checked)').innerText(),/No exact photo/);
+    await root.locator('[name=material][value="m10"]').check();
+    assert.equal(await root.locator('[name=shape]:checked').inputValue(),'circle');
+    await ready('paper');
+    await root.locator('[name=shape][value="square"]').check();
+    await root.locator('[name=size]').selectOption('custom');
+    await root.locator('[name=cw]').fill('44');
+    await root.locator('[name=cw]').dispatchEvent('change');
+    await root.locator('[name=ch]').fill('72');
+    await root.locator('[name=ch]').dispatchEvent('change');
+    await root.locator('[name=designs]').fill('2');
+    await root.locator('[name=designs]').dispatchEvent('change');
+    await root.locator('[name=qty][value="50"]').check();
+    await root.locator('.lqx-more summary').click();
+    await root.locator('[name=lamination][value="matte"]').check();
+    await root.locator('[name=material][value="m4"]').check();
+    assert.equal(await root.locator('[name=size]').inputValue(),'custom');
+    assert.equal(await root.locator('[name=cw]').inputValue(),'44');
+    assert.equal(await root.locator('[name=ch]').inputValue(),'72');
+    assert.equal(await root.locator('[name=designs]').inputValue(),'2');
+    assert.equal(await root.locator('[name=qty]:checked').inputValue(),'50');
+    assert.equal(await root.locator('[data-go=cart]').isEnabled(),true);
+    await root.locator('[data-go=cart]').click();
+    const customItem = await page.evaluate(()=>JSON.parse(localStorage.getItem('lqx-cart-v1')).at(-1));
+    assert.equal(customItem.sel.lamination,'none');
+    assert.deepEqual(customItem.sel.custom,{w:44,h:72});
+    assert.equal(customItem.total,quote(catalog,customItem.id,customItem.sel).total);
+    if (width > 1100) {
+      await page.locator('[aria-controls=product-category-3]').click();
+      assert.equal(await page.locator('#product-category-3 .compact-product-column').count(),6);
+      assert(await page.locator('#product-category-3').evaluate(e=>e.scrollWidth<=e.clientWidth));
+      await page.locator('[aria-controls=product-category-3]').press('Escape');
+    } else {
+      await page.locator('.compact-menu-toggle').click();
+      await page.locator('#home-menu .compact-product-category').nth(3).locator('summary').click();
+      assert.equal(await page.locator('#home-menu .compact-product-category').nth(3).locator('h3').count(),6);
+      await page.locator('#home-menu a[href="/stickers-and-labels/product-labels/"]').click();
+      await page.locator('#lqx-config .sticker-material-options').waitFor();
+      assert.equal(new URL(page.url()).pathname,route('product-labels'));
+    }
+    if(process.env.STICKER_SCREENSHOT_DIR) {
+      await page.evaluate(()=>scrollTo(0,0));
+      await page.screenshot({path:`${process.env.STICKER_SCREENSHOT_DIR}/sticker-config-${width}.png`});
     }
   }
-  const css = await readFile('public/sticker-artwork.css', 'utf8');
-  assert.match(css, /object-fit:contain/);
+  await page.goto(base+route('jar-labels')+'?material=m19&qty=200&shape=circle&size=s2in',{waitUntil:'domcontentloaded'});
+  await page.locator('#lqx-config .sticker-material-options').waitFor();
+  assert.equal(await page.locator('#lqx-config [name=material]:checked').inputValue(),'m19');
+  assert.equal(await page.locator('#lqx-config [name=qty]:checked').inputValue(),'200');
+  assert.equal(await page.locator('#lqx-config [name=shape]:checked').inputValue(),'circle');
+  for (const [region, expected] of [['', '$17.34'],['/en-us','$17.34'],['/en-gb','£13.53'],['/en-au','A$26.01'],['/en-ca','C$23.58']]) {
+    await page.goto(base+route('paper',region),{waitUntil:'domcontentloaded'});
+    await page.locator('#lqx-config .sticker-material-options').waitFor();
+    await page.locator('#lqx-config [name=qty][value="50"]').check();
+    assert.equal(await page.locator('.lqx-price-total').innerText(),expected,region);
+  }
+  assert.deepEqual(errors,[]);
 } finally {
   await browser.close();
 }
-console.log('Sticker artwork regional, responsive, image-loading and pricing checks passed.');
+console.log('Sticker routes, source coverage, responsive gallery, materials and price/cart preservation passed.');

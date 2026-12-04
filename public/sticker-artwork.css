@@ -17,3 +17,45 @@
 .sticker-size span{width:80px;height:80px;border:2px solid #ad8062}
 .lqx-gallery>img[src^="/sticker-artwork/"]{object-fit:contain}
 @media(max-width:800px){.sticker-option-grid,.sticker-photo-grid,.sticker-size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sticker-wrap{width:calc(100% - 32px)}.sticker-section{padding:38px 0}}
+.sticker-viewer{min-width:0}
+.sticker-viewer .sticker-zoom{display:flex;position:relative;align-items:center;justify-content:center;min-height:320px;width:100%;padding:0 0 42px;border:0;border-radius:8px;background:#eeeae3;color:#17243b;cursor:zoom-in}
+.sticker-viewer .sticker-zoom img{display:block;width:auto;height:auto;max-width:100%;max-height:580px;aspect-ratio:auto;object-fit:contain}
+.sticker-zoom>span{position:absolute;right:12px;bottom:10px;padding:8px 14px;border-radius:24px;background:#fff;font:500 13px/1.4 Arial,sans-serif}
+.sticker-viewer [data-scene-caption]{font-size:14px;min-height:21px;margin:12px 0 4px}
+.sticker-viewer .sticker-gallery-note{font-size:12px;line-height:1.6;color:#56606b;margin:0 0 14px}
+.sticker-thumbnails{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.sticker-thumbnails button{flex:0 0 86px;display:flex;flex-direction:column;gap:5px;border:1px solid transparent;border-radius:4px;background:none;color:inherit;padding:4px;cursor:pointer;scroll-snap-align:start}
+.sticker-thumbnails button[aria-pressed=true]{border-color:#17243b;background:#e9e4da}
+.sticker-viewer .sticker-thumbnails img{width:76px;height:60px;aspect-ratio:auto;object-fit:contain;background:#f5f2ec}
+.sticker-thumbnails span{font-size:11px;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.sticker-lightbox{max-width:94vw;max-height:94dvh;padding:48px 16px 16px;border:0;border-radius:6px;color:#17243b;background:#f5f2ec}
+.sticker-lightbox::backdrop{background:#17243bbd}
+.sticker-viewer .sticker-lightbox img{display:block;width:auto;height:auto;max-width:85vw;max-height:74dvh;aspect-ratio:auto;object-fit:contain;margin:auto}
+.sticker-lightbox [data-close]{position:absolute;right:12px;top:8px;min-height:36px;padding:6px 16px;cursor:pointer}
+.sticker-lightbox p{font-size:13px;text-align:center}
+.sticker-material-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sticker-material{position:relative;min-width:0;cursor:pointer}
+.sticker-material>input{position:absolute;width:1px;height:1px;opacity:0}
+.sticker-material>span{display:flex;align-items:center;gap:10px;min-height:80px;height:100%;padding:8px;border:1px solid #d5d9db;border-radius:5px;color:#17243b;font-size:13px;line-height:1.45;box-sizing:border-box}
+.sticker-material img{display:block;flex:none;width:64px;height:54px;object-fit:contain;background:#f5f2ec}
+.sticker-material input:checked+span{border-color:#17243b;background:#e9e4da;box-shadow:inset 0 0 0 1px #17243b}
+.sticker-material input:focus-visible+span{outline:2px solid #17243b;outline-offset:3px}
+.sticker-missing-sample{display:flex;align-items:center;flex:none;width:64px;height:54px;padding:4px;border:1px dashed #7c858e;font-size:10px}
+.sticker-category-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sticker-category-groups h2{font-size:17px!important;margin-bottom:12px!important}
+.sticker-category-groups a{display:block;min-height:44px;padding:9px 0;color:inherit;font-size:14px}
+.sticker-consultation{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:24px;align-items:center}
+.sticker-consultation img{width:100%;max-width:220px;height:auto;object-fit:contain}
+.sticker-outline-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sticker-outline-grid figure{margin:0}
+.sticker-outline-grid img{display:block;width:100%;height:100px;object-fit:contain}
+.sticker-outline-grid figcaption{font-size:12px;padding:8px}
+.sticker-viewer button:focus-visible,.sticker-category-groups a:focus-visible{outline:2px solid #17243b;outline-offset:3px}
+@media(max-width:600px){
+ .sticker-material-options{gap:6px}
+ .sticker-material>span{gap:6px;padding:6px;font-size:12px;flex-direction:column;align-items:flex-start}
+ .sticker-category-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .sticker-outline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sticker-consultation{grid-template-columns:1fr}
+ .sticker-viewer .sticker-zoom{min-height:220px}
+}

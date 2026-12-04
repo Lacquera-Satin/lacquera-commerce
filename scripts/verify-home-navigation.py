@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Verify the compact homepage navigation without running the full generator."""
 import html
+import contextlib
+import io
 import re
+import runpy
+import sys
+import tempfile
 import unittest
 from site_navigation import compact_home_header, refresh_navigation, NAV_VERSION
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,7 +51,7 @@ class HomeNavigationTest(unittest.TestCase):
                 mobile = fragment(text, r'<nav id="home-menu".*?</nav>')
                 sample = links(fragment(text, r'<a class="header-quote".*?</a>'))
                 self.assertEqual(links(mobile), links(desktop) | sample)
-                self.assertEqual(desktop.count('class="compact-category-title"'), 15)
+                self.assertEqual(desktop.count('class="compact-category-title"'), 18)
                 self.assertEqual(mobile.count('class="compact-product-category"'), 5)
                 self.assertEqual(desktop.count('class="compact-product-image"'),5)
                 sticker = fragment(desktop, r'<div id="product-category-3".*?</section>')
@@ -186,6 +192,37 @@ class HomeNavigationTest(unittest.TestCase):
     def test_missing_navigation_fails_explicitly(self):
         with self.assertRaisesRegex(ValueError, 'desktop navigation'):
             home_generator()('<main>Unrelated content</main>')
+
+    def test_scoped_regions_preserve_other_product_content(self):
+        builder = runpy.run_path(str(ROOT / 'scripts/build-regions.py'))
+        with tempfile.TemporaryDirectory() as temporary:
+            public = Path(temporary)
+            selected = '/stickers-and-labels/paper/'
+            other = '/business-cards/cotton-letterpress/'
+            source = (PUBLIC / selected.lstrip('/') / 'index.html').read_text()
+            def write(url, text):
+                path = public / url.lstrip('/') / 'index.html'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+                return path
+            write(selected, source)
+            untouched = [write(other, '<main>Existing canonical price $50.00</main>')]
+            for region in ('en-us', 'en-gb', 'en-au', 'en-ca'):
+                untouched.append(write('/' + region + other, '<main>Existing regional price and SEO</main>'))
+            expected = {p: p.read_bytes() for p in untouched}
+            (public / 'sitemap.xml').write_text(''.join(f'<loc>https://lacqueras.com{u}</loc>' for u in (selected, other)))
+            sitemap = public / 'sitemap-regions.xml'
+            preserved = 'https://lacqueras.com/en-gb' + other
+            sitemap.write_text(f'<urlset><url><loc>{preserved}</loc></url></urlset>')
+            builder['main'].__globals__['P'] = public
+            with patch.object(sys, 'argv', ['build-regions.py', '--only', '/stickers-and-labels/']), contextlib.redirect_stdout(io.StringIO()):
+                builder['main']()
+                first = {p: p.read_bytes() for p in public.rglob('*.html')}
+                builder['main']()
+            self.assertEqual(first, {p: p.read_bytes() for p in public.rglob('*.html')})
+            self.assertEqual(expected, {p: p.read_bytes() for p in untouched})
+            self.assertIn(preserved, sitemap.read_text())
+            self.assertTrue((public / 'en-gb/stickers-and-labels/paper/index.html').is_file())
 
 
 if __name__ == '__main__':
