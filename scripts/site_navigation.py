@@ -3,7 +3,7 @@ from pathlib import Path
 import html, re
 
 E=html.escape
-NAV_VERSION='8'
+NAV_VERSION='9'
 REGION_DIRS={'en-us','en-gb','en-au','en-ca','fr'}
 
 HOME_PRODUCT_NAV=[
@@ -26,7 +26,7 @@ HOME_PRODUCT_NAV=[
         ('By material',[('Paper stickers','/stickers-and-labels/paper/'),('Fine paper stickers','/stickers-and-labels/fine-paper/'),('Clear waterproof stickers','/stickers-and-labels/clear-waterproof/'),('Waterproof labels','/stickers-and-labels/waterproof-labels/'),('Clear labels','/stickers-and-labels/clear-labels/')]),
         ('By format',[('Circle stickers','/stickers-and-labels/circle-stickers/'),('Custom sticker sheets','/stickers-and-labels/custom-sticker-sheets/'),('Envelope seals','/stickers-and-labels/envelope-seals/')]),
         ('By use',[('Logo stickers','/stickers-and-labels/logo-stickers/'),('Thank-you stickers','/stickers-and-labels/thank-you-stickers/'),('Return address labels','/stickers-and-labels/return-address-labels/'),('Candle & wine labels','/stickers-and-labels/candle-wine-labels/'),('All stickers & labels','/stickers-and-labels/')]),
-    ],'/images/navigation-oh-honey.webp','Oh Honey stickers on a yellow background.'),
+    ],'/images/navigation-hummey.webp','Hummey honey labels with bee illustrations.'),
     ('Sleeves & envelopes','/sleeves-envelopes-invitations/',[
         ('Sleeves',[('Card sleeves','/sleeves-envelopes-invitations/card-sleeves/'),('Gift card sleeves','/sleeves-envelopes-invitations/gift-card-sleeves/'),('Embossed foil sleeves','/sleeves-envelopes-invitations/embossed-foil-sleeves/'),('Paper sleeves','/print/paper-sleeves/')]),
         ('Envelopes & folders',[('Custom envelopes','/sleeves-envelopes-invitations/custom-envelopes/'),('Pocket folders','/sleeves-envelopes-invitations/pocket-folders/')]),

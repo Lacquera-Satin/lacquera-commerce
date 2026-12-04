@@ -32,7 +32,7 @@
 [data-home-navigation] .compact-product-column>a:hover{text-decoration:underline;text-underline-offset:4px}
 [data-home-navigation] .compact-product-image{display:block;color:var(--lc-navy);font:600 13px/1.5 var(--sc-font);text-decoration:none}
 [data-home-navigation] .compact-product-image img{display:block;width:100%;height:160px;object-fit:cover;border-radius:3px;margin-bottom:12px}
-[data-home-navigation] .compact-product-image img[src="/images/navigation-oh-honey.webp"]{object-fit:contain;background:#f2b849}
+[data-home-navigation] .compact-product-image img[src="/images/navigation-hummey.webp"]{object-fit:contain;background:#f3f3f3}
 [data-home-navigation] .compact-product-image:hover span{text-decoration:underline;text-underline-offset:4px}
 [data-home-navigation] .compact-all-products{grid-column:1/-1;justify-self:end;color:var(--lc-navy);font:600 14px/1.5 var(--sc-font);text-decoration:none;padding:8px 0}
 [data-home-navigation] .compact-help-panel{position:absolute;right:0;top:100%;width:240px;padding:14px 22px;max-height:calc(100dvh - var(--home-nav-bottom,154px) - 12px);overflow-y:auto}
