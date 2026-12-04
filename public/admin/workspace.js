@@ -300,7 +300,17 @@ async function loadPayments(){
      if(!events.length)list.textContent='No PayPal API events recorded yet.';
    }catch(e){list.textContent=e.message;}finally{refresh.disabled=false;}
  });
- log.replaceChildren(make('h2','PayPal payment logs'),refresh,list);refresh.click();
+ const lookup=make('form'),label=make('label','Website order number'),input=make('input'),check=make('button','Check PayPal status','workspace-button'),result=make('p');
+ input.placeholder='LQ-…';input.required=true;label.append(input);result.setAttribute('role','status');lookup.append(label,check,result);
+ lookup.addEventListener('submit',async e=>{
+   e.preventDefault();const order=input.value.trim().toUpperCase();
+   if(!/^LQ-[0-9]{6}-[A-F0-9]{6}$/.test(order)){result.textContent='Enter a valid Lacquera order number.';return;}
+   check.disabled=true;result.textContent='Checking…';
+   try{const data=await api('admin/payment-status/'+order);
+     result.textContent=[order,data.status,...(data.captures||[]).map(s=>'Capture: '+s),data.recorded?'Payment recorded in Studio':'No payment recorded in Studio'].join(' · ');
+   }catch(e){result.textContent=e.message;}finally{check.disabled=false;refresh.click();}
+ });
+ log.replaceChildren(make('h2','PayPal payment logs'),lookup,refresh,list);refresh.click();
 }
 async function updateSmtp(action) {
  const form=$('#smtp-settings'), mode=form.elements.mode, test=form.elements.test;

@@ -1,3 +1,4 @@
+import {inspectPayPalOrder} from './shop';
 import {uploadArtwork,mediaLibrary,artworkTransfer,uploadCheckoutArtwork,checkoutArtwork} from './artwork';
 import {sendInboxEmail} from './inbox-email';
 import {smtpSettings} from './smtp';
@@ -213,6 +214,8 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    const row=await db.prepare("SELECT value FROM studio_settings WHERE key='4px_tracking'").first<{value:string}>();
    const saved=await fourPxBinding(env);return json({enabled:row?.value!=='false',appKey:saved?.appKey||'',configured:!!saved});
  }
+ const inspectOrder=path.match(/^admin\/payment-status\/(LQ-[0-9]{6}-[0-9A-F]{6})$/);
+ if(inspectOrder&&request.method==='GET')return inspectPayPalOrder(env,inspectOrder[1]);
  if(path==='admin/payment-log' && request.method==='GET')return json({events:await paymentLog(db)});
  if(path==='admin/payment-settings')return await paymentSettings(request,env,request.method==='POST'?await body(request):undefined);
  if(path==='admin/presence'&&request.method==='POST'){const b=await body(request);const online=b.available===true;await db.batch([db.prepare("INSERT INTO studio_settings(key,value) VALUES('available',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(online)),db.prepare("INSERT INTO studio_settings(key,value) VALUES('last_online',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(Date.now()))]);return json({online});}

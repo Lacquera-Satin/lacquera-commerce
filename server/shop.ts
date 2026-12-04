@@ -347,6 +347,20 @@ export async function ppToken(env: ShopEnv) {
   if (!r.ok) { console.error('PayPal auth failed', r.status); return null; }
   return (await r.json() as {access_token: string}).access_token;
 }
+export async function inspectPayPalOrder(env:ShopEnv,orderNo:string){
+  const order=await env.DB!.prepare('SELECT stripe_session,paid_at FROM shop_orders WHERE order_no=?').bind(orderNo).first<{stripe_session:string|null;paid_at:number|null}>();
+  if(!order)return json({error:'Website order not found.'},404);
+  if(!order.stripe_session?.startsWith('pp:'))return json({status:'No linked PayPal order',recorded:!!order.paid_at});
+  const configured=await checkoutEnv(env),token=await ppToken(configured);
+  if(!token)return json({error:'PayPal authentication failed.'},502);
+  const id=order.stripe_session.slice(3);
+  const response=await fetch(ppBase(configured)+'/v2/checkout/orders/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(10000)});
+  await logPayment(env.DB,orderNo,'Admin status lookup',response);
+  if(!response.ok)return json({error:'PayPal status lookup returned HTTP '+response.status+'.'},502);
+  const data=await response.json<PayPalOrder>();
+  return json({status:data.status,recorded:!!order.paid_at,captures:data.purchase_units?.flatMap(unit=>unit.payments?.captures?.map(c=>c.status)||[])||[]});
+}
+
 async function paypalCreate(env: ShopEnv, origin: string, orderNo: string, total: number) {
   const t = await ppToken(env); if (!t) { await logPayment(env.DB,orderNo,'Merchant authentication failed'); return null; }
   const r = await fetch(ppBase(env) + '/v2/checkout/orders', {method: 'POST', signal: AbortSignal.timeout(10000),
