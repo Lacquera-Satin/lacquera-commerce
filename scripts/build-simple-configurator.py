@@ -9,7 +9,7 @@ if '/configure-simple.css' not in page:
 if '/configure-fr.js' not in page:
     page = page.replace('</body>', '<script src="/configure-fr.js?v=1" defer></script></body>', 1)
 page = re.sub(r'/configure-simple\.css\?v=\d+', '/configure-simple.css?v=5', page)
-page = re.sub(r'/configure-fr\.js\?v=\d+', '/configure-fr.js?v=4', page)
+page = re.sub(r'/configure-fr\.js\?v=\d+', '/configure-fr.js?v=5', page)
 if '/cotton-pricing.js' not in page:
     assert '<script src="/pricing.js' in page, 'Missing configurator pricing dependency'
     page = page.replace('<script src="/pricing.js', '<script src="/cotton-pricing.js?v=1" defer></script><script src="/pricing.js', 1)

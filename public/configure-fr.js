@@ -31,6 +31,34 @@ Object.assign(words,{
 'Business cards, product cards, membership cards and presentation pieces.':'Cartes de visite, fiches produit, cartes de membre et supports de présentation.'
 });
 Object.assign(words,{
+'Explore printing and finishing':'Découvrez les techniques et finitions',
+'Compare techniques. Availability depends on your chosen material and artwork; some examples use other stocks.':'Comparez les techniques. Leur disponibilité dépend du matériau et de la création ; certains exemples utilisent d’autres papiers.',
+'Letterpress':'Impression typographique','Hot foil':'Dorure à chaud','Blind deboss':'Débossage à sec','Emboss':'Gaufrage',
+'Painted edges':'Tranches colorées','Duplexing':'Contrecollage','Die cutting':'Découpe à la forme','Raised spot UV':'Vernis sélectif en relief',
+'Ink and impression on paper.':'Encre et impression sur papier.','Metallic detail applied with heat and pressure.':'Détail métallisé appliqué à chaud sous pression.',
+'A recessed impression without ink.':'Une impression en creux sans encre.','A raised detail on the surface.':'Un détail en relief sur la surface.',
+'Colour along the edge of a card.':'De la couleur sur la tranche de la carte.','Two layers joined together.':'Deux couches assemblées.',
+'An outline shaped for the design.':'Un contour adapté à la création.','A raised gloss detail on compatible stock.':'Un détail brillant en relief sur un support compatible.',
+'Explore →':'Découvrir →','Prepare your design':'Préparez votre création',
+'Choose how to prepare and share your artwork.':'Choisissez comment préparer et transmettre votre création.',
+'Design online':'Créer en ligne','Choose an existing business-card design or start blank.':'Choisissez un modèle de carte de visite ou partez d’une page vierge.',
+'Add your artwork to the configuration above.':'Ajoutez votre création dans la configuration ci-dessus.',
+'Artwork guide':'Guide de création','Prepare your file before printing.':'Préparez votre fichier avant l’impression.',
+'Ask the studio':'Contacter le studio','Discuss your project with our team.':'Discutez de votre projet avec notre équipe.',
+'Browse templates →':'Voir les modèles →','Colour band':'Bande colorée',
+'Online designer templates use the standard business-card size.':'Les modèles de l’outil en ligne utilisent le format standard de carte de visite.',
+'The online designer uses 0.125 in bleed per side; the guides below use 3 mm per side.':'L’outil en ligne utilise un fond perdu de 0,125 pouce par côté ; les gabarits ci-dessous utilisent 3 mm par côté.',
+'Size and artwork guides':'Formats et gabarits de création',
+'For these business-card sizes, the guides allow 3 mm bleed and 3 mm safety inside the trim on each side. The square guide is 65 mm; confirm exact dimensions with the studio.':'Pour ces formats de cartes, les gabarits prévoient 3 mm de fond perdu et 3 mm de marge de sécurité par côté. Le gabarit carré mesure 65 mm ; confirmez les dimensions exactes avec le studio.',
+'Download the guide':'Télécharger le gabarit','Extend backgrounds to the outer edge, keep important content inside the safe area, and remove guides before exporting artwork.':'Étendez les fonds jusqu’au bord extérieur, gardez les éléments importants dans la zone de sécurité et retirez les repères avant l’export.',
+'Download SVG guide':'Télécharger le gabarit SVG','Download PNG guide · 300 dpi':'Télécharger le gabarit PNG · 300 ppp',
+'Questions about your cards':'Questions sur vos cartes','Find more information in our artwork guide or ask the studio.':'Consultez notre guide de création ou contactez le studio.',
+'How should I prepare my artwork?':'Comment préparer ma création ?','Review the artwork guide and use the size guide that matches your card.':'Consultez le guide de création et utilisez le gabarit correspondant à votre carte.',
+'Are all finishes available on every paper?':'Toutes les finitions sont-elles disponibles sur chaque papier ?','Availability depends on the selected material and your artwork.':'La disponibilité dépend du matériau choisi et de votre création.',
+'What if my selection needs a quotation?':'Que faire si ma sélection nécessite un devis ?','Ask the studio to confirm the full price before ordering.':'Demandez au studio de confirmer le prix total avant de commander.',
+'Are shipping and tax included in the configured price?':'La livraison et les taxes sont-elles comprises dans le prix configuré ?','Shipping and applicable tax are shown separately at checkout.':'La livraison et les taxes applicables sont indiquées séparément au paiement.'
+});
+Object.assign(words,{
 'A metallic accent':'Un accent métallique','An uninked impression':'Une impression sans encre','A raised detail':'Un détail en relief','Colour in the profile':'Couleur sur la tranche','Two surfaces, joined':'Deux surfaces assemblées','A different silhouette':'Une silhouette différente','Metallic detail, in colour':'Un détail métallique coloré','Gloss with dimension':'Un brillant en relief','A selective gloss':'Un brillant sélectif','A clear dimensional accent':'Un accent transparent en relief','A fine cut outline':'Un contour finement découpé','A digital connection':'Une connexion numérique','A precise surface mark':'Une marque précise en surface','A recessed metal detail':'Un détail creusé dans le métal','Colour on a rigid surface':'De la couleur sur une surface rigide','A deliberate colour layer':'Une couche de couleur choisie','An overall colour direction':'Une teinte générale','Each card, identified':'Une identification pour chaque carte','Variable identifiers':'Identifiants variables',
 'No ink':'Sans encre','1 spot colour':'1 couleur Pantone','2 spot colours':'2 couleurs Pantone','3 spot colours':'3 couleurs Pantone','No printed colour':'Sans couleur imprimée','Full-colour printing':'Impression quadrichromie','Screen colour':'Couleur sérigraphiée',
 'Submit to the studio to save your brief and chat here, or open WhatsApp / email to send it through your preferred app.':'Envoyez votre descriptif au studio ici, ou utilisez WhatsApp ou votre messagerie.','Your file has not been uploaded. Remove it and share a link or send it later.':'Votre fichier n’a pas été importé. Retirez-le et partagez un lien ou envoyez-le plus tard.','Could not save your cart. Please check browser storage and try again.':'Impossible d’enregistrer votre panier. Vérifiez le stockage du navigateur et réessayez.','Artwork links must start with https://.':'Les liens vers les créations doivent commencer par https://.'
@@ -55,6 +83,8 @@ Object.assign(words,{
 });
 function translated(value){
  if(words[value])return words[value];
+ let guide=value.match(/^(Bleed|Trim|Safe area): (.+)$/);if(guide)return `${{Bleed:'Fond perdu',Trim:'Format fini','Safe area':'Zone de sécurité'}[guide[1]]} : ${guide[2]}`;
+ guide=value.match(/^(Standard|Square) · (.+)$/);if(guide)return `${guide[1]==='Square'?'Carré':'Standard'} · ${guide[2]}`;
  let m=value.match(/^USD · ([\d,]+) cards total$/);if(m)return `USD · ${m[1]} cartes au total`;
  m=value.match(/^([\d,]+) cards × ([\d,]+) designs? = ([\d,]+) cards total\.$/);if(m)return `${m[1]} cartes × ${m[2]} création(s) = ${m[3]} cartes au total.`;
  m=value.match(/^([\d,]+) cards × ([\d,]+) designs? · stock & full-colour print$/);if(m)return `${m[1]} cartes × ${m[2]} création(s) · papier et impression quadrichromie`;
