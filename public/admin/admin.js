@@ -13,11 +13,11 @@ dialog.innerHTML=`<form>
  <footer><button type="button" class="mail-cancel">Cancel</button><button class="mail-send" type="submit">${sendIcon}<span>Send email</span></button></footer></form>`;
 document.body.append(dialog);$('#search-threads').before(compose);
 function imagePicker(changed){
- const root=node('div','mail-images'),label=node('label','','Attach images'),input=document.createElement('input'),help=node('small','','PNG or JPEG · up to 3 images · 2 MB total'),message=node('p','mail-image-error'),list=node('div','mail-image-list');
+ const root=node('div','mail-images'),label=node('label','','Attach images'),input=document.createElement('input'),help=node('small','','PNG or JPEG · up to 3 images · 8 MB total'),message=node('p','mail-image-error'),list=node('div','mail-image-list');
  input.type='file';input.accept='image/png,image/jpeg';input.multiple=true;label.append(input);message.setAttribute('role','status');root.append(label,help,message,list);
  let files=[],urls=[];
  function render(){urls.forEach(URL.revokeObjectURL);urls=[];list.replaceChildren(...files.map((file,index)=>{const tile=node('div','mail-image-item'),img=document.createElement('img'),remove=node('button','','Remove');img.alt='';img.src=URL.createObjectURL(file);urls.push(img.src);remove.type='button';remove.setAttribute('aria-label','Remove '+file.name);remove.onclick=()=>{files=files.filter((_,i)=>i!==index);render();changed();};tile.append(img,node('span','',file.name),remove);return tile;}));}
- input.onchange=()=>{const added=[...input.files];input.value='';if(added.some(f=>!['image/png','image/jpeg'].includes(f.type)||!/\.(png|jpe?g)$/i.test(f.name)||!f.size)||files.length+added.length>3||[...files,...added].reduce((n,f)=>n+f.size,0)>2*1024*1024){message.textContent='Choose up to 3 PNG or JPEG images, 2 MB total.';return;}message.textContent='';files=[...files,...added];render();changed();};
+ input.onchange=()=>{const added=[...input.files];input.value='';if(added.some(f=>!['image/png','image/jpeg'].includes(f.type)||!/\.(png|jpe?g)$/i.test(f.name)||!f.size)||files.length+added.length>3||[...files,...added].reduce((n,f)=>n+f.size,0)>8*1024*1024){message.textContent='Choose up to 3 PNG or JPEG images, 8 MB total.';return;}message.textContent='';files=[...files,...added];render();changed();};
  return {root,get:()=>files.slice(),set:value=>{files=value.slice();message.textContent='';render();}};
 }
 async function encodeImages(files){return Promise.all(files.map(file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(Error('Could not read '+file.name+'. Please select it again.'));reader.onload=()=>resolve({filename:file.name,content:String(reader.result).split(',')[1]});reader.readAsDataURL(file);})));}

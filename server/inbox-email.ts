@@ -4,6 +4,13 @@ type MailEnv={DB?:D1Database;RESEND_API_KEY?:string};
 const mailbox='info@lacqueras.com';
 const visitor='email-inbox';
 const addressPattern=/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+const imageLimit=8*1024*1024;
+function base64Size(value:string){
+ if(!value.length||value.length%4||value.length>Math.ceil(imageLimit/3)*4)return -1;
+ const padding=value.endsWith('==')?2:value.endsWith('=')?1:0;
+ if(/[^A-Za-z0-9+/]/.test(value.slice(0,value.length-padding)))return -1;
+ return value.length/4*3-padding;
+}
 async function digest(value:string){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
@@ -44,15 +51,17 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  const subject=String(thread?.subject||input.subject||'').trim();
  if(!/^[a-f0-9-]{36}$/.test(key)||!addressPattern.test(address)||!subject||subject.length>300||/[\r\n]/.test(subject)||!body||body.length>8000)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
  const raw=input.attachments===undefined?[]:input.attachments;
- if(!Array.isArray(raw)||raw.length>3)return Response.json({error:'Choose up to 3 PNG or JPEG images, 2 MB total.'},{status:400});
+ if(!Array.isArray(raw)||raw.length>3)return Response.json({error:'Choose up to 3 PNG or JPEG images, 8 MB total.'},{status:400});
  const attachments:{filename:string;content:string;content_type:string}[]=[];
  let size=0;
  for(const item of raw){
-  if(!item||typeof item!=='object'||typeof item.filename!=='string'||typeof item.content!=='string'||!item.filename||item.filename.length>160||/[\x00-\x1f\x7f/\\]/.test(item.filename)||!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(item.content)||item.content.length>2796204)return Response.json({error:'Invalid image attachment.'},{status:400});
+  if(!item||typeof item!=='object'||typeof item.filename!=='string'||typeof item.content!=='string'||!item.filename||item.filename.length>160||/[\x00-\x1f\x7f/\\]/.test(item.filename))return Response.json({error:'Invalid image attachment.'},{status:400});
+  const length=base64Size(item.content);
+  if(length<0)return Response.json({error:'Invalid image attachment.'},{status:400});
+  size+=length;
+  if(!length||size>imageLimit)return Response.json({error:'Images must total at most 8 MB.'},{status:400});
   let bytes:string;
-  try{bytes=atob(item.content);}catch{return Response.json({error:'Invalid image attachment.'},{status:400});}
-  size+=bytes.length;
-  if(!bytes.length||size>2*1024*1024)return Response.json({error:'Images must total at most 2 MB.'},{status:400});
+  try{bytes=atob(item.content.slice(0,12));}catch{return Response.json({error:'Invalid image attachment.'},{status:400});}
   const png=bytes.startsWith('\x89PNG\r\n\x1a\n'),jpeg=bytes.startsWith('\xff\xd8\xff');
   if(!((png&&/\.png$/i.test(item.filename))||(jpeg&&/\.jpe?g$/i.test(item.filename))))return Response.json({error:'Only valid PNG and JPEG images are supported.'},{status:400});
   attachments.push({filename:item.filename,content:item.content,content_type:png?'image/png':'image/jpeg'});

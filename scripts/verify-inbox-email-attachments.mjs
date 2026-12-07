@@ -58,8 +58,24 @@ for(const bad of [
  [{filename:'x.png',content:jpeg.toString('base64')}],
  [{filename:'../x.png',content:png.toString('base64')}],
  [{filename:'x.png',content:'invalid!'}],
- [{filename:'x.png',content:Buffer.concat([png,Buffer.alloc(2*1024*1024)]).toString('base64')}]
+ [{filename:'x.png',content:Buffer.concat([png,Buffer.alloc(8*1024*1024)]).toString('base64')}]
 ])assert.equal((await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:bad})).status,400);
+const makeImage=size=>Buffer.concat([png,Buffer.alloc(size-png.length)]);
+const large=makeImage(3*1024*1024);
+const largeMail={...mail,clientId:randomUUID(),attachments:[{filename:'large.png',content:large.toString('base64')}]};
+assert.equal((await post('admin/compose-email',largeMail)).status,200);
+assert.deepEqual(Buffer.from(sent.at(-1).body.attachments[0].content,'base64'),large);
+const boundary=[makeImage(2*1024*1024+1),makeImage(3*1024*1024+1),makeImage(3*1024*1024-2)];
+const boundaryImages=boundary.map((bytes,i)=>({filename:`boundary${i}.png`,content:bytes.toString('base64')}));
+const boundaryMail={...mail,clientId:randomUUID(),attachments:boundaryImages};
+assert.equal((await post('admin/compose-email',boundaryMail)).status,200);
+assert.deepEqual(sent.at(-1).body.attachments.map(x=>Buffer.from(x.content,'base64')),boundary);
+const boundaryReply={message:'Review images',clientId:randomUUID(),attachments:boundaryImages};
+assert.equal((await post(`admin/threads/${first.body.id}/messages`,boundaryReply)).status,200);
+assert.equal((await post(`admin/threads/${first.body.id}/messages`,boundaryReply)).status,200);
+assert.deepEqual(sent.at(-1).body.attachments.map(x=>Buffer.from(x.content,'base64')),boundary);
+const over=boundaryImages.map(x=>({...x}));over[2].content=makeImage(3*1024*1024-1).toString('base64');
+assert.equal((await post(`admin/threads/${first.body.id}/messages`,{...boundaryReply,clientId:randomUUID(),attachments:over})).status,400);
 const text=await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:[]});
 assert.equal(text.status,200);assert.equal(sent.at(-1).body.attachments,undefined);
 console.log('Email image validation, provider bytes, authentication and idempotent retries verified.');

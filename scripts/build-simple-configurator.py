@@ -22,7 +22,7 @@ checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=55', checkout.
 checkout_html = re.sub(r'/shop/shop\.css\?v=\d+', '/shop/shop.css?v=45', checkout_html)
 checkout.write_text(checkout_html)
 admin = path.parents[1] / 'admin/index.html'
-admin.write_text(re.sub(r'/admin/admin\.js\?v=\d+', '/admin/admin.js?v=52', admin.read_text()))
+admin.write_text(re.sub(r'/admin/admin\.js\?v=\d+', '/admin/admin.js?v=53', admin.read_text()))
 
 for shop_page in path.parents[1].rglob('index.html'):
     html = shop_page.read_text()

@@ -36,6 +36,14 @@ try{
   await dialog.locator('[name=subject]').fill('Subject');
   await dialog.locator('[name=message]').fill('Message');
   const input=dialog.locator('input[type=file]');
+  assert.match(await dialog.locator('.mail-images small').innerText(),/8 MB total/);
+  const large=Buffer.concat([png,Buffer.alloc(3*1024*1024-png.length)]);
+  await input.setInputFiles({name:'large.png',mimeType:'image/png',buffer:large});
+  assert.equal(await dialog.locator('.mail-image-item').count(),1);
+  await dialog.getByRole('button',{name:'Remove large.png'}).click();
+  await input.setInputFiles({name:'over.png',mimeType:'image/png',buffer:Buffer.alloc(8*1024*1024+1)});
+  assert.match(await dialog.locator('.mail-image-error').innerText(),/8 MB total/);
+  assert.equal(await dialog.locator('.mail-image-item').count(),0);
   await input.setInputFiles({name:'one.png',mimeType:'image/png',buffer:png});
   assert.equal(await dialog.locator('.mail-image-item').count(),1);
   await dialog.getByRole('button',{name:'Remove one.png'}).click();
