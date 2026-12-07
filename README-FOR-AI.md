@@ -96,8 +96,12 @@ below the live header; set `PRODUCT_TEST_URL` for another preview.
   destinations or weights block the quote. Other carts retain the live site's free-shipping, zone-rate overrides
   and self-managed tariff (including its published inclusive weight boundaries); no checkout freight calls 4PX.
 - Carts containing PVC use the supplied PVC tariff, actual combined item weight, and 350 g packaging once.
+  PVC stock weights are 450, 1000 and 1260 g/m² for 0.38, 0.76 and 0.84 mm respectively.
   The tariff rounds up to 1 g; above 3 kg it uses the final band at the actual weight. Non-US destinations
   receive a 5% surcharge. Unsupported items or destinations cannot be estimated.
+- Sample kits are free and contain approximately 36 types of cards. Each complete kit, including its packaging,
+  weighs 350 g; carts containing kits add other product weights without a second packaging allowance.
+  Such carts use the same tariff and respect the studio's sample availability setting.
 - Checkout artwork: PDF, PNG and JPEG files up to 4 MiB each are stored in D1. Front and optional back files and
   notes are associated with the order; authenticated administrators can download them from the order list.
 - Stripe (optional): Cloudflare secrets `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`; webhook endpoint

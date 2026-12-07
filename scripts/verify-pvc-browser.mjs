@@ -39,7 +39,7 @@ try {
   const rate = await post('/api/shop/freight', {items:[item],country:'CA'});
   assert.equal(rate.status, 200);
   const freight = (await rate.json()).quote;
-  const expected = freightUsd(pvcFreightCny(350 + 85.5 * 54 / 1e6 * 1300 * item.sel.qty, 'CA', settings.countries).cny, 7);
+  const expected = freightUsd(pvcFreightCny(350 + 85.5 * 54 / 1e6 * 1000 * item.sel.qty, 'CA', settings.countries).cny, 7);
   assert.equal(freight.usd, expected);
 
   await page.goto(base + '/configure/?material=cotton', {waitUntil:'networkidle'});
@@ -48,7 +48,7 @@ try {
   const mixed = await post('/api/shop/freight', {items:[item,cotton],country:'CA'});
   assert.equal(mixed.status, 200);
   const mixedRate = (await mixed.json()).quote;
-  assert.equal(mixedRate.usd, freightUsd(pvcFreightCny(350 + 85.5 * 54 / 1e6 * 1300 * item.sel.qty + mass, 'CA', settings.countries).cny, 7));
+  assert.equal(mixedRate.usd, freightUsd(pvcFreightCny(350 + 85.5 * 54 / 1e6 * 1000 * item.sel.qty + mass, 'CA', settings.countries).cny, 7));
 
   await page.goto(base + '/checkout/', {waitUntil:'networkidle'});
   await page.locator('[name=country]').selectOption('CA');

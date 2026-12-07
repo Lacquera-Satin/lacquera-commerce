@@ -11,6 +11,7 @@ const money = n => '$' + n.toFixed(2);
 // engine: bc | card | flyer | sticker | sleeve. For cards/flyers/stickers `preset` is the
 // product name used in catalog[...].products.
 export const PRODUCTS = {
+  'sample-kit': {engine: 'sample', name: 'Free Sample Kit', short: 'Sample Kit', category: 'samples', path: '/sample-kit/'},
   'bc-laminated': {engine: 'bc', line: 'laminated', name: 'Laminated Paper Business Cards', short: 'Laminated Paper', category: 'business-cards', path: '/business-cards/laminated-paper/'},
   'bc-fine': {engine: 'bc', line: 'fine', name: 'Fine Paper Business Cards', short: 'Fine Paper', category: 'business-cards', path: '/business-cards/fine-paper/'},
   'bc-cotton': {engine: 'bc', line: 'cotton', name: 'Cotton Letterpress Business Cards', short: 'Cotton Letterpress', category: 'business-cards', path: '/business-cards/cotton-letterpress/'},
@@ -79,6 +80,7 @@ export const BC_SIZES = {
 
 export function defaults(catalog, id) {
   const p = PRODUCTS[id];
+  if (p.engine === 'sample') return {qty: 1};
   if (p.engine === 'sleeve') return {qty: 100, option: 'Custom size'};
   if (p.engine === 'bc') {
     const d = structuredClone(BC_DEFAULTS[p.line]);
@@ -102,6 +104,7 @@ export function preset(catalog, p) {
 // ---------------------------------------------------------------- options (what the UI may show)
 export function options(catalog, id, sel) {
   const p = PRODUCTS[id];
+  if (p.engine === 'sample') return {quantities: [1]};
   if (p.engine === 'sleeve') return sleeveOptions(catalog, p, sel);
   if (p.engine === 'bc') return bcOptions(catalog, p, sel);
   if (p.engine === 'card') return cardOptions(catalog, p, sel);
@@ -200,6 +203,11 @@ function sleeveOptions(c, p) {
 export function quote(catalog, id, sel) {
   const p = PRODUCTS[id];
   if (!p) return {ok: false, errors: ['Unknown product.']};
+  if (p.engine === 'sample') {
+    const qty = Number(sel?.qty);
+    if (!Number.isSafeInteger(qty) || qty < 1 || qty > 20) return {ok: false, errors: ['Choose between 1 and 20 sample kits.'], lines: [], total: 0, quoted: []};
+    return {ok: true, errors: [], warnings: [], lines: [{label: `${qty} × Free Sample Kit`, amount: 0}], total: 0, quoted: [], unit: 0, qty, product: p.name};
+  }
   try {
     const r = {bc: quoteBC, card: quoteCard, flyer: quoteFlyer, sticker: quoteSticker, sleeve: quoteSleeve}[p.engine](catalog, p, sel || {});
     r.total = round2(r.lines.reduce((s, l) => s + (l.amount || 0), 0));
@@ -216,7 +224,7 @@ export function quote(catalog, id, sel) {
 function tableLookup(t, qty) { const v = t?.[String(qty)]; return v == null ? null : Number(v); }
 
 export function pvcShippingWeight(sel) {
-  const gsm = {pvc038: 530, pvc076: 1300, pvc084: 1550}[sel.variant];
+  const gsm = {pvc038: 450, pvc076: 1000, pvc084: 1260}[sel.variant];
   const qty = Number(sel.qty);
   if (!gsm || sel.size !== 'any' || !Number.isInteger(qty) || qty < 1) return null;
   return 85.5 * 54 / 1000000 * gsm * qty + 350;
@@ -437,6 +445,7 @@ export function minPrice(catalog, id) {
   // lowest priced valid configuration across the base table (used for "from $X")
   const p = PRODUCTS[id];
   const d = defaults(catalog, id);
+  if (p.engine === 'sample') return {total: 0, qty: 1, sel: d};
   const o = options(catalog, id, d);
   if (p.engine === 'sleeve') return {total: null, qty: d.qty, sel: d};
   let best = null;

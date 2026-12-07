@@ -84,8 +84,17 @@ function hasCotton(items:CartLine[]):boolean {
 function hasPvc(items:CartLine[]):boolean {
   return items.some(item=>item?.id==='bc-pvc');
 }
+function hasSamples(items:CartLine[]):boolean {
+  return items.some(item=>item?.id==='sample-kit');
+}
+async function ensureSamplesEnabled(db:D1Database,items:CartLine[]) {
+  if(!hasSamples(items))return;
+  const setting=await db.prepare("SELECT value FROM studio_settings WHERE key='samples_enabled'").first<{value:string}>();
+  if(setting?.value==='false')throw new HttpError(403,'Sample kits are currently unavailable. Please contact the studio.');
+}
 export function paperMass(item:CartLine):number|null {
   const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
+  if(item.id==='sample-kit')return Number.isSafeInteger(s.qty)&&s.qty>=1&&s.qty<=20?350*s.qty:null;
   let width=0,height=0,gsm=0,count=Number(s.qty);
   const grams=(variant:any)=>Number(/([0-9.]+)\s*gsm/i.exec(variant?.thickness||'')?.[1]);
   if(item.id===CONFIG_ID){
@@ -132,11 +141,11 @@ export function siteFreightCny(grams:number,country:string,inclusiveUpperBounds=
 }
 async function cartFreight(items:CartLine[],country:string){
   if(!Array.isArray(items)||!items.length||items.length>20)throw new HttpError(422,'Shipping cannot be calculated for this cart.');
-  const cotton=hasCotton(items),pvc=hasPvc(items);
-  let grams=pvc?350:300;
+  const cotton=hasCotton(items),pvc=hasPvc(items),samples=hasSamples(items);
+  let grams=samples?0:pvc?350:300;
   for(const line of items){
     if(!line||typeof line.id!=='string')throw new HttpError(422,'Shipping cannot be calculated for this selection.');
-    if(cotton||pvc){
+    if(cotton||pvc||samples){
       const config=line.id===CONFIG_ID?priceConfig(line.sel):null;
       const valid=config ? config.ok||config.errors[0]==='This selection needs a quotation first.' : !!PRODUCTS[line.id]&&quote(catalog,line.id,line.sel||{}).ok;
       if(!valid)throw new HttpError(422,'Shipping cannot be calculated for this selection.');
@@ -145,7 +154,7 @@ async function cartFreight(items:CartLine[],country:string){
     if(!mass)throw new HttpError(422,'Shipping cannot be calculated for this selection.');
     grams+=mass;
   }
-  const estimate=pvc?pvcFreightCny(grams,country,settings.countries):siteFreightCny(grams,country,!cotton);
+  const estimate=pvc||samples?pvcFreightCny(grams,country,settings.countries):siteFreightCny(grams,country,!cotton);
   if(!estimate)throw new HttpError(422,'Shipping is unavailable for this destination or parcel weight.');
   try{
     const fx=await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY',{cf:{cacheTtl:3600,cacheEverything:true},signal:AbortSignal.timeout(7000)});
@@ -209,9 +218,10 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientId)) throw new HttpError(400, 'Invalid checkout request. Please reload the page.');
   const requestHash = await sha(clientId);
   const requestDigest = await sha(JSON.stringify(b));
-  if(Array.isArray(b.items)&&b.items.length>20&&(hasCotton(b.items)||hasPvc(b.items)))throw new HttpError(400,'Please split this order into smaller carts.');
+  if(Array.isArray(b.items)&&b.items.length>20&&(hasCotton(b.items)||hasPvc(b.items)||hasSamples(b.items)))throw new HttpError(400,'Please split this order into smaller carts.');
   const items = Array.isArray(b.items) ? b.items.slice(0, 20) : [];
   if (!items.length) throw new HttpError(400, 'Your cart is empty.');
+  await ensureSamplesEnabled(db,items);
 
   // Recompute every line from the catalog.
   const priced = items.map((it: any) => {
@@ -234,12 +244,12 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const threshold = await db.prepare("SELECT value FROM studio_settings WHERE key='free_shipping'").first<{value:string}>();
   const freeOver = threshold ? (threshold.value ? Number(threshold.value) : null) : (settings.shipping.freeOver as number | null);
   if (freeOver !== null && (!Number.isFinite(freeOver) || freeOver <= 0)) throw new HttpError(503, 'Shipping settings are unavailable. Please contact the studio.');
-  const cotton=hasCotton(items),pvc=hasPvc(items);
-  let ship = cotton||pvc ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
+  const cotton=hasCotton(items),pvc=hasPvc(items),samples=hasSamples(items);
+  let ship = cotton||pvc||samples ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
   let freight=null;
   if(ship===null){freight=await cartFreight(items,customer.country);ship=freight.usd;}
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
-  if ((cotton||pvc) && (b.expectedTotal === undefined || b.expectedShipping === undefined)) throw new HttpError(409, 'Please review your shipping quote before ordering.');
+  if ((cotton||pvc||samples) && (b.expectedTotal === undefined || b.expectedShipping === undefined)) throw new HttpError(409, 'Please review your shipping quote before ordering.');
   if (b.expectedTotal !== undefined && (typeof b.expectedTotal !== 'number' || !Number.isFinite(b.expectedTotal) || Math.round(b.expectedTotal*100)!==Math.round(total*100))) throw new HttpError(409, 'Shipping or pricing changed. Please reload checkout and review the total.');
   if (b.expectedShipping !== undefined && (b.expectedShipping !== null && (typeof b.expectedShipping !== 'number' || !Number.isFinite(b.expectedShipping)) || b.expectedShipping !== ship)) throw new HttpError(409, 'Shipping changed. Please reload checkout and review the delivery terms.');
   const mode = b.mode === 'pay' ? 'pay' : 'proof';
@@ -555,6 +565,7 @@ export async function handleShop(request: Request, env: ShopEnv, ctx?: Execution
       await rate(env.DB,'freight:'+await sha(request.headers.get('cf-connecting-ip')||'local'),90,3600000);
       const b=await readJson(request);
       if(!Array.isArray(b.items))throw new HttpError(400,'Invalid cart.');
+      await ensureSamplesEnabled(env.DB,b.items);
       return json({quote:await cartFreight(b.items,str(b.country,8))});
     }
     if (path === '/api/shop/order') return await createOrder(request, env, ctx);

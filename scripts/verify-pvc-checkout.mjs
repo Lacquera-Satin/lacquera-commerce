@@ -25,9 +25,19 @@ globalThis.fetch = async () => Response.json({rates: {CNY: 7}});
 test('PVC shipping endpoint recomputes multiple items and one package', async () => {
   const second = {id: 'bc-pvc', sel: {...pvc.sel, variant: 'pvc076', qty: 200}};
   const response = await post('/api/shop/freight', {items: [pvc, second], country: 'CA'});
-  const grams = 350 + 85.5 * 54 / 1e6 * (530 * 100 + 1300 * 200);
+  const grams = 350 + 85.5 * 54 / 1e6 * (450 * 100 + 1000 * 200);
   assert.equal(response.status, 200);
   assert.equal((await response.json()).quote.usd, freightUsd(pvcFreightCny(grams, 'CA', settings.countries).cny, 7));
+});
+
+test('each PVC thickness uses its current shipping weight', async () => {
+  for (const [variant, gsm] of [['pvc038', 450], ['pvc076', 1000], ['pvc084', 1260]]) {
+    const item = {id:'bc-pvc', sel:{...pvc.sel, variant, qty:200}};
+    const response = await post('/api/shop/freight', {items:[item], country:'US'});
+    assert.equal(response.status, 200);
+    const expected = pvcFreightCny(350 + 85.5 * 54 / 1e6 * gsm * 200, 'US', settings.countries);
+    assert.equal((await response.json()).quote.weight, expected.weight);
+  }
 });
 
 test('orders recompute shipping and reject stale prices', async () => {

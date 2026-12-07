@@ -1,5 +1,5 @@
 // Lacquera shop v42 client: mega menu, search, cart, product configurator, checkout.
-import * as P from '/shop/pricing.mjs?v=54';
+import * as P from '/shop/pricing.mjs?v=55';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const REG = document.documentElement.dataset, REGSYM = {GBP: '£', AUD: 'A$', CAD: 'C$'};
@@ -353,6 +353,7 @@ async function initCheckout() {
 
   function lines() {
     return cart.get().map(it => {
+      if (it.id === 'sample-kit' && !studio.samplesEnabled) return {it, q:{ok:false, errors:['Sample kits are currently unavailable. Please contact the studio.'], total:0, quoted:[], lines:[]}};
       if (it.id !== 'card-config') return {it, q: P.quote(c, it.id, it.sel)};
       const error = !configPricing ? 'Card pricing could not be loaded. Please reload this page.'
         : !it.sel?.tone ? 'This older cart item needs a paper colour. Remove it and configure it again.' : '';
@@ -364,7 +365,7 @@ async function initCheckout() {
     });
   }
   function baseShipping(subtotal) {
-    if (cart.get().some(it => it.id === 'bc-pvc')) return null;
+    if (cart.get().some(it => it.id === 'bc-pvc' || it.id === 'sample-kit')) return null;
     if (cart.get().some(it => it.id === 'card-config' && window.LacqueraCatalog?.papers.some(p => p.id === it.sel?.paper && p.family === 'cotton'))) return null;
     const s = settings.shipping;
     const speed = form.elements.speed?.value || 'standard';
@@ -415,7 +416,7 @@ async function initCheckout() {
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
     freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
-    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freight?(L.some(x=>x.it.id==='bc-pvc')?'Shipping estimate':'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':'')):ship==null?'Shipping estimate unavailable.':'');
+    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freight?(L.some(x=>x.it.id==='bc-pvc'||x.it.id==='sample-kit')?'Shipping estimate':'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':'')):ship==null?'Shipping estimate unavailable.':'');
     if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);

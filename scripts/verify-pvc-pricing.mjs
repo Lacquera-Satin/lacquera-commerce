@@ -43,7 +43,7 @@ test('uncertain 33 mil and NFC prices remain quoted, not charged', () => {
 });
 
 test('shipping weight includes one package and the actual PVC dimensions', () => {
-  for (const [variant, gsm] of [['pvc038', 530], ['pvc076', 1300], ['pvc084', 1550]]) {
+  for (const [variant, gsm] of [['pvc038', 450], ['pvc076', 1000], ['pvc084', 1260]]) {
     const sel = {...base, variant, qty: 200};
     assert.ok(Math.abs(pvcShippingWeight(sel) - (85.5 * 54 / 1e6 * gsm * 200 + 350)) < 1e-9);
     assert.equal(quote(catalog, id, sel).shippingWeightGrams, pvcShippingWeight(sel));

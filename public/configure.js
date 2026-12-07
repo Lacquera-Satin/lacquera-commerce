@@ -74,13 +74,18 @@
   function toggle(selector,show){const wrapper=$(selector);wrapper.hidden=!show;wrapper.querySelectorAll('input,select').forEach(e=>e.disabled=!show);}
   const dimensions=()=>value('material')==='pvc'?[85.5,54]:value('material')==='metal'&&value('size')==='standard'?[89,51]:value('size')==='square'?[65.024,65.024]:value('size')==='custom'?[Number(value('width')),Number(value('height'))]:[88.9,50.8];
   const samples=()=>window.LacqueraSampleSelection?.get()||[];
+  const sampleOrder=document.createElement('p');
+  sampleOrder.hidden=true;
+  sampleOrder.dataset.sampleOrderLink='';
+  sampleOrder.append('For a free sample kit and its shipping estimate, ',Object.assign(document.createElement('a'),{href:'/sample-kit/',textContent:'visit the sample kit page'}),'.');
+  $('#quantity-fields').before(sampleOrder);
   function update(persist=true){
     const p=stock(),f=finishes(),tone=p.tones.find(t=>t.id===value('tone'))||p.tones[0];
     const profile=p.paperProfiles?.find(x=>x.name===value('surface'));if(profile)$('#paper-hint').textContent=profile.name+' · '+profile.weight+' gsm · '+(profile.texture==='To be confirmed'?'Texture to confirm':profile.texture)+'.';preview.classList.toggle('paper-linen',value('surface')==='Linen');preview.classList.toggle('paper-eggshell',value('surface')==='Eggshell');
     const surface=f.some(id=>!['edge','duplex','diecut','laser','nfc'].includes(id));
     toggle('#custom-size',value('size')==='custom');['width','height'].forEach(n=>field(n).required=value('size')==='custom');
     toggle('#foil-colour-field',f.includes('foil')||f.includes('coldfoil'));toggle('#edge-colour-field',f.includes('edge'));toggle('#finish-side-field',surface);
-    const isSample=value('request')==='samples';toggle('#quantity-fields',!isSample);toggle('#custom-quantity',!isSample&&value('quantity')==='custom');field('customQuantity').required=!isSample&&value('quantity')==='custom';$('#quantity-note').hidden=isSample;
+    const isSample=value('request')==='samples';sampleOrder.hidden=!isSample;toggle('#quantity-fields',!isSample);toggle('#custom-quantity',!isSample&&value('quantity')==='custom');field('customQuantity').required=!isSample&&value('quantity')==='custom';$('#quantity-note').hidden=isSample;
     const qty=Number(value('quantity')==='custom'?value('customQuantity'):value('quantity')),designs=Number(value('designs'));
     $('#quantity-note').textContent=`${qty.toLocaleString('en-US')} cards × ${designs.toLocaleString('en-US')} design${designs===1?'':'s'} = ${(qty*designs).toLocaleString('en-US')} cards total.`;
     const [w,h]=dimensions(),ratio=w/h;preview.style.aspectRatio=String(Math.min(2.6,Math.max(.65,Number.isFinite(ratio)?ratio:1.75)));
