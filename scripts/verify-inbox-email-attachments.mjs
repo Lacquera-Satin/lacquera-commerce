@@ -1,0 +1,65 @@
+// Isolated in-memory database and mocked mail provider: never sends real email.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+import {randomUUID} from 'node:crypto';
+import {nodeTestBundle} from './node-test-bundle.mjs';
+
+const bundled=await nodeTestBundle('server/studio.ts');
+const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
+const sql=new DatabaseSync(':memory:');
+sql.exec(await readFile('migrations/0001_chat.sql','utf8'));
+const DB={
+ prepare(query){let args=[];return {bind(...values){args=values;return this;},async first(){return sql.prepare(query).get(...args)||null;},async all(){return {results:sql.prepare(query).all(...args)};},async run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
+ async batch(statements){sql.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.run());sql.exec('COMMIT');return results;}catch(error){sql.exec('ROLLBACK');throw error;}}
+};
+const sent=[],accepted=new Map();let fail=false;
+globalThis.fetch=async (url,options)=>{
+ assert.equal(String(url),'https://api.resend.com/emails');
+ const key=options.headers['Idempotency-Key'],body=JSON.parse(options.body);
+ sent.push({key,body});
+ if(fail){fail=false;return new Response('unavailable',{status:503});}
+ if(accepted.has(key))assert.deepEqual(body,accepted.get(key));
+ else accepted.set(key,body);
+ return Response.json({id:'local-only'});
+};
+const origin='https://studio.example.invalid',admin={email:'admin@example.invalid'},env={DB,RESEND_API_KEY:'fake'};
+async function post(path,data,{user=admin,source=origin}={}){
+ const req=new Request(origin+'/api/studio/'+path,{method:'POST',headers:{origin:source,'content-type':'application/json','cf-connecting-ip':randomUUID()},body:JSON.stringify(data)});
+ const response=await handleStudio(req,env,user);
+ return {status:response.status,body:await response.json()};
+}
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR8sAAAAASUVORK5CYII=','base64');
+const jpeg=Buffer.from([255,216,255,217]);
+const images=[{filename:'客户.png',content:png.toString('base64')},{filename:'back.jpg',content:jpeg.toString('base64')}];
+const mail={to:'test@example.invalid',subject:'Proof',message:'Please review.',clientId:randomUUID(),attachments:images};
+assert.equal((await post('admin/compose-email',mail,{user:null})).status,401);
+assert.equal((await post('admin/compose-email',mail,{source:'https://evil.invalid'})).status,403);
+assert.equal(sent.length,0);
+const first=await post('admin/compose-email',mail);
+assert.equal(first.status,200);
+assert.deepEqual(sent[0].body.attachments.map(x=>Buffer.from(x.content,'base64')), [png,jpeg]);
+assert.deepEqual(sent[0].body.attachments.map(x=>x.content_type),['image/png','image/jpeg']);
+assert.match(sql.prepare('SELECT body FROM chat_messages WHERE thread_id=?').get(first.body.id).body,/客户\.png, back\.jpg/);
+assert.equal((await post('admin/compose-email',mail)).status,200);
+assert.equal(sent.length,1);
+assert.equal((await post('admin/compose-email',{...mail,attachments:[images[0]]})).status,409);
+const reply={message:'Another proof',clientId:randomUUID(),attachments:[images[1]]};
+fail=true;
+assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,502);
+assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,200);
+assert.equal(sent.at(-1).key,sent.at(-2).key);
+assert.deepEqual(sent.at(-1).body.attachments[0].content,jpeg.toString('base64'));
+assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,200);
+assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages WHERE thread_id=?').get(first.body.id).n,2);
+for(const bad of [
+ [...images,images[0],images[0]],
+ [{filename:'x.svg',content:png.toString('base64')}],
+ [{filename:'x.png',content:jpeg.toString('base64')}],
+ [{filename:'../x.png',content:png.toString('base64')}],
+ [{filename:'x.png',content:'invalid!'}],
+ [{filename:'x.png',content:Buffer.concat([png,Buffer.alloc(2*1024*1024)]).toString('base64')}]
+])assert.equal((await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:bad})).status,400);
+const text=await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:[]});
+assert.equal(text.status,200);assert.equal(sent.at(-1).body.attachments,undefined);
+console.log('Email image validation, provider bytes, authentication and idempotent retries verified.');

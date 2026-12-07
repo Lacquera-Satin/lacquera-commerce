@@ -159,7 +159,7 @@ def refresh_home_hero():
         path.write_text(refresh_work(path.read_text()))
     admin=P/'admin/index.html'
     s=re.sub(r'/library-data.js\?v=\d+','/library-data.js?v=39',admin.read_text())
-    admin.write_text(re.sub(r'/admin/admin.js\?v=\d+','/admin/admin.js?v=51',s))
+    admin.write_text(re.sub(r'/admin/admin.js\?v=\d+','/admin/admin.js?v=52',s))
 
 HOME_PRODUCT_PHOTOGRAPHS=[
     ('/materials/cotton/','/images/home-cotton-cardstock.jpg','White cotton business card with black typography and large blind-debossed lettering.',1200,1200),
