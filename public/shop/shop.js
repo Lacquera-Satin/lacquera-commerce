@@ -149,12 +149,24 @@ async function initConfigurator() {
     const base = P.quote(c, id, {...sel, finishes: {}, corners: sel.corners}).total;
     const rows = o.finishes.map(f => {
       const on = !!(sel.finishes?.[f.id]?.on);
-      const trial = P.quote(c, id, {...sel, finishes: {...(sel.finishes || {}), [f.id]: {on: true, sides: 1, colours: 1}}});
-      const delta = f.state === 'yes' ? (trial.quoted.length > P.quote(c, id, sel).quoted.length ? 'Priced at proof' : '+' + money(trial.total - P.quote(c, id, {...sel, finishes: Object.fromEntries(Object.entries(sel.finishes || {}).filter(([k]) => k !== f.id))}).total)) : '';
+      const without = P.quote(c, id, {...sel, finishes: Object.fromEntries(Object.entries(sel.finishes || {}).filter(([k]) => k !== f.id))});
+      const trialFinish = {on: true, sides: 1, colours: 1, pvcColours: [{name: c.businessCards.foilColours[2], sides: 1}]};
+      const trial = P.quote(c, id, {...sel, finishes: {...(sel.finishes || {}), [f.id]: trialFinish}});
+      const delta = f.state === 'yes' ? (trial.quoted.length > without.quoted.length ? 'Priced at proof' : '+' + money(trial.total - without.total)) : '';
       const off = f.state !== 'yes';
       let sub = '';
-      if (on && f.doubles && !f.oneSide) sub += `<select data-sub="sides" data-f="${f.id}"><option value="1"${sel.finishes[f.id].sides !== 2 ? ' selected' : ''}>One side</option><option value="2"${sel.finishes[f.id].sides === 2 ? ' selected' : ''}>Both sides (×2)</option></select>`;
-      if (on && f.id === 'hotFoil') {
+      if (on && prod.line === 'pvc' && ['laserNumber', 'printNumber'].includes(f.id)) {
+        const chosen = sel.finishes[f.id].sides === 2 ? 'both' : sel.finishes[f.id].side || 'front';
+        sub += `<select data-sub="pvcSide" data-f="${f.id}" aria-label="${esc(f.name)} side">${['front', 'back', ...(f.oneSide ? [] : ['both'])].map(s => `<option value="${s}"${chosen === s ? ' selected' : ''}>${{front: 'Front', back: 'Back', both: 'Both sides (×2)'}[s]}</option>`).join('')}</select>`;
+        if (f.oneSide) sub += '<span>One side only</span>';
+      } else if (on && f.doubles && !f.oneSide && !(prod.line === 'pvc' && f.id === 'hotFoil')) sub += `<select data-sub="sides" data-f="${f.id}"><option value="1"${sel.finishes[f.id].sides !== 2 ? ' selected' : ''}>One side</option><option value="2"${sel.finishes[f.id].sides === 2 ? ' selected' : ''}>Both sides (×2)</option></select>`;
+      if (on && f.id === 'hotFoil' && prod.line === 'pvc') {
+        const selected = sel.finishes.hotFoil.pvcColours || [];
+        sub += `<div>Foil colours${o.foilColours.map(fc => {
+          const colour = selected.find(x => x.name === fc);
+          return `<div><label><input type="checkbox" data-sub="pvcColour" value="${esc(fc)}"${colour ? ' checked' : ''}> ${esc(fc)}</label>${colour ? ` <select data-sub="pvcColourSides" data-colour="${esc(fc)}" aria-label="${esc(fc)} sides"><option value="1"${colour.sides === 1 ? ' selected' : ''}>One side</option><option value="2"${colour.sides === 2 ? ' selected' : ''}>Both sides (×2)</option></select>` : ''}</div>`;
+        }).join('')}</div>`;
+      } else if (on && f.id === 'hotFoil') {
         const n = sel.finishes.hotFoil.colours || 1;
         sub += `<select data-sub="colours" data-f="hotFoil">${[1, 2, 3].map(k => `<option value="${k}"${k === n ? ' selected' : ''}>${k} foil colour${k > 1 ? 's' : ''}</option>`).join('')}</select>`;
         for (let k = 0; k < n; k++) sub += `<select data-sub="colourName" data-i="${k}" aria-label="Foil colour ${k + 1}">${o.foilColours.map(fc => `<option${(sel.finishes.hotFoil.colourNames || [])[k] === fc ? ' selected' : ''}>${esc(fc)}</option>`).join('')}</select>`;
@@ -217,7 +229,7 @@ async function initConfigurator() {
     const q = P.quote(c, id, sel);
     const lead = q.lead ? `Ready in <b>${esc(q.lead)}</b> after proof approval` : '';
     const quotedPrice = prod.engine === 'sleeve' || q.quoted?.length;
-    h += `<div class="lqx-price" aria-live="polite"><div><div class="lqx-price-total">${quotedPrice ? 'Priced at proof / 校样时报价' : (q.ok || q.total ? money(q.total) : '—')}</div><div class="lqx-note">${quotedPrice ? 'Dimensions, materials, quantity and finishing are confirmed before production.' : `${q.qty ? `${money(q.total / q.qty)} each · ` : ''}USD, tax and shipping shown at checkout`}</div></div><div class="lqx-price-meta">${lead}</div></div>`;
+    h += `<div class="lqx-price" aria-live="polite"><div><div class="lqx-price-total">${quotedPrice ? 'Priced at proof / 校样时报价' : (q.ok || q.total ? money(q.total) : '—')}</div><div class="lqx-note">${quotedPrice ? 'Dimensions, materials, quantity and finishing are confirmed before production.' : `${q.qty ? `${money(q.total / q.qty)} each · ` : ''}USD, tax and shipping shown at checkout`}${prod.line === 'pvc' ? '<br>Shipping: to be confirmed' : ''}</div></div><div class="lqx-price-meta">${lead}</div></div>`;
     if (q.lines?.length > 1 || q.quoted?.length) h += `<ul class="lqx-lines">${q.lines.map(l => `<li><span>${esc(l.label)}</span><span>${l.amount == null ? 'priced at proof' : money(l.amount)}</span></li>`).join('')}</ul>`;
     for (const e of q.errors || []) h += `<p class="lqx-msg is-err">${esc(e)}</p>`;
     for (const w of (q.warnings || []).slice(0, 2)) h += `<p class="lqx-msg is-warn">${esc(w)}</p>`;
@@ -229,8 +241,14 @@ async function initConfigurator() {
 
   root.addEventListener('change', e => {
     const t = e.target, n = t.name;
-    if (t.dataset.fin) { sel.finishes ||= {}; if (t.checked) sel.finishes[t.dataset.fin] = {on: true, sides: 1, colours: 1}; else delete sel.finishes[t.dataset.fin]; }
+    if (t.dataset.fin) { sel.finishes ||= {}; if (t.checked) sel.finishes[t.dataset.fin] = {on: true, sides: 1, colours: 1, ...(prod.line === 'pvc' && t.dataset.fin === 'hotFoil' ? {pvcColours: [{name: c.businessCards.foilColours[2], sides: 1}]} : {})}; else delete sel.finishes[t.dataset.fin]; }
     else if (t.dataset.sub === 'sides') sel.finishes[t.dataset.f].sides = Number(t.value);
+    else if (t.dataset.sub === 'pvcSide') { sel.finishes[t.dataset.f].sides = t.value === 'both' ? 2 : 1; sel.finishes[t.dataset.f].side = t.value; }
+    else if (t.dataset.sub === 'pvcColour') {
+      const colours = sel.finishes.hotFoil.pvcColours;
+      sel.finishes.hotFoil.pvcColours = t.checked ? [...colours, {name: t.value, sides: 1}] : colours.filter(x => x.name !== t.value);
+    }
+    else if (t.dataset.sub === 'pvcColourSides') sel.finishes.hotFoil.pvcColours.find(x => x.name === t.dataset.colour).sides = Number(t.value);
     else if (t.dataset.sub === 'colours') sel.finishes.hotFoil.colours = Number(t.value);
     else if (t.dataset.sub === 'colourName') { const a = sel.finishes.hotFoil.colourNames ||= []; a[Number(t.dataset.i)] = t.value; }
     else if (n === 'qty' || n === 'designs') sel[n] = Number(t.value);

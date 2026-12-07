@@ -114,8 +114,9 @@ function bcOptions(c, p, sel) {
   const v = line.variants.find(x => x.id === sel.variant) || line.variants[0];
   const finishes = Object.entries(line.availability)
     .filter(([f]) => !['spot', 'rounded', 'backPrint'].includes(f) && !(p.line === 'cotton' && f === 'flood'))
-    .map(([f, a]) => ({id: f, ...c.finishText[f], state: a[v.id]?.state || 'no', oneSide: !!a[v.id]?.oneSide,
-      doubles: /×\s*2|x2/i.test(a._bothSides || ''), reason: reasonFor(a._note, v)}));
+    .map(([f, a]) => ({id: f, ...c.finishText[f], state: a[v.id]?.state || 'no',
+      oneSide: p.line === 'pvc' && f === 'laserNumber' || !!a[v.id]?.oneSide,
+      doubles: p.line === 'pvc' && ['printNumber', 'hotFoil'].includes(f) || /×\s*2|x2/i.test(a._bothSides || ''), reason: reasonFor(a._note, v)}));
   const sizes = p.line === 'pvc' ? [{id: 'any', name: BC_SIZES.pvc}] : p.line === 'metal' ? BC_SIZES.metal.map(m => ({id: 'any', name: m, metal: m})) :
     [{id: 'std', name: BC_SIZES.std}, {id: 'sq', name: BC_SIZES.sq}];
   return {
@@ -214,6 +215,13 @@ export function quote(catalog, id, sel) {
 
 function tableLookup(t, qty) { const v = t?.[String(qty)]; return v == null ? null : Number(v); }
 
+export function pvcShippingWeight(sel) {
+  const gsm = {pvc038: 530, pvc076: 1300, pvc084: 1550}[sel.variant];
+  const qty = Number(sel.qty);
+  if (!gsm || sel.size !== 'any' || !Number.isInteger(qty) || qty < 1) return null;
+  return 85.5 * 54 / 1000000 * gsm * qty + 350;
+}
+
 function quoteBC(c, p, sel) {
   const line = c.businessCards[p.line];
   const v = line.variants.find(x => x.id === sel.variant);
@@ -227,7 +235,7 @@ function quoteBC(c, p, sel) {
   const cottonBase = p.line === 'cotton' ? cotton.base(v.id, qty) : null;
   const base = p.line === 'cotton' ? (cottonBase == null ? null : cottonBase * qty * cotton.markup) : tableLookup(line.base[v.id]?.[size] || line.base[v.id]?.any, qty);
   const sizeLabel = p.line === 'pvc' ? BC_SIZES.pvc : p.line === 'metal' ? (sel.metalSize || BC_SIZES.metal[0]) : BC_SIZES[sel.size || 'std'];
-  lines.push({label: `${qty} × ${variantName(p.line, v)}${sel.surface ? ', ' + sel.surface : ''}, ${sizeLabel}`, amount: base});
+  lines.push({label: `${qty} × ${variantName(p.line, v)}${sel.surface ? ', ' + sel.surface : ''}, ${sizeLabel}`, amount: p.line === 'pvc' && v.id === 'pvc084' ? null : base});
   const find = f => line.finishPrices.filter(x => x.finish === f && x.variants.includes(v.id))
     .sort((a, b) => (b.size === size) - (a.size === size))[0];
   const cottonFinish = {hotFoil: 'foil', dieCut: 'diecut', laserCut: 'laser', paintedEdges: 'edge'};
@@ -257,13 +265,23 @@ function quoteBC(c, p, sel) {
     const txt = c.finishText[f] || {name: f};
     if (!a || a.state === 'no') { errors.push(`${txt.name} isn't available on ${variantName(p.line, v)}. ${reasonFor(line.availability[f]?._note, v)}`.trim()); continue; }
     const sides = o.sides === 2 ? 2 : 1;
-    if (sides === 2 && a.oneSide) { errors.push(`${txt.name} can only go on one side of this paper.`); continue; }
-    const doubles = /×\s*2|x2/i.test(line.availability[f]?._bothSides || '');
+    if (sides === 2 && (a.oneSide || p.line === 'pvc' && f === 'laserNumber')) { errors.push(`${txt.name} can only go on one side of this card.`); continue; }
+    const doubles = p.line === 'pvc' && ['printNumber', 'hotFoil'].includes(f) || /×\s*2|x2/i.test(line.availability[f]?._bothSides || '');
     let mult = doubles ? sides : 1;
     let label = txt.name;
+    if (p.line === 'pvc' && f === 'hotFoil') {
+      const colours = o.pvcColours;
+      if (!Array.isArray(colours) || !colours.length || colours.some(x => !c.businessCards.foilColours.includes(x.name) || ![1, 2].includes(x.sides)) || new Set(colours.map(x => x.name)).size !== colours.length) {
+        errors.push('Choose at least one valid foil colour and its sides.'); continue;
+      }
+      for (const colour of colours) lines.push({label: `${label} · ${colour.name}, ${colour.sides === 2 ? 'both sides' : 'one side'}`, amount: v.id === 'pvc084' ? null : priceOf(f, colour.sides)});
+      continue;
+    }
     if (f === 'hotFoil') { const n = Math.max(1, +o.colours || 1); mult *= n; label += ` · ${n} colour${n > 1 ? 's' : ''}`; if (o.colourNames?.length) label += ` (${o.colourNames.join(', ')})`; }
-    if (doubles || o.sides) label += sides === 2 ? ', both sides' : ', one side';
-    lines.push({label, amount: a.state === 'tbc' ? null : priceOf(f, mult)});
+    if (p.line === 'pvc' && ['laserNumber', 'printNumber'].includes(f)) label += sides === 2 ? ', both sides' : o.side === 'back' ? ', back' : ', front';
+    else if (doubles || o.sides) label += sides === 2 ? ', both sides' : ', one side';
+    const uncertainPVC = p.line === 'pvc' && (f === 'nfc' || v.id === 'pvc084' && ['laserNumber', 'printNumber'].includes(f));
+    lines.push({label, amount: a.state === 'tbc' || uncertainPVC ? null : priceOf(f, mult)});
   }
   if (p.line === 'laminated' && sel.surface === 'Gloss' && sel.finishes?.flatUV?.on) errors.push('Flat UV doesn’t show on gloss film. Choose matte for UV.');
   if (sel.corners === 'rounded' && sel.finishes?.dieCut?.on) errors.push('A die-cut shape sets the whole outline, so corners stay square.');
@@ -271,7 +289,8 @@ function quoteBC(c, p, sel) {
   if (v.method === '拼版') warnings.push('Printed on shared sheets with other orders, which keeps the price low. Colour can vary slightly between batches.');
   if (p.line === 'cotton' && sel.finishes?.laserCut?.on && /White|Cream|Beige|Tan/.test(sel.surface || '') && parseInt(v.thickness) > 350) warnings.push('On light paper over 350 gsm, laser-cut edges can scorch slightly. Dark papers cut cleanly.');
   const hasFinish = lines.length > 1;
-  return {lines, errors, warnings, qty, lead: leadFor(v.leadTime, hasFinish)};
+  return {lines, errors, warnings, qty, lead: leadFor(v.leadTime, hasFinish),
+    ...(p.line === 'pvc' ? {shippingWeightGrams: pvcShippingWeight(sel)} : {})};
 }
 
 function leadFor(text, finishing) {
