@@ -1,5 +1,5 @@
 // Lacquera shop v42 client: mega menu, search, cart, product configurator, checkout.
-import * as P from '/shop/pricing.mjs?v=43';
+import * as P from '/shop/pricing.mjs?v=54';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const REG = document.documentElement.dataset, REGSYM = {GBP: '£', AUD: 'A$', CAD: 'C$'};
@@ -97,6 +97,8 @@ const select = (name, opts, cur) => `<select name="${name}">${opts.map(o => `<op
 async function initConfigurator() {
   const root = $('#lqx-config'); if (!root) return;
   const id = root.dataset.product, c = await catalog(), prod = P.PRODUCTS[id];
+  const countries = prod.line === 'pvc' ? (await fetch('/shop/settings.json?v=42').then(r => r.json())).countries : [];
+  let pvcCountry = 'US', pvcFreight = {key: '', value: null, error: '', loading: false};
   let sel = P.defaults(c, id);
   let sticker;
   if (prod.engine === 'sticker' && root.dataset.stickerProfile) {
@@ -227,9 +229,24 @@ async function initConfigurator() {
       h += qtyBlock(o);
     }
     const q = P.quote(c, id, sel);
+    if (prod.line === 'pvc') {
+      const key = JSON.stringify([sel.variant, sel.size, sel.qty, pvcCountry, q.ok]);
+      if (key !== pvcFreight.key) {
+        pvcFreight = {key, value: null, error: q.ok ? '' : 'Complete your selection to calculate shipping.', loading: q.ok};
+        if (q.ok) fetch('/api/shop/freight', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({items: [{id, sel: structuredClone(sel)}], country: pvcCountry})})
+          .then(async response => {
+            const data = await response.json();
+            if (!response.ok || !Number.isFinite(data.quote?.usd)) throw new Error(data.error || 'Shipping is temporarily unavailable.');
+            if (pvcFreight.key === key) { pvcFreight.value = data.quote.usd; pvcFreight.loading = false; render(); }
+          }).catch(error => {
+            if (pvcFreight.key === key) { pvcFreight.error = error.message; pvcFreight.loading = false; render(); }
+          });
+      }
+    }
     const lead = q.lead ? `Ready in <b>${esc(q.lead)}</b> after proof approval` : '';
     const quotedPrice = prod.engine === 'sleeve' || q.quoted?.length;
-    h += `<div class="lqx-price" aria-live="polite"><div><div class="lqx-price-total">${quotedPrice ? 'Priced at proof / 校样时报价' : (q.ok || q.total ? money(q.total) : '—')}</div><div class="lqx-note">${quotedPrice ? 'Dimensions, materials, quantity and finishing are confirmed before production.' : `${q.qty ? `${money(q.total / q.qty)} each · ` : ''}USD, tax and shipping shown at checkout`}${prod.line === 'pvc' ? '<br>Shipping: to be confirmed' : ''}</div></div><div class="lqx-price-meta">${lead}</div></div>`;
+    h += `<div class="lqx-price" aria-live="polite"><div><div class="lqx-price-total">${quotedPrice ? 'Priced at proof / 校样时报价' : (q.ok || q.total ? money(q.total) : '—')}</div><div class="lqx-note">${quotedPrice ? 'Dimensions, materials, quantity and finishing are confirmed before production.' : `${q.qty ? `${money(q.total / q.qty)} each · ` : ''}USD, tax and shipping shown at checkout`}</div></div><div class="lqx-price-meta">${lead}</div></div>`;
+    if (prod.line === 'pvc') h += `<div class="lqx-note"><label>Shipping destination ${select('pvc-country', countries.map(k => ({v: k.code, t: k.name})), pvcCountry)}</label><p>Shipping: ${pvcFreight.loading ? 'Calculating…' : pvcFreight.error ? esc(pvcFreight.error) : pvcFreight.value == null ? 'To be confirmed' : money(pvcFreight.value)}</p>${pvcFreight.error ? '<button type="button" data-retry-pvc>Retry shipping</button>' : ''}</div>`;
     if (q.lines?.length > 1 || q.quoted?.length) h += `<ul class="lqx-lines">${q.lines.map(l => `<li><span>${esc(l.label)}</span><span>${l.amount == null ? 'priced at proof' : money(l.amount)}</span></li>`).join('')}</ul>`;
     for (const e of q.errors || []) h += `<p class="lqx-msg is-err">${esc(e)}</p>`;
     for (const w of (q.warnings || []).slice(0, 2)) h += `<p class="lqx-msg is-warn">${esc(w)}</p>`;
@@ -251,6 +268,7 @@ async function initConfigurator() {
     else if (t.dataset.sub === 'pvcColourSides') sel.finishes.hotFoil.pvcColours.find(x => x.name === t.dataset.colour).sides = Number(t.value);
     else if (t.dataset.sub === 'colours') sel.finishes.hotFoil.colours = Number(t.value);
     else if (t.dataset.sub === 'colourName') { const a = sel.finishes.hotFoil.colourNames ||= []; a[Number(t.dataset.i)] = t.value; }
+    else if (n === 'pvc-country') pvcCountry = t.value;
     else if (n === 'qty' || n === 'designs') sel[n] = Number(t.value);
     else if (n?.startsWith('ink-')) { sel.ink ||= {}; sel.ink[n.slice(4)] = Number(t.value); }
     else if (n === 'flood') { sel.finishes ||= {}; if (Number(t.value)) sel.finishes.flood = {sides: Number(t.value)}; else delete sel.finishes.flood; }
@@ -264,6 +282,7 @@ async function initConfigurator() {
     again?.focus({preventScroll: true});
   });
   root.addEventListener('click', e => {
+    if (e.target.closest('[data-retry-pvc]')) { pvcFreight.key = ''; render(); return; }
     const b = e.target.closest('[data-go]'); if (!b) return;
     const q = root._quote; if (!q?.ok) return;
     cart.add({id, sel: structuredClone(sel), name: prod.name, image: root.dataset.image, total: q.total, lines: q.lines.map(l => l.label)});
@@ -345,6 +364,7 @@ async function initCheckout() {
     });
   }
   function baseShipping(subtotal) {
+    if (cart.get().some(it => it.id === 'bc-pvc')) return null;
     if (cart.get().some(it => it.id === 'card-config' && window.LacqueraCatalog?.papers.some(p => p.id === it.sel?.paper && p.family === 'cotton'))) return null;
     const s = settings.shipping;
     const speed = form.elements.speed?.value || 'standard';
@@ -395,7 +415,7 @@ async function initCheckout() {
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
     freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
-    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freight?'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':''):ship==null?'Shipping estimate unavailable.':'');
+    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freight?(L.some(x=>x.it.id==='bc-pvc')?'Shipping estimate':'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':'')):ship==null?'Shipping estimate unavailable.':'');
     if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);

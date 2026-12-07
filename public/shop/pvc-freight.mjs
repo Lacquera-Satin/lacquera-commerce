@@ -9,11 +9,10 @@ const BANDS = [
   {below: 3000, rate: 163, fee: 38},
 ];
 
-export function pvcFreightCny(actualGrams, volumeGrams, country, countries) {
+export function pvcFreightCny(actualGrams, country, countries) {
   if (!Number.isFinite(actualGrams) || actualGrams <= 0 ||
-      !Number.isFinite(volumeGrams) || volumeGrams < 0 ||
       !Array.isArray(countries) || !countries.some(c => c.code === country && country !== 'OTHER')) return null;
-  const weight = Math.min(3000, Math.max(50, Math.ceil(Math.max(actualGrams, volumeGrams))));
+  const weight = Math.max(50, Math.ceil(actualGrams));
   const band = BANDS.find(b => weight < b.below) || BANDS[BANDS.length - 1];
   const cny = Math.round(((weight * band.rate / 1000 + band.fee) * (country === 'US' ? 1 : 1.05) + Number.EPSILON) * 100) / 100;
   return {weight, cny};

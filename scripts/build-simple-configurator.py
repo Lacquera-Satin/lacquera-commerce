@@ -18,7 +18,7 @@ for asset, version in [('pricing.js', 37), ('configure.js', 40), ('configure-sim
 path.write_text(page)
 
 checkout = path.parents[1] / 'checkout/index.html'
-checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=53', checkout.read_text())
+checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=54', checkout.read_text())
 checkout_html = re.sub(r'/shop/shop\.css\?v=\d+', '/shop/shop.css?v=45', checkout_html)
 checkout.write_text(checkout_html)
 admin = path.parents[1] / 'admin/index.html'
@@ -26,7 +26,7 @@ admin.write_text(re.sub(r'/admin/admin\.js\?v=\d+', '/admin/admin.js?v=51', admi
 
 for shop_page in path.parents[1].rglob('index.html'):
     html = shop_page.read_text()
-    version = 53 if shop_page.parent.name == 'checkout' else 46
+    version = 54 if shop_page.parent.name == 'checkout' or (shop_page.parent.name == 'pvc' and shop_page.parent.parent.name == 'business-cards') else 46
     refreshed = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=' + str(version), html)
     if refreshed != html:
         shop_page.write_text(refreshed)

@@ -8,7 +8,9 @@ import {checkoutEnv} from './payment-settings';
 import catalog from '../public/shop/catalog.json';
 import settings from '../public/shop/settings.json';
 // @ts-ignore plain ES module shared with the browser
-import {quote, PRODUCTS as PRODUCTS_} from '../public/shop/pricing.mjs';
+import {quote, pvcShippingWeight, PRODUCTS as PRODUCTS_} from '../public/shop/pricing.mjs';
+// @ts-ignore plain ES module shared with the browser
+import {pvcFreightCny} from '../public/shop/pvc-freight.mjs';
 const PRODUCTS = PRODUCTS_ as Record<string, {name: string; engine: string; path: string}>;
 import {notifyOwner, type NotifyEnv} from './notify';
 import {priceConfig, CONFIG_ID} from './config-price';
@@ -79,6 +81,9 @@ type CartLine={id:string;sel:any};
 function hasCotton(items:CartLine[]):boolean {
   return items.some(item=>item?.id===CONFIG_ID && (globalThis as any).LacqueraCatalog.papers.some((p:any)=>p.id===item.sel?.paper&&p.family==='cotton'));
 }
+function hasPvc(items:CartLine[]):boolean {
+  return items.some(item=>item?.id==='bc-pvc');
+}
 export function paperMass(item:CartLine):number|null {
   const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
   let width=0,height=0,gsm=0,count=Number(s.qty);
@@ -92,7 +97,8 @@ export function paperMass(item:CartLine):number|null {
     height=s.size==='square'?65.024:s.size==='standard'?50.8:Number(s.height);
     if(s.finishes?.includes('duplex'))return null;
   }else if(p?.engine==='bc'){
-    if(['metal','pvc'].includes(p.line||''))return null;
+    if(p.line==='pvc'){const weight=pvcShippingWeight(s);return weight===null?null:weight-350;}
+    if(p.line==='metal')return null;
     gsm=grams(c.businessCards[p.line!].variants.find((v:any)=>v.id===s.variant));
     width=s.size==='sq'?65.024:88.9;height=s.size==='sq'?65.024:50.8;
   }else if(p?.engine==='card'||p?.engine==='flyer'||p?.engine==='sticker'){
@@ -126,11 +132,11 @@ export function siteFreightCny(grams:number,country:string,inclusiveUpperBounds=
 }
 async function cartFreight(items:CartLine[],country:string){
   if(!Array.isArray(items)||!items.length||items.length>20)throw new HttpError(422,'Shipping cannot be calculated for this cart.');
-  const cotton=hasCotton(items);
-  let grams=300;
+  const cotton=hasCotton(items),pvc=hasPvc(items);
+  let grams=pvc?350:300;
   for(const line of items){
     if(!line||typeof line.id!=='string')throw new HttpError(422,'Shipping cannot be calculated for this selection.');
-    if(cotton){
+    if(cotton||pvc){
       const config=line.id===CONFIG_ID?priceConfig(line.sel):null;
       const valid=config ? config.ok||config.errors[0]==='This selection needs a quotation first.' : !!PRODUCTS[line.id]&&quote(catalog,line.id,line.sel||{}).ok;
       if(!valid)throw new HttpError(422,'Shipping cannot be calculated for this selection.');
@@ -139,7 +145,7 @@ async function cartFreight(items:CartLine[],country:string){
     if(!mass)throw new HttpError(422,'Shipping cannot be calculated for this selection.');
     grams+=mass;
   }
-  const estimate=siteFreightCny(grams,country,!cotton);
+  const estimate=pvc?pvcFreightCny(grams,country,settings.countries):siteFreightCny(grams,country,!cotton);
   if(!estimate)throw new HttpError(422,'Shipping is unavailable for this destination or parcel weight.');
   try{
     const fx=await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY',{cf:{cacheTtl:3600,cacheEverything:true},signal:AbortSignal.timeout(7000)});
@@ -203,7 +209,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(clientId)) throw new HttpError(400, 'Invalid checkout request. Please reload the page.');
   const requestHash = await sha(clientId);
   const requestDigest = await sha(JSON.stringify(b));
-  if(Array.isArray(b.items)&&b.items.length>20&&hasCotton(b.items))throw new HttpError(400,'Please split this order into smaller carts.');
+  if(Array.isArray(b.items)&&b.items.length>20&&(hasCotton(b.items)||hasPvc(b.items)))throw new HttpError(400,'Please split this order into smaller carts.');
   const items = Array.isArray(b.items) ? b.items.slice(0, 20) : [];
   if (!items.length) throw new HttpError(400, 'Your cart is empty.');
 
@@ -228,12 +234,12 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const threshold = await db.prepare("SELECT value FROM studio_settings WHERE key='free_shipping'").first<{value:string}>();
   const freeOver = threshold ? (threshold.value ? Number(threshold.value) : null) : (settings.shipping.freeOver as number | null);
   if (freeOver !== null && (!Number.isFinite(freeOver) || freeOver <= 0)) throw new HttpError(503, 'Shipping settings are unavailable. Please contact the studio.');
-  const cotton=hasCotton(items);
-  let ship = cotton ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
+  const cotton=hasCotton(items),pvc=hasPvc(items);
+  let ship = cotton||pvc ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
   let freight=null;
   if(ship===null){freight=await cartFreight(items,customer.country);ship=freight.usd;}
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
-  if (cotton && (b.expectedTotal === undefined || b.expectedShipping === undefined)) throw new HttpError(409, 'Please review your shipping quote before ordering.');
+  if ((cotton||pvc) && (b.expectedTotal === undefined || b.expectedShipping === undefined)) throw new HttpError(409, 'Please review your shipping quote before ordering.');
   if (b.expectedTotal !== undefined && (typeof b.expectedTotal !== 'number' || !Number.isFinite(b.expectedTotal) || Math.round(b.expectedTotal*100)!==Math.round(total*100))) throw new HttpError(409, 'Shipping or pricing changed. Please reload checkout and review the total.');
   if (b.expectedShipping !== undefined && (b.expectedShipping !== null && (typeof b.expectedShipping !== 'number' || !Number.isFinite(b.expectedShipping)) || b.expectedShipping !== ship)) throw new HttpError(409, 'Shipping changed. Please reload checkout and review the delivery terms.');
   const mode = b.mode === 'pay' ? 'pay' : 'proof';
