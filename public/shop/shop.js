@@ -14,6 +14,13 @@ const money = n => {
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 let catalogP;
 const catalog = () => catalogP ||= fetch('/shop/catalog.json?v=42').then(r => r.json());
+async function pvcQuote(token) {
+  const response = await fetch('/api/studio/pvc-quote', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token}), cache:'no-store'});
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error || 'Unable to load the PVC quote.');
+  return data;
+}
+const unitUsd = n => '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:6});
 
 // ---------------------------------------------------------------- toast
 function toast(html) {
@@ -115,6 +122,27 @@ async function initConfigurator() {
   // URL presets, e.g. ?size=5x7&qty=100
   const qp = new URLSearchParams(location.search);
   for (const k of ['size', 'qty', 'variant', 'paper', 'material', 'fold', 'shape', 'lamination']) if (qp.get(k)) sel[k] = k === 'qty' ? Number(qp.get(k)) : qp.get(k);
+  if (id === 'bc-pvc' && qp.get('quote-admin') === '1' && window.parent !== window) {
+    try {
+      const auth = await fetch('/api/studio/auth', {cache:'no-store'}).then(r=>r.json());
+      if (!auth.admin) throw Error('Administrator access is required. Please sign in again.');
+      const form=document.createElement('form');
+      form.innerHTML='<h2>Create a custom PVC quote</h2><p>Choose the PVC configuration below, then enter the total product price in USD. Shipping is charged separately. Links expire after 7 days.</p><label>Product total (USD) <input name="amount" type="number" min="0.01" max="9999999" step="0.01" required></label> <button type="submit">Generate link</button><p role="status"></p>';
+      document.body.replaceChildren(form,root);
+      const style=document.createElement('style');style.textContent='body{padding:20px!important}.lqx-cta,.lqx-trust{display:none!important}';document.head.append(style);
+      form.addEventListener('submit',async event=>{
+        event.preventDefault();
+        const button=form.querySelector('button'),status=form.querySelector('[role=status]');
+        button.disabled=true; status.textContent='Creating quote…';
+        try {
+          const response=await fetch('/api/studio/admin/pvc-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sel:structuredClone(sel),amount:form.elements.amount.value})});
+          const data=await response.json(); if(!response.ok)throw Error(data.error||'Unable to create quote.');
+          window.parent.postMessage({type:'pvc-quote-created',url:data.url},location.origin);
+          status.textContent='Quote created. Review the link in your reply before sending.';
+        } catch(error) { status.textContent=error.message; } finally { button.disabled=false; }
+      });
+    } catch(error) { root.innerHTML=`<p class="lqx-msg is-err">${esc(error.message || 'Unable to verify administrator access.')}</p>`;return; }
+  }
 
   const fixSel = () => {
     const o = P.options(c, id, sel);
@@ -299,8 +327,26 @@ async function initCheckout() {
   const root = $('#lqx-checkout'); if (!root) return;
   const [c, settings, pays, studio] = await Promise.all([catalog(), fetch('/shop/settings.json?v=42').then(r => r.json()), fetch('/api/shop/payments').then(r => r.json()).catch(() => ({})), fetch('/api/studio/settings').then(r => {if(!r.ok)throw Error('Shipping settings are unavailable. Please reload checkout.');return r.json();})]);
   settings.shipping.freeOver = studio.freeShipping;
+  const quoteParams = new URLSearchParams(location.hash.slice(1));
+  const quoteToken = quoteParams.has('pvc-quote') ? quoteParams.get('pvc-quote') : null;
+  let quoteItems, initialOffer;
+  if (quoteToken !== null) {
+    try {
+      initialOffer=await pvcQuote(quoteToken);
+      quoteItems=[{key:'pvc-quote',id:'bc-pvc',sel:initialOffer.sel,pvcQuoteToken:quoteToken,name:P.PRODUCTS['bc-pvc'].name,image:'/shop/img/bc-pvc.webp'}];
+    } catch(error) { root.hidden=false;root.textContent=error.message;return; }
+  }
+  const checkoutCart = quoteItems ? {get:()=>quoteItems,set:items=>{quoteItems=items;},remove:key=>{quoteItems=quoteItems.filter(it=>it.key!==key);}} : cart;
+  const orderKeyName=quoteToken !== null ? 'lqxOrderKey:quote:'+quoteToken : 'lqxOrderKey';
+  const pvcQuotes = new Map();
+  if(initialOffer) pvcQuotes.set(quoteToken,initialOffer);
+  await Promise.all(checkoutCart.get().filter(it=>it.pvcQuoteToken).map(async it=>{
+    if(pvcQuotes.has(it.pvcQuoteToken))return;
+    try { pvcQuotes.set(it.pvcQuoteToken, await pvcQuote(it.pvcQuoteToken)); }
+    catch(error) { pvcQuotes.set(it.pvcQuoteToken, {error:error.message}); }
+  }));
   let configPricing;
-  if (cart.get().some(it => it.id === 'card-config')) {
+  if (checkoutCart.get().some(it => it.id === 'card-config')) {
     try {
       await import('/catalog.js');
       await import('/retail-prices.js');
@@ -312,6 +358,10 @@ async function initCheckout() {
   }
   const form = $('#lqx-co-form');
   const list = $('#lqx-co-items');
+  if(initialOffer){
+    list.nextElementSibling.hidden=true;
+    const note=document.createElement('p');note.textContent='Custom PVC quote: configuration and quantity are fixed. Product price is in USD; shipping is calculated separately. Valid until '+new Date(initialOffer.expires).toLocaleString()+'.';list.before(note);
+  }
   const uploadDialog=$('.lqx-upload-dialog'),uploadError=$('.lqx-upload-error'),uploadSummary=$('.lqx-upload-summary');
   const uploads={front:null,back:null},uploadSequence={front:0,back:0};
   let uploadPending=0,previousArtwork='later';
@@ -352,7 +402,12 @@ async function initCheckout() {
   try { const saved = JSON.parse(localStorage.getItem('lqx-buyer') || '{}'); for (const [k, v] of Object.entries(saved)) if (form.elements[k] && v && form.elements[k].type !== 'radio') form.elements[k].value = v; } catch {}
 
   function lines() {
-    return cart.get().map(it => {
+    return checkoutCart.get().map(it => {
+      if (it.pvcQuoteToken) {
+        const offer=pvcQuotes.get(it.pvcQuoteToken);
+        if(it.id!=='bc-pvc'||!offer?.quote||JSON.stringify(it.sel)!==JSON.stringify(offer.sel)) return {it,q:{ok:false,errors:[offer?.error||'This PVC quote is invalid or changed. Please contact the studio.'],total:0,quoted:[],lines:[]}};
+        return {it,q:offer.quote};
+      }
       if (it.id === 'sample-kit' && !studio.samplesEnabled) return {it, q:{ok:false, errors:['Sample kits are currently unavailable. Please contact the studio.'], total:0, quoted:[], lines:[]}};
       if (it.id !== 'card-config') return {it, q: P.quote(c, it.id, it.sel)};
       const error = !configPricing ? 'Card pricing could not be loaded. Please reload this page.'
@@ -365,8 +420,8 @@ async function initCheckout() {
     });
   }
   function baseShipping(subtotal) {
-    if (cart.get().some(it => it.id === 'bc-pvc' || it.id === 'sample-kit')) return null;
-    if (cart.get().some(it => it.id === 'card-config' && window.LacqueraCatalog?.papers.some(p => p.id === it.sel?.paper && p.family === 'cotton'))) return null;
+    if (checkoutCart.get().some(it => it.id === 'bc-pvc' || it.id === 'sample-kit')) return null;
+    if (checkoutCart.get().some(it => it.id === 'card-config' && window.LacqueraCatalog?.papers.some(p => p.id === it.sel?.paper && p.family === 'cotton'))) return null;
     const s = settings.shipping;
     const speed = form.elements.speed?.value || 'standard';
     if (speed === 'standard' && s.freeOver && subtotal >= s.freeOver) return 0;
@@ -385,7 +440,7 @@ async function initCheckout() {
   $('#lqx-co-submit').before(freightSummary);
   function shipping(subtotal){return baseShipping(subtotal)??freight?.usd??null;}
   function updateFreight(subtotal){
-    const items=cart.get().map(({id,sel})=>({id,sel}));
+    const items=checkoutCart.get().map(({id,sel})=>({id,sel}));
     const payload={items,country:countrySel.value};
     const base=baseShipping(subtotal),key=JSON.stringify([base,payload]);
     if(key===freightKey)return;
@@ -405,7 +460,7 @@ async function initCheckout() {
   function render() {
     const L = lines();
     if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
-    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3>${it.sel?.artworkLink?.includes('/api/studio/admin/media/') ? '<p>Uploaded artwork: '+esc(it.sel.artworkName || 'File attached')+'</p>' : ''}<p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}<p><a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · <button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
+    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3>${it.sel?.artworkLink?.includes('/api/studio/admin/media/') ? '<p>Uploaded artwork: '+esc(it.sel.artworkName || 'File attached')+'</p>' : ''}<p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}${it.pvcQuoteToken ? `<p>Custom quote · ${q.qty || ''} cards · ${q.ok ? 'approximately '+unitUsd(q.total/q.qty)+' USD each' : ''}. Shipping separately.</p>` : ''}<p>${it.pvcQuoteToken ? '' : `<a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · `}<button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
     const sub = L.reduce((s, x) => s + x.q.total, 0);
     updateFreight(sub);
     const ship = shipping(sub);
@@ -437,7 +492,7 @@ async function initCheckout() {
     root.hidden = false;
   }
   let liveButtons = null;
-  if (pays.paypal && cart.get().length) {
+  if (pays.paypal && checkoutCart.get().length) {
     liveButtons = document.createElement('div');
     liveButtons.className = 'lqx-payment-buttons';
     $('#lqx-co-submit').after(liveButtons);
@@ -464,7 +519,7 @@ async function initCheckout() {
               report('Payment confirmation is pending. Contact the studio with order '+order.order+'.');
               return;
             }
-            cart.set([]); delete sessionStorage.lqxOrderKey;
+            checkoutCart.set([]); delete sessionStorage[orderKeyName];
             location.assign('/order/thanks/?paid=1&order='+encodeURIComponent(order.order));
           },
           onCancel:() => report('Payment cancelled. Your cart is saved.'),
@@ -474,7 +529,7 @@ async function initCheckout() {
     };
     document.head.append(sdk);
   }
-  if (pays.paypalSandbox && cart.get().length && lines().every(item => item.q.ok)) {
+  if (!quoteItems && pays.paypalSandbox && checkoutCart.get().length && lines().every(item => item.q.ok)) {
     const panel = document.createElement('section');
     panel.className = 'lqx-sandbox-option';
     panel.innerHTML = '<h3>PayPal Sandbox</h3><p class="lqx-note">Test checkout with a sandbox buyer account. No real charge.</p><div class="sandbox-buttons"></div><p role="status"></p>';
@@ -501,7 +556,7 @@ async function initCheckout() {
         return;
       }
       sessionStorage.removeItem('lacquera-sandbox-paid');
-      cart.set([]);
+      checkoutCart.set([]);
       location.assign('/order/thanks/sandbox/?capture='+encodeURIComponent(data.capture));
     }
     if(sessionStorage.getItem('lacquera-sandbox-paid')){render();$('#lqx-co-submit').hidden=true;await finish();return;}
@@ -533,7 +588,7 @@ async function initCheckout() {
     document.head.append(sdk);
   }
   form.elements.postcode.addEventListener('input',render);
-  list.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { cart.remove(b.dataset.remove); render(); } });
+  list.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { checkoutCart.remove(b.dataset.remove); render(); } });
   form.addEventListener('change', e => {
     if(e.target.name==='artwork'){
       if(e.target.value==='upload')openUpload();else previousArtwork=e.target.value;
@@ -555,12 +610,12 @@ async function initCheckout() {
     try {
       const subtotal=lines().reduce((sum,x)=>sum+x.q.total,0), expectedShipping=shipping(subtotal);
       const res = await fetch('/api/shop/order', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin',
-        body: JSON.stringify({clientId: sessionStorage.lqxOrderKey ||= crypto.randomUUID(), mode: $('#lqx-co-submit').dataset.mode, provider, expectedTotal: Math.round((subtotal+(expectedShipping||0))*100)/100, expectedShipping, items: cart.get().map(i => ({id: i.id, sel: i.sel})), customer: fd, artworkFiles:fd.artwork==='upload'?uploadTokens():undefined})});
+        body: JSON.stringify({clientId: sessionStorage[orderKeyName] ||= crypto.randomUUID(), mode: $('#lqx-co-submit').dataset.mode, provider, expectedTotal: Math.round((subtotal+(expectedShipping||0))*100)/100, expectedShipping, items: checkoutCart.get().map(i => ({id: i.id, sel: i.sel, ...(i.pvcQuoteToken ? {pvcQuoteToken:i.pvcQuoteToken} : {})})), customer: fd, artworkFiles:fd.artwork==='upload'?uploadTokens():undefined})});
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'The order could not be sent. Please try again, or email the studio.');
       if (window.gtag) gtag('event', 'begin_checkout', {currency: 'USD', value: data.total});
       if (popup) { btn.disabled=false; btn.textContent=label; return data; }
-      cart.set([]); delete sessionStorage.lqxOrderKey;
+      checkoutCart.set([]); delete sessionStorage[orderKeyName];
       location.href = data.payUrl || `/order/thanks/?order=${encodeURIComponent(data.order)}`;
     } catch (x) { err.textContent = x.message; err.hidden = false; btn.disabled = false; btn.textContent = label; }
   }

@@ -8,6 +8,7 @@ import {paymentSettings,sandboxTest} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
 import {handleStudioWorkflows} from './studio-workflows';
+import {createPvcQuote, getPvcQuote, pricedPvcQuote} from './pvc-quote';
 import shopSettings from '../public/shop/settings.json';
 type Env=NotifyEnv&{DB?:D1Database;ADMIN_EMAIL?:string;CUSTOMER_ACCOUNTS_ENABLED?:string;CUSTOMER_EMAIL_FROM?:string;PAYMENT_SETTINGS_KEY?:string};
 // Alert the owner's phone without delaying or breaking the customer's request.
@@ -27,7 +28,7 @@ async function visitor(request:Request,db:D1Database):Promise<Visitor|null>{cons
 async function requireVisitor(request:Request,db:D1Database){const v=await visitor(request,db);if(!v)throw new ApiError(401,'Open the chat again to start a secure conversation.');return v;}
 
 async function thread(db:D1Database,id:string,v?:Visitor){const t=await db.prepare('SELECT * FROM chat_threads WHERE id=?'+(v?' AND visitor_id=?':'')).bind(...(v?[id,v.id]:[id])).first<Thread>();if(!t)throw new ApiError(404,'Conversation not found.');return t;}
-async function publicSettings(db:D1Database){const rows=await db.prepare('SELECT key,value FROM studio_settings').all<{key:string;value:string}>();const values=Object.fromEntries(rows.results.map(r=>[r.key,r.value]));return {online:values.available==='true'&&Number(values.last_online)>Date.now()-65000,available:values.available==='true',socials:{...defaults,...safeSocials(values)},awayMessage:values.away_message||'Leave a message. We will reply here; add your email if you would like us to contact you there.',contactEmail:values.contact_email||'lacqueras@gmail.com',announcement:values.announcement||'',samplesEnabled:values.samples_enabled!=='false',freeShipping:values.free_shipping===undefined?shopSettings.shipping.freeOver:(values.free_shipping?Number(values.free_shipping):null)};}
+async function publicSettings(db:D1Database){const rows=await db.prepare("SELECT key,value FROM studio_settings WHERE key IN ('available','last_online','social_instagram','social_x','social_xiaohongshu','social_facebook','social_telegram','away_message','contact_email','announcement','samples_enabled','free_shipping')").all<{key:string;value:string}>();const values=Object.fromEntries(rows.results.map(r=>[r.key,r.value]));return {online:values.available==='true'&&Number(values.last_online)>Date.now()-65000,available:values.available==='true',socials:{...defaults,...safeSocials(values)},awayMessage:values.away_message||'Leave a message. We will reply here; add your email if you would like us to contact you there.',contactEmail:values.contact_email||'lacqueras@gmail.com',announcement:values.announcement||'',samplesEnabled:values.samples_enabled!=='false',freeShipping:values.free_shipping===undefined?shopSettings.shipping.freeOver:(values.free_shipping?Number(values.free_shipping):null)};}
 function safeSocials(values:Record<string,string>){const out:Record<string,string>={};for(const key of ['instagram','x','xiaohongshu','facebook','telegram']){const value=values['social_'+key];if(value&&validSocial(key,value))out[key]=value;}return out;}
 function validSocial(key:string,value:string){try{const u=new URL(value);const domains:Record<string,string[]>= {instagram:['instagram.com','www.instagram.com'],x:['x.com','www.x.com','twitter.com','www.twitter.com'],xiaohongshu:['xiaohongshu.com','www.xiaohongshu.com','xhslink.com'],facebook:['facebook.com','www.facebook.com','m.facebook.com','fb.me'],telegram:['t.me','www.t.me','telegram.me','www.telegram.me']};return u.protocol==='https:'&&!u.username&&!u.password&&domains[key]?.includes(u.hostname);}catch{return false;}}
 export async function handleStudio(request:Request,env:Env,user:{email:string}|null=null,ctx?:ExecutionContext){try{
@@ -52,6 +53,11 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    return await uploadCheckoutArtwork(request,db,env);
  }
  if(path==='settings'&&request.method==='GET')return json(await publicSettings(db));
+ if(path==='pvc-quote'&&request.method==='POST'){
+   const data=await body(request),record=await getPvcQuote(db,data.token);
+   if(!record)throw new ApiError(404,'This PVC quote is invalid or has expired. Please contact the studio.');
+   return json({sel:record.sel,expires:record.expires,quote:pricedPvcQuote(record)});
+ }
  
  // ===== PUBLIC PRODUCT API (no auth required) =====
  if(path.match(/^products(?:\/([^\/]+))?$/)){
@@ -78,6 +84,13 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  
  if(path.startsWith('admin/')&&!user)throw new ApiError(401,'Administrator access is required.');
+ if(path==='admin/pvc-quote'&&request.method==='POST'){
+   const data=await body(request);
+   let record;
+   try { record=await createPvcQuote(db,data.sel,data.amount); }
+   catch(error){if(error instanceof Error && /^(Invalid PVC|Enter a|Choose a)/.test(error.message))throw new ApiError(400,error.message);throw error;}
+   return json({url:url.origin+'/checkout/#pvc-quote='+record.token,expires:record.expires},201);
+ }
  if(request.method==='GET' && /^admin\/media(?:\/[a-f0-9-]{36})?$/.test(path))return await mediaLibrary(db,path.split('/')[2]||'',url.searchParams.has('preview'));
  if(path.startsWith('admin/workflows'))return (await handleStudioWorkflows(request,db,path))!;
  if(path==='session'&&request.method==='POST'){

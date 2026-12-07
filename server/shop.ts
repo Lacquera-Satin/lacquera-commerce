@@ -16,6 +16,7 @@ import {notifyOwner, type NotifyEnv} from './notify';
 import {priceConfig, CONFIG_ID} from './config-price';
 import {customerIdentity} from './customer-account';
 import {checkoutArtwork} from './artwork';
+import {getPvcQuote, pricedPvcQuote} from './pvc-quote';
 
 export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYMENT_SETTINGS_KEY?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
 type Json = Record<string, unknown>;
@@ -224,7 +225,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   await ensureSamplesEnabled(db,items);
 
   // Recompute every line from the catalog.
-  const priced = items.map((it: any) => {
+  const priced = await Promise.all(items.map(async (it: any) => {
     if (it && it.id === CONFIG_ID) {
       const cq = priceConfig(it.sel);
       if (!cq.ok) throw new HttpError(400, cq.errors[0]);
@@ -234,10 +235,16 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
       return {id: CONFIG_ID, sel: it.sel, name: cq.name, q: cq};
     }
     if (!it || typeof it.id !== 'string' || !PRODUCTS[it.id]) throw new HttpError(400, 'A product in your cart is no longer available.');
+    if (it.pvcQuoteToken !== undefined) {
+      if (it.id !== 'bc-pvc') throw new HttpError(400, 'Invalid PVC quote.');
+      const record = await getPvcQuote(db, it.pvcQuoteToken);
+      if (!record || JSON.stringify(it.sel) !== JSON.stringify(record.sel)) throw new HttpError(409, 'This PVC quote is invalid, changed or expired. Please contact the studio.');
+      return {id: it.id, sel: record.sel, name: PRODUCTS[it.id].name, q: pricedPvcQuote(record), quoteRef: (await sha(it.pvcQuoteToken)).slice(0, 16)};
+    }
     const q = quote(catalog, it.id, it.sel || {});
     if (!q.ok) throw new HttpError(400, `${PRODUCTS[it.id].name}: ${q.errors[0]}`);
     return {id: it.id, sel: it.sel, name: PRODUCTS[it.id].name, q};
-  });
+  }));
   const subtotal = Math.round(priced.reduce((s, p) => s + p.q.total, 0) * 100) / 100;
   if (priced.some(p => !Number.isFinite(p.q.total) || p.q.total < 0)) throw new HttpError(400, 'This order needs a price confirmation.');
   const quoted = priced.some(p => p.q.quoted.length);
@@ -278,7 +285,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const orderNo = 'LQ-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + hex(crypto.getRandomValues(new Uint8Array(3)).buffer).toUpperCase();
   const summary = [
     `Order ${orderNo}`,
-    ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}`, ...p.q.lines.map((l: any) => `   - ${l.label}: ${l.amount == null ? 'price at proof' : money(l.amount)}`)]),
+    ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}${p.quoteRef ? ` (custom PVC quote ${p.quoteRef})` : ''}`, ...p.q.lines.map((l: any) => `   - ${l.label}${p.quoteRef ? '' : ': ' + (l.amount == null ? 'price at proof' : money(l.amount))}`)]),
     ...priced.filter(p => p.id === CONFIG_ID).flatMap(p => [p.sel?.tone ? `Paper colour: ${str(p.sel.tone, 80)}` : '', p.sel?.artworkLink ? `Artwork link: ${str(p.sel.artworkLink, 500)}` : '', p.sel?.notes ? `Project notes: ${str(p.sel.notes, 2000)}` : ''].filter(Boolean)),
     `Products: ${money(subtotal)}`,
     `Shipping (${freight ? "Site estimate ¥"+freight.cny.toFixed(2)+" / "+freight.weight+" g"+(freight.markupPercent?" / "+freight.markupPercent+"% non-US markup":"") : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
@@ -298,7 +305,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
       .bind(threadId, v.id, customer.name, customer.email, `Order ${orderNo} · ${money(total)}`, summary.slice(0, 12000), now, now, 'order:' + clientId),
     db.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'visitor',?,?,?)").bind(threadId, message.slice(0, 2000), now, clientId),
     db.prepare("INSERT INTO shop_orders (order_no,thread_id,email,name,country,items,subtotal,shipping,total,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map((p,i) => ({id: p.id, sel: p.sel, total: p.q.total,...(i===0&&files.length?{checkoutArtwork:files,checkoutArtworkNotes:customer.artworkNotes}: {})}))), subtotal, ship, total, 'awaiting_proof', now, now),
+      .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map((p,i) => ({id: p.id, sel: p.sel, total: p.q.total,...(p.quoteRef?{pvcQuoteRef:p.quoteRef}:{}),...(i===0&&files.length?{checkoutArtwork:files,checkoutArtworkNotes:customer.artworkNotes}: {})}))), subtotal, ship, total, 'awaiting_proof', now, now),
     db.prepare('INSERT INTO checkout_requests (request_hash,order_no,request_digest,mode,provider) VALUES (?,?,?,?,?)').bind(requestHash, orderNo, requestDigest, mode, provider),
     ...(account ? [
       db.prepare('INSERT INTO customer_request_links(thread_id,customer_id,linked_at) VALUES(?,?,?)').bind(threadId, account.id, now),
