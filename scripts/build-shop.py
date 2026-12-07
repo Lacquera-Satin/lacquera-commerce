@@ -8,6 +8,7 @@ Needs Node 22 (used to run the same pricing engine as the cart).
 import json, subprocess, html, datetime, re
 from pathlib import Path
 from site_navigation import refresh_navigation
+from laminated_gallery import STYLESHEET, gallery_markup
 
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / 'public'
@@ -629,6 +630,7 @@ def product_page(pid):
     related = [x for x in cat['products'] if x != pid][:4]
     rel = ''.join(tile(x) for x in related)
     gallery = []
+    samples_html = gallery_markup() if pid == 'bc-laminated' else ''
     if pid == 'wedding-invitations':
         gallery = [f'wedding-save-date-0{i}.webp' for i in range(1, 7)]
     gallery_html = ''
@@ -638,7 +640,7 @@ def product_page(pid):
             for i, name in enumerate(gallery, 1)
         ) + '</div>'
     body = f'''<div class="lqx-wrap">{cr}
-<div class="lqx-product"><div class="lqx-gallery"><img src="{img(pid)}" alt="{E(image_alt(pid))}" width="1200" height="900" fetchpriority="high"></div>
+<div class="lqx-product"><div class="lqx-gallery"><img src="{img(pid)}" alt="{E(image_alt(pid))}" width="1200" height="900" fetchpriority="high">{samples_html}</div>
 <div><h1>{E(cp['h1'])}</h1><p class="lqx-sum">{E(cp['intro'])}</p>
 <div class="lqx-config" id="lqx-config" data-product="{pid}" data-image="{img(pid)}"><p class="lqx-note">{'Priced at proof / 校样时报价.' if quoted_product else 'Loading prices… From ' + money(p['min']['total'] if p.get('min') else d['total']) + '.'}</p></div></div></div></div>
 {gallery_html}
@@ -656,7 +658,8 @@ def product_page(pid):
         {"@type": "HowToStep", "name": "Choose options", "text": "Pick size, paper and quantity; the price updates instantly."},
         {"@type": "HowToStep", "name": "Check out", "text": "Enter email and delivery address on one page. No account needed."},
         {"@type": "HowToStep", "name": "Approve the proof", "text": "Approve the free digital proof emailed within one business day; printing starts after approval."}]}
-    page(path, cp['title'], cp['desc'], body, [crld, prod_ld, fld, how], image=SITE + img(pid))
+    gallery_head = STYLESHEET if pid == 'bc-laminated' else ''
+    page(path, cp['title'], cp['desc'], body, [crld, prod_ld, fld, how], image=SITE + img(pid), extra_head=gallery_head)
     INDEX.append({'t': p['name'], 'u': path, 'c': cat['name'] + (' · priced at proof / 校样时报价' if quoted_product else f' · from {money(p["min"]["total"])}'), 'k': cp['keys'], 'image': img(pid), 'alt': image_alt(pid)})
 
 

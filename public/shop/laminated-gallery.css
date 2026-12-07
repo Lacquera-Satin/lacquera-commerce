@@ -1,0 +1,23 @@
+.lqx-gallery-samples {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lqx-gallery-samples img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 2px;
+  background: #e9e4da;
+}
+
+@media (max-width: 480px) {
+  .lqx-gallery-samples {
+    gap: 4px;
+    margin-top: 6px;
+  }
+}
