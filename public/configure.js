@@ -62,7 +62,8 @@
     if(Array.isArray(v.finishes))$$('[name="finishes"]').forEach(e=>{e.checked=!e.disabled&&v.finishes.includes(e.value);});
     if(value('material')==='pvc'){set('size','standard');set('corners','rounded');set('front','full');set('back','full');}
   }
-  let initial={material:'laminated',paper:'c320'};try{const stored=JSON.parse(localStorage.getItem(key));if(stored&&typeof stored==='object')initial={...initial,...stored};}catch(_){}
+  const quoteAdmin=new URLSearchParams(location.search).get('quote-admin')==='1'&&window.parent!==window;
+  let initial={material:'laminated',paper:'c320'};try{const stored=!quoteAdmin&&JSON.parse(localStorage.getItem(key));if(stored&&typeof stored==='object')initial={...initial,...stored};}catch(_){}
   const query=new URLSearchParams(location.search),preset=data.products.find(p=>p.id===query.get('preset'));
   if(preset)initial={...initial,material:'cotton',paper:'montericca530',tone:preset.tone,front:preset.ink,back:'0',finishes:preset.finish};
   if(data.families.some(f=>f.id===query.get('material')))initial={...initial,material:query.get('material'),paper:'',front:'',back:'',tone:'',surface:''};
@@ -105,7 +106,7 @@
     $('#selection-spec').textContent=`${stockLabel(p)} · ${w||'—'} × ${h||'—'} mm`;
     $('#selection-tags').replaceChildren(...[tone.name,title(value('surface')),...data.finishes.filter(x=>f.includes(x.id)).map(x=>x.name)].map(t=>node('span',t)));
     const chosen=samples();$('#config-samples').hidden=!chosen.length;$('#config-sample-list').replaceChildren(...chosen.map(photo=>{const e=node('figure'),img=document.createElement('img'),label=node('figcaption',photo.title);img.src=photo.src||'/library/'+photo.thumbnail;img.alt='';e.append(img,label);return e;}));
-    if(persist)try{localStorage.setItem(key,JSON.stringify(Object.fromEntries([...savedFields.map(n=>[n,value(n)]),['finishes',f]])));}catch(_){}
+    if(persist&&!quoteAdmin)try{localStorage.setItem(key,JSON.stringify(Object.fromEntries([...savedFields.map(n=>[n,value(n)]),['finishes',f]])));}catch(_){}
     window.LacqueraPricing?.render(form);
     if(step===3)renderReview();
   }
@@ -149,4 +150,9 @@
   $('#copy-request').addEventListener('click',async()=>{if(!prepared())return;try{await navigator.clipboard.writeText(brief());$('#request-status').textContent='Brief copied. Paste it into your message to the studio.';}catch(_){$('#request-status').textContent='Copy is unavailable in this browser. Use Download brief to save your request.';}});
   $('#download-request').addEventListener('click',()=>{if(!prepared())return;const url=URL.createObjectURL(new Blob([brief()],{type:'text/plain;charset=utf-8'})),a=Object.assign(document.createElement('a'),{href:url,download:'Lacquera-project-request.txt'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#request-status').textContent='Your brief is ready to save. Attach it when contacting the studio.';});
   update();setStep(0,false);
+  if(quoteAdmin){
+    document.querySelectorAll('.site-header,.site-footer,.studio-chat').forEach(element=>element.hidden=true);
+    import('/admin/quote-form.mjs?v=1').then(({mountQuoteForm})=>mountQuoteForm(form,'card-config',()=>window.LacqueraPricing.snapshot(form)))
+      .catch(error=>{$('#request-status').textContent='Quote form could not be loaded: '+error.message;});
+  }
 })();

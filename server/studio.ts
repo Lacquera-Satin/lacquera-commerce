@@ -9,6 +9,7 @@ import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
 import {handleStudioWorkflows} from './studio-workflows';
 import {createPvcQuote, getPvcQuote, pricedPvcQuote} from './pvc-quote';
+import {createProductQuote, getProductQuote, pricedProductQuote, productQuoteHistory, ProductQuoteError} from './product-quote';
 import shopSettings from '../public/shop/settings.json';
 type Env=NotifyEnv&{DB?:D1Database;ADMIN_EMAIL?:string;CUSTOMER_ACCOUNTS_ENABLED?:string;CUSTOMER_EMAIL_FROM?:string;PAYMENT_SETTINGS_KEY?:string};
 // Alert the owner's phone without delaying or breaking the customer's request.
@@ -58,6 +59,11 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
    if(!record)throw new ApiError(404,'This PVC quote is invalid or has expired. Please contact the studio.');
    return json({sel:record.sel,expires:record.expires,quote:pricedPvcQuote(record)});
  }
+ if(path==='product-quote'&&request.method==='POST'){
+   const data=await body(request),record=await getProductQuote(db,data.token);
+   if(!record)throw new ApiError(404,'This product quote is invalid or has expired. Please contact the studio.');
+   return json({id:record.id,sel:record.sel,expires:record.expires,quote:pricedProductQuote(record)});
+ }
  
  // ===== PUBLIC PRODUCT API (no auth required) =====
  if(path.match(/^products(?:\/([^\/]+))?$/)){
@@ -84,6 +90,20 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  
  if(path.startsWith('admin/')&&!user)throw new ApiError(401,'Administrator access is required.');
+ const quoteThread=path.match(/^admin\/threads\/([\w-]+)\/product-quotes$/);
+ if(quoteThread){
+   const t=await thread(db,ident(quoteThread[1]));
+   try {
+     if(request.method==='GET'){
+       const history=await productQuoteHistory(db,t.id,url.searchParams.get('after')||'');
+       return json({...history,quotes:history.quotes.map(record=>({...record,url:url.origin+'/checkout/#product-quote='+record.token}))});
+     }
+     const data=await body(request);
+     if(data.threadId!==t.id)throw new ApiError(409,'This conversation changed. Reopen the product quote.');
+     const record=await createProductQuote(db,t.id,data.id,data.sel,data.amount);
+     return json({url:url.origin+'/checkout/#product-quote='+record.token,threadId:t.id,expires:record.expires},201);
+   } catch(error) {if(error instanceof ProductQuoteError)throw new ApiError(400,error.message);throw error;}
+ }
  if(path==='admin/pvc-quote'&&request.method==='POST'){
    const data=await body(request);
    let record;

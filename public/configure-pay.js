@@ -1,5 +1,6 @@
 (()=>{
 'use strict';
+if(new URLSearchParams(location.search).get('quote-admin')==='1'&&window.parent!==window)return;
 const form=document.querySelector('#config-form'),price=document.querySelector('#live-price'),P=window.LacqueraPricing;
 if(!form||!price||!P)return;
 const status=document.createElement('p');status.className='cfg-action-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');

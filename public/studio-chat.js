@@ -5,9 +5,12 @@ const node=(tag,cls,text)=>Object.assign(document.createElement(tag),{className:
 function messageBody(message){
  const p=node('p','');
  if(message.sender!=='studio'){p.textContent=message.body;return p;}
- const prefix=location.origin+'/checkout/#pvc-quote=',text=message.body;let cursor=0;
+ const text=message.body;let cursor=0;
  while(cursor<text.length){
-  const start=text.indexOf(prefix,cursor);if(start<0)break;
+  const prefixes=['pvc-quote','product-quote'].map(kind=>location.origin+'/checkout/#'+kind+'=');
+  const matches=prefixes.map(prefix=>({prefix,start:text.indexOf(prefix,cursor)})).filter(match=>match.start>=0).sort((a,b)=>a.start-b.start);
+  if(!matches.length)break;
+  const {start,prefix}=matches[0];
   const end=start+prefix.length+64,token=text.slice(start+prefix.length,end);
   if((start>0&&!/\s/.test(text[start-1]))||!/^[a-f0-9]{64}$/.test(token)||(end<text.length&&!/\s/.test(text[end]))){p.append(document.createTextNode(text.slice(cursor,start+prefix.length)));cursor=start+prefix.length;continue;}
   p.append(document.createTextNode(text.slice(cursor,start)));const a=node('a','',text.slice(start,end));a.href=text.slice(start,end);p.append(a);cursor=end;

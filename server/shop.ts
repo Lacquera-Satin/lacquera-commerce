@@ -17,6 +17,7 @@ import {priceConfig, CONFIG_ID} from './config-price';
 import {customerIdentity} from './customer-account';
 import {checkoutArtwork} from './artwork';
 import {getPvcQuote, pricedPvcQuote} from './pvc-quote';
+import {getProductQuote, pricedProductQuote} from './product-quote';
 
 export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYMENT_SETTINGS_KEY?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
 type Json = Record<string, unknown>;
@@ -222,10 +223,18 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   if(Array.isArray(b.items)&&b.items.length>20&&(hasCotton(b.items)||hasPvc(b.items)||hasSamples(b.items)))throw new HttpError(400,'Please split this order into smaller carts.');
   const items = Array.isArray(b.items) ? b.items.slice(0, 20) : [];
   if (!items.length) throw new HttpError(400, 'Your cart is empty.');
+  if (Array.isArray(b.items) && b.items.some(it=>it?.productQuoteToken !== undefined) && b.items.length !== 1) throw new HttpError(400,'Product quotes must be checked out separately.');
   await ensureSamplesEnabled(db,items);
 
   // Recompute every line from the catalog.
   const priced = await Promise.all(items.map(async (it: any) => {
+    if (it?.productQuoteToken !== undefined) {
+      if (it.pvcQuoteToken !== undefined) throw new HttpError(400,'Invalid product quote.');
+      const record = await getProductQuote(db,it.productQuoteToken);
+      if (!record || record.id !== it.id || JSON.stringify(record.sel) !== JSON.stringify(it.sel)) throw new HttpError(409,'This product quote is invalid, changed or expired. Please contact the studio.');
+      const q=pricedProductQuote(record);
+      return {id:record.id,sel:record.sel,name:q.name||q.product,q,quoteRef:(await sha(it.productQuoteToken)).slice(0,16)};
+    }
     if (it && it.id === CONFIG_ID) {
       const cq = priceConfig(it.sel);
       if (!cq.ok) throw new HttpError(400, cq.errors[0]);
@@ -252,13 +261,13 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const freeOver = threshold ? (threshold.value ? Number(threshold.value) : null) : (settings.shipping.freeOver as number | null);
   if (freeOver !== null && (!Number.isFinite(freeOver) || freeOver <= 0)) throw new HttpError(503, 'Shipping settings are unavailable. Please contact the studio.');
   const cotton=hasCotton(items),pvc=hasPvc(items),samples=hasSamples(items);
-  const freePvcQuote = priced.length === 1 && priced[0].id === 'bc-pvc' && !!priced[0].quoteRef;
-  if (freePvcQuote && !settings.countries.some(c=>c.code===customer.country && c.code!=='OTHER')) throw new HttpError(422,'Shipping is unavailable for this destination.');
-  let ship = freePvcQuote ? 0 : cotton||pvc||samples ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
+  const freeProductQuote = priced.length === 1 && !!priced[0].quoteRef;
+  if (freeProductQuote && !settings.countries.some(c=>c.code===customer.country && c.code!=='OTHER')) throw new HttpError(422,'Shipping is unavailable for this destination.');
+  let ship = freeProductQuote ? 0 : cotton||pvc||samples ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
   let freight=null;
   if(ship===null){freight=await cartFreight(items,customer.country);ship=freight.usd;}
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
-  if ((cotton||pvc||samples) && (b.expectedTotal === undefined || b.expectedShipping === undefined)) throw new HttpError(409, 'Please review your shipping quote before ordering.');
+  if ((freeProductQuote||cotton||pvc||samples) && (b.expectedTotal === undefined || b.expectedShipping === undefined)) throw new HttpError(409, 'Please review your shipping quote before ordering.');
   if (b.expectedTotal !== undefined && (typeof b.expectedTotal !== 'number' || !Number.isFinite(b.expectedTotal) || Math.round(b.expectedTotal*100)!==Math.round(total*100))) throw new HttpError(409, 'Shipping or pricing changed. Please reload checkout and review the total.');
   if (b.expectedShipping !== undefined && (b.expectedShipping !== null && (typeof b.expectedShipping !== 'number' || !Number.isFinite(b.expectedShipping)) || b.expectedShipping !== ship)) throw new HttpError(409, 'Shipping changed. Please reload checkout and review the delivery terms.');
   const mode = b.mode === 'pay' ? 'pay' : 'proof';
@@ -287,10 +296,10 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const orderNo = 'LQ-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + hex(crypto.getRandomValues(new Uint8Array(3)).buffer).toUpperCase();
   const summary = [
     `Order ${orderNo}`,
-    ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}${p.quoteRef ? ` (custom PVC quote ${p.quoteRef})` : ''}`, ...p.q.lines.map((l: any) => `   - ${l.label}${p.quoteRef ? '' : ': ' + (l.amount == null ? 'price at proof' : money(l.amount))}`)]),
+    ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}${p.quoteRef ? ` (custom product quote ${p.quoteRef})` : ''}`, ...p.q.lines.map((l: any) => `   - ${l.label}${p.quoteRef ? '' : ': ' + (l.amount == null ? 'price at proof' : money(l.amount))}`)]),
     ...priced.filter(p => p.id === CONFIG_ID).flatMap(p => [p.sel?.tone ? `Paper colour: ${str(p.sel.tone, 80)}` : '', p.sel?.artworkLink ? `Artwork link: ${str(p.sel.artworkLink, 500)}` : '', p.sel?.notes ? `Project notes: ${str(p.sel.notes, 2000)}` : ''].filter(Boolean)),
     `Products: ${money(subtotal)}`,
-    `Shipping (${freePvcQuote ? 'free delivery' : freight ? "Site estimate ¥"+freight.cny.toFixed(2)+" / "+freight.weight+" g"+(freight.markupPercent?" / "+freight.markupPercent+"% non-US markup":"") : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
+    `Shipping (${freeProductQuote ? 'free delivery' : freight ? "Site estimate ¥"+freight.cny.toFixed(2)+" / "+freight.weight+" g"+(freight.markupPercent?" / "+freight.markupPercent+"% non-US markup":"") : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
     `Total due now: ${money(total)}${quoted || ship == null ? ' (known items only; the rest is billed after proof)' : ''}`,
     '',
     `Ship to: ${customer.name}, ${customer.address}, ${customer.city} ${customer.postcode}, ${customer.country}${customer.phone ? ' · ' + customer.phone : ''}`,
@@ -307,7 +316,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
       .bind(threadId, v.id, customer.name, customer.email, `Order ${orderNo} · ${money(total)}`, summary.slice(0, 12000), now, now, 'order:' + clientId),
     db.prepare("INSERT INTO chat_messages (thread_id,sender,body,created_at,client_id) VALUES (?,'visitor',?,?,?)").bind(threadId, message.slice(0, 2000), now, clientId),
     db.prepare("INSERT INTO shop_orders (order_no,thread_id,email,name,country,items,subtotal,shipping,total,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map((p,i) => ({id: p.id, sel: p.sel, total: p.q.total,...(p.quoteRef?{pvcQuoteRef:p.quoteRef}:{}),...(i===0&&files.length?{checkoutArtwork:files,checkoutArtworkNotes:customer.artworkNotes}: {})}))), subtotal, ship, total, 'awaiting_proof', now, now),
+      .bind(orderNo, threadId, customer.email, customer.name, customer.country, JSON.stringify(priced.map((p,i) => ({id: p.id, sel: p.sel, total: p.q.total,...(p.quoteRef?{[items[i].productQuoteToken?'productQuoteRef':'pvcQuoteRef']:p.quoteRef}:{}),...(i===0&&files.length?{checkoutArtwork:files,checkoutArtworkNotes:customer.artworkNotes}: {})}))), subtotal, ship, total, 'awaiting_proof', now, now),
     db.prepare('INSERT INTO checkout_requests (request_hash,order_no,request_digest,mode,provider) VALUES (?,?,?,?,?)').bind(requestHash, orderNo, requestDigest, mode, provider),
     ...(account ? [
       db.prepare('INSERT INTO customer_request_links(thread_id,customer_id,linked_at) VALUES(?,?,?)').bind(threadId, account.id, now),

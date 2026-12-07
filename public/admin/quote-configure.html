@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Configure product quote</title><link rel="stylesheet" href="/shop/shop.css?v=45"></head>
+<body class="lqx"><div id="lqx-config" class="lqx-config"><p>Loading product options...</p></div>
+<script type="module">
+import {PRODUCTS} from '/shop/pricing.mjs?v=56';
+const id=new URLSearchParams(location.search).get('product'),root=document.querySelector('#lqx-config');
+if(Object.hasOwn(PRODUCTS,id)&&id!=='sample-kit'){root.dataset.product=id;await import('/shop/shop.js?v=59');}
+else root.textContent='This product has no paid configuration. Use the existing sample request page for free sample kits.';
+</script></body></html>

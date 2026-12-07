@@ -200,7 +200,7 @@ function sleeveOptions(c, p) {
 }
 
 // ---------------------------------------------------------------- quote
-export function quote(catalog, id, sel) {
+export function quote(catalog, id, sel, context = {}) {
   const p = PRODUCTS[id];
   if (!p) return {ok: false, errors: ['Unknown product.']};
   if (p.engine === 'sample') {
@@ -209,7 +209,7 @@ export function quote(catalog, id, sel) {
     return {ok: true, errors: [], warnings: [], lines: [{label: `${qty} × Free Sample Kit`, amount: 0}], total: 0, quoted: [], unit: 0, qty, product: p.name};
   }
   try {
-    const r = {bc: quoteBC, card: quoteCard, flyer: quoteFlyer, sticker: quoteSticker, sleeve: quoteSleeve}[p.engine](catalog, p, sel || {});
+    const r = {bc: quoteBC, card: quoteCard, flyer: quoteFlyer, sticker: quoteSticker, sleeve: quoteSleeve}[p.engine](catalog, p, sel || {}, context);
     r.total = round2(r.lines.reduce((s, l) => s + (l.amount || 0), 0));
     r.quoted = r.lines.filter(l => l.amount == null).map(l => l.label);
     r.ok = !r.errors.length;
@@ -384,7 +384,7 @@ function quoteFlyer(c, p, sel) {
   return {lines, errors, warnings, qty, lead: '3–5 business days'};
 }
 
-function quoteSticker(c, p, sel) {
+function quoteSticker(c, p, sel, context) {
   const s = c.stickers, pr = preset(c, p);
   const errors = [], warnings = [], lines = [];
   const mat = s.materials.find(m => m.id === sel.material && pr.materials.allow.includes(m.id));
@@ -409,13 +409,13 @@ function quoteSticker(c, p, sel) {
   }
 
   const area = (w * h) / 1e6, total = qty * designs;
-  if (s.coef[String(total)] == null) {
+  if (s.coef[String(total)] == null && !context.customQuote) {
     errors.push('This total quantity needs a custom quotation. Please contact us.');
     return {errors, warnings, lines, qty: total};
   }
   const rate = s.bands[mat.band].rate;
   const shape = {square: 'square corners', rounded: 'rounded corners', circle: 'circle', custom: 'custom shape'}[sel.shape] || '';
-  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: round2(area * total * rate * s.coef[String(total)] * 1.12)});
+  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: s.coef[String(total)] == null ? null : round2(area * total * rate * s.coef[String(total)] * 1.12)});
   if (sel.lamination && sel.lamination !== 'none') {
     if (!mat.laminate || !pr.laminations.allow.includes(sel.lamination) || !['gloss', 'matte'].includes(sel.lamination)) errors.push('Only gloss or matte lamination on coated paper is available.');
     else lines.push({label: {gloss: 'Gloss', matte: 'Matte'}[sel.lamination] + ' lamination', amount: 0});

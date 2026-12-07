@@ -13,16 +13,16 @@ page = re.sub(r'/configure-fr\.js\?v=\d+', '/configure-fr.js?v=6', page)
 if '/cotton-pricing.js' not in page:
     assert '<script src="/pricing.js' in page, 'Missing configurator pricing dependency'
     page = page.replace('<script src="/pricing.js', '<script src="/cotton-pricing.js?v=1" defer></script><script src="/pricing.js', 1)
-for asset, version in [('pricing.js', 37), ('configure.js', 41), ('configure-simplify.js', 49), ('configure-pay.js', 46), ('project-start.js', 37)]:
+for asset, version in [('pricing.js', 37), ('configure.js', 42), ('configure-simplify.js', 49), ('configure-pay.js', 47), ('project-start.js', 37)]:
     page = re.sub(re.escape('/' + asset) + r'\?v=\d+', '/' + asset + '?v=' + str(version), page)
 path.write_text(page)
 
 checkout = path.parents[1] / 'checkout/index.html'
-checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=58', checkout.read_text())
+checkout_html = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=59', checkout.read_text())
 checkout_html = re.sub(r'/shop/shop\.css\?v=\d+', '/shop/shop.css?v=45', checkout_html)
 checkout.write_text(checkout_html)
 admin = path.parents[1] / 'admin/index.html'
-admin.write_text(re.sub(r'/admin/admin\.js\?v=\d+', '/admin/admin.js?v=54', admin.read_text()))
+admin.write_text(re.sub(r'/admin/admin\.js\?v=\d+', '/admin/admin.js?v=55', admin.read_text()))
 
 for shop_page in path.parents[1].rglob('index.html'):
     html = shop_page.read_text()

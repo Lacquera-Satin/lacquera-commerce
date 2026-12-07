@@ -13,7 +13,7 @@ type Line = {label: string; amount: number | null};
 const KEYS = ['paper', 'size', 'width', 'height', 'tone', 'surface', 'corners', 'front', 'back', 'foil', 'edge', 'finishSide', 'request', 'designs', 'artwork', 'quantity', 'finishes'];
 
 // Recomputes a /configure/ selection on the server so the browser can never set its own price.
-export function priceConfig(sel: any) {
+export function priceConfig(sel: any, customQuote = false) {
   const w = globalThis as any;
   const s: Record<string, unknown> = {};
   for (const k of KEYS) if (sel && sel[k] !== undefined) s[k] = sel[k];
@@ -37,9 +37,19 @@ export function priceConfig(sel: any) {
     !['cards','design'].includes(String(s.request)) || !['Print-ready artwork','Designed online (free)','I am exploring materials first'].includes(String(s.artwork)) ||
     !integer(s.quantity, 1, 1000000) || !integer(s.designs, 1, 1000) ||
     finish.length > 12 || new Set(finish).size !== finish.length || finish.some(id => !paper?.finishes.includes(id));
-  if (invalid) return {ok: false, errors: ['Please check your card configuration.'], lines: [] as Line[], total: 0, quoted: [] as string[], name: 'Custom business cards'};
+  const dimensionsInvalid = customQuote && s.size === 'custom' && ![s.width,s.height].every(n => Number.isFinite(Number(n)) && Number(n) >= 18 && Number(n) <= 300);
+  if (invalid || dimensionsInvalid) return {ok: false, errors: ['Please check your card configuration.'], lines: [] as Line[], total: 0, quoted: [] as string[], name: 'Custom business cards'};
   const r = w.LacqueraPricing.calculate(s) as {lines: {label: string; amount: number}[]; pending: string[]; subtotal: number; complete: boolean};
   const lines: Line[] = [...r.lines, ...r.pending.map(p => ({label: p, amount: null}))];
+  if (customQuote) {
+    const tone = paper.tones.find((t: {id: string; name: string}) => t.id === s.tone);
+    const configuration: Line[] = [
+      {label: `${s.quantity} cards × ${s.designs} designs = ${Number(s.quantity) * Number(s.designs)} cards · ${paper.name} · ${tone.name} · ${s.surface} · ${s.size === 'custom' ? s.width+' × '+s.height+' mm' : s.size} · ${s.corners} corners`, amount: null},
+      {label: `Printing: front ${s.front}, back ${s.back} · finishes: ${finish.join(', ') || 'none'} · placement: ${s.finishSide} · foil: ${s.foil} · edge: ${s.edge}`, amount: null},
+      {label: `Request: ${s.request} · artwork: ${s.artwork} · all selected configuration included in the custom total; production details reviewed with proof`, amount: null},
+    ];
+    return {ok: true, errors: [] as string[], lines: configuration, total: r.subtotal, qty: Number(s.quantity) * Number(s.designs), quoted: [] as string[], name: 'Custom business cards'};
+  }
   if (!r.complete || !r.lines.length || !(r.subtotal > 0)) return {ok: false, errors: ['This selection needs a quotation first.'], lines, total: 0, quoted: r.pending, name: 'Custom business cards'};
   return {ok: true, errors: [] as string[], lines, total: r.subtotal, quoted: r.pending, name: 'Custom business cards'};
 }
