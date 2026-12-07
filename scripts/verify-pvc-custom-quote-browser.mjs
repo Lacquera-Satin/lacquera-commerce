@@ -7,7 +7,7 @@ import catalog from '../public/shop/catalog.json' with {type:'json'};
 const base=process.env.CONFIG_TEST_URL||'http://127.0.0.1:19246';
 assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
 const token='a'.repeat(64),threadId='chat-test-thread',secondId='chat-other-thread',messages=[];
-let offer, sentOrder;
+let offer, sentOrder, freightRequests=0;
 const thread={id:threadId,name:'Test',email:'test@example.invalid',subject:'PVC inquiry',context:'',status:'open',updated_at:Date.now()};
 const other={...thread,id:secondId,name:'Other',subject:'Other inquiry'};
 const settings={online:false,available:false,socials:{},samplesEnabled:true,freeShipping:null};
@@ -43,6 +43,7 @@ try{
  await page.locator('#reply-text').fill('Your quote:');
  await page.getByRole('button',{name:'Create PVC quote'}).click();
  const frame=page.frameLocator('iframe[title="Configure PVC quote"]');
+ assert.match(await frame.locator('form').first().innerText(),/Free delivery/);
  await frame.locator('[name=variant][value=pvc076]').check();
  await frame.locator('[name=qty][value="200"]').check();
  await frame.locator('[name=amount]').fill('123.45');
@@ -77,8 +78,8 @@ try{
    else if(path==='/api/studio/settings')data=settings;
    else if(path==='/api/studio/pvc-quote')data=offer;
    else if(path==='/api/shop/payments')data={stripe:true,paypal:false};
-   else if(path==='/api/shop/freight')data={quote:{usd:12,weight:400,cny:84}};
-   else if(path==='/api/shop/order'){sentOrder=route.request().postDataJSON();data={order:'LQ-TEST',total:135.45};}
+   else if(path==='/api/shop/freight'){freightRequests++;data={quote:{usd:12,weight:400,cny:84}};}
+   else if(path==='/api/shop/order'){sentOrder=route.request().postDataJSON();data={order:'LQ-TEST',total:123.45};}
    await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
  });
  await customer.goto(base+'/',{waitUntil:'domcontentloaded'});
@@ -92,8 +93,15 @@ try{
  assert.equal(await customer.locator('.chat-bubble.is-studio a').count(),1);
  await link.click();
  await customer.locator('#lqx-checkout').waitFor({state:'visible'});
- await customer.locator('[data-ship]').getByText('$12.00').waitFor();
- assert.equal(await customer.locator('[data-due]').innerText(),'$135.45');
+ await customer.locator('[data-ship]').getByText('$0.00').waitFor();
+ assert.equal(await customer.locator('[data-due]').innerText(),'$123.45');
+ assert.match(await customer.locator('#lqx-checkout').innerText(),/free delivery/i);
+ assert.equal(freightRequests,0);
+ await customer.locator('[name=country]').selectOption('OTHER');
+ assert.match(await customer.locator('.lqx-checkout-prices').innerText(),/unavailable for this destination/i);
+ assert.equal(await customer.locator('#lqx-co-submit').isDisabled(),true);
+ assert.equal(freightRequests,0);
+ await customer.locator('[name=country]').selectOption('US');
  assert.match(await customer.locator('#lqx-co-items').innerText(),/200.*cards/s);
  await customer.setViewportSize({width:390,height:844});
  assert.ok(await customer.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -102,7 +110,7 @@ try{
  for(const [name,value] of Object.entries({email:'test@example.invalid',name:'Test',address:'Test',city:'Test'}))await customer.locator(`[name="${name}"]`).first().fill(value);
  await customer.locator('#lqx-co-submit').click();
  await customer.waitForURL('**/order/thanks/**');
- assert.equal(sentOrder.expectedTotal,135.45);assert.equal(sentOrder.items[0].pvcQuoteToken,token);
+ assert.equal(sentOrder.expectedTotal,123.45);assert.equal(sentOrder.expectedShipping,0);assert.equal(sentOrder.items[0].pvcQuoteToken,token);
  assert.deepEqual(await customer.evaluate(()=>JSON.parse(localStorage.getItem('lqx-cart-v1'))),originalCart);
  assert.deepEqual(errors,[]);
  await customer.close();

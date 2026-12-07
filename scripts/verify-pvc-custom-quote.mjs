@@ -40,10 +40,10 @@ assert.equal(offerData.quote.total,123.45);
 assert.deepEqual(offerData.sel,sel);
 assert.equal((await studio('pvc-quote',{token:token.slice(0,63)+'z'},null)).status,404);
 const originalFetch=globalThis.fetch;
-let paypalCreation;
+let paypalCreation,fxRequests=0;
 globalThis.fetch=async(url,init)=>{
  url=String(url);
- if(url.startsWith('https://api.frankfurter.dev/'))return Response.json({rates:{CNY:7}});
+ if(url.startsWith('https://api.frankfurter.dev/')){fxRequests++;return Response.json({rates:{CNY:7}});}
  if(url==='https://api-m.sandbox.paypal.com/v1/oauth2/token')return Response.json({access_token:'mock'});
  if(url==='https://api-m.sandbox.paypal.com/v2/checkout/orders'){
    paypalCreation=JSON.parse(init.body);
@@ -54,20 +54,36 @@ globalThis.fetch=async(url,init)=>{
 try{
  const item={id:'bc-pvc',sel,pvcQuoteToken:token};
  const freight=(await (await shop('freight',{items:[item],country:'US'})).json()).quote.usd;
- const body={customer:{email:'test@example.invalid',name:'Test',country:'US',address:'Test',city:'Test',postcode:'12345',artwork:'later'},items:[item],clientId:randomUUID(),mode:'proof',expectedShipping:freight,expectedTotal:Math.round((123.45+freight)*100)/100};
+ const body={customer:{email:'test@example.invalid',name:'Test',country:'US',address:'Test',city:'Test',postcode:'12345',artwork:'later'},items:[item],clientId:randomUUID(),mode:'proof',expectedShipping:0,expectedTotal:123.45};
+ const initialFxRequests=fxRequests;
  assert.equal((await shop('order',{...body,expectedTotal:1})).status,409);
+ assert.equal((await shop('order',{...body,expectedShipping:freight})).status,409);
  assert.equal((await shop('order',{...body,items:[{...item,sel:{...sel,qty:200}}]})).status,409);
  assert.equal((await shop('order',{...body,items:[{...item,id:'bc-laminated'}]})).status,400);
  assert.equal((await shop('order',{...body,items:[{...item,pvcQuoteToken:'a'.repeat(64)}]})).status,409);
+ assert.equal((await shop('order',{...body,customer:{...body.customer,country:'OTHER'}})).status,422);
  const response=await shop('order',body);assert.equal(response.status,201);
  const order=await response.json();assert.equal(order.total,body.expectedTotal);
  const saved=sql.prepare('SELECT items,subtotal,total FROM shop_orders WHERE order_no=?').get(order.order);
  assert.equal(saved.subtotal,123.45);assert.equal(saved.total,body.expectedTotal);
  assert.ok(JSON.parse(saved.items)[0].pvcQuoteRef);
+ assert.match(sql.prepare('SELECT context FROM chat_threads WHERE id=(SELECT thread_id FROM shop_orders WHERE order_no=?)').get(order.order).context,/Shipping \(free delivery\): \$0\.00/);
  assert.equal((await shop('order',body)).status,200);
+ assert.equal(fxRequests,initialFxRequests,'A standalone quote must not calculate freight');
  const standard=quote(catalog,'bc-pvc',sel).total;
- const ordinary={...body,clientId:randomUUID(),items:[{id:'bc-pvc',sel}],expectedTotal:Math.round((standard+freight)*100)/100};
+ const ordinary={...body,clientId:randomUUID(),items:[{id:'bc-pvc',sel}],expectedShipping:freight,expectedTotal:Math.round((standard+freight)*100)/100};
  assert.equal((await shop('order',ordinary)).status,201);
+ const laminated={id:'bc-laminated',sel:defaults(catalog,'bc-laminated')};
+ for(const mixedItems of [[item,{id:'bc-pvc',sel}],[item,laminated],[item,item]]){
+   const mixedFreight=(await (await shop('freight',{items:mixedItems,country:'US'})).json()).quote.usd;
+   assert.ok(mixedFreight>0);
+   const mixedSubtotal=123.45+(mixedItems[1].pvcQuoteToken ? 123.45 : quote(catalog,mixedItems[1].id,mixedItems[1].sel).total);
+   const mixed={...body,clientId:randomUUID(),items:mixedItems,expectedTotal:Math.round((mixedSubtotal+mixedFreight)*100)/100};
+   assert.equal((await shop('order',mixed)).status,409);
+   const mixedResponse=await shop('order',{...mixed,expectedShipping:mixedFreight});
+   assert.equal(mixedResponse.status,201);
+   assert.equal((await mixedResponse.json()).total,mixed.expectedTotal);
+ }
  const paypalEnv={...env,PAYPAL_ENABLED:'true',PAYPAL_ENV:'sandbox',PAYPAL_RETURN_ORIGIN:origin,PAYPAL_CLIENT_ID:'mock-client',PAYPAL_CLIENT_SECRET:'mock-secret'};
  const paypalBody={...body,clientId:randomUUID(),mode:'pay',provider:'paypal'};
  const paid=await handleShop(request('/api/shop/order',paypalBody),paypalEnv);
@@ -75,6 +91,7 @@ try{
  const paidOrder=await paid.json();
  assert.equal(paypalCreation.purchase_units[0].amount.value,paidOrder.total.toFixed(2));
  assert.equal(paypalCreation.purchase_units[0].amount.currency_code,'USD');
+ assert.equal(paypalCreation.purchase_units[0].amount.value,'123.45');
  assert.equal(paidOrder.total,body.expectedTotal);
  const record=JSON.parse(sql.prepare('SELECT value FROM studio_settings WHERE key=?').get(key).value);
  record.expires=Date.now()-1;sql.prepare('UPDATE studio_settings SET value=? WHERE key=?').run(JSON.stringify(record),key);

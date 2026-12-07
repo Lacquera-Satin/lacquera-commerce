@@ -252,7 +252,9 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
   const freeOver = threshold ? (threshold.value ? Number(threshold.value) : null) : (settings.shipping.freeOver as number | null);
   if (freeOver !== null && (!Number.isFinite(freeOver) || freeOver <= 0)) throw new HttpError(503, 'Shipping settings are unavailable. Please contact the studio.');
   const cotton=hasCotton(items),pvc=hasPvc(items),samples=hasSamples(items);
-  let ship = cotton||pvc||samples ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
+  const freePvcQuote = priced.length === 1 && priced[0].id === 'bc-pvc' && !!priced[0].quoteRef;
+  if (freePvcQuote && !settings.countries.some(c=>c.code===customer.country && c.code!=='OTHER')) throw new HttpError(422,'Shipping is unavailable for this destination.');
+  let ship = freePvcQuote ? 0 : cotton||pvc||samples ? null : shippingFor(customer.country, customer.speed, subtotal, freeOver);
   let freight=null;
   if(ship===null){freight=await cartFreight(items,customer.country);ship=freight.usd;}
   const total = Math.round((subtotal + (ship || 0)) * 100) / 100;
@@ -288,7 +290,7 @@ async function createOrder(request: Request, env: ShopEnv, ctx?: ExecutionContex
     ...priced.flatMap((p, i) => [`${i + 1}. ${p.name}: ${money(p.q.total)}${p.quoteRef ? ` (custom PVC quote ${p.quoteRef})` : ''}`, ...p.q.lines.map((l: any) => `   - ${l.label}${p.quoteRef ? '' : ': ' + (l.amount == null ? 'price at proof' : money(l.amount))}`)]),
     ...priced.filter(p => p.id === CONFIG_ID).flatMap(p => [p.sel?.tone ? `Paper colour: ${str(p.sel.tone, 80)}` : '', p.sel?.artworkLink ? `Artwork link: ${str(p.sel.artworkLink, 500)}` : '', p.sel?.notes ? `Project notes: ${str(p.sel.notes, 2000)}` : ''].filter(Boolean)),
     `Products: ${money(subtotal)}`,
-    `Shipping (${freight ? "Site estimate ¥"+freight.cny.toFixed(2)+" / "+freight.weight+" g"+(freight.markupPercent?" / "+freight.markupPercent+"% non-US markup":"") : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
+    `Shipping (${freePvcQuote ? 'free delivery' : freight ? "Site estimate ¥"+freight.cny.toFixed(2)+" / "+freight.weight+" g"+(freight.markupPercent?" / "+freight.markupPercent+"% non-US markup":"") : customer.speed}): ${ship == null ? 'billed separately after proof' : money(ship)}`,
     `Total due now: ${money(total)}${quoted || ship == null ? ' (known items only; the rest is billed after proof)' : ''}`,
     '',
     `Ship to: ${customer.name}, ${customer.address}, ${customer.city} ${customer.postcode}, ${customer.country}${customer.phone ? ' · ' + customer.phone : ''}`,

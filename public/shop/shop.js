@@ -127,7 +127,7 @@ async function initConfigurator() {
       const auth = await fetch('/api/studio/auth', {cache:'no-store'}).then(r=>r.json());
       if (!auth.admin) throw Error('Administrator access is required. Please sign in again.');
       const form=document.createElement('form');
-      form.innerHTML='<h2>Create a custom PVC quote</h2><p>Choose the PVC configuration below, then enter the total product price in USD. Shipping is charged separately. Links expire after 7 days.</p><label>Product total (USD) <input name="amount" type="number" min="0.01" max="9999999" step="0.01" required></label> <button type="submit">Generate link</button><p role="status"></p>';
+      form.innerHTML='<h2>Create a custom PVC quote</h2><p>Choose the PVC configuration below, then enter the total price in USD. Free delivery to supported destinations is included. Links expire after 7 days.</p><label>Product total (USD) <input name="amount" type="number" min="0.01" max="9999999" step="0.01" required></label> <button type="submit">Generate link</button><p role="status"></p>';
       document.body.replaceChildren(form,root);
       const style=document.createElement('style');style.textContent='body{padding:20px!important}.lqx-cta,.lqx-trust{display:none!important}';document.head.append(style);
       form.addEventListener('submit',async event=>{
@@ -360,7 +360,7 @@ async function initCheckout() {
   const list = $('#lqx-co-items');
   if(initialOffer){
     list.nextElementSibling.hidden=true;
-    const note=document.createElement('p');note.textContent='Custom PVC quote: configuration and quantity are fixed. Product price is in USD; shipping is calculated separately. Valid until '+new Date(initialOffer.expires).toLocaleString()+'.';list.before(note);
+    const note=document.createElement('p');note.textContent='Custom PVC quote: configuration and quantity are fixed. Price is in USD and includes free delivery to supported destinations. Valid until '+new Date(initialOffer.expires).toLocaleString()+'.';list.before(note);
   }
   const uploadDialog=$('.lqx-upload-dialog'),uploadError=$('.lqx-upload-error'),uploadSummary=$('.lqx-upload-summary');
   const uploads={front:null,back:null},uploadSequence={front:0,back:0};
@@ -419,7 +419,13 @@ async function initCheckout() {
         total:r.subtotal, quoted:r.pending, lines:r.lines}};
     });
   }
+  function freePvcQuote() {
+    const items=lines();
+    return items.length===1 && items[0].it.id==='bc-pvc' && !!items[0].it.pvcQuoteToken && items[0].q.ok;
+  }
+  const supportedDestination = () => settings.countries.some(c=>c.code===countrySel.value && c.code!=='OTHER');
   function baseShipping(subtotal) {
+    if (freePvcQuote()) return supportedDestination() ? 0 : null;
     if (checkoutCart.get().some(it => it.id === 'bc-pvc' || it.id === 'sample-kit')) return null;
     if (checkoutCart.get().some(it => it.id === 'card-config' && window.LacqueraCatalog?.papers.some(p => p.id === it.sel?.paper && p.family === 'cotton'))) return null;
     const s = settings.shipping;
@@ -445,6 +451,7 @@ async function initCheckout() {
     const base=baseShipping(subtotal),key=JSON.stringify([base,payload]);
     if(key===freightKey)return;
     freightKey=key;freight=null;freightError='';clearTimeout(timer);
+    if(freePvcQuote()&&!supportedDestination()){freightPending=false;freightError='Shipping is unavailable for this destination.';return;}
     freightPending=base==null;
     if(!freightPending)return;
     timer=setTimeout(async()=>{
@@ -460,7 +467,7 @@ async function initCheckout() {
   function render() {
     const L = lines();
     if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
-    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3>${it.sel?.artworkLink?.includes('/api/studio/admin/media/') ? '<p>Uploaded artwork: '+esc(it.sel.artworkName || 'File attached')+'</p>' : ''}<p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}${it.pvcQuoteToken ? `<p>Custom quote · ${q.qty || ''} cards · ${q.ok ? 'approximately '+unitUsd(q.total/q.qty)+' USD each' : ''}. Shipping separately.</p>` : ''}<p>${it.pvcQuoteToken ? '' : `<a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · `}<button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
+    list.innerHTML = L.map(({it, q}) => `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3>${it.sel?.artworkLink?.includes('/api/studio/admin/media/') ? '<p>Uploaded artwork: '+esc(it.sel.artworkName || 'File attached')+'</p>' : ''}<p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}${it.pvcQuoteToken ? `<p>Custom quote · ${q.qty || ''} cards · ${q.ok ? 'approximately '+unitUsd(q.total/q.qty)+' USD each' : ''}. ${freePvcQuote() ? 'Free delivery.' : 'Shipping calculated at checkout.'}</p>` : ''}<p>${it.pvcQuoteToken ? '' : `<a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · `}<button type="button" data-remove="${it.key}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`).join('');
     const sub = L.reduce((s, x) => s + x.q.total, 0);
     updateFreight(sub);
     const ship = shipping(sub);
@@ -471,7 +478,7 @@ async function initCheckout() {
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
     freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
-    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freight?(L.some(x=>x.it.id==='bc-pvc'||x.it.id==='sample-kit')?'Shipping estimate':'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':'')):ship==null?'Shipping estimate unavailable.':'');
+    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freePvcQuote()?'Free delivery included.':freight?(L.some(x=>x.it.id==='bc-pvc'||x.it.id==='sample-kit')?'Shipping estimate':'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':'')):ship==null?'Shipping estimate unavailable.':'');
     if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);
@@ -488,7 +495,7 @@ async function initCheckout() {
     if (!pp.hidden) pp.textContent = `Pay with PayPal · ${money(total)}`;
     $('#lqx-co-how').hidden=waiting;
     $('#lqx-co-how').textContent = waiting ? '' : online ? `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
-    $('#lqx-speed').hidden = !settings.shipping.enabled;
+    $('#lqx-speed').hidden = freePvcQuote() || !settings.shipping.enabled;
     root.hidden = false;
   }
   let liveButtons = null;
