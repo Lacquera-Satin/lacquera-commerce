@@ -7,13 +7,17 @@ import {nodeTestBundle} from './node-test-bundle.mjs';
 const bundle=await nodeTestBundle('server/studio.ts');
 const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const sql=new DatabaseSync(':memory:');
-for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql','0045_customer_accounts.sql','0050_admin_order_notes.sql','0051_studio_workflows.sql'])sql.exec(await readFile(`migrations/${name}`,'utf8'));
+for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql','0045_customer_accounts.sql'])sql.exec(await readFile(`migrations/${name}`,'utf8'));
 const batchSizes=[];
 const DB={
   prepare(query){let args=[];return{bind(...values){args=values.map(value=>value instanceof ArrayBuffer?Buffer.from(value):value);return this;},async first(column){const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return{results:sql.prepare(query).all(...args)};},async run(){return{meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
   async batch(statements){batchSizes.push(statements.length);sql.exec('BEGIN');try{const rows=[];for(const s of statements)rows.push(await s.run());sql.exec('COMMIT');return rows;}catch(e){sql.exec('ROLLBACK');throw e;}},
 };
 const origin='https://studio.example.invalid',admin={email:'admin@example.invalid'},readonly={...admin,role:'readonly'},token='d'.repeat(64);
+const dependencies=()=>Number(sql.prepare("SELECT count(*) n FROM sqlite_master WHERE type='table' AND name IN ('admin_order_notes','studio_request_workflows','studio_order_workflows')").get().n);
+assert.equal(dependencies(),0);
+assert.equal((await request('admin/panel/orders',undefined,{user:null})).status,401);assert.equal(dependencies(),0);
+const bootstrap=await request('admin/panel/orders');assert.equal(bootstrap.status,200);assert.equal(bootstrap.body.summary.total,0);assert.equal(dependencies(),3);
 sql.prepare('INSERT INTO chat_visitors(id,token_hash,created_at) VALUES(?,?,?)').run('visitor',createHash('sha256').update(token).digest('hex'),1);
 sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,context,status,created_at,updated_at,request_key) VALUES('order-thread','visitor','Customer','customer@example.invalid','Order','Real customer brief','open',1,1,'order-thread')").run();
 const now=Date.now();
@@ -22,7 +26,6 @@ async function request(path,data,{user=admin,cookie='',headers={},raw=false}={})
   const response=await handleStudio(new Request(origin+'/api/studio/'+path,{method:data===undefined?'GET':'POST',headers:{...(data===undefined?{}:{origin,'content-type':'application/json'}),...(cookie?{cookie}:{}),...headers},body:data===undefined?undefined:JSON.stringify(data)}),{DB},user);
   return{status:response.status,body:raw?await response.arrayBuffer():await response.json(),headers:response.headers};
 }
-assert.equal((await request('admin/panel/orders',undefined,{user:null})).status,401);
 const initial=await request('admin/panel/orders');
 assert.equal(initial.status,200);assert.equal(initial.body.orders.length,50);assert.equal(initial.body.summary.total,73);assert.equal(initial.body.summary.received,0);
 assert.equal((await request('admin/panel/orders?offset=50')).body.orders.length,23);

@@ -23,6 +23,10 @@ Existing proof and shipment workflow actions retain their notification behavior.
 Manual orders use actual administrator input and start unpaid; no PDF example
 orders or messages are written into production.
 
+Before creating audit triggers, the authenticated API also ensures its three
+direct dependencies (`admin_order_notes`, `studio_request_workflows`,
+`studio_order_workflows`) with the exact definitions from 0050/0051 and
+`CREATE TABLE IF NOT EXISTS`. Existing tables and records are not altered.
 The authenticated API initializes additive `admin_order_state`,
 `admin_audit`, `admin_contacts` and `admin_shared_files` tables and audit
 triggers idempotently. It does not rewrite original orders or apply the legacy
@@ -121,6 +125,7 @@ Run `npm run test:studio-workflows` for isolated workflow regression checks.
 `0050_admin_order_notes.sql` and `0051_studio_workflows.sql` are required for
 the new UI and visitor proof approval. The production database has a legacy
 migration ledger discrepancy, including tables from 0048/0049 already created
-outside the ledger. Do not run a production migration apply or write to the
-production D1 until its schema and ledger are reconciled and a separately
-authorized migration plan has been reviewed.
+outside the ledger. The panel's additive dependency bootstrap does not repair
+that ledger. Do not run a bulk production migration apply or repair the ledger
+until its schema and ledger are reconciled and a separately authorized
+migration plan has been reviewed.
