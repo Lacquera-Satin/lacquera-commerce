@@ -1,5 +1,6 @@
 (()=>{
-'use strict';
+'use strict';const t=(key,values)=>window.AdminI18n ? window.AdminI18n.t(key,values) : key;
+
 const mediaPath=/^\/api\/studio\/admin\/media\/[a-f0-9-]{36}$/;
 function path(value){
  if(typeof value!=='string'||!value.trim())return null;
@@ -11,9 +12,9 @@ function path(value){
 }
 function controls(url,name){
  const root=document.createElement('span'),label=document.createElement('strong');
- label.textContent=name||'Uploaded artwork';root.append(label,document.createTextNode(' · '));
- const preview=document.createElement('a');preview.href=url+'?preview';preview.target='_blank';preview.rel='noopener noreferrer';preview.textContent='Open PDF/image preview';
- const download=document.createElement('a');download.href=url;download.download='';download.textContent='Download original';
+ label.textContent=name||t("Uploaded artwork");root.append(label,document.createTextNode(' · '));
+ const preview=document.createElement('a');preview.href=url+'?preview';preview.target='_blank';preview.rel='noopener noreferrer';preview.textContent=t("Open PDF/image preview");
+ const download=document.createElement('a');download.href=url;download.download='';download.textContent=t("Download original");
  root.append(preview,document.createTextNode(' · '),download);
  return root;
 }

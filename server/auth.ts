@@ -3,8 +3,9 @@ export type AuthEnv = {
   ADMIN_EMAIL: string;
   ADMIN_SETUP_HASH?: string;
   ADMIN_SETUP_EXPIRES?: string;
+  ADMIN_ROLE?: string;
 };
-export type Identity = { email: string; tokenHash: string };
+export type Identity = { email: string; tokenHash: string; role: 'admin' | 'readonly' };
 type Credential = { email: string; password_hash: string; salt: string; iterations: number };
 const encoder = new TextEncoder();
 const hex = (a: ArrayBuffer | Uint8Array) => Array.from(new Uint8Array(a)).map(n => n.toString(16).padStart(2, '0')).join('');
@@ -53,7 +54,7 @@ export async function identity(request: Request, env: AuthEnv): Promise<Identity
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
   const tokenHash = await digest(token);
   const row = await env.DB.prepare('SELECT c.email FROM admin_sessions s JOIN admin_credentials c ON c.id=s.admin_id WHERE s.token_hash=? AND s.expires_at>?').bind(tokenHash, Date.now()).first<{email:string}>();
-  return row && row.email === env.ADMIN_EMAIL.toLowerCase().trim() ? {email: row.email, tokenHash} : null;
+  return row && row.email === env.ADMIN_EMAIL.toLowerCase().trim() ? {email: row.email, tokenHash, role: env.ADMIN_ROLE === 'readonly' ? 'readonly' : 'admin'} : null;
 }
 async function createSession(request: Request, env: AuthEnv) {
   const token = random(), now = Date.now();
@@ -68,7 +69,7 @@ export async function handleAuth(request: Request, env: AuthEnv, action: string)
   if (action === 'auth' && request.method === 'GET') {
     const user = await identity(request, env);
     const credential = await env.DB.prepare('SELECT id FROM admin_credentials WHERE id=1').first();
-    return reply({signedIn: !!user, admin: !!user, email: user?.email || '', setupRequired: !credential, signIn: '/admin/login/', signOut: '/admin/login/?logout=1'});
+    return reply({signedIn: !!user, admin: !!user, email: user?.email || '', role: user?.role || '', setupRequired: !credential, signIn: '/admin/login/', signOut: '/admin/login/?logout=1'});
   }
   if (request.method !== 'POST') return reply({error: 'Method not allowed.'}, 405);
   if (request.headers.get('origin') !== new URL(request.url).origin) return reply({error: 'Please use the Lacquera website.'}, 403);

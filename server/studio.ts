@@ -8,6 +8,7 @@ import {paymentSettings,sandboxTest} from './payment-settings';
 import {notifyOwner,type Alert,type NotifyEnv} from './notify';
 import {customerIdentity} from './customer-account';
 import {handleStudioWorkflows} from './studio-workflows';
+import {handleAdminPanel, initializePanel} from './admin-panel';
 import {createPvcQuote, getPvcQuote, pricedPvcQuote} from './pvc-quote';
 import {createProductQuote, getProductQuote, pricedProductQuote, productQuoteHistory, ProductQuoteError} from './product-quote';
 import shopSettings from '../public/shop/settings.json';
@@ -32,7 +33,7 @@ async function thread(db:D1Database,id:string,v?:Visitor){const t=await db.prepa
 async function publicSettings(db:D1Database){const rows=await db.prepare("SELECT key,value FROM studio_settings WHERE key IN ('available','last_online','social_instagram','social_x','social_xiaohongshu','social_facebook','social_telegram','away_message','contact_email','announcement','samples_enabled','free_shipping')").all<{key:string;value:string}>();const values=Object.fromEntries(rows.results.map(r=>[r.key,r.value]));return {online:values.available==='true'&&Number(values.last_online)>Date.now()-65000,available:values.available==='true',socials:{...defaults,...safeSocials(values)},awayMessage:values.away_message||'Leave a message. We will reply here; add your email if you would like us to contact you there.',contactEmail:values.contact_email||'lacqueras@gmail.com',announcement:values.announcement||'',samplesEnabled:values.samples_enabled!=='false',freeShipping:values.free_shipping===undefined?shopSettings.shipping.freeOver:(values.free_shipping?Number(values.free_shipping):null)};}
 function safeSocials(values:Record<string,string>){const out:Record<string,string>={};for(const key of ['instagram','x','xiaohongshu','facebook','telegram']){const value=values['social_'+key];if(value&&validSocial(key,value))out[key]=value;}return out;}
 function validSocial(key:string,value:string){try{const u=new URL(value);const domains:Record<string,string[]>= {instagram:['instagram.com','www.instagram.com'],x:['x.com','www.x.com','twitter.com','www.twitter.com'],xiaohongshu:['xiaohongshu.com','www.xiaohongshu.com','xhslink.com'],facebook:['facebook.com','www.facebook.com','m.facebook.com','fb.me'],telegram:['t.me','www.t.me','telegram.me','www.telegram.me']};return u.protocol==='https:'&&!u.username&&!u.password&&domains[key]?.includes(u.hostname);}catch{return false;}}
-export async function handleStudio(request:Request,env:Env,user:{email:string}|null=null,ctx?:ExecutionContext){try{
+export async function handleStudio(request:Request,env:Env,user:{email:string;role?:'admin'|'readonly'}|null=null,ctx?:ExecutionContext){try{
  const db=env.DB;if(!db)throw new ApiError(503,'The studio inbox is temporarily unavailable. Please use email or WhatsApp.');
  const url=new URL(request.url),path=url.pathname.replace(/^\/api\/studio\/?/,'').replace(/\/$/,'');
  if(!['GET','POST'].includes(request.method))throw new ApiError(405,'Method not allowed.');
@@ -90,6 +91,11 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  }
  
  if(path.startsWith('admin/')&&!user)throw new ApiError(401,'Administrator access is required.');
+ if(path.startsWith('admin/')&&user){
+   if(user.role==='readonly'&&request.method!=='GET')throw new ApiError(403,'This account has read-only access.');
+   await initializePanel(db);
+   if(path.startsWith('admin/panel/'))return handleAdminPanel(request,db,path,user);
+ }
  const quoteThread=path.match(/^admin\/threads\/([\w-]+)\/product-quotes$/);
  if(quoteThread){
    const t=await thread(db,ident(quoteThread[1]));
@@ -124,6 +130,14 @@ export async function handleStudio(request:Request,env:Env,user:{email:string}|n
  if(path==='threads'&&request.method==='GET'){
    const v=await visitor(request,db);if(!v)return json({threads:[]});
    const rows=await db.prepare("SELECT t.id,t.name,t.subject,t.status,t.updated_at,(SELECT body FROM chat_messages m WHERE m.thread_id=t.id ORDER BY m.id DESC LIMIT 1) last_message,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='studio' AND m.id>t.visitor_seen_id) unread FROM chat_threads t WHERE visitor_id=? ORDER BY updated_at DESC LIMIT 30").bind(v.id).all();return json({threads:rows.results});
+ }
+ const sharedFile=path.match(/^threads\/([\w-]+)\/attachments\/([a-f0-9-]{36})$/);
+ if(sharedFile&&request.method==='GET'){
+   await thread(db,sharedFile[1],user ? undefined : await requireVisitor(request,db));
+   await initializePanel(db);
+   const linked=await db.prepare('SELECT file_id FROM admin_shared_files WHERE thread_id=? AND file_id=?').bind(sharedFile[1],sharedFile[2]).first();
+   if(!linked)throw new ApiError(404,'File not found.');
+   return mediaLibrary(db,sharedFile[2],url.searchParams.has('preview'));
  }
  if(path==='threads'&&request.method==='POST'){
    const v=await requireVisitor(request,db),b=await body(request),name=str(b.name,100,true),address=email(b.email),subject=str(b.subject,120)||'A new project',context=str(b.context,12000),message=str(b.message,2000,true),clientId=ident(b.clientId);
