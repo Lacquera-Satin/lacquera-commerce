@@ -89,14 +89,26 @@ function pager(offset, total, action) {
   nav.append(previous, element('span', t('Page {page} · {count} records',{page:Math.floor(offset/50)+1,count:total})), next); return nav;
 }
 async function exportRows(path, query) {
-  const q = new URLSearchParams(query); q.delete('offset'); q.set('lang', language);
+  const q = path==='orders'?dateQuery(query):new URLSearchParams(query); q.delete('offset'); q.set('lang', language);
+  if(path==='orders')q.set('time_zone',Intl.DateTimeFormat().resolvedOptions().timeZone);
   const response = await api('admin/panel/' + path + '/export?' + q, {}, {binary:true}), blob = await response.blob();
   const url = URL.createObjectURL(blob), a = link('', url); a.download = 'lacquera-' + path + '.xlsx';
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function run(fn) { return (...args) => Promise.resolve(fn(...args)).catch(e => status(e.message)); }
+function dateQuery(query) {
+  const q=new URLSearchParams(query);
+  for(const key of ['from','to']){
+    const value=q.get(key);if(!value){q.delete(key+'_offset');continue;}
+    const utc=Date.parse(value)+(key==='to'?86400000:0);
+    if(!Number.isFinite(utc))throw Error(errorText('Invalid date range.'));
+    const boundary=new Date(new Date(utc).toISOString().slice(0,10)+'T00:00:00');
+    q.set(key+'_offset',String((boundary.getTime()-utc)/60000));
+  }
+  return q;
+}
 async function orders(current) {
-  const q = new URLSearchParams(orderQuery); q.set('offset', orderOffset);
+  const q = dateQuery(orderQuery); q.set('offset', orderOffset);
   const data = await api('admin/panel/orders?' + q); if (current !== generation) return;
   const summary = element('div', undefined, 'panel-grid panel-summary');
   for (const [title,key,lead,filter] of [

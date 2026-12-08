@@ -133,7 +133,9 @@ function orderFilters(url: URL) {
     const value = url.searchParams.get(key);
     if (!value) continue;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value) throw new PanelError(400, 'Invalid date range.');
-    clauses.push('created_at' + compare + '?'); values.push(Date.parse(value) + (key === 'to' ? 86400000 : 0));
+    const offset=Number(url.searchParams.get(key+'_offset')||0);
+    if(!Number.isSafeInteger(offset)||Math.abs(offset)>840)throw new PanelError(400,'Invalid date range.');
+    clauses.push('created_at' + compare + '?'); values.push(Date.parse(value) + (key === 'to' ? 86400000 : 0)+offset*60000);
   }
   if (url.searchParams.get('from') && url.searchParams.get('to') && url.searchParams.get('from')! > url.searchParams.get('to')!) throw new PanelError(400, 'Invalid date range.');
   const sort = url.searchParams.get('sort') || 'date_desc';
@@ -222,6 +224,8 @@ export async function handleAdminPanel(request: Request, db: D1Database, path: s
         sum(CASE WHEN payment_status='paid' AND file_status='pending_upload' THEN 1 ELSE 0 END) awaiting_files,
         sum(CASE WHEN quotation_status='pending_quotation' THEN 1 ELSE 0 END) pending_quotation FROM records` + filters.where).bind(...filters.values).first();
       if (route.endsWith('/export')) {
+        const timeZone=string(url.searchParams.get('time_zone')||'UTC',100);
+        try{new Intl.DateTimeFormat('en',{timeZone});}catch{throw new PanelError(400,'Invalid date range.');}
         const count = Number((summary as Row | null)?.total || 0);
         if (count > 10000) throw new PanelError(413, 'Too many records to export. Narrow the filters.');
         const rows: Row[] = [];
@@ -236,7 +240,7 @@ export async function handleAdminPanel(request: Request, db: D1Database, path: s
             WHERE order_no IN (SELECT value FROM json_each(?))`).bind(actor.email, Date.now(), exportedOrders)]);
         const zh = url.searchParams.get('lang') === 'zh-CN';
         const columns = zh ? ['订单','客户','日期','总额（USD）','报价','付款','文件','生产','物流','客户邮箱','收货国家'] : ['Order','Customer','Date','Total (USD)','Quotation','Payment','Files','Production','Shipping','Customer email','Shipping country'];
-        return new Response(spreadsheet(columns, rows.map(r => [r.order_no, r.name, new Date(Number(r.created_at)).toLocaleString(zh?'zh-CN':'en-US'), Number(r.total), ...fields.map(f => display(r[f],zh?'zh-CN':'en')), r.email, r.country])), {
+        return new Response(spreadsheet(columns, rows.map(r => [r.order_no, r.name, new Date(Number(r.created_at)).toLocaleString(zh?'zh-CN':'en-US',{timeZone}), Number(r.total), ...fields.map(f => display(r[f],zh?'zh-CN':'en')), r.email, r.country])), {
           headers: {'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': 'attachment; filename="lacquera-orders.xlsx"', 'Cache-Control': 'no-store, private'},
         });
       }

@@ -14,7 +14,7 @@ const DB={
   prepare(query){let args=[];return{bind(...values){args=values.map(v=>v instanceof ArrayBuffer?new Uint8Array(v):v);return this;},async first(column){const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return{results:sql.prepare(query).all(...args)};},async run(){return{meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
   async batch(statements){sql.exec('BEGIN');try{const rows=[];for(const s of statements)rows.push(await s.run());sql.exec('COMMIT');return rows;}catch(e){sql.exec('ROLLBACK');throw e;}},
 };
-const now=Date.now(),customerEmail='local@example.invalid';
+const now=Date.parse('2026-12-08T16:30:00Z'),customerEmail='local@example.invalid';
 sql.prepare("INSERT INTO chat_visitors VALUES('local-visitor',?,?)").run('a'.repeat(64),now);
 for(let i=0;i<6;i++){
   const thread='local-thread-'+i;
@@ -49,7 +49,8 @@ await mkdir(output,{recursive:true});
 let browser;
 try{
   browser=await chromium.launch({channel:'msedge',headless:true});
-  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  const page=await browser.newPage({viewport:{width:1440,height:1000},timezoneId:'Asia/Shanghai'});
+  await page.clock.setFixedTime(new Date(now));
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.route('https://**/*',route=>route.abort());
   await page.goto(origin+'/admin/');await page.waitForSelector('.panel-summary');
@@ -58,6 +59,10 @@ try{
   assert.equal(await page.locator('.panel-main').evaluate(node=>node.getBoundingClientRect().x),220);
   const filterRows=await page.locator('.panel-order-filters select').evaluateAll(nodes=>nodes.map(node=>Math.round(node.getBoundingClientRect().top)));
   assert.equal(new Set(filterRows).size,1);assert.ok(await page.locator('.panel-summary button').first().evaluate(node=>node.getBoundingClientRect().height)<=108);
+  const todayResponse=page.waitForResponse(response=>response.url().includes('/admin/panel/orders?')&&response.url().includes('from=2026-12-09'));
+  await page.getByRole('button',{name:'Today',exact:true}).click();assert.equal((await (await todayResponse).json()).summary.total,6);
+  const allDatesResponse=page.waitForResponse(response=>response.url().includes('/admin/panel/orders?')&&!response.url().includes('from='));
+  await page.getByRole('button',{name:'All dates',exact:true}).click();await allDatesResponse;await page.waitForSelector('#panel-content[aria-busy=false]');
   await page.screenshot({path:path.join(output,'orders-en.png'),fullPage:true});
   await page.goto(origin+'/admin/#orders/LQ-261208-TEST00');await page.waitForSelector('.panel-status-cards');
   assert.equal(await page.locator('.panel-status-cards .panel-card').count(),5);

@@ -35,7 +35,9 @@ conversation and require that conversation's visitor cookie to download.
 
 Exports are genuine `.xlsx` workbooks covering **all current filtered rows**,
 not the visible page. Both headers and status/source/follow-up labels use the
-selected language. Date ranges include both dates (UTC calendar boundaries).
+selected language. Date ranges include both dates in the viewer's local time
+zone, including daylight-saving boundary changes; exported dates use that
+same browser time zone. Direct API calls without offsets retain UTC boundaries.
 The export is explicitly limited to 10,000 rows to bound Worker memory;
 larger requests fail with an instruction to narrow filters. Per-order export
 audit entries are inserted with one set-based SQL statement, not one D1

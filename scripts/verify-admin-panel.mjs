@@ -29,6 +29,10 @@ assert.equal((await request('admin/panel/orders?offset=50')).body.orders.length,
 assert.equal((await request('admin/panel/orders?q=LQ-TEST-72')).body.orders[0].order_no,'LQ-TEST-72');
 assert.equal((await request('admin/panel/orders?sort=amount_asc')).body.orders[0].total,1);
 assert.equal((await request('admin/panel/orders?payment_status=paid')).body.summary.total,0);
+sql.prepare("UPDATE shop_orders SET created_at=? WHERE order_no='LQ-TEST-72'").run(Date.parse('2026-12-08T16:30:00Z'));
+assert.equal((await request('admin/panel/orders?q=LQ-TEST-72&from=2026-12-09&to=2026-12-09')).body.summary.total,0);
+assert.equal((await request('admin/panel/orders?q=LQ-TEST-72&from=2026-12-09&to=2026-12-09&from_offset=-480&to_offset=-480')).body.summary.total,1);
+assert.equal((await request('admin/panel/orders?from=2026-12-09&from_offset=900')).status,400);
 for(const path of ['orders?payment_status=unknown','orders?from=2026-02-30','orders?from=2026-12-08&to=2026-12-01','orders?offset=-1','orders?sort=invalid'])assert.equal((await request('admin/panel/'+path)).status,400);
 assert.equal((await request('admin/panel/orders/LQ-TEST-0/status',{field:'quotation_status',value:'confirmed',previous:'quoted'})).status,400);
 assert.equal((await request('admin/panel/orders/LQ-TEST-0/status',{field:'quotation_status',value:'unknown',previous:'quoted',confirmed:true})).status,400);
@@ -89,6 +93,9 @@ assert.equal((filtered.match(/<row /g)||[]).length,2);assert.ok(filtered.include
 assert.ok(filtered.includes('已付款'));assert.ok(!filtered.includes('pending_payment'));assert.ok(!filtered.includes('files_complete'));
 const englishFiltered=entries((await request('admin/panel/orders/export?payment_status=paid',{}, {raw:true})).body).get('xl/worksheets/sheet1.xml');
 assert.ok(englishFiltered.includes('Files complete'));assert.ok(!englishFiltered.includes('files_complete'));
+const localDateExport=entries((await request('admin/panel/orders/export?q=LQ-TEST-72&from=2026-12-09&to=2026-12-09&from_offset=-480&to_offset=-480&time_zone=Asia%2FShanghai&lang=zh-CN',{}, {raw:true})).body).get('xl/worksheets/sheet1.xml');
+assert.equal((localDateExport.match(/<row /g)||[]).length,2);assert.ok(localDateExport.includes('2026/12/9'));
+assert.equal((await request('admin/panel/orders/export?time_zone=invalid',{})).status,400);
 const contactExport=entries((await request('admin/panel/customers/export?follow_up=in_follow_up&lang=zh-CN',{}, {raw:true})).body).get('xl/worksheets/sheet1.xml');
 assert.equal((contactExport.match(/<row /g)||[]).length,2);assert.ok(contactExport.includes('跟进状态'));assert.ok(contactExport.includes('跟进中'));assert.ok(!contactExport.includes('in_follow_up'));
 const logs=(await request('admin/panel/orders/LQ-TEST-0')).body.logs;assert.ok(logs.some(l=>l.action==='order_exported'));
