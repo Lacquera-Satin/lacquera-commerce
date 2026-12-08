@@ -45,17 +45,16 @@ def gallery(slug):
     p = PROFILES[slug]
     names = scenes(p)
     first = names[0]
-    buttons = ''.join(
-        f'<button type="button" data-scene="{name}" data-material="{E(ASSETS[name].get("material") or "")}" '
-        f'aria-pressed="{str(i == 0).lower()}" aria-label="View {E(ASSETS[name]["label"])}">'
-        + image(name, '') + f'<span>{E(ASSETS[name]["label"])}</span></button>'
-        for i, name in enumerate(names))
-    return (f'<div class="lqx-gallery sticker-viewer" data-sticker-gallery>'
+    material_scenes = {}
+    for name in names:
+        material = ASSETS[name].get('material')
+        if material:
+            material_scenes.setdefault(material, {
+                'src': f'/sticker-artwork/{name}.webp', 'alt': ASSETS[name]['label']})
+    return (f'<div class="lqx-gallery sticker-viewer" data-sticker-gallery '
+            f'data-material-scenes="{E(json.dumps(material_scenes, separators=(",", ":")))}">'
             f'<button class="sticker-zoom" type="button" aria-label="Enlarge selected label image">'
             + image(first, ASSETS[first]['label'], True) + '<span>A closer look +</span></button>'
-            f'<p data-scene-caption aria-live="polite">{E(ASSETS[first]["label"])}</p>'
-            '<p class="sticker-gallery-note">Illustrative scenes, not a specification. Browsing images does not change your order.</p>'
-            f'<div class="sticker-thumbnails" role="group" aria-label="Label application images">{buttons}</div>'
             '<dialog class="sticker-lightbox" aria-label="Label image detail"><button type="button" data-close>Close</button>'
             '<img alt=""><p></p></dialog></div>')
 
@@ -111,7 +110,7 @@ def update_existing(path, slug):
     if marker not in text:
         raise ValueError(f'Missing product details marker: {path}')
     text = text.replace(marker, extras(slug) + marker, 1)
-    text = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=56', text)
+    text = re.sub(r'/shop/shop\.js\?v=\d+', '/shop/shop.js?v=57', text)
     path.write_text(style(text))
 
 
@@ -136,7 +135,7 @@ def new_page(slug):
 <div class="lqx-product">{gallery(slug)}<div><h1>{title}</h1><p class="lqx-sum">{E(p['intro'])}</p>
 <div class="lqx-config" id="lqx-config" data-product="{p['product']}" data-sticker-profile="{slug}" data-image="/sticker-artwork/{first}.webp"><p>Loading available options and prices...</p></div></div></div></div>
 {extras(slug)}</main>{footer[0]}
-<script type="module" src="/shop/shop.js?v=56"></script><script src="/home-navigation.js?v={NAV_VERSION}" defer></script></body></html>'''
+<script type="module" src="/shop/shop.js?v=57"></script><script src="/home-navigation.js?v={NAV_VERSION}" defer></script></body></html>'''
     path = PUBLIC / BASE.lstrip('/') / slug / 'index.html'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(style(text))

@@ -21,7 +21,7 @@ Studio 的隔离数据库预览、工作流和迁移注意事项见 [后台说�
 
 ## 不干胶分类与素材
 
-分类、页面预选参数和分组导航来自 `public/shop/sticker-experience.json`；仍使用 `public/shop/catalog.json` 与现有报价引擎，不另建价格。场景缩略图只浏览图片，材质按钮才更改订单材质。缺失的精确棉纸照片明确标示；牛皮洒金未列价，只提供咨询，不以其他材料价格购买。
+分类、页面预选参数和分组导航来自 `public/shop/sticker-experience.json`；仍使用 `public/shop/catalog.json` 与现有报价引擎，不另建价格。所有贴纸产品仅保留主图与放大查看，不显示场景缩略图、场景标题或浏览说明；材质按钮仍切换匹配的场景或材质样本并更改订单材质。缺失的精确棉纸照片明确标示；牛皮洒金未列价，只提供咨询，不以其他材料价格购买。共享贴纸导航只展示前四组，右侧使用 `public/images/navigation-stickers-honey.jpg`；“By paper”和“By use”不在桌面或移动导航中展示，对应产品页面仍保留在完整分类和产品目录中。
 
 原始素材保持只读。完整逐文件清单在 `content/sticker-source-audit.json`，列出复用、重复、排除原因及源文件校验值。需要重新导入时，在隔离 Python 环境安装 Pillow，再执行 `python scripts/audit-sticker-source.py /path/to/originals`；已存在的 WebP 保留复用，新增图片不放大。带竞品标识的四张图不使用，也不裁掉标识；CARD 尺寸示意图不作为贴纸规格。
 

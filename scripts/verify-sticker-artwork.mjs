@@ -16,7 +16,6 @@ const file = url => {
   const pathname = new URL(url, base).pathname;
   return path.join('public', pathname, pathname.endsWith('/') ? 'index.html' : '');
 };
-const used = new Set();
 const defaultFor = p => ({...defaults(catalog,p.product),...p.defaults});
 for (const region of regions) {
   const category = await readFile(`public${region}/stickers-and-labels/index.html`,'utf8');
@@ -35,16 +34,15 @@ for (const region of regions) {
     for (const match of html.matchAll(/href="(\/[^"]+)"/g)) await access(file(match[1]));
     for (const match of html.matchAll(/src="(\/sticker-artwork\/([^"]+)\.webp)"/g)) {
       await access(file(match[1]));
-      used.add(match[2]);
     }
-    assert(html.includes('Browsing images does not change your order.'), url);
+    assert(!html.includes('class="sticker-thumbnails"'), url);
+    assert(!html.includes('data-scene-caption'), url);
+    assert(!html.includes('class="sticker-gallery-note"'), url);
+    assert(html.includes('data-material-scenes='), url);
+    assert.equal((html.match(/class="sticker-zoom"/g) || []).length, 1, url);
   }
 }
 assert.equal(Object.keys(artwork).length,160);
-for (const [name] of Object.entries(artwork)) {
-  if (name.startsWith('material-')) continue; // Material photos are selected dynamically.
-  assert(used.has(name), `Reviewed image not reachable from any page: ${name}`);
-}
 for (const record of audit) {
   assert(record.status && record.sha256 && record.reason, record.source);
   if (['used','duplicate'].includes(record.status)) assert(artwork[record.asset], record.source);
@@ -80,18 +78,14 @@ try {
     const root = page.locator('#lqx-config'), gallery = page.locator('[data-sticker-gallery]');
     await root.locator('[name=qty][value="100"]').check();
     const before = await root.locator('.lqx-price-total').innerText();
-    const thumb = gallery.locator('[data-scene]').nth(2);
-    await thumb.click();
-    assert.equal(await thumb.getAttribute('aria-pressed'),'true');
-    assert.equal(await root.locator('.lqx-price-total').innerText(),before);
-    assert.equal(await root.locator('[name=material]:checked').inputValue(),'m1');
-    await thumb.press('ArrowRight');
-    assert.equal(await gallery.locator('[data-scene]').nth(3).getAttribute('aria-pressed'),'true');
+    assert.equal(await gallery.locator('[data-scene], [data-scene-caption], .sticker-gallery-note, .sticker-thumbnails').count(),0);
     await gallery.locator('.sticker-zoom').click();
     assert.equal(await gallery.locator('dialog').evaluate(e=>e.open),true);
     await gallery.locator('[data-close]').press('Escape');
     assert.equal(await gallery.locator('dialog').evaluate(e=>e.open),false);
     assert.equal(await gallery.locator('.sticker-zoom').evaluate(e=>e===document.activeElement),true);
+    assert.equal(await root.locator('.lqx-price-total').innerText(),before);
+    assert.equal(await root.locator('[name=material]:checked').inputValue(),'m1');
     await root.locator('[name=material][value="m4"]').check();
     assert.equal(await root.locator('[name=qty]:checked').inputValue(),'100');
     assert.equal(await root.locator('[name=shape]:checked').inputValue(),'rounded');
@@ -143,13 +137,16 @@ try {
     assert.equal(customItem.total,quote(catalog,customItem.id,customItem.sel).total);
     if (width > 1100) {
       await page.locator('[aria-controls=product-category-3]').click();
-      assert.equal(await page.locator('#product-category-3 .compact-product-column').count(),6);
+      assert.equal(await page.locator('#product-category-3 .compact-product-column').count(),4);
+      const menuImage = page.locator('#product-category-3 .compact-product-image img');
+      assert.equal(await menuImage.isVisible(),true);
+      await page.waitForFunction(e=>e.complete && e.naturalWidth>0,await menuImage.elementHandle());
       assert(await page.locator('#product-category-3').evaluate(e=>e.scrollWidth<=e.clientWidth));
       await page.locator('[aria-controls=product-category-3]').press('Escape');
     } else {
       await page.locator('.compact-menu-toggle').click();
       await page.locator('#home-menu .compact-product-category').nth(3).locator('summary').click();
-      assert.equal(await page.locator('#home-menu .compact-product-category').nth(3).locator('h3').count(),6);
+      assert.equal(await page.locator('#home-menu .compact-product-category').nth(3).locator('h3').count(),4);
       await page.locator('#home-menu a[href="/stickers-and-labels/product-labels/"]').click();
       await page.locator('#lqx-config .sticker-material-options').waitFor();
       assert.equal(new URL(page.url()).pathname,route('product-labels'));

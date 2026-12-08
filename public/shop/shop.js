@@ -110,7 +110,7 @@ async function initConfigurator() {
   let sticker;
   if (prod.engine === 'sticker' && root.dataset.stickerProfile) {
     try {
-      const {stickerExperience} = await import('/shop/sticker-experience.js?v=1');
+      const {stickerExperience} = await import('/shop/sticker-experience.js?v=2');
       sticker = await stickerExperience(root, c);
       Object.assign(sel, sticker.defaults);
     } catch (error) {

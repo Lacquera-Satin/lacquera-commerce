@@ -3,7 +3,7 @@ from pathlib import Path
 import html, json, re
 
 E=html.escape
-NAV_VERSION='11'
+NAV_VERSION='12'
 REGION_DIRS={'en-us','en-gb','en-au','en-ca','fr'}
 
 HOME_PRODUCT_NAV=[
@@ -26,7 +26,7 @@ HOME_PRODUCT_NAV=[
         ('By material',[('Paper stickers','/stickers-and-labels/paper/'),('Fine paper stickers','/stickers-and-labels/fine-paper/'),('Clear waterproof stickers','/stickers-and-labels/clear-waterproof/'),('Waterproof labels','/stickers-and-labels/waterproof-labels/'),('Clear labels','/stickers-and-labels/clear-labels/')]),
         ('By format',[('Circle stickers','/stickers-and-labels/circle-stickers/'),('Custom sticker sheets','/stickers-and-labels/custom-sticker-sheets/'),('Envelope seals','/stickers-and-labels/envelope-seals/')]),
         ('By use',[('Logo stickers','/stickers-and-labels/logo-stickers/'),('Thank-you stickers','/stickers-and-labels/thank-you-stickers/'),('Return address labels','/stickers-and-labels/return-address-labels/'),('Candle & wine labels','/stickers-and-labels/candle-wine-labels/'),('All stickers & labels','/stickers-and-labels/')]),
-    ],'/images/navigation-oh-honey-7x5.webp','Oh Honey stickers on a yellow background.'),
+    ],'/images/navigation-stickers-honey.jpg','Oh Honey stickers on a yellow background.'),
     ('Sleeves & envelopes','/sleeves-envelopes-invitations/',[
         ('Sleeves',[('Card sleeves','/sleeves-envelopes-invitations/card-sleeves/'),('Gift card sleeves','/sleeves-envelopes-invitations/gift-card-sleeves/'),('Embossed foil sleeves','/sleeves-envelopes-invitations/embossed-foil-sleeves/'),('Paper sleeves','/print/paper-sleeves/')]),
         ('Envelopes & folders',[('Custom envelopes','/sleeves-envelopes-invitations/custom-envelopes/'),('Pocket folders','/sleeves-envelopes-invitations/pocket-folders/')]),
@@ -37,7 +37,7 @@ HOME_PRODUCT_NAV=[
 _stickers=json.loads((Path(__file__).resolve().parent.parent/'public/shop/sticker-experience.json').read_text())
 HOME_PRODUCT_NAV[3]=(HOME_PRODUCT_NAV[3][0],HOME_PRODUCT_NAV[3][1],[
     (heading,[(_stickers['profiles'][slug]['title'],f'/stickers-and-labels/{slug}/') for slug in slugs])
-    for heading,slugs in _stickers['navigation']
+    for heading,slugs in _stickers['navigation'] if heading not in {'By paper','By use'}
 ],HOME_PRODUCT_NAV[3][3],HOME_PRODUCT_NAV[3][4])
 
 HOME_HELP_NAV=[
@@ -89,7 +89,7 @@ def visitor_header(home=False,brand=None):
 
 
 def refresh_navigation(text,path='/'):
-    path='/'+str(path).lstrip('/')
+    path='/'+str(path).replace('\\','/').lstrip('/')
     if path.startswith(('/admin','/checkout/','/order/')):
         return text
     text=re.sub(r'(<footer\b.*?</footer>)',lambda m:re.sub(

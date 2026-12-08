@@ -51,11 +51,14 @@ class HomeNavigationTest(unittest.TestCase):
                 mobile = fragment(text, r'<nav id="home-menu".*?</nav>')
                 sample = links(fragment(text, r'<a class="header-quote".*?</a>'))
                 self.assertEqual(links(mobile), links(desktop) | sample)
-                self.assertEqual(desktop.count('class="compact-category-title"'), 18)
+                self.assertEqual(desktop.count('class="compact-category-title"'), 16)
                 self.assertEqual(mobile.count('class="compact-product-category"'), 5)
                 self.assertEqual(desktop.count('class="compact-product-image"'),5)
                 sticker = fragment(desktop, r'<div id="product-category-3".*?</section>')
-                self.assertIn('src="/images/navigation-oh-honey-7x5.webp"', sticker)
+                self.assertIn('src="/images/navigation-stickers-honey.jpg"', sticker)
+                self.assertEqual(sticker.count('class="compact-product-column"'),4)
+                self.assertNotIn('>By paper<',sticker)
+                self.assertNotIn('>By use<',sticker)
                 self.assertIn('Autocollants Oh Honey sur fond jaune.' if region == 'fr' else 'Oh Honey stickers on a yellow background.', sticker)
                 self.assertEqual(desktop.count('class="compact-all-products"'), 4)
                 self.assertEqual(mobile.count('View all products') if region != 'fr' else mobile.count('Voir tous les produits'), 5)
@@ -116,6 +119,7 @@ class HomeNavigationTest(unittest.TestCase):
             path=PUBLIC/route
             original=path.read_text()
             self.assertEqual(refresh_navigation(original,route),original)
+            self.assertEqual(refresh_navigation(original,Path(route)),original)
 
     def test_all_product_routes_reachable_from_navigation(self):
         text = (PUBLIC / 'index.html').read_text()
@@ -132,16 +136,21 @@ class HomeNavigationTest(unittest.TestCase):
                                  if link.startswith('/') and urlsplit(link).path.endswith('/'))
             frontier = following - reached
             reached.update(frontier)
-        expected = {'/' + str(path.relative_to(PUBLIC)).removesuffix('index.html')
+        expected = {'/' + path.relative_to(PUBLIC).as_posix().removesuffix('index.html')
                     for root in PRODUCT_ROOTS for path in (PUBLIC / root).rglob('index.html')}
         self.assertFalse(expected - reached, f'Unreachable products: {sorted(expected - reached)}')
 
     def test_all_five_product_category_pages_are_directly_linked(self):
+        import json
         desktop = fragment((PUBLIC / 'index.html').read_text(), r'<nav class="desktop-nav".*?</nav>')
-        expected = {'/' + str(path.relative_to(PUBLIC)).removesuffix('index.html')
+        expected = {'/' + path.relative_to(PUBLIC).as_posix().removesuffix('index.html')
                     for root in ('business-cards', 'cards-and-postcards', 'flyers-and-brochures', 'stickers-and-labels', 'sleeves-envelopes-invitations')
                     for path in (PUBLIC / root).glob('*/index.html')}
-        self.assertFalse(expected - links(desktop), f'Missing direct product links: {sorted(expected - links(desktop))}')
+        data=json.loads((PUBLIC/'shop/sticker-experience.json').read_text())
+        indirect={f'/stickers-and-labels/{slug}/' for heading,slugs in data['navigation']
+                  if heading in {'By paper','By use'} for slug in slugs}
+        self.assertFalse(expected - indirect - links(desktop), f'Missing direct product links: {sorted(expected - indirect - links(desktop))}')
+        self.assertTrue(indirect <= links(fragment((PUBLIC/'stickers-and-labels/index.html').read_text(),r'<main\b.*?</main>')))
         help_panel = fragment(desktop, r'<div id="home-help".*?</div>')
         self.assertTrue({'/craft/', '/design/'} <= links(help_panel))
 
