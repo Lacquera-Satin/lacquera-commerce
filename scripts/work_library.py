@@ -10,7 +10,7 @@ PHOTOS=json.loads((ROOT/'scripts/work-photos.json').read_text())
 
 def refresh_assets(text):
     for name in ('expansion.js','library-data.js','configure.js','account-preview.js','admin/admin.js'):
-        version='39' if name=='library-data.js' else '38'
+        version='40' if name=='library-data.js' else '38'
         text=re.sub(r'/'+re.escape(name)+r'\?v=\d+','/'+name+'?v='+version,text)
     return text
 

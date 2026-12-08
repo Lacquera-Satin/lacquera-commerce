@@ -19,6 +19,8 @@ Studio 的隔离数据库预览、工作流和迁移注意事项见 [后台说�
 
 现有页面在 `public/`。产品、价格和案例的源数据分别在 `catalog.json`、`print-prices.json`、`retail-prices.json`、`case-studies.json` 和 `brand-experience.json`。修改源数据后运行 `npm run content` 生成相关页面，再运行 `npm run check`、`npm run test`。图片保留在 `public/` 内，整站部署时一起上传。
 
+首页 `#moments` 的六张展示图与 `/cases/` 精选作品共用 `case-studies.json` 中标记 `homepage` 的案例；图片 ID、说明、尺寸与文件路径来自 `scripts/work-photos.json`，也供 `/work/` 图片档案复用。新图片保存在 `public/images/selected-work/`，同一照片不重复建立案例或档案记录，其他位置仍使用的旧素材不删除。
+
 ## 不干胶分类与素材
 
 分类、页面预选参数和分组导航来自 `public/shop/sticker-experience.json`；仍使用 `public/shop/catalog.json` 与现有报价引擎，不另建价格。所有贴纸产品仅保留主图与放大查看，不显示场景缩略图、场景标题或浏览说明；材质按钮仍切换匹配的场景或材质样本并更改订单材质。缺失的精确棉纸照片明确标示；牛皮洒金未列价，只提供咨询，不以其他材料价格购买。共享贴纸导航只展示前四组，右侧使用 `public/images/navigation-stickers-honey.jpg`；“By paper”和“By use”不在桌面或移动导航中展示，对应产品页面仍保留在完整分类和产品目录中。

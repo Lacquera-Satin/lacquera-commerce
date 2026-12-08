@@ -1,7 +1,7 @@
 """English, cotton-first showroom. Run after the existing content generators."""
 from pathlib import Path
 from site_navigation import REGION_DIRS, compact_home_header, refresh_navigation, visitor_header
-from work_library import refresh_assets, refresh_data, refresh_work
+from work_library import PHOTOS, refresh_assets, refresh_data, refresh_work
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import html, json, re, sys
@@ -16,10 +16,14 @@ SCHEMA_DESIGNER=next(item for item in SITE_SCHEMA if item['@type']=='WebApplicat
 SCHEMA_HOWTO=next(item for item in SITE_SCHEMA if item['@type']=='HowTo')
 SCHEMA_SAMPLE_KIT=next(item for item in SITE_SCHEMA if item['@type']=='Product')
 catalog=json.loads((ROOT/'catalog.json').read_text())
+supplied_photo_map={p['id']:p for p in PHOTOS}
+home_studies=[s for s in json.loads((ROOT/'case-studies.json').read_text()) if s.get('homepage')]
 raw=(P/'library-data.js').read_text(); photos,_=json.JSONDecoder().raw_decode(raw[raw.index('=')+1:]); photo_map={p['id']:p for p in photos}
 photos=json.loads((P/'library/library.json').read_text());photo_map={p['id']:p for p in photos}
 curation=json.loads((ROOT/'image-curation.json').read_text());safe_ids=set(curation['safePhotoIds'])
 image_sizes=json.loads((ROOT/'image-dimensions.json').read_text())
+for p in PHOTOS:
+    if 'width' in p:image_sizes[p['src']]=[p['width'],p['height']]
 finish_refs=json.loads((ROOT/'finish-references.json').read_text())['finishes']
 reference_images={im['path']:im for finish in finish_refs.values() for im in finish['images']}
 for path,im in reference_images.items():image_sizes[path]=[im['width'],im['height']]
@@ -31,6 +35,8 @@ def image(pic,alt=None,cls='',eager=False,srcset=None):
     pic=safe_id(pic)
     if pic in photo_map:
         p=photo_map[pic];src='/library/'+p['filename'];alt=alt or p['description']
+    elif pic in supplied_photo_map:
+        p=supplied_photo_map[pic];src=p['src'];alt=alt or p['description']
     else:
         src=pic
         if pic in reference_images:alt=alt or reference_images[pic]['alt']
@@ -110,8 +116,8 @@ COMMON_FAQ=[
 def gallery(pics,caption='PHOTOGRAPHED WORK / MOVE TO INSPECT'):
     pics=list(dict.fromkeys(safe_id(x) for x in pics))
     first=pics[0]
-    def src(pic):return '/library/'+photo_map[pic]['filename'] if pic in photo_map else pic
-    return '<div class="sc-product-gallery" data-gallery><div class="sc-gallery-thumbs" role="group" aria-label="Choose a product photograph">'+''.join(f'<button type="button" data-gallery-image="{src(p)}" data-gallery-alt="{E(photo_map[p]["description"] if p in photo_map else reference_images[p]["alt"] if p in reference_images else "Lacquera cotton cardstock visualization")}" aria-label="View photograph {i+1}" aria-pressed="{str(i==0).lower()}">'+image(p)+'</button>' for i,p in enumerate(pics))+'</div><div><div class="sc-gallery-stage" data-inspect>'+image(first,eager=True)+'<span class="sc-lens" aria-hidden="true"></span><div class="sc-gallery-arrows"><button type="button" data-gallery-prev aria-label="Previous photograph">‹</button><button type="button" data-gallery-next aria-label="Next photograph">›</button></div></div><p class="sc-image-note">'+caption+'</p></div></div>'
+    def src(pic):return '/library/'+photo_map[pic]['filename'] if pic in photo_map else supplied_photo_map[pic]['src'] if pic in supplied_photo_map else pic
+    return '<div class="sc-product-gallery" data-gallery><div class="sc-gallery-thumbs" role="group" aria-label="Choose a product photograph">'+''.join(f'<button type="button" data-gallery-image="{src(p)}" data-gallery-alt="{E(photo_map[p]["description"] if p in photo_map else supplied_photo_map[p]["description"] if p in supplied_photo_map else reference_images[p]["alt"] if p in reference_images else "Lacquera cotton cardstock visualization")}" aria-label="View photograph {i+1}" aria-pressed="{str(i==0).lower()}">'+image(p)+'</button>' for i,p in enumerate(pics))+'</div><div><div class="sc-gallery-stage" data-inspect>'+image(first,eager=True)+'<span class="sc-lens" aria-hidden="true"></span><div class="sc-gallery-arrows"><button type="button" data-gallery-prev aria-label="Previous photograph">‹</button><button type="button" data-gallery-next aria-label="Next photograph">›</button></div></div><p class="sc-image-note">'+caption+'</p></div></div>'
 def film():
     return '<div class="sc-film"><video controls muted playsinline preload="none" poster="/letterpress/press-motion-horizontal-poster.webp" aria-label="A working letterpress machine"><source src="/letterpress/press-motion-horizontal.mp4" type="video/mp4"></video><p>Letterpress in motion · silent studio footage</p></div>'
 def proof_section():
@@ -202,6 +208,9 @@ def cotton_gallery_photographs(text):
     text=text.replace('class="sc-product-gallery" data-gallery>','class="sc-product-gallery" data-gallery data-gallery-track>',1)
     return re.sub(r'/showroom\.js\?v=\d+',f'/showroom.js?v={VERSION}',text)
 
+def moment_section():
+    return section('moments',head('SELECTED PRINT REFERENCES','Invitations and tactile print details.','Explore photographed invitations and cards, with a closer look at relief, texture and lettering.')+'<div class="sc-grid sc-three sc-moment-grid">'+''.join(card((s['newPhotos']+s['existingPhotos'])[0],s['title'],s['description'],'/cases/'+s['id']+'/') for s in home_studies)+'</div>')
+
 def home():
     old=(P/'index.html').read_text()
     intro=(ROOT/'snippets/intro-v41.html').read_text().strip()
@@ -214,7 +223,7 @@ def home():
     product=section('products',head('THE CORE COLLECTION','Cotton comes first.','Choose your foundation, then build the impression around your design.')+'<div class="sc-grid sc-three">'+''.join(card(*x) for x in products)+'</div><div class="sc-centered">'+button('/business-cards/','Explore all cotton combinations',True)+'</div>')
     build=''
     finishes=section('finishes',head('COTTON FIRST. EACH FINISH IN ITS PLACE.','Explore the finishing details.','Choose a quiet impression, a change in light or a considered edge. Stock compatibility is shown on each finish page.')+finish_grid()+'<div class="sc-material-panel"><div><p class="sc-eyebrow">OTHER MATERIALS</p><h3>A different surface<br>for a different brief.</h3><p>When cotton is not the right fit, compare natural paper, laminated surfaces, PVC and metal in one place.</p>'+button('/other-materials/','Explore Other Materials',True)+'</div><div class="sc-material-strip">'+''.join(f'<a href="/materials/{id}/">'+image(pic)+f'<span>{label}</span></a>' for id,label,pic in [('uncoated','Fine paper','citron-fibre'),('laminated','Laminated','editorial-type'),('pvc','PVC cards','rounded-black'),('metal','Metal cards','silver-on-charcoal')])+'</div></div>')
-    moments=section('moments',head('MADE FOR YOUR NEXT INTRODUCTION','The card has a place in the story.','Explore photographed directions for different identities and ways of presenting your work.')+'<div class="sc-grid sc-three sc-moment-grid">'+''.join(card(*x) for x in [('fine-black-identity','The personal introduction','Typography and a tactile surface, made for a direct handover.','/business-cards/letterpress/'),('gold-line-emblem','The boutique identity','A focused emblem, considered spacing and a small reflective detail.','/business-cards/foil/'),('navy-linework','The design practice','Linework, paper tone and proportion bring an identity together.','/cases/'),('ivory-sleeve-monogram','The complete presentation','Pair a cotton card with a carefully fitted paper sleeve.','/print/paper-sleeves/'),('natural-green-pair','The natural palette','Let paper texture and a limited colour palette carry the design.','/materials/cotton/'),('copper-edge-overlap','The lasting detail','A side profile with colour gives the card another surface to explore.','/business-cards/painted-edge/')])+'</div>')
+    moments=moment_section()
     steps=[('Choose the paper.','Compare the cotton range and the available paper tones.'),('Select the details.','Choose size, print colours and compatible finishes.'),('Share your artwork.','Send a ready file or tell us what design help you need.'),('Confirm the specification.','Agree the artwork, price, production and delivery details.'),('Print & deliver.','We print to the agreed specification and prepare your order for delivery.')]
     journey=section('how-it-works',head('HOW IT WORKS','From your idea to a cotton card.','A clear specification keeps the artwork, material and quotation together.')+'<div class="sc-journey">'+''.join('<article><span class="sc-step-dot" aria-hidden="true"></span><h3>'+a+'</h3><p>'+b+'</p></article>' for a,b in steps)+'</div>','sc-soft')
     trust=section('trust','<div class="sc-split"><div><p class="sc-eyebrow">LACQUERA / SINCE 2021</p><h2>The craft behind<br>the first impression.</h2><p>Lacquera began in 2021 with a focus on considered paper goods. Cotton letterpress brings that focus into the hand: ink adjusted by hand, each colour printed separately, and finishing chosen around the design.</p>'+button('/process/','Watch the making',True)+'</div><div class="sc-fact-grid"><article><strong>2021</strong><span>The beginning of Lacquera</span></article><article><strong>5 stocks</strong><span>Current cotton paper options</span></article><article><strong>One colour</strong><span>Printed in each letterpress pass</span></article><article><strong>Your design</strong><span>A specification prepared around your artwork</span></article></div></div>','sc-dark')
@@ -316,6 +325,7 @@ def case_pages():
      ('teal-mark','A natural green direction',['sage-impression'],'A pale and green pairing, with a quiet recessed mark on the green face. Consider paper tone and impression as a single design decision.'),
      ('rounded-contrast','Rounded contrast',['rounded-contrast-closeup'],'A close view of a navy and white card pairing. Rounded corners repeat across the identity while the text remains deliberately restrained.'),
      ('illustrated-colour','An illustrated identity',['orange-illustration-closeup'],'Orange colour and black linework give this card a distinctive graphic direction. The layout keeps the contact information separate from the illustration.')]
+    studies += [(s['id'],s['title'],s['newPhotos']+s['existingPhotos'],s['description']) for s in home_studies]
     for slug,title,pics,desc in studies:
         b='<section class="sc-product-top"><div class="sc-wrap"><nav class="sc-breadcrumbs" aria-label="Breadcrumb"><a href="/cases/">Photographed work</a><span>/</span><span>'+title+'</span></nav><h1>'+title+'</h1>'+gallery(pics)+'<div class="sc-product-intro"><p>'+desc+'</p><p class="sc-small">Photographed print references. Your own stock, artwork and finishing are confirmed separately.</p>'+button('/configure/?material=cotton','Build your own direction')+'</div></div></section>'
         b+=section('consider-the-details',head('FROM REFERENCE TO YOUR CARD','Take a detail. Make it your own.','Use the photograph to discuss the colour, composition or finishing you have in mind. We prepare the specification around your own artwork.')+finish_grid(['letterpress','foil','deboss','edge']))+sample_section()
