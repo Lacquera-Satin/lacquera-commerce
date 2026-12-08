@@ -43,6 +43,14 @@ def home_generator():
 
 
 class HomeNavigationTest(unittest.TestCase):
+    def test_sticker_image_matches_standard_menu_width_without_recropping(self):
+        css = (PUBLIC / 'site-navigation.css').read_text()
+        self.assertNotIn('width:min(1520px', css)
+        self.assertIn('#product-category-3 .compact-product-group{grid-template-columns:minmax(0,3fr) minmax(200px,1fr)}', css)
+        self.assertIn('#product-category-3 .compact-product-image img{aspect-ratio:5/4}', css)
+        self.assertIn('#product-category-3 .compact-product-image{width:min(280px,100%)}', css)
+        self.assertEqual((1160 - 36) / 4, 281)
+
     def test_regional_desktop_mobile_links_and_targets(self):
         for region in REGIONS:
             with self.subTest(region=region or 'root'):
