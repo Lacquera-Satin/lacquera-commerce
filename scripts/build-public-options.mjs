@@ -11,7 +11,8 @@ for (const product of Object.values(products)) {
 function publicOption(value) {
   if (Array.isArray(value)) return value.map(publicOption);
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value)
-    .filter(([key]) => !['note', 'reason', 'warning', 'priceNote', 'source', 'sourceFile', 'sourcePath', 'factory', 'markup'].includes(key))
+    .filter(([key, entry]) => !['note', 'reason', 'warning', 'priceNote', 'source', 'sourceFile', 'sourcePath', 'factory', 'markup'].includes(key)
+      && !(key === 'description' && typeof entry === 'string' && entry.startsWith('A pearlescent paper with a soft shimmer')))
     .map(([key, entry]) => [key, publicOption(entry)]));
   if (typeof value === 'string' && /[\u3400-\u9fff]|price-books|\.xlsx|Metal details come from|We are confirming whether/.test(value)) return '';
   return value;

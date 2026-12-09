@@ -31,7 +31,7 @@ for(const url of ['/library/thumbs/%66orest-gold-edge.jpg','/en-gb/stickers-and-
 for(const url of ['/','/library/quiet-relief.jpg','/images/selected-work/white-textured-card.jpg','/stickers-and-labels/paper/']) {
  assert.equal((await worker.fetch(new Request('https://test.invalid'+url),env,{})).status,200,url);
 }
-const originalBlob=JSON.parse(cp.execFileSync('gh',['api','repos/Lacquera-Satin/lacquera-commerce/contents/public/shop/catalog.json?ref=lacquera-satin-super-broccoli'],{encoding:'utf8',maxBuffer:8*1024*1024}));
+const originalBlob=JSON.parse(cp.execFileSync('gh',['api','repos/Lacquera-Satin/lacquera-commerce/contents/public/shop/catalog.json?ref=f2f58ca3d53d7a9e41d1d3cf853ecaab132592bc'],{encoding:'utf8',maxBuffer:8*1024*1024}));
 const original=JSON.parse(Buffer.from(originalBlob.content,'base64').toString());
 let moneyCases=0,products=0;
 for(const id of Object.keys(privatePricing.PRODUCTS)) {
@@ -86,19 +86,21 @@ try {
  }
 } finally {globalThis.fetch=nativeFetch;}
 const publicFiles=[];
-const walk=p=>{for(const entry of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,entry.name);if(entry.isDirectory()){if(f!=='public\\admin')walk(f);}else if(/\.(html|json|js|mjs|txt|xml|css)$/.test(f))publicFiles.push(f);}};
+const walk=p=>{for(const entry of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,entry.name);if(entry.isDirectory()){if(f!=='public\\admin')walk(f);}else if(/\.(html|json|js|mjs|txt|xml|css|md)$/.test(f))publicFiles.push(f);}};
 walk('public');
 const badAssets=/\/sticker-artwork\/|\/library\/(?:thumbs\/)?(?:forest-gold-edge|navy-silver-line|oval-type-study|pink-oval|silver-on-charcoal|warm-metallic-stack|white-on-white)(?:[./-]|$)|bc-laminated-example-0[1-4]|\/brands\/(?:aia|aws|bosch|bucherer|chowbus|fendi|wd-40|yamaha)(?:[./-]|$)/;
 const badRoutes=new RegExp('/(?:[a-z]{2}(?:-[a-z]{2})?/)?stickers-and-labels/(?:'+report.slugs.join('|')+')(?:/|["?#])');
 const badMetadata=/Wilde|Montericca|Sumi|Black Gold|Muted Purple Gold|Laser Silver|Generated from data\/price-books|Metal details come from our current store|We are confirming whether this price includes the NFC chip|母规则|拼版|覆膜|个工作日/;
+const normalizeProse=text=>text.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');
 for(const p of publicFiles){
  const text=read(p);assert.ok(!badAssets.test(text),p+' removed asset reference');
  assert.ok(!badRoutes.test(text),p+' retired route reference');
  assert.ok(!badMetadata.test(text),p+' internal metadata or disputed names');
  assert.ok(!/<h[234]\b[^>]*>(?:By shape|Product labels|Premium papers)<\/h[234]>/.test(text),p+' copied sticker grouping');
  const decoded=text.replace(/&#(?:x([0-9a-f]+)|(\d+));/gi,(_,hex,dec)=>String.fromCodePoint(parseInt(hex||dec,hex?16:10)))
-  .replace(/&(?:amp|quot|apos|nbsp);/g,e=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&nbsp;':' '})[e]);
- for(const prose of report.exactProse)assert.ok(!decoded.includes(prose),p+' copied prose');
+  .replace(/&(?:amp|quot|apos|nbsp|lsquo|rsquo|ldquo|rdquo);/g,e=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&nbsp;':' ','&lsquo;':"'",'&rsquo;':"'",'&ldquo;':'"','&rdquo;':'"'})[e]);
+ for(const prose of report.exactProse)assert.ok(!normalizeProse(decoded).includes(normalizeProse(prose)),p+' copied prose');
+ assert.ok(!decoded.includes('A pearlescent paper with a soft shimmer'),p+' copied option description');
 }
 const result={asset404s:report.removedAssets.length,page404s:report.removedPages.length,metadataFile404s:report.removedPublicMetadata.length,defaultPaidProducts:products,unchangedMonetaryCases:moneyCases,configuratorCases:configCases,legacyPaidSelections:2,publicFilesScanned:publicFiles.length,manualAmount:84.37,verification:'Worker routing tested with a deliberately returning-homepage ASSETS fallback; production deployment intentionally not performed.'};
 fs.writeFileSync(process.env.CLEANUP_TEST_REPORT,JSON.stringify(result,null,2));

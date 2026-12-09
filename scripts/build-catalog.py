@@ -7,13 +7,33 @@ flyers.xlsx, stickers.xlsx). Change a price in Excel, run this script, run
 scripts/build-shop.py, then rebuild public option metadata with
 node scripts/build-public-options.mjs. Source tables must remain server-side.
 """
-import json, re, sys, datetime
+import json, re, sys, datetime, html
 from pathlib import Path
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = ROOT / 'data' / 'price-books'
 OUT = ROOT / 'server' / 'private-pricing' / 'catalog.json'
+
+RETIRED_DESCRIPTION_PHRASES = (
+    'A pearlescent paper with a soft shimmer',
+    'A smooth, bright white uncoated paper with a fine feel. Not laminated or varnished.',
+    'Several stickers on one small sheet, kiss-cut so each one peels off.',
+    'Everyday sticker paper for packaging, seals, price tags and labels you can write on.',
+    'Small rectangle labels with your name and return address, perfect for holiday cards and shop mailers.',
+    'The classic three-panel brochure: an 8.5 × 11 in sheet letter-folded to about 3.7 × 8.5 in.',
+    'Flat flyers printed full colour on both sides at the price of one.',
+    'Folded menus for restaurants, cafés and takeout.',
+    'Brochures folded once down the middle to make four panels.',
+    'Round thank-you stickers to seal tissue paper, boxes and mailers.',
+)
+
+
+def public_description(value):
+    normalized = html.unescape(value).translate(str.maketrans({
+        0x2018: 0x27, 0x2019: 0x27, 0x201c: 0x22, 0x201d: 0x22,
+    }))
+    return '' if any(phrase in normalized for phrase in RETIRED_DESCRIPTION_PHRASES) else value
 
 
 def rows(book, sheet):
@@ -395,7 +415,7 @@ def build_flyers():
         p = next((p for p in papers if p['zh'] == r[1]), None)
         if p:
             p.update({'gsm': int(num(r[3])), 'us': str(r[4]), 'coated': r[6] == '是',
-                      'description': ' '.join(full.split('\n')[1:]).strip(),
+                      'description': public_description(' '.join(full.split('\n')[1:]).strip()),
                       'folds': str(r[8]), 'note': str(r[12] or '')})
     rs = rows('flyers.xlsx', '母规则 · 尺寸')
     i = find(rs, lambda r: r[0] == '编号')
@@ -433,7 +453,7 @@ def build_stickers():
         band = next((b for b, d in bands.items() if r[1] in d['materials']), None)
         materials.append({'zh': r[1], 'name': nm, 'band': band, 'rate': num(r[5]),
                           'laminate': '✓' in str(r[7]) and '不开' not in str(r[7]),
-                          'warning': str(r[8] or ''), 'description': ' '.join(en.split('\n')[1:]).strip()})
+                          'warning': str(r[8] or ''), 'description': public_description(' '.join(en.split('\n')[1:]).strip())})
     rs = rows('stickers.xlsx', '母规则 · 形状与尺寸')
     i = find(rs, lambda r: r[0] == '编号')
     sizes = []
