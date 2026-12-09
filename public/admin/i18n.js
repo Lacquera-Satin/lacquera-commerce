@@ -9,7 +9,7 @@
     quote_created:'Product quote created',private_note:'Private note',order_exported:'Order exported',orders_exported:'Orders exported',
     customer_note:'Customer note',customer_created:'Customer created',customer_updated:'Customer updated',added_to_quote:'Added to Quote',
     added_to_sample:'Added to Sample Kit',private_attachment_uploaded:'Private attachment uploaded',shared_attachment_uploaded:'Shared attachment uploaded',
-    manual_order_created:'Manual order created',legacy_stage:'Legacy workflow',
+    manual_order_created:'Manual order created',legacy_stage:'Legacy workflow',payment_link_created:'Payment link created',payment_link_sent:'Payment link sent',
     account:'Registered customer',guest:'Guest customer',proofs:'Proofs to review',shipments:'Orders to ship',chats:'Chats to answer',
     samples:'Sample kits',quotes:'Quotes',live:'Live',sandbox:'Sandbox',proofing:'Proofing',awaiting_customer:'Awaiting customer',approved:'Approved',production:'In production',awaiting_payment:'Awaiting payment',
   };

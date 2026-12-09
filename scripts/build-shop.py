@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the v42 shop pages, category hubs, guides, help, prices, checkout,
-sitemap, llms.txt and search index from public/shop/catalog.json.
+sitemap, llms.txt and search index from the private server catalog.
 
 Run after build-catalog.py:  python3 scripts/build-shop.py
 Needs Node 22 (used to run the same pricing engine as the cart).
@@ -16,7 +16,7 @@ SITE = 'https://lacqueras.com'
 TODAY = datetime.date.today().isoformat()
 V = '42'
 D = json.loads(subprocess.check_output(['node', str(ROOT / 'scripts' / 'price-dump.mjs')]))
-C = json.loads((PUB / 'shop' / 'catalog.json').read_text())
+C = json.loads((ROOT / 'server' / 'private-pricing' / 'catalog.json').read_text())
 E = html.escape
 SITE_SCHEMA = json.loads((ROOT / 'content' / 'sitewide-schema.jsonld').read_text())
 ORG = next(item for item in SITE_SCHEMA['@graph'] if item['@type'] == 'Organization')
@@ -76,6 +76,14 @@ CATS = {
     },
 }
 
+retained_sticker_paths = {
+    '/stickers-and-labels/paper/', '/stickers-and-labels/fine-paper/',
+    '/stickers-and-labels/clear-waterproof/', '/stickers-and-labels/candle-wine-labels/',
+}
+D = {pid: p for pid, p in D.items() if p['engine'] != 'sticker' or p['path'] in retained_sticker_paths}
+for category in CATS.values():
+    category['products'] = [pid for pid in category['products'] if pid in D]
+
 COPY = {
     'bc-laminated': dict(
         title='Laminated Business Cards: Matte, Gloss, Soft-Touch & Sparkle | Lacquera',
@@ -110,7 +118,7 @@ COPY = {
         desc='Metal business cards in 0.3 to 1 mm with brushed, frosted, matte or mirror surfaces. Laser engraving, etching, colour print and NFC. From 5 cards.',
         h1='Metal business cards',
         intro='Stainless metal cards decorated by laser engraving, etching or full-colour print. Four thicknesses from 0.3 mm to 1 mm, three sizes, and orders from just 5 cards.',
-        keys='metal business cards stainless steel engraved etched black gold nfc luxury',
+        keys='metal business cards stainless steel engraved etched 01 nfc luxury',
         use='Executives, VIP and membership programmes, and launches where the card is the gift.'),
     'card-laminated': dict(
         title='Laminated Cards & Postcards in 7 Sizes | Lacquera',
@@ -158,7 +166,7 @@ COPY = {
         title='Flyer Printing: 4×6 to 11×17 in on 6 Papers | Lacquera',
         desc='Flyer printing from 200 pieces on six papers, in 4×6, 5×7, 4×9, half letter, letter, legal, tabloid or custom sizes. Full colour both sides, matte, gloss or soft-touch.',
         h1='Flyers',
-        intro='Flat flyers printed full colour on both sides at the price of one. Seven standard sizes from 4 × 6 to 11 × 17 in plus custom sizes, on coated, pearl, white card or fine ultra-white paper.',
+        intro='',
         keys='flyer printing custom flyers cheap flyers letter size flyers 8.5x11 tabloid',
         use='Events, promotions, handouts, price lists and leaflets.'),
     'brochures': dict(
@@ -172,21 +180,21 @@ COPY = {
         title='Tri-Fold Brochure Printing, 8.5×11 in | Lacquera',
         desc='Tri-fold brochures printed on 8.5×11 in letter paper, folded to about 3.7×8.5 in. Six papers, matte, gloss or soft-touch, from 200 brochures.',
         h1='Tri-fold brochures',
-        intro='The classic three-panel brochure: an 8.5 × 11 in sheet letter-folded to about 3.7 × 8.5 in. 157 gsm coated paper with gloss varnish is the default.',
+        intro='',
         keys='tri fold brochure printing trifold brochures letter fold 8.5x11 three panel',
         use='Company overviews, services, clinics, tourism and real estate.'),
     'bi-fold-brochures': dict(
         title='Bi-Fold Brochure Printing: Letter, Legal & Tabloid | Lacquera',
         desc='Bi-fold (half-fold) brochures in letter, legal, tabloid or custom sizes on six papers. Folded once to four panels, from 200 brochures.',
         h1='Bi-fold brochures',
-        intro='Brochures folded once down the middle to make four panels. An 11 × 17 in tabloid sheet folds to a letter-size booklet cover.',
+        intro='',
         keys='bi fold brochure printing half fold brochure 11x17 folded to 8.5x11',
         use='Catalogues, event programmes, menus and presentation folders.'),
     'menu-printing': dict(
         title='Menu Printing for Restaurants & Cafés | Lacquera',
         desc='Restaurant menu printing: folded menus in half fold, tri-fold or Z-fold on 200 gsm matte-laminated paper. Letter, legal or tabloid, from 200 menus.',
         h1='Menu printing',
-        intro='Folded menus for restaurants, cafés and takeout. Matte lamination on 200 gsm coated paper is the default, so menus wipe clean and don’t glare under lights.',
+        intro='',
         keys='menu printing restaurant menus takeout menus cafe menu folded laminated menu',
         use='Dine-in and takeout menus, drinks lists and event menus.'),
     'wedding-programs': dict(
@@ -221,7 +229,7 @@ COPY = {
         title='Custom Paper Stickers & Kraft Labels | Lacquera',
         desc='Custom paper stickers on coated, white label, writable and kraft papers. Any shape, sizes from 18 mm to 430 mm, from 50 stickers with instant prices.',
         h1='Paper stickers',
-        intro='Everyday sticker paper for packaging, seals, price tags and labels you can write on. Six papers at one price, including light and brown kraft.',
+        intro=' Six papers at one price, including light and brown kraft.',
         keys='paper stickers kraft stickers labels custom stickers writable labels packaging',
         use='Packaging seals, product labels, price tags and jar labels.'),
     'fine-paper-stickers': dict(
@@ -233,23 +241,23 @@ COPY = {
         use='Wedding favours, candle and wine labels, gift wrap and luxury packaging.'),
     'clear-waterproof-stickers': dict(
         title='Clear & Waterproof Stickers and Labels | Lacquera',
-        desc='Clear, matte silver and white waterproof PP stickers for bottles, jars and cosmetics. Any shape and size, from 50 pieces with instant prices.',
+        desc='Clear, 07 and white waterproof PP stickers for bottles, jars and cosmetics. Any shape and size, from 50 pieces with instant prices.',
         h1='Clear & waterproof stickers',
-        intro='Plastic films that resist water and tearing: white waterproof PP, clear and matte silver. We print full colour without white ink, so on clear film light colours look see-through.',
+        intro='Plastic films that resist water and tearing: white waterproof PP, clear and 07. We print full colour without white ink, so on clear film light colours look see-through.',
         keys='clear stickers waterproof stickers transparent labels bottle labels pp labels cosmetics',
         use='Bottles, jars, cosmetics, bath products and fridge or freezer packaging.'),
     'sticker-sheets': dict(
         title='Custom Sticker Sheets, Kiss-Cut | Lacquera',
         desc='Custom kiss-cut sticker sheets in A6, 4×6, 5×7 and A5. Many designs on one sheet, coated, kraft or writable paper, from 50 sheets.',
         h1='Custom sticker sheets',
-        intro='Several stickers on one small sheet, kiss-cut so each one peels off. Choose A6, 4 × 6, 5 × 7 in or A5 sheets and mix designs on a sheet.',
+        intro=' Choose A6, 4 × 6, 5 × 7 in or A5 sheets and mix designs on a sheet.',
         keys='sticker sheets kiss cut sticker sheets custom sticker sheet planner stickers',
         use='Merch, planner stickers, kids’ packs and brand sticker sets.'),
     'return-address-labels': dict(
         title='Custom Return Address Labels | Lacquera',
         desc='Return address labels in 1×2 in with square or rounded corners on six papers, including kraft and writable. From 50 labels with instant prices.',
         h1='Return address labels',
-        intro='Small rectangle labels with your name and return address, perfect for holiday cards and shop mailers.',
+        intro='',
         keys='return address labels custom address labels holiday address stickers',
         use='Holiday cards, invitations, shop mailers and envelopes.'),
     'logo-stickers': dict(
@@ -263,7 +271,7 @@ COPY = {
         title='Thank You Stickers for Small Business Packaging | Lacquera',
         desc='Round thank-you stickers in 1 to 3 in on coated or kraft paper for packaging and mailers. From 50 stickers, instant prices.',
         h1='Thank-you stickers',
-        intro='Round thank-you stickers to seal tissue paper, boxes and mailers. 1.5 in circles on coated paper are the default.',
+        intro='',
         keys='thank you stickers small business stickers packaging seal stickers',
         use='Package seals, gift wrap and mailers.'),
     'circle-stickers': dict(
@@ -282,7 +290,7 @@ COPY = {
         use='Bottles, jars, candles, cosmetics and glass packaging.'),
     'envelope-seals': dict(
         title='Envelope Seal Stickers in Gold Flake & Washi | Lacquera',
-        desc='Envelope seal stickers on red gold-flake, washi gold-flake and gold shimmer papers. Round 1 to 2 in, from 50 seals.',
+        desc='Envelope seal stickers on 08-flake, washi gold-flake and gold shimmer papers. Round 1 to 2 in, from 50 seals.',
         h1='Envelope seals',
         intro='Round seals on gold-flake and shimmer papers for invitations and letters. Washi with gold flakes in 1.5 in is the default.',
         keys='envelope seals wedding envelope stickers gold seal stickers wax seal alternative',
@@ -352,7 +360,7 @@ def product_faq(pid, r):
             out.append(('Which paper is best?', '16pt Ice White Smooth is our best seller: bright, smooth and easy to write on. Linen and eggshell add texture, kraft gives a natural brown look, and 32pt is two sheets bonded for a very thick card.'))
         if p['line'] == 'cotton':
             out.append(('Why does each ink colour add to the price?', 'Letterpress inks are mixed by hand and every colour is printed separately on its own plate, so each extra colour is another press setup and pass.'))
-            out.append(('Can I have painted edges on every cotton paper?', 'Painted edges work on Montericca 360 and 530 gsm and Sumi 700 gsm. Wilde paper has soft edges, so it does not take painted edges or full-bleed colour.'))
+            out.append(('Can I have painted edges on every cotton paper?', 'Painted edges work on  360 and 530 gsm and  700 gsm.  paper has soft edges, so it does not take painted edges or full-bleed colour.'))
         if p['line'] == 'pvc':
             out.append(('Can you add an NFC chip?', 'Yes, on 30 mil and 33 mil cards. 33 mil cards start at 10 pieces. NFC pricing is confirmed with your proof.'))
             out.append(('What size are PVC cards?', 'Credit-card size, 85.5 × 54 mm, with rounded corners. Design your file at 88.5 × 57 mm and keep content 4 mm inside the edge.'))
@@ -370,7 +378,7 @@ def product_faq(pid, r):
             out.append(('Is the size before or after folding?', 'Sizes are the flat sheet before folding. A letter-size (8.5 × 11 in) tri-fold folds to about 3.7 × 8.5 in; a half fold makes 5.5 × 8.5 in.'))
             out.append(('Which papers can take a gate or accordion fold?', 'Gate folds and 4- or 5-panel accordions are made on 157 gsm and 200 gsm coated paper. Heavier papers are scored before folding so the fold does not crack.'))
     if e == 'sticker':
-        out.append(('Do you print white ink?', 'No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.'))
+        out.append(('Do you print white ink?', 'No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.'))
         out.append(('Does the shape change the price?', 'No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.'))
         out.append(('Can I order several designs?', 'Yes. Enter the number of designs and the quantity of each. The price uses the total across all designs, so more designs bring the unit price down.'))
     return (out + FAQ_COMMON)[:8]
@@ -388,10 +396,9 @@ MENU = [
         ('Popular sizes', [('4 × 6 in postcards', '/cards-and-postcards/postcards/?size=4x6', ''), ('5 × 7 in invitations', '/cards-and-postcards/invitations/?size=5x7', ''), ('A6 notecards', '/cards-and-postcards/thank-you-cards/?size=a6', ''), ('Postcard size guide', '/guides/postcard-sizes/', '')]),
     ], ('Invitations', '5 × 7 in on fine paper, foil optional', '/cards-and-postcards/invitations/', 'invitations')),
     ('stickers-and-labels', 'Stickers & Labels', [
-        ('Stickers', [('Logo stickers', '/stickers-and-labels/logo-stickers/', ''), ('Circle stickers', '/stickers-and-labels/circle-stickers/', ''), ('Custom sticker sheets', '/stickers-and-labels/custom-sticker-sheets/', ''), ('Thank-you stickers', '/stickers-and-labels/thank-you-stickers/', ''), ('Envelope seals', '/stickers-and-labels/envelope-seals/', '')]),
-        ('Labels', [('Return address labels', '/stickers-and-labels/return-address-labels/', ''), ('Candle & wine labels', '/stickers-and-labels/candle-wine-labels/', ''), ('Clear labels', '/stickers-and-labels/clear-labels/', ''), ('Waterproof labels', '/stickers-and-labels/waterproof-labels/', '')]),
+        ('Labels', [('Candle & wine labels', '/stickers-and-labels/candle-wine-labels/', '')]),
         ('By material', [('Paper & kraft', '/stickers-and-labels/paper/', '6 everyday papers'), ('Fine & gold-flake', '/stickers-and-labels/fine-paper/', '11 textured papers'), ('Clear & waterproof', '/stickers-and-labels/clear-waterproof/', 'PP, clear, silver'), ('Sticker material guide', '/guides/sticker-materials/', '')]),
-    ], ('Custom sticker sheets', 'Kiss-cut, many designs per sheet', '/stickers-and-labels/custom-sticker-sheets/', 'sticker-sheets')),
+    ], None),
     ('flyers-and-brochures', 'Flyers & Brochures', [
         ('Flyers', [('Flyers', '/flyers-and-brochures/flyers/', '4×6 to 11×17 in'), ('Rack cards', '/flyers-and-brochures/rack-cards/', '4×9 in'), ('Real estate flyers', '/flyers-and-brochures/real-estate-flyers/', ''), ('Fine paper flyers', '/flyers-and-brochures/fine-paper-flyers/', '')]),
         ('Brochures', [('All brochures & folds', '/flyers-and-brochures/brochures/', '6 folds'), ('Tri-fold brochures', '/flyers-and-brochures/tri-fold-brochures/', ''), ('Bi-fold brochures', '/flyers-and-brochures/bi-fold-brochures/', ''), ('Menus', '/flyers-and-brochures/menu-printing/', ''), ('Wedding programs', '/flyers-and-brochures/wedding-programs/', '')]),
@@ -464,9 +471,10 @@ def header():
             f'<div class="lqx-col"><h3>{E(h)}</h3><ul>' + ''.join(
                 f'<li><a href="{u}">{E(t)}{f"<small>{E(s)}</small>" if s else ""}</a></li>' for t, u, s in items) + '</ul></div>'
             for h, items in cols)
+        featurehtml = '' if feat is None else (f'<a class="lqx-feature" href="{feat[2]}"><b>{E(feat[0])}</b><span>{E(feat[1])}</span><img src="{img(feat[3])}" alt="{E(image_alt(feat[3])) if feat[3] in D else ""}" loading="lazy" width="600" height="450"></a>')
         cats += (f'<li><button class="lqx-cat" aria-expanded="false" aria-controls="lqx-p-{key}">{E(label)}{CHEV}</button>'
                  f'<div class="lqx-panel" id="lqx-p-{key}" hidden><div class="lqx-panel-in"><a class="lqx-all" href="/{key}/">All {E(label.lower())} &rarr;</a>{colhtml}'
-                 f'<a class="lqx-feature" href="{feat[2]}"><b>{E(feat[0])}</b><span>{E(feat[1])}</span><img src="{img(feat[3])}" alt="{E(image_alt(feat[3])) if feat[3] in D else ""}" loading="lazy" width="600" height="450"></a></div></div></li>')
+                 f'{featurehtml}</div></div></li>')
     cats += ''.join(f'<li><a class="lqx-cat" href="{u}">{E(t)}</a></li>' for t, u in LINKS)
     drawer = ''.join(f'<details><summary>{E(label)}</summary><a href="/{key}/">All {E(label.lower())}</a>' + ''.join(
         f'<h4>{E(h)}</h4>' + ''.join(f'<a href="{u}">{E(t)}</a>' for t, u, s in items) for h, items in cols) + '</details>'
@@ -484,7 +492,7 @@ def header():
 
 def footer():
     cols = [('Business cards', [(t, u) for t, u, s in MENU[0][2][0][1]]),
-            ('Cards & stickers', [('Postcards', '/cards-and-postcards/postcards/'), ('Invitations', '/cards-and-postcards/invitations/'), ('Thank-you cards', '/cards-and-postcards/thank-you-cards/'), ('Logo stickers', '/stickers-and-labels/logo-stickers/'), ('Labels', '/stickers-and-labels/')]),
+            ('Cards & stickers', [('Postcards', '/cards-and-postcards/postcards/'), ('Invitations', '/cards-and-postcards/invitations/'), ('Thank-you cards', '/cards-and-postcards/thank-you-cards/'), ('Labels', '/stickers-and-labels/')]),
             ('Flyers & brochures', [('Flyers', '/flyers-and-brochures/flyers/'), ('Tri-fold brochures', '/flyers-and-brochures/tri-fold-brochures/'), ('Menus', '/flyers-and-brochures/menu-printing/'), ('Rack cards', '/flyers-and-brochures/rack-cards/'), ('All prices', '/prices/')]),
             ('Sleeves & invitations', [('Card sleeves', '/sleeves-envelopes-invitations/card-sleeves/'), ('Custom envelopes', '/sleeves-envelopes-invitations/custom-envelopes/'), ('Invitation suites', '/sleeves-envelopes-invitations/invitation-suites/'), ('Gift card sleeves', '/sleeves-envelopes-invitations/gift-card-sleeves/')]),
             ('Help', [('Help & FAQ', '/help/'), ('Frequently asked questions', '/faq/'), ('Journal', '/blog/'),
@@ -690,7 +698,7 @@ def category_page(key):
                 ('Laminated or fine paper?', 'Laminated cards are bright and photo-friendly with matte, gloss, sparkle or soft-touch film. Fine paper cards are uncoated and take a pen, ideal for invitations and notes.')]
     elif key == 'stickers-and-labels':
         faqs = [('How are stickers priced?', 'By area, material band and the total quantity across all your designs. Every shape costs the same. A 2 in circle on coated paper costs $18.06 for 100.'),
-                ('Are your stickers vinyl?', 'No. We use coated and fine papers and PP plastic film. White waterproof PP resists water and tearing; clear and matte silver are thin films printed without white ink.')]
+                ('Are your stickers vinyl?', 'No. We use coated and fine papers and PP plastic film. White waterproof PP resists water and tearing; clear and 07 are thin films printed without white ink.')]
     elif key == 'sleeves-envelopes-invitations':
         faqs = [('How are these products priced?', 'Every sleeve, envelope and invitation suite is priced at proof / 校样时报价 after we confirm the dimensions, materials, quantity and finishing.'),
                 ('Can you make custom shapes?', 'Yes. Custom shapes, arched notches, liners, embossing, foil and optional ribbon closures are reviewed with the proof.')]
@@ -783,11 +791,11 @@ def build_guides():
     # 5 sticker materials
     mat_rows = [[E(m['name']), E(C['stickers']['bands'][m['band']]['name']), f'${C["stickers"]["bands"][m["band"]]["rate"]:g}/m² base', 'Yes (priced at proof)' if m['laminate'] else 'No', E(m['warning'] or m['description'] or '')] for m in C['stickers']['materials']]
     guide('sticker-materials', 'Sticker Material Guide: Paper, Kraft, Textured, Clear & Waterproof | Lacquera',
-          'Compare 20 sticker materials: coated paper, kraft, writable, textured cotton and linen, gold-flake, white waterproof PP, clear and matte silver. Prices and when to use each.',
+          'Compare 20 sticker materials: coated paper, kraft, writable, textured cotton and linen, gold-flake, white waterproof PP, clear and 07. Prices and when to use each.',
           'Sticker material guide', 'For packaging and logo stickers, <strong>157 gsm coated paper</strong> is the everyday choice. Use <strong>white waterproof PP</strong> for anything that gets wet, <strong>clear film</strong> for a no-label look on glass, and textured or gold-flake papers for weddings and gifts.',
           [('All materials', simple_table(['Material', 'Price band', 'Rate', 'Lamination', 'Notes'], mat_rows)),
            ('Things to know', '<p>We print full colour without white ink, so on clear, silver and kraft materials light colours look see-through or darker. Stickers are laser cut, so very light materials can show a faint warm edge. Every shape costs the same: price depends on the size of the bounding box.</p>')],
-          [('Which sticker material is waterproof?', 'White Waterproof (PP) is a thick plastic film that resists water and tearing. Clear and matte silver are plastic films too.'),
+          [('Which sticker material is waterproof?', 'White Waterproof (PP) is a thick plastic film that resists water and tearing. Clear and 07 are plastic films too.'),
            ('Can I write on stickers?', 'Yes, on Writable (uncoated) paper and on kraft papers.')], 'clear-waterproof-stickers')
     # 6 letterpress
     guide('letterpress-business-cards', 'What Are Letterpress Business Cards? Cotton, Ink & Deboss | Lacquera',

@@ -1,6 +1,7 @@
 import {inspectPayPalOrder} from './shop';
 import {uploadArtwork,mediaLibrary,artworkTransfer,uploadCheckoutArtwork,checkoutArtwork} from './artwork';
-import {sendInboxEmail} from './inbox-email';
+import {sendInboxEmail,inboxStatus} from './inbox-email';
+import {channelSQL,messageChannel} from './message-channel';
 import {smtpSettings} from './smtp';
 import {fourPxBinding,saveFourPx,estimateFreight,fourPxEvents,NoFourPxTracking} from './four-px';
 import {paymentLog} from './payment-log';
@@ -106,9 +107,13 @@ export async function handleStudio(request:Request,env:Env,user:{email:string;ro
      }
      const data=await body(request);
      if(data.threadId!==t.id)throw new ApiError(409,'This conversation changed. Reopen the product quote.');
-     const record=await createProductQuote(db,t.id,data.id,data.sel,data.amount);
-     return json({url:url.origin+'/checkout/#product-quote='+record.token,threadId:t.id,expires:record.expires},201);
-   } catch(error) {if(error instanceof ProductQuoteError)throw new ApiError(400,error.message);throw error;}
+     const record=await createProductQuote(db,t.id,data.id,data.sel,data.amount,data.clientId);
+     if(data.clientId!==undefined)await db.prepare(`INSERT OR IGNORE INTO admin_audit(thread_id,customer_email,operator,action,private_note,attachments,created_at,request_id)
+       VALUES(?,?,?,'payment_link_created',?,?,?,?)`).bind(t.id,t.email.toLowerCase(),user!.email,
+         JSON.stringify({product:record.id,sel:record.sel,cents:record.cents}),
+         JSON.stringify([{url:'/checkout/#product-quote='+record.token,name:'Payment link'}]),record.created,'payment-link:'+t.id+':'+data.clientId).run();
+     return json({url:url.origin+'/checkout/#product-quote='+record.token,threadId:t.id,expires:record.expires,cents:record.cents},201);
+   } catch(error) {if(error instanceof ProductQuoteError)throw new ApiError(error.status,error.message);throw error;}
  }
  if(path==='admin/pvc-quote'&&request.method==='POST'){
    const data=await body(request);
@@ -170,15 +175,38 @@ export async function handleStudio(request:Request,env:Env,user:{email:string;ro
  if(path==='admin/threads'&&request.method==='GET'){
    const q=(url.searchParams.get('q')||'').slice(0,100),status=url.searchParams.get('status')||'open',before=Number(url.searchParams.get('before')||Number.MAX_SAFE_INTEGER),beforeId=url.searchParams.get('beforeId')||'~';
    const unreadOnly=url.searchParams.get('unread')==='1';
-   const rows=await db.prepare("SELECT t.*,(SELECT body FROM chat_messages m WHERE m.thread_id=t.id ORDER BY m.id DESC LIMIT 1) last_message,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id) unread FROM chat_threads t WHERE (?='all' OR status=?) AND (?='' OR instr(lower(name||' '||email||' '||subject),lower(?))>0) AND (?=0 OR EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id)) AND (updated_at<? OR (updated_at=? AND id<?)) ORDER BY updated_at DESC,id DESC LIMIT 50").bind(status,status,q,q,unreadOnly?1:0,before,before,beforeId).all();
-   const totals=await db.prepare("SELECT count(*) total,sum(CASE WHEN status='open' THEN 1 ELSE 0 END) open,(SELECT count(*) FROM chat_messages m JOIN chat_threads c ON c.id=m.thread_id WHERE m.sender='visitor' AND m.id>c.admin_seen_id) unread FROM chat_threads").first();return json({threads:rows.results,totals});
+   const channel=url.searchParams.get('channel')||'all';
+   if(!['all','chat','email','unknown'].includes(channel)||!['open','closed','all'].includes(status)||!Number.isSafeInteger(before)||before<0)throw new ApiError(400,'Invalid conversation filter.');
+   const source=`WITH records AS (SELECT t.*,${channelSQL()} channel FROM chat_threads t)`;
+   const rows=await db.prepare(source+" SELECT t.*,(SELECT body FROM chat_messages m WHERE m.thread_id=t.id ORDER BY m.id DESC LIMIT 1) last_message,(SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id) unread FROM records t WHERE (?='all' OR channel=?) AND (?='all' OR status=?) AND (?='' OR instr(lower(name||' '||email||' '||subject),lower(?))>0) AND (?=0 OR EXISTS (SELECT 1 FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id)) AND (updated_at<? OR (updated_at=? AND id<?)) ORDER BY updated_at DESC,id DESC LIMIT 50").bind(channel,channel,status,status,q,q,unreadOnly?1:0,before,before,beforeId).all();
+   const totals=await db.prepare(source+` SELECT count(*) total,coalesce(sum(CASE WHEN status='open' THEN 1 ELSE 0 END),0) open,
+     coalesce(sum((SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id)),0) unread
+     FROM records t WHERE (?='all' OR channel=?) AND (?='' OR instr(lower(name||' '||email||' '||subject),lower(?))>0)`).bind(channel,channel,q,q).first();
+   const channels=await db.prepare(source+` SELECT channel,count(*) total,coalesce(sum((SELECT count(*) FROM chat_messages m WHERE m.thread_id=t.id AND m.sender='visitor' AND m.id>t.admin_seen_id)),0) unread FROM records t GROUP BY channel`).all();
+   return json({threads:rows.results,totals,channels:channels.results});
  }
+ if(path==='admin/email-status'&&request.method==='GET')return inboxStatus(env);
  if(path==='admin/compose-email' && request.method==='POST')return sendInboxEmail(env,await body(request,11250000));
  const adminMatch=path.match(/^admin\/threads\/([\w-]+)(?:\/(messages|read|status))?$/);
  if(adminMatch){const t=await thread(db,adminMatch[1]),action=adminMatch[2];
-   if(request.method==='GET'&&!action){const rows=await db.prepare('SELECT id,sender,body,created_at FROM chat_messages WHERE thread_id=? ORDER BY id LIMIT 500').bind(t.id).all();return json({thread:t,messages:rows.results});}
-   if(request.method==='POST'&&action==='messages'&&t.visitor_id==='email-inbox')return sendInboxEmail(env,await body(request,11250000),t);
-   if(request.method==='POST'&&action==='messages')return await addMessage(request,db,t,'studio');
+   const channel=await messageChannel(db,t.id),expected=url.searchParams.get('channel');
+   if(expected&&expected!==channel)throw new ApiError(409,'This conversation belongs to a different channel.');
+   if(request.method==='GET'&&!action){const rows=await db.prepare('SELECT id,sender,body,created_at FROM chat_messages WHERE thread_id=? ORDER BY id LIMIT 500').bind(t.id).all();return json({thread:{...t,channel},messages:rows.results});}
+   if(request.method==='POST'&&action==='messages'){
+     if(channel!=='chat'&&channel!=='email')throw new ApiError(409,'The conversation channel is unknown. Sending is disabled.');
+     const data=await body(request.clone(),channel==='email'?11250000:16000);
+     const response=channel==='email'?await sendInboxEmail(env,data,t):await addMessage(request,db,t,'studio');
+     if(response.ok&&typeof data.message==='string'){
+       const match=data.message.trim().match(/^https?:\/\/[^/\s]+\/checkout\/#product-quote=([a-f0-9]{64})$/);
+       if(match&&new URL(data.message.trim()).origin===url.origin){
+         const quote=await getProductQuote(db,match[1]);
+         if(quote?.threadId===t.id)await db.prepare(`INSERT OR IGNORE INTO admin_audit(thread_id,customer_email,operator,action,attachments,created_at,request_id)
+           VALUES(?,?,?,'payment_link_sent',?,?,?)`).bind(t.id,t.email.toLowerCase(),user!.email,
+             JSON.stringify([{url:'/checkout/#product-quote='+match[1],name:'Payment link'}]),Date.now(),'payment-link-sent:'+t.id+':'+data.clientId).run();
+       }
+     }
+     return response;
+   }
    if(request.method==='POST'&&action==='read'){const b=await body(request),id=Number(b.id);if(!Number.isSafeInteger(id)||id<0)throw new ApiError(400,'Invalid message.');await db.prepare('UPDATE chat_threads SET admin_seen_id=max(admin_seen_id,?) WHERE id=?').bind(id,t.id).run();return json({ok:true});}
    if(request.method==='POST'&&action==='status'){const b=await body(request);if(!['open','closed'].includes(String(b.status)))throw new ApiError(400,'Invalid status.');await db.prepare('UPDATE chat_threads SET status=?,updated_at=? WHERE id=?').bind(b.status,Date.now(),t.id).run();return json({ok:true});}
  }

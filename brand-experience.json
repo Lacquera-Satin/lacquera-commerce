@@ -1,38 +1,5 @@
 {
   "heading": "Selected brand experience",
   "scope": "Selected brands from projects our team has contributed to, including work before Lacquera.",
-  "brands": [
-    {
-      "name": "AIA",
-      "image": "/brands/aia.svg"
-    },
-    {
-      "name": "Bucherer",
-      "image": "/brands/bucherer.png"
-    },
-    {
-      "name": "WD-40",
-      "image": "/brands/wd-40.svg"
-    },
-    {
-      "name": "Yamaha",
-      "image": "/brands/yamaha.svg"
-    },
-    {
-      "name": "AWS",
-      "image": "/brands/aws.svg"
-    },
-    {
-      "name": "Chowbus",
-      "image": "/brands/chowbus.png"
-    },
-    {
-      "name": "Bosch",
-      "image": "/brands/bosch.svg"
-    },
-    {
-      "name": "Fendi",
-      "image": "/brands/fendi.svg"
-    }
-  ]
+  "brands": []
 }

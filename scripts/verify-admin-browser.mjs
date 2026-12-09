@@ -8,8 +8,11 @@ import {nodeTestBundle} from './node-test-bundle.mjs';
 
 const bundled=await nodeTestBundle('server/studio.ts');
 const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
+const pricingBundle=await nodeTestBundle('server/public-pricing.ts'),shopBundle=await nodeTestBundle('server/shop.ts');
+const {handlePublicPricing}=await import('data:text/javascript;base64,'+Buffer.from(pricingBundle.outputFiles[0].contents).toString('base64'));
+const {handleShop}=await import('data:text/javascript;base64,'+Buffer.from(shopBundle.outputFiles[0].contents).toString('base64'));
 const sql=new DatabaseSync(':memory:');
-for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql','0045_customer_accounts.sql','0050_admin_order_notes.sql','0051_studio_workflows.sql'])sql.exec(await readFile(`migrations/${name}`,'utf8'));
+for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql','0045_customer_accounts.sql','0048_checkout_requests.sql','0050_admin_order_notes.sql','0051_studio_workflows.sql'])sql.exec(await readFile(`migrations/${name}`,'utf8'));
 const DB={
   prepare(query){let args=[];return{bind(...values){args=values.map(v=>v instanceof ArrayBuffer?new Uint8Array(v):v);return this;},async first(column){const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return{results:sql.prepare(query).all(...args)};},async run(){return{meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
   async batch(statements){sql.exec('BEGIN');try{const rows=[];for(const s of statements)rows.push(await s.run());sql.exec('COMMIT');return rows;}catch(e){sql.exec('ROLLBACK');throw e;}},
@@ -22,7 +25,18 @@ for(let i=0;i<6;i++){
   sql.prepare("INSERT INTO shop_orders(order_no,thread_id,email,name,country,items,subtotal,shipping,total,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,'awaiting_proof',?,?)").run('LQ-261208-TEST0'+i,thread,i?`local${i}@example.invalid`:customerEmail,'Local test customer '+i,'GB',JSON.stringify([{id:'paper-stickers',sel:{qty:100,material:'Coated paper',shape:'round',size:'2 × 2 in'},total:20.23}]),20.23,13.39,33.62,now,now);
   sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) VALUES(?,'visitor','Please keep the original customer message in English.',?,?)").run(thread,now,thread);
 }
-let role='admin',signedIn=true,setup=false;
+sql.prepare("INSERT INTO chat_visitors VALUES('email-inbox','email-inbox',?)").run(now);
+sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,status,created_at,updated_at,request_key) VALUES('channel-mail-fixture','email-inbox','Email customer','email@example.invalid','Local inbound mail','open',?,?,'channel-mail-fixture')").run(now,now);
+sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) VALUES('channel-mail-fixture','visitor','Local inbound email body.',?,'local-email-message')").run(now);
+sql.prepare("INSERT INTO chat_visitors VALUES('unverified-source','unverified',?)").run(now);
+sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,status,created_at,updated_at,request_key) VALUES('mail-unknown-fixture','unverified-source','Unknown source','','Unclassified record','open',?,?,'mail-unknown-fixture')").run(now,now);
+let role='admin',signedIn=true,setup=false,mailFailure=false,mailRequests=0,paypalAmount;
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async(url,init)=>{
+  if(String(url).endsWith('/v1/oauth2/token'))return Response.json({access_token:'local-paypal'});
+  if(String(url).endsWith('/v2/checkout/orders')){paypalAmount=JSON.parse(init.body).purchase_units[0].amount.value;return Response.json({id:'LOCAL-PAYMENT',links:[{rel:'payer-action',href:'https://www.sandbox.paypal.com/checkoutnow?token=LOCAL-PAYMENT'}]});}
+  assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
+};
 const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml'};
 const root=path.resolve('public');
 const server=http.createServer(async(req,res)=>{
@@ -30,10 +44,18 @@ const server=http.createServer(async(req,res)=>{
     const url=new URL(req.url,'http://127.0.0.1'),origin='http://127.0.0.1:'+server.address().port;
     if(url.pathname==='/api/studio/auth'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({admin:signedIn,signedIn,email:customerEmail,role,setupRequired:setup}));return;}
     if(['/api/studio/login','/api/studio/setup'].includes(url.pathname)){res.statusCode=401;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'The email or password is incorrect.'}));return;}
+    if(url.pathname.startsWith('/api/shop/')){
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);const body=Buffer.concat(chunks);
+      const request=new Request(origin+req.url,{method:req.method,headers:req.headers,body:body.length?body:undefined});
+      const paymentOrigin='https://studio.example.invalid';
+      const shopRequest=new Request(paymentOrigin+req.url,{method:req.method,headers:{...req.headers,origin:paymentOrigin},body:body.length?body:undefined});
+      const response=await handlePublicPricing(request)||await handleShop(shopRequest,{DB,PAYPAL_ENABLED:'true',PAYPAL_ENV:'sandbox',PAYPAL_RETURN_ORIGIN:paymentOrigin,PAYPAL_CLIENT_ID:'local-only',PAYPAL_CLIENT_SECRET:'local-only'});
+      res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));return;
+    }
     if(url.pathname.startsWith('/api/studio/')){
       const chunks=[];for await(const chunk of req)chunks.push(chunk);
       const body=Buffer.concat(chunks);
-      const response=await handleStudio(new Request(origin+req.url,{method:req.method,headers:req.headers,body:body.length?body:undefined}),{DB},signedIn?{email:customerEmail,role}:null);
+      const response=await handleStudio(new Request(origin+req.url,{method:req.method,headers:req.headers,body:body.length?body:undefined}),{DB,RESEND_API_KEY:'fake-local-only'},signedIn?{email:customerEmail,role}:null);
       res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));return;
     }
     let name=decodeURIComponent(url.pathname);if(name.endsWith('/'))name+='index.html';
@@ -82,11 +104,66 @@ try{
   await page.locator('.panel-reply textarea').fill('Private local note');await page.getByRole('button',{name:'Save as private note',exact:true}).click();
   await page.waitForFunction(()=>document.querySelector('.panel-message.private')?.textContent.includes('Private local note'));
   await page.screenshot({path:path.join(output,'messages-en.png'),fullPage:true});
+  assert.equal(await page.locator('h1').textContent(),'Website chats');
+  assert.equal(await page.locator('.panel-thread').count(),6);assert.ok(!(await page.locator('.panel-thread-list').textContent()).includes('Local inbound mail'));
+  await page.screenshot({path:path.join(output,'chats-en.png'),fullPage:true});
+  await page.getByRole('button',{name:'Send payment link',exact:true}).click();
+  await page.locator('.panel-payment-dialog>select').selectOption('bc-pvc');
+  const quoteFrame=page.frameLocator('.panel-quote-frame'),quoteForm=quoteFrame.locator('form:has(input[name=amount])');
+  await quoteFrame.getByText('Thickness',{exact:true}).waitFor();await quoteForm.locator('button[type=submit]').waitFor();await quoteForm.locator('input[name=amount]').fill('84.37');
+  await quoteForm.locator('button[type=submit]').click();await page.waitForSelector('.panel-payment-result a');
+  assert.ok((await page.locator('.panel-payment-result').textContent()).includes('84.37'));
+  await page.screenshot({path:path.join(output,'payment-link-en.png'),fullPage:true});
+  await page.locator('.panel-payment-dialog>.panel-actions button.primary').click();await page.waitForSelector('.panel-message.outgoing a[href*="product-quote="]');
+  const quoteURL=await page.locator('.panel-message.outgoing a[href*="product-quote="]').last().getAttribute('href');
+  assert.ok(sql.prepare('SELECT body FROM chat_messages WHERE thread_id=? AND body=?').get('local-thread-0',quoteURL));
+  assert.equal(sql.prepare("SELECT count(*) n FROM admin_audit WHERE action='payment_link_sent' AND thread_id='local-thread-0'").get().n,1);
+  const quoteToken=new URL(quoteURL).hash.split('=')[1],offerResponse=await page.request.post(origin+'/api/studio/product-quote',{headers:{origin},data:{token:quoteToken}});
+  assert.equal(offerResponse.status(),200);const savedOffer=await offerResponse.json();
+  const checkout=await page.request.post(origin+'/api/shop/order',{headers:{origin},data:{customer:{email:'local-pay@example.invalid',name:'Local payment customer',country:'US',address:'Local street',city:'Local city',postcode:'12345',artwork:'later'},items:[{id:savedOffer.id,sel:savedOffer.sel,productQuoteToken:quoteToken}],clientId:crypto.randomUUID(),mode:'pay',provider:'paypal',expectedShipping:0,expectedTotal:84.37}});
+  assert.equal(checkout.status(),201,await checkout.text());assert.equal(paypalAmount,'84.37');
+  assert.equal(mailRequests,0);
+  await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-reply');
+  assert.equal(await page.locator('h1').textContent(),'Email inbox');assert.equal(await page.locator('.panel-thread').count(),1);
+  assert.ok((await page.locator('.panel-email-status').textContent()).includes('Inbound email received'));
+  assert.ok(!(await page.locator('.panel-email-status').textContent()).includes('not connected'));
+  await page.screenshot({path:path.join(output,'emails-en.png'),fullPage:true});
+  await page.locator('.panel-reply textarea').fill('Local email-only response.');
+  mailFailure=true;await page.locator('.panel-reply button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#panel-status').textContent.includes('not accepted'));
+  assert.equal(await page.locator('.panel-reply textarea').inputValue(),'Local email-only response.');
+  mailFailure=false;await page.locator('.panel-reply button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('.panel-message.outgoing')?.textContent.includes('Local email-only response.'));
+  assert.equal(mailRequests,2);
+  await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
+  await page.locator('.panel-thread-search input').fill('customer 5');await page.waitForFunction(()=>document.querySelectorAll('.panel-thread').length===1);
+  await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-reply');assert.equal(await page.locator('.panel-thread-search input').inputValue(),'');
+  await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');assert.equal(await page.locator('.panel-thread-search input').inputValue(),'customer 5');
+  const chatTotal=(await (await page.request.get(origin+'/api/studio/admin/threads?channel=chat&status=all')).json()).totals.total;
+  await page.locator('.panel-thread-search input').fill('');await page.waitForFunction(count=>document.querySelectorAll('.panel-thread').length===count,chatTotal);
+  await page.goto(origin+'/admin/#messages/mail-unknown-fixture');await page.waitForFunction(()=>document.querySelector('h1')?.textContent==='Unclassified conversations');
+  assert.equal(await page.locator('.panel-reply').count(),0);assert.ok((await page.locator('#panel-content').textContent()).includes('Unclassified record'));
+  await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
   assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE body='Private local note'").get().n,0);
   await page.locator('#panel-language').selectOption('zh-CN');await page.waitForSelector('.panel-reply');
-  assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');assert.equal(await page.locator('h1').textContent(),'消息中心');
+  assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');assert.equal(await page.locator('h1').textContent(),'网站聊天');
   assert.ok((await page.locator('.panel-message-list').textContent()).includes('Please keep the original customer message in English.'));
   await page.screenshot({path:path.join(output,'messages-zh.png'),fullPage:true});
+  await page.screenshot({path:path.join(output,'chats-zh.png'),fullPage:true});
+  await page.getByRole('button',{name:'发送付款链接',exact:true}).click();await page.locator('.panel-payment-dialog>select').selectOption('bc-pvc');
+  await quoteFrame.locator('form:has(input[name=amount]) input[name=amount]').fill('92.50');
+  await quoteFrame.locator('form:has(input[name=amount]) button[type=submit]').click();await page.waitForSelector('.panel-payment-result a');
+  const controlText=await quoteFrame.locator('#lqx-config').textContent();
+  assert.ok(controlText.includes('厚度'),controlText);assert.ok(controlText.includes('磨砂'),controlText);
+  assert.equal(await quoteFrame.locator('form:has(input[name=amount]) button[type=submit]').evaluate(button=>getComputedStyle(button).backgroundColor),'rgb(18, 33, 63)');
+  await page.screenshot({path:path.join(output,'payment-link-zh.png'),fullPage:true});await page.locator('.panel-payment-dialog>.panel-actions button').first().click();
+  await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-email-status');await page.waitForSelector('.panel-reply');
+  assert.equal(await page.locator('h1').textContent(),'邮件收件箱');await page.screenshot({path:path.join(output,'emails-zh.png'),fullPage:true});
+  await page.setViewportSize({width:390,height:900});await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
+  await page.getByRole('button',{name:'发送付款链接',exact:true}).click();await page.locator('.panel-payment-dialog>select').selectOption('bc-pvc');
+  await quoteFrame.locator('form:has(input[name=amount]) input[name=amount]').fill('12.34');
+  await quoteFrame.locator('form:has(input[name=amount]) button[type=submit]').click();await page.waitForSelector('.panel-payment-result a');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  await page.screenshot({path:path.join(output,'payment-link-mobile.png'),fullPage:true});await page.locator('.panel-payment-dialog>.panel-actions button').first().click();
+  await page.setViewportSize({width:1440,height:1000});
   for(const [route,selector,file] of [['orders','.panel-summary','orders-zh.png'],['orders/LQ-261208-TEST00','.panel-status-cards','order-detail-zh.png'],['customers','.panel-customer-columns','customers-zh.png']]){
     await page.goto(origin+'/admin/#'+route);await page.waitForSelector(selector);if(route==='customers'){await page.locator('.panel-table tbody a').first().click();await page.waitForSelector('.panel-customer-title');}
     await page.screenshot({path:path.join(output,file),fullPage:true});
@@ -110,7 +187,7 @@ try{
   assert.equal(await page.locator('.panel-heading button').first().isDisabled(),true);
   for(const width of [390,768,1024]){
     await page.setViewportSize({width,height:900});
-    for(const route of ['orders','orders/LQ-261208-TEST00','customers','messages/local-thread-0']){
+    for(const route of ['orders','orders/LQ-261208-TEST00','customers','chats/local-thread-0','emails/channel-mail-fixture']){
       await page.goto(origin+'/admin/#'+route);await page.locator('.panel-heading').waitFor();
       await page.waitForSelector('#panel-content[aria-busy=false]');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),`${route} overflows at ${width}px`);
@@ -128,4 +205,4 @@ try{
   assert.deepEqual(errors,[]);
   console.log('Mock signed-in four-screen, status confirmation, private note, EN/zh-CN, unchanged customer messages, legacy settings, readonly and login browser checks passed.');
   console.log('Screenshots:',output);
-}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));sql.close();}
+}finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));sql.close();globalThis.fetch=originalFetch;}

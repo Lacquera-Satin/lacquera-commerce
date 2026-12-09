@@ -8,9 +8,9 @@ import {nodeTestBundle} from './node-test-bundle.mjs';
 const bundled=await nodeTestBundle('server/studio.ts');
 const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
 const sql=new DatabaseSync(':memory:');
-sql.exec(await readFile('migrations/0001_chat.sql','utf8'));
+for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql'])sql.exec(await readFile('migrations/'+name,'utf8'));
 const DB={
- prepare(query){let args=[];return {bind(...values){args=values;return this;},async first(){return sql.prepare(query).get(...args)||null;},async all(){return {results:sql.prepare(query).all(...args)};},async run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
+ prepare(query){let args=[];return {bind(...values){args=values;return this;},async first(column){const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return {results:sql.prepare(query).all(...args)};},async run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
  async batch(statements){sql.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.run());sql.exec('COMMIT');return results;}catch(error){sql.exec('ROLLBACK');throw error;}}
 };
 const sent=[],accepted=new Map();let fail=false;

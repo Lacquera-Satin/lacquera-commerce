@@ -1,226 +1,226 @@
 {
- "1": {
-  "name": "Cotton cardstock business cards",
-  "titles": {
-   "us": "Custom Cotton Business Cards, 300–700 gsm | Lacquera",
-   "gb": "Custom Cotton Business Cards UK, 300–700 gsm | Lacquera",
-   "au": "Custom Cotton Business Cards Australia | Lacquera",
-   "ca": "Custom Cotton Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite en coton sur mesure, 300–700 g/m² | Lacquera"
+  "1": {
+    "name": "Cotton cardstock business cards",
+    "titles": {
+      "us": "Custom Cotton Business Cards, 300–700 gsm | Lacquera",
+      "gb": "Custom Cotton Business Cards UK, 300–700 gsm | Lacquera",
+      "au": "Custom Cotton Business Cards Australia | Lacquera",
+      "ca": "Custom Cotton Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite en coton sur mesure, 300–700 g/m² | Lacquera"
+    },
+    "sum_en": "Lacquera prints custom business cards on cotton cardstock from 300 to 700 gsm, in five stocks made for letterpress, foil and deboss.",
+    "sum_fr": "Lacquera imprime des cartes de visite sur mesure en papier coton de 300 à 700 g/m², avec cinq papiers adaptés à l’impression typographique, à la dorure et au gaufrage.",
+    "meta_en": "Custom cotton cardstock business cards in five stocks from 300 to 700 gsm. Letterpress, foil, deboss and painted edges. Free sample kit.",
+    "meta_fr": "Cartes de visite sur mesure en papier coton, cinq papiers de 300 à 700 g/m². Typographie, dorure, gaufrage, tranche colorée. Kit gratuit."
   },
-  "sum_en": "Lacquera prints custom business cards on cotton cardstock from 300 to 700 gsm, in five stocks made for letterpress, foil and deboss.",
-  "sum_fr": "Lacquera imprime des cartes de visite sur mesure en papier coton de 300 à 700 g/m², avec cinq papiers adaptés à l’impression typographique, à la dorure et au gaufrage.",
-  "meta_en": "Custom cotton cardstock business cards in five stocks from 300 to 700 gsm. Letterpress, foil, deboss and painted edges. Free sample kit.",
-  "meta_fr": "Cartes de visite sur mesure en papier coton, cinq papiers de 300 à 700 g/m². Typographie, dorure, gaufrage, tranche colorée. Kit gratuit."
- },
- "2": {
-  "name": "Letterpress business cards",
-  "titles": {
-   "us": "Letterpress Business Cards on Cotton | Lacquera",
-   "gb": "Letterpress Business Cards UK on Cotton | Lacquera",
-   "au": "Letterpress Business Cards Australia | Lacquera",
-   "ca": "Letterpress Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite en impression typographique | Lacquera"
+  "2": {
+    "name": "Letterpress business cards",
+    "titles": {
+      "us": "Letterpress Business Cards on Cotton | Lacquera",
+      "gb": "Letterpress Business Cards UK on Cotton | Lacquera",
+      "au": "Letterpress Business Cards Australia | Lacquera",
+      "ca": "Letterpress Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite en impression typographique | Lacquera"
+    },
+    "sum_en": "Each Lacquera letterpress colour is mixed by hand and printed in its own pass, leaving a recessed impression in cotton paper.",
+    "sum_fr": "Chaque couleur d’impression typographique Lacquera est mélangée à la main et imprimée en un passage distinct, laissant une empreinte en creux dans le papier coton.",
+    "meta_en": "Hand-mixed ink, one colour per press pass, on thick cotton cardstock. Configure letterpress business cards and request a quote.",
+    "meta_fr": "Encre mélangée à la main, une couleur par passage sur papier coton épais. Configurez vos cartes letterpress et demandez un devis."
   },
-  "sum_en": "Each Lacquera letterpress colour is mixed by hand and printed in its own pass, leaving a recessed impression in cotton paper.",
-  "sum_fr": "Chaque couleur d’impression typographique Lacquera est mélangée à la main et imprimée en un passage distinct, laissant une empreinte en creux dans le papier coton.",
-  "meta_en": "Hand-mixed ink, one colour per press pass, on thick cotton cardstock. Configure letterpress business cards and request a quote.",
-  "meta_fr": "Encre mélangée à la main, une couleur par passage sur papier coton épais. Configurez vos cartes letterpress et demandez un devis."
- },
- "3": {
-  "name": "Foil stamped business cards",
-  "titles": {
-   "us": "Foil Stamped Business Cards on Cotton | Lacquera",
-   "gb": "Foil Stamped Business Cards UK | Lacquera",
-   "au": "Foil Stamped Business Cards Australia | Lacquera",
-   "ca": "Foil Stamped Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite avec dorure à chaud | Lacquera"
+  "3": {
+    "name": "Foil stamped business cards",
+    "titles": {
+      "us": "Foil Stamped Business Cards on Cotton | Lacquera",
+      "gb": "Foil Stamped Business Cards UK | Lacquera",
+      "au": "Foil Stamped Business Cards Australia | Lacquera",
+      "ca": "Foil Stamped Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite avec dorure à chaud | Lacquera"
+    },
+    "sum_en": "Foil stamping transfers metallic foil by heat and pressure onto selected areas of a textured cotton card.",
+    "sum_fr": "La dorure à chaud transfère un film métallique, par chaleur et pression, sur des zones choisies d’une carte en papier coton texturé.",
+    "meta_en": "Metallic foil stamping on thick, textured cotton cardstock. Check compatible finish combinations in the configurator.",
+    "meta_fr": "Dorure à chaud sur papier coton épais et texturé. Vérifiez les combinaisons de finitions possibles dans le configurateur."
   },
-  "sum_en": "Foil stamping transfers metallic foil by heat and pressure onto selected areas of a textured cotton card.",
-  "sum_fr": "La dorure à chaud transfère un film métallique, par chaleur et pression, sur des zones choisies d’une carte en papier coton texturé.",
-  "meta_en": "Metallic foil stamping on thick, textured cotton cardstock. Check compatible finish combinations in the configurator.",
-  "meta_fr": "Dorure à chaud sur papier coton épais et texturé. Vérifiez les combinaisons de finitions possibles dans le configurateur."
- },
- "4": {
-  "name": "Blind deboss business cards",
-  "titles": {
-   "us": "Blind Deboss Business Cards | Lacquera",
-   "gb": "Blind Deboss Business Cards UK | Lacquera",
-   "au": "Blind Deboss Business Cards Australia | Lacquera",
-   "ca": "Blind Deboss Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite en creux sans encre | Lacquera"
+  "4": {
+    "name": "Blind deboss business cards",
+    "titles": {
+      "us": "Blind Deboss Business Cards | Lacquera",
+      "gb": "Blind Deboss Business Cards UK | Lacquera",
+      "au": "Blind Deboss Business Cards Australia | Lacquera",
+      "ca": "Blind Deboss Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite en creux sans encre | Lacquera"
+    },
+    "sum_en": "A blind deboss presses the design into the paper without ink, so the mark shows through light and shadow.",
+    "sum_fr": "Le marquage en creux sans encre enfonce le motif dans le papier ; il se révèle selon la lumière et les ombres.",
+    "meta_en": "A recessed design pressed into thick cotton paper without ink. Subtle, tactile business cards. Configure your deboss card.",
+    "meta_fr": "Un motif enfoncé dans le papier coton épais, sans encre. Des cartes de visite sobres et tactiles. Configurez votre carte."
   },
-  "sum_en": "A blind deboss presses the design into the paper without ink, so the mark shows through light and shadow.",
-  "sum_fr": "Le marquage en creux sans encre enfonce le motif dans le papier ; il se révèle selon la lumière et les ombres.",
-  "meta_en": "A recessed design pressed into thick cotton paper without ink. Subtle, tactile business cards. Configure your deboss card.",
-  "meta_fr": "Un motif enfoncé dans le papier coton épais, sans encre. Des cartes de visite sobres et tactiles. Configurez votre carte."
- },
- "5": {
-  "name": "Embossed business cards",
-  "titles": {
-   "us": "Embossed Business Cards | Lacquera",
-   "gb": "Embossed Business Cards UK | Lacquera",
-   "au": "Embossed Business Cards Australia | Lacquera",
-   "ca": "Embossed Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite gaufrées en relief | Lacquera"
+  "5": {
+    "name": "Embossed business cards",
+    "titles": {
+      "us": "Embossed Business Cards | Lacquera",
+      "gb": "Embossed Business Cards UK | Lacquera",
+      "au": "Embossed Business Cards Australia | Lacquera",
+      "ca": "Embossed Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite gaufrées en relief | Lacquera"
+    },
+    "sum_en": "Embossing raises a detail above the surface of the card and leaves a matching recess on the reverse.",
+    "sum_fr": "Le gaufrage en relief fait ressortir un détail de la surface de la carte et laisse une empreinte correspondante au verso.",
+    "meta_en": "Raised embossed details on thick cotton cardstock, with a matching shape on the reverse. Configure your embossed card.",
+    "meta_fr": "Un détail en relief sur papier coton épais, avec la forme correspondante au verso. Configurez votre carte gaufrée."
   },
-  "sum_en": "Embossing raises a detail above the surface of the card and leaves a matching recess on the reverse.",
-  "sum_fr": "Le gaufrage en relief fait ressortir un détail de la surface de la carte et laisse une empreinte correspondante au verso.",
-  "meta_en": "Raised embossed details on thick cotton cardstock, with a matching shape on the reverse. Configure your embossed card.",
-  "meta_fr": "Un détail en relief sur papier coton épais, avec la forme correspondante au verso. Configurez votre carte gaufrée."
- },
- "6": {
-  "name": "Painted edge business cards",
-  "titles": {
-   "us": "Painted Edge Business Cards | Lacquera",
-   "gb": "Painted Edge Business Cards UK | Lacquera",
-   "au": "Painted Edge Business Cards Australia | Lacquera",
-   "ca": "Painted Edge Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite à tranche colorée | Lacquera"
+  "6": {
+    "name": "Painted edge business cards",
+    "titles": {
+      "us": "Painted Edge Business Cards | Lacquera",
+      "gb": "Painted Edge Business Cards UK | Lacquera",
+      "au": "Painted Edge Business Cards Australia | Lacquera",
+      "ca": "Painted Edge Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite à tranche colorée | Lacquera"
+    },
+    "sum_en": "A band of colour follows the cut edge of a thick card. Painted edges are not offered on  stocks.",
+    "sum_fr": "Une bande de couleur suit la tranche de la carte. La tranche colorée n’est pas proposée sur les papiers .",
+    "meta_en": "Add a coloured edge to thick cotton business cards, most visible on substantial cards and stacks. Check compatible stocks.",
+    "meta_fr": "Une bande de couleur sur la tranche de cartes épaisses en papier coton. Vérifiez les papiers compatibles."
   },
-  "sum_en": "A band of colour follows the cut edge of a thick card. Painted edges are not offered on Wilde stocks.",
-  "sum_fr": "Une bande de couleur suit la tranche de la carte. La tranche colorée n’est pas proposée sur les papiers Wilde.",
-  "meta_en": "Add a coloured edge to thick cotton business cards, most visible on substantial cards and stacks. Check compatible stocks.",
-  "meta_fr": "Une bande de couleur sur la tranche de cartes épaisses en papier coton. Vérifiez les papiers compatibles."
- },
- "7": {
-  "name": "Duplex business cards",
-  "titles": {
-   "us": "Duplex Business Cards | Lacquera",
-   "gb": "Duplex Business Cards UK | Lacquera",
-   "au": "Duplex Business Cards Australia | Lacquera",
-   "ca": "Duplex Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite duplex contrecollées | Lacquera"
+  "7": {
+    "name": "Duplex business cards",
+    "titles": {
+      "us": "Duplex Business Cards | Lacquera",
+      "gb": "Duplex Business Cards UK | Lacquera",
+      "au": "Duplex Business Cards Australia | Lacquera",
+      "ca": "Duplex Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite duplex contrecollées | Lacquera"
+    },
+    "sum_en": "Duplexing bonds two sheets together to combine paper colours, surfaces or thickness.",
+    "sum_fr": "Le contrecollage associe deux feuilles pour combiner couleurs de papier, surfaces ou épaisseurs.",
+    "meta_en": "Two bonded sheets make a thicker card with contrasting paper colours or surfaces. Configure your duplex business card.",
+    "meta_fr": "Deux feuilles contrecollées pour une carte plus épaisse, aux couleurs ou surfaces de papier contrastées. Configurez votre carte duplex."
   },
-  "sum_en": "Duplexing bonds two sheets together to combine paper colours, surfaces or thickness.",
-  "sum_fr": "Le contrecollage associe deux feuilles pour combiner couleurs de papier, surfaces ou épaisseurs.",
-  "meta_en": "Two bonded sheets make a thicker card with contrasting paper colours or surfaces. Configure your duplex business card.",
-  "meta_fr": "Deux feuilles contrecollées pour une carte plus épaisse, aux couleurs ou surfaces de papier contrastées. Configurez votre carte duplex."
- },
- "8": {
-  "name": "Die cut business cards",
-  "titles": {
-   "us": "Die Cut Business Cards | Lacquera",
-   "gb": "Die Cut Business Cards UK | Lacquera",
-   "au": "Die Cut Business Cards Australia | Lacquera",
-   "ca": "Die Cut Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite découpées sur mesure | Lacquera"
+  "8": {
+    "name": "Die cut business cards",
+    "titles": {
+      "us": "Die Cut Business Cards | Lacquera",
+      "gb": "Die Cut Business Cards UK | Lacquera",
+      "au": "Die Cut Business Cards Australia | Lacquera",
+      "ca": "Die Cut Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite découpées sur mesure | Lacquera"
+    },
+    "sum_en": "Die cutting gives a card a custom outline. Shape and fine detail are reviewed against the chosen stock.",
+    "sum_fr": "La découpe à la forme donne à la carte un contour personnalisé. La forme et les détails fins sont vérifiés selon le papier choisi.",
+    "meta_en": "Custom-shaped business cards with a precise die-cut outline. We review shape and fine detail with your chosen stock.",
+    "meta_fr": "Cartes de visite à la forme personnalisée, découpées avec précision. Forme et détails sont vérifiés avec le papier choisi."
   },
-  "sum_en": "Die cutting gives a card a custom outline. Shape and fine detail are reviewed against the chosen stock.",
-  "sum_fr": "La découpe à la forme donne à la carte un contour personnalisé. La forme et les détails fins sont vérifiés selon le papier choisi.",
-  "meta_en": "Custom-shaped business cards with a precise die-cut outline. We review shape and fine detail with your chosen stock.",
-  "meta_fr": "Cartes de visite à la forme personnalisée, découpées avec précision. Forme et détails sont vérifiés avec le papier choisi."
- },
- "9": {
-  "name": "Raised spot UV business cards",
-  "titles": {
-   "us": "Raised Spot UV Business Cards | Lacquera",
-   "gb": "Raised Spot UV Business Cards UK | Lacquera",
-   "au": "Raised Spot UV Business Cards Australia | Lacquera",
-   "ca": "Raised Spot UV Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite avec vernis UV sélectif | Lacquera"
+  "9": {
+    "name": "Raised spot UV business cards",
+    "titles": {
+      "us": "Raised Spot UV Business Cards | Lacquera",
+      "gb": "Raised Spot UV Business Cards UK | Lacquera",
+      "au": "Raised Spot UV Business Cards Australia | Lacquera",
+      "ca": "Raised Spot UV Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite avec vernis UV sélectif | Lacquera"
+    },
+    "sum_en": "Raised spot UV is a selective clear coating that adds gloss and relief on compatible laminated stock.",
+    "sum_fr": "Le vernis UV sélectif en relief est un vernis transparent appliqué par zones, qui ajoute brillance et relief sur un papier pelliculé compatible.",
+    "meta_en": "A selective clear coating adds gloss and tactile relief to laminated business cards. Check compatible stocks before you order.",
+    "meta_fr": "Un vernis transparent sélectif apporte brillance et relief aux cartes de visite pelliculées. Vérifiez les papiers compatibles."
   },
-  "sum_en": "Raised spot UV is a selective clear coating that adds gloss and relief on compatible laminated stock.",
-  "sum_fr": "Le vernis UV sélectif en relief est un vernis transparent appliqué par zones, qui ajoute brillance et relief sur un papier pelliculé compatible.",
-  "meta_en": "A selective clear coating adds gloss and tactile relief to laminated business cards. Check compatible stocks before you order.",
-  "meta_fr": "Un vernis transparent sélectif apporte brillance et relief aux cartes de visite pelliculées. Vérifiez les papiers compatibles."
- },
- "10": {
-  "name": "Uncoated fine paper business cards",
-  "titles": {
-   "us": "Uncoated Fine Paper Business Cards | Lacquera",
-   "gb": "Uncoated Paper Business Cards UK | Lacquera",
-   "au": "Uncoated Paper Business Cards Australia | Lacquera",
-   "ca": "Uncoated Paper Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite sur papier non couché | Lacquera"
+  "10": {
+    "name": "Uncoated fine paper business cards",
+    "titles": {
+      "us": "Uncoated Fine Paper Business Cards | Lacquera",
+      "gb": "Uncoated Paper Business Cards UK | Lacquera",
+      "au": "Uncoated Paper Business Cards Australia | Lacquera",
+      "ca": "Uncoated Paper Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite sur papier non couché | Lacquera"
+    },
+    "sum_en": "Uncoated fine papers give a natural, quiet surface, some with visible fibres or flecks.",
+    "sum_fr": "Les papiers fins non couchés offrent une surface naturelle et discrète, certains avec des fibres ou des inclusions visibles.",
+    "meta_en": "Natural uncoated paper business cards, including coloured stocks with visible fibres and flecks. Compare materials.",
+    "meta_fr": "Papiers fins non couchés au toucher naturel, certains avec fibres et inclusions visibles. Comparez les matières."
   },
-  "sum_en": "Uncoated fine papers give a natural, quiet surface, some with visible fibres or flecks.",
-  "sum_fr": "Les papiers fins non couchés offrent une surface naturelle et discrète, certains avec des fibres ou des inclusions visibles.",
-  "meta_en": "Natural uncoated paper business cards, including coloured stocks with visible fibres and flecks. Compare materials.",
-  "meta_fr": "Papiers fins non couchés au toucher naturel, certains avec fibres et inclusions visibles. Comparez les matières."
- },
- "11": {
-  "name": "Laminated business cards",
-  "titles": {
-   "us": "Laminated Business Cards | Lacquera",
-   "gb": "Laminated Business Cards UK | Lacquera",
-   "au": "Laminated Business Cards Australia | Lacquera",
-   "ca": "Laminated Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite pelliculées | Lacquera"
+  "11": {
+    "name": "Laminated business cards",
+    "titles": {
+      "us": "Laminated Business Cards | Lacquera",
+      "gb": "Laminated Business Cards UK | Lacquera",
+      "au": "Laminated Business Cards Australia | Lacquera",
+      "ca": "Laminated Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite pelliculées | Lacquera"
+    },
+    "sum_en": "Laminated business cards carry a protective film for a smooth, durable surface, and they are the base for finishes such as raised spot UV.",
+    "sum_fr": "Les cartes pelliculées reçoivent un film protecteur qui offre une surface lisse et résistante, compatible avec des finitions comme le vernis UV sélectif en relief.",
+    "meta_en": "Smooth, durable laminated business cards, compatible with raised spot UV. Compare laminated stock with cotton and other materials.",
+    "meta_fr": "Cartes de visite pelliculées, lisses et résistantes, compatibles avec le vernis UV sélectif en relief. Comparez les matières."
   },
-  "sum_en": "Laminated business cards carry a protective film for a smooth, durable surface, and they are the base for finishes such as raised spot UV.",
-  "sum_fr": "Les cartes pelliculées reçoivent un film protecteur qui offre une surface lisse et résistante, compatible avec des finitions comme le vernis UV sélectif en relief.",
-  "meta_en": "Smooth, durable laminated business cards, compatible with raised spot UV. Compare laminated stock with cotton and other materials.",
-  "meta_fr": "Cartes de visite pelliculées, lisses et résistantes, compatibles avec le vernis UV sélectif en relief. Comparez les matières."
- },
- "12": {
-  "name": "PVC business cards",
-  "titles": {
-   "us": "PVC Plastic Business Cards | Lacquera",
-   "gb": "PVC Plastic Business Cards UK | Lacquera",
-   "au": "PVC Plastic Business Cards Australia | Lacquera",
-   "ca": "PVC Plastic Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite en PVC | Lacquera"
+  "12": {
+    "name": "PVC business cards",
+    "titles": {
+      "us": "PVC Plastic Business Cards | Lacquera",
+      "gb": "PVC Plastic Business Cards UK | Lacquera",
+      "au": "PVC Plastic Business Cards Australia | Lacquera",
+      "ca": "PVC Plastic Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite en PVC | Lacquera"
+    },
+    "sum_en": "Lacquera also makes PVC cards, a durable plastic alternative when paper is not the right fit.",
+    "sum_fr": "Lacquera réalise aussi des cartes en PVC, une alternative plastique durable lorsque le papier ne convient pas.",
+    "meta_en": "Durable PVC plastic business cards with a smooth surface. Compare PVC with cotton, laminated and metal options.",
+    "meta_fr": "Cartes de visite en PVC plastique, durables, au toucher lisse. Comparez avec le coton, le pelliculé et le métal."
   },
-  "sum_en": "Lacquera also makes PVC cards, a durable plastic alternative when paper is not the right fit.",
-  "sum_fr": "Lacquera réalise aussi des cartes en PVC, une alternative plastique durable lorsque le papier ne convient pas.",
-  "meta_en": "Durable PVC plastic business cards with a smooth surface. Compare PVC with cotton, laminated and metal options.",
-  "meta_fr": "Cartes de visite en PVC plastique, durables, au toucher lisse. Comparez avec le coton, le pelliculé et le métal."
- },
- "13": {
-  "name": "Metal business cards",
-  "titles": {
-   "us": "Metal Business Cards | Lacquera",
-   "gb": "Metal Business Cards UK | Lacquera",
-   "au": "Metal Business Cards Australia | Lacquera",
-   "ca": "Metal Business Cards Canada | Lacquera",
-   "fr": "Cartes de visite en métal | Lacquera"
+  "13": {
+    "name": "Metal business cards",
+    "titles": {
+      "us": "Metal Business Cards | Lacquera",
+      "gb": "Metal Business Cards UK | Lacquera",
+      "au": "Metal Business Cards Australia | Lacquera",
+      "ca": "Metal Business Cards Canada | Lacquera",
+      "fr": "Cartes de visite en métal | Lacquera"
+    },
+    "sum_en": "Lacquera also makes metal business cards, for briefs where paper is not the right fit.",
+    "sum_fr": "Lacquera réalise aussi des cartes de visite en métal, pour les projets où le papier ne convient pas.",
+    "meta_en": "Custom metal business cards with metallic or tone-on-tone lettering. Compare metal with cotton, laminated and PVC options.",
+    "meta_fr": "Cartes de visite en métal sur mesure, avec lettrage métallique ou ton sur ton. Comparez avec le coton, le pelliculé et le PVC."
   },
-  "sum_en": "Lacquera also makes metal business cards, for briefs where paper is not the right fit.",
-  "sum_fr": "Lacquera réalise aussi des cartes de visite en métal, pour les projets où le papier ne convient pas.",
-  "meta_en": "Custom metal business cards with metallic or tone-on-tone lettering. Compare metal with cotton, laminated and PVC options.",
-  "meta_fr": "Cartes de visite en métal sur mesure, avec lettrage métallique ou ton sur ton. Comparez avec le coton, le pelliculé et le PVC."
- },
- "14": {
-  "name": "Paper sleeves and other printed pieces",
-  "titles": {
-   "us": "Paper Sleeves for Business Cards | Lacquera",
-   "gb": "Paper Sleeves for Business Cards UK | Lacquera",
-   "au": "Paper Sleeves for Business Cards Australia | Lacquera",
-   "ca": "Paper Sleeves for Business Cards Canada | Lacquera",
-   "fr": "Fourreaux papier pour cartes de visite | Lacquera"
+  "14": {
+    "name": "Paper sleeves and other printed pieces",
+    "titles": {
+      "us": "Paper Sleeves for Business Cards | Lacquera",
+      "gb": "Paper Sleeves for Business Cards UK | Lacquera",
+      "au": "Paper Sleeves for Business Cards Australia | Lacquera",
+      "ca": "Paper Sleeves for Business Cards Canada | Lacquera",
+      "fr": "Fourreaux papier pour cartes de visite | Lacquera"
+    },
+    "sum_en": "Lacquera makes fitted paper sleeves to present a cotton card, as well as other printed pieces.",
+    "sum_fr": "Lacquera réalise des fourreaux papier ajustés pour présenter une carte en coton, ainsi que d’autres imprimés.",
+    "meta_en": "Pair a cotton business card with a carefully fitted paper sleeve for a complete presentation. See other printed pieces.",
+    "meta_fr": "Associez une carte de visite en coton à un fourreau papier ajusté pour une présentation complète. Découvrez les autres imprimés."
   },
-  "sum_en": "Lacquera makes fitted paper sleeves to present a cotton card, as well as other printed pieces.",
-  "sum_fr": "Lacquera réalise des fourreaux papier ajustés pour présenter une carte en coton, ainsi que d’autres imprimés.",
-  "meta_en": "Pair a cotton business card with a carefully fitted paper sleeve for a complete presentation. See other printed pieces.",
-  "meta_fr": "Associez une carte de visite en coton à un fourreau papier ajusté pour une présentation complète. Découvrez les autres imprimés."
- },
- "15": {
-  "name": "Free online business card designer",
-  "sum_en": "Lacquera’s online business card designer is free: choose a template or start blank, add your details and logo, and download a print-ready PDF or order the cards.",
-  "sum_fr": "Le créateur de cartes de visite en ligne de Lacquera est gratuit : choisissez un modèle ou partez de zéro, ajoutez vos informations et votre logo, puis téléchargez un PDF prêt à imprimer ou commandez vos cartes.",
-  "meta_en": "Design your business card online for free. Templates, bleed and print guides built in. Download a print-ready PDF or order the cards.",
-  "meta_fr": "Créez votre carte de visite en ligne gratuitement. Modèles, fond perdu et repères d’impression intégrés. Téléchargez un PDF prêt à imprimer ou commandez.",
-  "titles": {
-   "us": "Free Online Business Card Designer | Lacquera",
-   "gb": "Free Online Business Card Designer UK | Lacquera",
-   "au": "Free Online Business Card Designer Australia | Lacquera",
-   "ca": "Free Online Business Card Designer Canada | Lacquera",
-   "fr": "Créateur de carte de visite en ligne gratuit | Lacquera"
+  "15": {
+    "name": "Free online business card designer",
+    "sum_en": "Lacquera’s online business card designer is free: choose a template or start blank, add your details and logo, and download a print-ready PDF or order the cards.",
+    "sum_fr": "Le créateur de cartes de visite en ligne de Lacquera est gratuit : choisissez un modèle ou partez de zéro, ajoutez vos informations et votre logo, puis téléchargez un PDF prêt à imprimer ou commandez vos cartes.",
+    "meta_en": "Design your business card online for free. Templates, bleed and print guides built in. Download a print-ready PDF or order the cards.",
+    "meta_fr": "Créez votre carte de visite en ligne gratuitement. Modèles, fond perdu et repères d’impression intégrés. Téléchargez un PDF prêt à imprimer ou commandez.",
+    "titles": {
+      "us": "Free Online Business Card Designer | Lacquera",
+      "gb": "Free Online Business Card Designer UK | Lacquera",
+      "au": "Free Online Business Card Designer Australia | Lacquera",
+      "ca": "Free Online Business Card Designer Canada | Lacquera",
+      "fr": "Créateur de carte de visite en ligne gratuit | Lacquera"
+    }
+  },
+  "16": {
+    "name": "Free sample kit",
+    "titles": {
+      "us": "Free Business Card Sample Kit | Lacquera",
+      "gb": "Free Business Card Sample Kit UK | Lacquera",
+      "au": "Free Business Card Sample Kit Australia | Lacquera",
+      "ca": "Free Business Card Sample Kit Canada | Lacquera",
+      "fr": "Kit d’échantillons de cartes de visite gratuit | Lacquera"
+    },
+    "sum_en": "Lacquera’s standard sample kit is free, and shipping is confirmed for your delivery address.",
+    "sum_fr": "Le kit d’échantillons standard de Lacquera est gratuit ; les frais d’expédition sont confirmés selon votre adresse de livraison.",
+    "meta_en": "Compare cotton paper, ink, foil, impression and edge examples in a free sample kit. Shipping is confirmed for your address.",
+    "meta_fr": "Comparez papiers coton, encres, dorure, empreintes et tranches dans un kit d’échantillons gratuit. Expédition confirmée selon votre adresse."
   }
- },
- "16": {
-  "name": "Free sample kit",
-  "titles": {
-   "us": "Free Business Card Sample Kit | Lacquera",
-   "gb": "Free Business Card Sample Kit UK | Lacquera",
-   "au": "Free Business Card Sample Kit Australia | Lacquera",
-   "ca": "Free Business Card Sample Kit Canada | Lacquera",
-   "fr": "Kit d’échantillons de cartes de visite gratuit | Lacquera"
-  },
-  "sum_en": "Lacquera’s standard sample kit is free, and shipping is confirmed for your delivery address.",
-  "sum_fr": "Le kit d’échantillons standard de Lacquera est gratuit ; les frais d’expédition sont confirmés selon votre adresse de livraison.",
-  "meta_en": "Compare cotton paper, ink, foil, impression and edge examples in a free sample kit. Shipping is confirmed for your address.",
-  "meta_fr": "Comparez papiers coton, encres, dorure, empreintes et tranches dans un kit d’échantillons gratuit. Expédition confirmée selon votre adresse."
- }
 }

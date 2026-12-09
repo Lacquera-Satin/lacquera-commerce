@@ -25,8 +25,8 @@ try {
   await root.locator('[data-fin=printNumber]').check();
   await root.locator('[data-sub=pvcSide][data-f=printNumber]').selectOption('both');
   await root.locator('[data-fin=hotFoil]').check();
-  await root.locator('[data-sub=pvcColour][value="Bright Silver"]').check();
-  await root.locator('[data-sub=pvcColourSides][data-colour="Bright Silver"]').selectOption('2');
+  await root.locator('[data-sub=pvcColour][value="04"]').check();
+  await root.locator('[data-sub=pvcColourSides][data-colour="04"]').selectOption('2');
   await root.locator('[name=pvc-country]').selectOption('CA');
   await root.getByText('Shipping: $', {exact:false}).waitFor();
   assert.doesNotMatch(await root.innerText(), /¥|人民币|体积重|volumetric|\/8000/);
@@ -34,7 +34,7 @@ try {
   await root.locator('[data-go=cart]').click();
   const item = await page.evaluate(() => JSON.parse(localStorage.getItem('lqx-cart-v1'))[0]);
   assert.equal(item.sel.finishes.printNumber.sides, 2);
-  assert.equal(item.sel.finishes.hotFoil.pvcColours.find(c => c.name === 'Bright Silver').sides, 2);
+  assert.equal(item.sel.finishes.hotFoil.pvcColours.find(c => c.name === '04').sides, 2);
   const price = quote(catalog, item.id, item.sel).total;
   const rate = await post('/api/shop/freight', {items:[item],country:'CA'});
   assert.equal(rate.status, 200);

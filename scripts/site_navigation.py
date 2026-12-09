@@ -23,9 +23,7 @@ HOME_PRODUCT_NAV=[
         ('More formats',[('Menus','/flyers-and-brochures/menu-printing/'),('Wedding programs','/flyers-and-brochures/wedding-programs/'),('All flyers & brochures','/flyers-and-brochures/')]),
     ],'/shop/img/flyers.webp','Printed flyers arranged in a flat lay.'),
     ('Stickers & labels','/stickers-and-labels/',[
-        ('By material',[('Paper stickers','/stickers-and-labels/paper/'),('Fine paper stickers','/stickers-and-labels/fine-paper/'),('Clear waterproof stickers','/stickers-and-labels/clear-waterproof/'),('Waterproof labels','/stickers-and-labels/waterproof-labels/'),('Clear labels','/stickers-and-labels/clear-labels/')]),
-        ('By format',[('Circle stickers','/stickers-and-labels/circle-stickers/'),('Custom sticker sheets','/stickers-and-labels/custom-sticker-sheets/'),('Envelope seals','/stickers-and-labels/envelope-seals/')]),
-        ('By use',[('Logo stickers','/stickers-and-labels/logo-stickers/'),('Thank-you stickers','/stickers-and-labels/thank-you-stickers/'),('Return address labels','/stickers-and-labels/return-address-labels/'),('Candle & wine labels','/stickers-and-labels/candle-wine-labels/'),('All stickers & labels','/stickers-and-labels/')]),
+        ('By material',[('Paper stickers','/stickers-and-labels/paper/'),('Fine paper stickers','/stickers-and-labels/fine-paper/'),('Clear waterproof stickers','/stickers-and-labels/clear-waterproof/')]),
     ],'/images/navigation-stickers-honey.jpg','Oh Honey stickers on a yellow background.'),
     ('Sleeves & envelopes','/sleeves-envelopes-invitations/',[
         ('Sleeves',[('Card sleeves','/sleeves-envelopes-invitations/card-sleeves/'),('Gift card sleeves','/sleeves-envelopes-invitations/gift-card-sleeves/'),('Embossed foil sleeves','/sleeves-envelopes-invitations/embossed-foil-sleeves/'),('Paper sleeves','/print/paper-sleeves/')]),

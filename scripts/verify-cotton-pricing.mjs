@@ -9,7 +9,7 @@ await import('../public/pricing.js');
 
 const shopDefault = defaults(catalog, 'bc-cotton');
 const configDefault = {
-  paper:'montericca360', size:'standard', tone:'cream', surface:'Natural',
+  paper:'m360', size:'standard', tone:'cream', surface:'Natural',
   quantity:50, designs:1, corners:'square', front:'1', back:'0',
   finishSide:'front', foil:'Warm gold', edge:'Black', request:'cards',
   artwork:'Print-ready artwork', finishes:[],
@@ -17,9 +17,9 @@ const configDefault = {
 const config = s => globalThis.LacqueraPricing.calculate({...configDefault, ...s});
 const shop = s => quote(catalog, 'bc-cotton', {...shopDefault, ...s});
 const stocks = [
-  ['wilde300', 'w300', 0.5542], ['montericca360', 'm360', 0.5542],
-  ['wilde450', 'w450', 0.5542], ['montericca530', 'm530', 0.6333333333],
-  ['sumi700', 's700', 0.6333333333],
+  ['w300', 'w300', 0.5542], ['m360', 'm360', 0.5542],
+  ['w450', 'w450', 0.5542], ['m530', 'm530', 0.6333333333],
+  ['s700', 's700', 0.6333333333],
 ];
 for (const [paper, variant, unit] of stocks) {
   const expected = Math.round((unit + 0.3166666667) * 50 * 1.12 * 100) / 100;
@@ -44,7 +44,7 @@ assert.equal(config({front:'0',back:'0'}).subtotal, 31.04);
 assert.equal(config({quantity:50, designs:2}).subtotal, 97.54);
 assert.equal(config({quantity:50, finishes:['foil']}).subtotal,
   shop({qty:50, finishes:{hotFoil:{on:true,sides:1,colours:1}}}).total);
-assert.equal(config({paper:'wilde300',finishSide:'both',finishes:['emboss']}).complete, false);
+assert.equal(config({paper:'w300',finishSide:'both',finishes:['emboss']}).complete, false);
 
 const stickers=defaults(catalog,'paper-stickers');
 const inch=quote(catalog,'paper-stickers',{...stickers,qty:50,size:'custom',custom:{w:25.4,h:25.4}});

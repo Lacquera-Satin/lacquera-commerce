@@ -26,7 +26,7 @@ try{
  assert.equal(data.quote.usd,Math.ceil(tariff.cny/7*100)/100);
  const two=await (await quote([...items,...items])).json();
  assert.equal(two.quote.weight,Math.ceil((300+paperGrams*2)/50)*50);
- const example=(width,height)=>post('/test/paper-mass',{id:'card-config',sel:{paper:'montericca530',size:'custom',width,height,quantity:50,designs:1}});
+ const example=(width,height)=>post('/test/paper-mass',{id:'card-config',sel:{paper:'m530',size:'custom',width,height,quantity:50,designs:1}});
  assert.equal((await (await example(90,50)).json()).mass+300,419.25);
  assert(Math.abs((await (await example(89,51)).json()).mass+300-420.2835)<1e-9);
  for(const material of ['m0','m2','m18']){
@@ -36,7 +36,7 @@ try{
  assert.equal((await quote(items,'FAIL')).status,200,'Store rates do not depend on carrier postcode responses.');
  const unsupported=await quote([{...items[0],sel:{...item.sel,finishes:['duplex']}}]);
  assert.equal(unsupported.status,422);
- assert.equal((await (await post('/test/paper-mass',{id:'card-config',sel:{paper:'montericca530',size:'custom',width:-90,height:-50,quantity:50,designs:1}})).json()).mass,null);
+ assert.equal((await (await post('/test/paper-mass',{id:'card-config',sel:{paper:'m530',size:'custom',width:-90,height:-50,quantity:50,designs:1}})).json()).mass,null);
  assert.equal((await upload('invalid.pdf',Buffer.from('not pdf'))).status,400);
  assert.equal((await upload('large.pdf',Buffer.alloc(4*1024*1024+1))).status,413);
  assert.equal((await upload('front.pdf',pdf,'https://evil.invalid')).status,403);

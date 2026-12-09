@@ -1,11 +1,11 @@
 // Prints every price table the static pages need, computed by the same engine
-// the cart and the Worker use (public/shop/pricing.mjs). Called by build-shop.py.
+// the Worker uses (server/private-pricing/pricing.mjs). Called by build-shop.py.
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const P = await import(path.join(root, 'public/shop/pricing.mjs'));
-const c = JSON.parse(readFileSync(path.join(root, 'public/shop/catalog.json'), 'utf8'));
+const P = await import(path.join(root, 'server/private-pricing/pricing.mjs'));
+const c = JSON.parse(readFileSync(path.join(root, 'server/private-pricing/catalog.json'), 'utf8'));
 const out = {};
 const t = (id, s) => { const q = P.quote(c, id, s); return q.ok && !q.quoted.length ? q.total : null; };
 
@@ -74,4 +74,5 @@ for (const [id, p] of Object.entries(P.PRODUCTS)) {
   }
   out[id] = r;
 }
-process.stdout.write(JSON.stringify(out));
+process.stdout.write(JSON.stringify(out, (key, value) =>
+  typeof value === 'string' && /Metal details come from our current store|We are confirming whether this price includes|Generated from data\/price-books|母规则|拼版|覆膜|个工作日/.test(value) ? '' : value));

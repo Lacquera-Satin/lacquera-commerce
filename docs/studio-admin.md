@@ -56,10 +56,36 @@ records but cannot change statuses, send messages, export audited workbooks,
 or use private-note composers; the server rejects all administrator POSTs.
 Do not change the production role or credentials merely to run tests.
 
-Messages explicitly shows that two-way email sync is not connected. Existing
-inbound email records remain readable. Outgoing email uses the existing SMTP/
-Resend integration and reports missing configuration or actual delivery
-failures; it does not claim that an unsent message was delivered.
+Website chats (`#chats`) and Email inbox (`#emails`) are separate pages with
+independent searches, status/unread filters, pagination, selected conversations
+and sidebar unread counts. Old `#messages/<id>` links resolve to the record's
+verified channel. Existing Email Routing records are identified by their
+`email-inbox` visitor metadata, not their ID prefix; website records require a
+known visitor with a valid session-token hash. Unverified legacy records remain
+accessible through Unclassified conversations, with replies disabled rather
+than guessing their channel. Customer/order links and all message history remain.
+
+The old fixed “Email sync: not connected” label was inaccurate. The Worker
+already receives mail through Cloudflare Email Routing and sends inbox replies
+through the Resend HTTP API. The email page now reports last recorded inbound
+mail, last provider-accepted outbound mail, and whether a sending credential
+is configured, without exposing credentials or customer text. These observations
+do not certify provider delivery or Cloudflare routing configuration; no mailbox
+history synchronization is implemented. SMTP settings control a separate
+notification transport, not the inbox HTTP sender. Missing credentials or
+provider rejection leave the reply unsent and retain the draft for retry.
+
+The **Send payment link** dialog reuses the existing product configurators and
+validated material/finish combinations. The administrator sets only the final
+USD total; global price tables are unchanged. The seven-day product quote
+persists the actual selection and amount on the server. Generating a link does
+not send it: review the saved link and use the dialog's Send payment link
+button. Failed sending retains the link and can be retried. Generation retries
+reuse the same token/expiry; changed specifications or amounts with the same
+request ID are rejected. Creation and successful channel submission are
+append-only audited under the administrator's identity. Customer checkout
+still verifies the token, exact selection, expiry and server-stored amount;
+browser totals cannot override the payable amount.
 
 Run the focused checks with Node 22.13 or newer:
 
@@ -68,6 +94,9 @@ npm run check
 node scripts/verify-admin-panel.mjs
 node scripts/verify-studio-workflows.mjs
 node scripts/verify-admin-browser.mjs
+node scripts/verify-message-channels.mjs
+node scripts/verify-product-quotes.mjs
+node scripts/verify-inbox-email-attachments.mjs
 ```
 
 The browser check uses installed Microsoft Edge with an in-memory SQLite

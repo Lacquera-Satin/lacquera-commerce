@@ -5,12 +5,7 @@ import re
 GALLERY_START = '<!-- laminated-gallery:start -->'
 GALLERY_END = '<!-- laminated-gallery:end -->'
 STYLESHEET = '<link rel="stylesheet" href="/shop/laminated-gallery.css?v=1">'
-SAMPLES = (
-    ('bc-laminated-example-01.webp', 'A red-brown printed business card with FORMA LIVING branding.'),
-    ('bc-laminated-example-02.webp', 'A hand holding a red printed business card with white lettering.'),
-    ('bc-laminated-example-03.webp', 'Two blue-and-white printed business cards shown together.'),
-    ('bc-laminated-example-04.webp', 'A hand holding a blue-and-white printed business card.'),
-)
+SAMPLES = ()
 REGIONS = ('', 'en-us', 'en-gb', 'en-au', 'en-ca')
 ROUTE = '/business-cards/laminated-paper/'
 

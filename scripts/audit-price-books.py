@@ -15,7 +15,7 @@ BOOKS = {
     "stickers-and-labels": ROOT / "data/price-books/stickers.xlsx",
 }
 
-CATALOG = json.loads((ROOT / "public/shop/catalog.json").read_text())
+CATALOG = json.loads((ROOT / "server/private-pricing/catalog.json").read_text())
 
 
 def product_rows(path: Path, sheet: str, *, header_row: int | None = None) -> list[str]:

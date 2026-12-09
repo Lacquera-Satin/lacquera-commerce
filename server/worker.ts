@@ -4,11 +4,16 @@ import {handleAuth, identity, type AuthEnv} from './auth';
 import type {NotifyEnv} from './notify';
 import {handleShop, REDIRECTS, type ShopEnv} from './shop';
 import {handleCustomer, type CustomerEnv} from './customer-account';
+import {retiredContent} from './retired-content';
+import {handlePublicPricing} from './public-pricing';
 type Env = AuthEnv & NotifyEnv & ShopEnv & CustomerEnv & {ASSETS: Fetcher};
 export default {
   email: receiveEmail,
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (retiredContent(url.pathname)) {
+      return new Response('Not found.', {status: 404, headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}});
+    }
     if (url.hostname === 'www.lacqueras.com' || (url.protocol === 'http:' && !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname))) {
       if (url.hostname === 'www.lacqueras.com') url.hostname = 'lacqueras.com';
       url.protocol = 'https:';
@@ -18,7 +23,10 @@ export default {
     if (moved && request.method === 'GET') return Response.redirect(new URL(moved + url.search, url.origin).href, 301);
     try {
       let response: Response;
-      if (url.pathname.startsWith('/api/customer/')) {
+      const publicPricing = await handlePublicPricing(request);
+      if (publicPricing) {
+        response = publicPricing;
+      } else if (url.pathname.startsWith('/api/customer/')) {
         response = await handleCustomer(request, env);
       } else if (url.pathname.startsWith('/api/shop/')) {
         response = await handleShop(request, env as Env & {DB?: D1Database}, ctx);

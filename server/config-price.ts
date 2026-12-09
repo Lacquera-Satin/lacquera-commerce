@@ -1,12 +1,12 @@
 import './win-shim';
 // @ts-ignore browser data/pricing scripts, evaluated once for their side effects
-import '../public/catalog.js';
+import './private-pricing/config-catalog.js';
 // @ts-ignore
-import '../public/retail-prices.js';
+import './private-pricing/config-retail-prices.js';
 // @ts-ignore
-import '../public/cotton-pricing.js';
+import './private-pricing/cotton-pricing.js';
 // @ts-ignore
-import '../public/pricing.js';
+import './private-pricing/config-pricing.js';
 
 export const CONFIG_ID = 'card-config';
 type Line = {label: string; amount: number | null};
@@ -19,6 +19,11 @@ export function priceConfig(sel: any, customQuote = false) {
   for (const k of KEYS) if (sel && sel[k] !== undefined) s[k] = sel[k];
   s.finishes = Array.isArray(s.finishes) ? (s.finishes as unknown[]).map(String) : [];
   for (const k of KEYS) if (k !== 'finishes' && typeof s[k] !== 'string' && typeof s[k] !== 'number') s[k] = '';
+  const stockAliases: Record<string, string> = {wilde300:'w300', wilde450:'w450', montericca360:'m360', montericca530:'m530', sumi700:'s700'};
+  s.paper = stockAliases[String(s.paper)] || s.paper;
+  if (s.foil === 'Rose gold') s.foil = '09';
+  if (s.foil === 'Matte gold') s.foil = '06';
+  if (s.edge === 'Navy blue') s.edge = '09 blue';
   if (s.request === 'samples') return {ok: false, errors: ['Sample kits are free; no payment is needed.'], lines: [] as Line[], total: 0, quoted: [] as string[], name: 'Custom business cards'};
   const paper = w.LacqueraCatalog.papers.find((p: {id: string}) => p.id === s.paper);
   if (paper && !s.tone) return {ok: false, errors: ['This older cart item needs a paper colour. Remove it and configure it again.'], lines: [] as Line[], total: 0, quoted: [] as string[], name: 'Custom business cards'};
@@ -32,8 +37,8 @@ export function priceConfig(sel: any, customQuote = false) {
     (paper?.family === 'pvc' && (s.size !== 'standard' || s.front !== 'full' || s.back !== 'full')) ||
     !print.includes(String(s.front)) || !print.includes(String(s.back)) ||
     !['front','back','both'].includes(String(s.finishSide)) ||
-    !['Warm gold','Silver','Rose gold','Matte gold','Other / to discuss'].includes(String(s.foil)) ||
-    !['Navy blue','Black','Red','Gold tone','Custom colour'].includes(String(s.edge)) ||
+    !['Warm gold','Silver','09','06','Other / to discuss'].includes(String(s.foil)) ||
+    !['09 blue','Black','Red','Gold tone','Custom colour'].includes(String(s.edge)) ||
     !['cards','design'].includes(String(s.request)) || !['Print-ready artwork','Designed online (free)','I am exploring materials first'].includes(String(s.artwork)) ||
     !integer(s.quantity, 1, 1000000) || !integer(s.designs, 1, 1000) ||
     finish.length > 12 || new Set(finish).size !== finish.length || finish.some(id => !paper?.finishes.includes(id));

@@ -71,10 +71,20 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  const prior=await db.prepare("SELECT client_id FROM chat_messages WHERE thread_id=? AND (client_id=? OR client_id LIKE ?)").bind(id,key,key+':%').first<{client_id:string}>();
  if(prior)return prior.client_id===key+':'+fingerprint||prior.client_id===key&&!attachments.length?Response.json({id}):Response.json({error:'This send identifier was already used for a different email.'},{status:409});
  const tag='[LQ-'+id.slice(5)+']';
+ if(!env.RESEND_API_KEY)return Response.json({error:'Email sending is not configured. The email has not been sent.'},{status:503});
  const titled=(thread&&!/^re:/i.test(subject)?'Re: ':'')+subject;
  const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'inbox-'+key},body:JSON.stringify({from:'Lacquera <'+mailbox+'>',reply_to:mailbox,to:[address],subject:titled.includes(tag)?titled:titled+' '+tag,text:body,...(attachments.length?{attachments}:{})})});
  if(!response.ok)return Response.json({error:'Email was not accepted by the sending service.'},{status:502});
  const record=body+(attachments.length?'\n\nSent images: '+attachments.map(a=>a.filename).join(', '):'');
  await save(db,id,address,subject,record,key+':'+fingerprint,false);
  return Response.json({id});
+}
+
+export async function inboxStatus(env:MailEnv){
+ const evidence=await env.DB!.prepare(`SELECT
+   max(CASE WHEN m.sender='visitor' THEN m.created_at END) last_received,
+   max(CASE WHEN m.sender='studio' THEN m.created_at END) last_sent
+   FROM chat_messages m JOIN chat_threads t ON t.id=m.thread_id WHERE t.visitor_id='email-inbox'`).first();
+ return Response.json({mailbox,inbound:'email-routing',outbound:'resend',outboundConfigured:!!env.RESEND_API_KEY,
+   evidence,mailboxHistorySync:false},{headers:{'Cache-Control':'no-store, private'}});
 }

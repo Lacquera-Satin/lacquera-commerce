@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build public/shop/catalog.json from the four Excel price books.
+"""Build server/private-pricing/catalog.json from the four Excel price books.
 
 Run from the project root:  python3 scripts/build-catalog.py
 Source files live in data/price-books/ (business-cards.xlsx, cards.xlsx,
 flyers.xlsx, stickers.xlsx). Change a price in Excel, run this script, run
-scripts/build-shop.py, deploy. Nothing else needs editing.
+scripts/build-shop.py, then rebuild public option metadata with
+node scripts/build-public-options.mjs. Source tables must remain server-side.
 """
 import json, re, sys, datetime
 from pathlib import Path
@@ -12,7 +13,7 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS = ROOT / 'data' / 'price-books'
-OUT = ROOT / 'public' / 'shop' / 'catalog.json'
+OUT = ROOT / 'server' / 'private-pricing' / 'catalog.json'
 
 
 def rows(book, sheet):
@@ -590,6 +591,12 @@ def main():
     norm_cards(catalog['cards']); norm_flyers(catalog['flyers']); norm_stickers(catalog['stickers'])
     for k in ('cards', 'flyers', 'stickers'):
         catalog[k].pop('presets', None)
+    for variant in catalog['businessCards']['cotton']['variants']:
+        count = len(variant['surface'].split('颜色：')[-1].split('、'))
+        variant.update(label=variant['id'], surface='', note='',
+                       colours=[f'{i:02}' for i in range(1, count + 1)])
+    catalog['businessCards']['foilColours'] = [
+        f'{i:02}' for i in range(1, len(catalog['businessCards']['foilColours']) + 1)]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(catalog, ensure_ascii=False, indent=1))
     print('catalog written:', OUT.relative_to(ROOT), OUT.stat().st_size, 'bytes')

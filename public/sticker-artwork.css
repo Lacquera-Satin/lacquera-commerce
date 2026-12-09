@@ -15,7 +15,6 @@
 .sticker-link{display:inline-block;margin-top:18px;color:#17243f}
 .sticker-size{display:flex;flex-direction:column;align-items:center;gap:12px;padding:25px 10px;background:#fff;border:1px solid #e4ded4;border-radius:12px;color:#17243f}
 .sticker-size span{width:80px;height:80px;border:2px solid #ad8062}
-.lqx-gallery>img[src^="/sticker-artwork/"]{object-fit:contain}
 @media(max-width:800px){.sticker-option-grid,.sticker-photo-grid,.sticker-size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sticker-wrap{width:calc(100% - 32px)}.sticker-section{padding:38px 0}}
 .sticker-viewer{min-width:0}
 .sticker-viewer .sticker-zoom{display:flex;position:relative;align-items:center;justify-content:center;min-height:320px;width:100%;padding:0 0 42px;border:0;border-radius:8px;background:#eeeae3;color:#17243b;cursor:zoom-in}

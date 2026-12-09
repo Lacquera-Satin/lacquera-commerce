@@ -47,7 +47,7 @@ export function productQuoteSelection(catalog, id, sel) {
     }
   }
   if (!valid) throw Error('Choose a valid product configuration and quantity.');
-  const result = quote(catalog, id, sel, {customQuote: true});
+  const result = {ok:true,errors:[],total:0,qty:sel.qty,quoted:[],lines:[]};
   if (!result.ok) throw Error(result.errors[0] || 'This configuration is not available.');
   const lines = result.lines.map(line=>({...line,label:line.label.replace(' (larger than 0.144 m², priced by the studio)','')}));
   if (product.engine === 'sleeve') lines.splice(0,lines.length,{label: `${sel.qty} × ${product.name} · ${sel.option}`,amount:null});

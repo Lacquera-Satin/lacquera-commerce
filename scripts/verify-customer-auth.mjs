@@ -62,7 +62,7 @@ const orderNo = (await order.json()).order;
 assert((await request('summary', {cookie: login.cookie})).data.orders.some(item => item.order_no === orderNo));
 assert.equal((await request(`order/${orderNo}`, {cookie: login.cookie})).data.order.order_no, orderNo);
 assert.equal((await request(`order/${orderNo}`)).status, 401);
-const configured = {paper:'c320',size:'standard',tone:'white',surface:'matte',corners:'square',front:'full',back:'0',foil:'Warm gold',edge:'Navy blue',finishSide:'front',request:'cards',designs:'2',artwork:'Print-ready artwork',quantity:'100',finishes:[]};
+const configured = {paper:'c320',size:'standard',tone:'white',surface:'matte',corners:'square',front:'full',back:'0',foil:'Warm gold',edge:'09 blue',finishSide:'front',request:'cards',designs:'2',artwork:'Print-ready artwork',quantity:'100',finishes:[]};
 async function configOrder(sel) {
   return fetch(`${base}/api/shop/order`, {method:'POST', headers:{'Content-Type':'application/json',Origin:base,Cookie:`${login.cookie}; ${visitorCookie}`,'x-test-ip':randomUUID()}, body:JSON.stringify({clientId:randomUUID(),customer:{email,name:'Local test',country:'US',address:'Local only',city:'Test'},items:[{id:'card-config',sel}]})});
 }

@@ -5,7 +5,7 @@ import {notifyOwner, buildAlert} from '../server/notify.ts';
 const calls = [];
 const realFetch = globalThis.fetch;
 const stub = (status = 200) => (globalThis.fetch = async (url, init) => { calls.push({url: String(url), init}); return new Response('{}', {status}); });
-const alert = {kind: 'inquiry', name: 'Ada\nLovelace', email: 'ada@example.com', subject: 'Cotton cards', message: 'Hello '.repeat(300), context: 'Stock: Montericca 530 gsm'};
+const alert = {kind: 'inquiry', name: 'Ada\nLovelace', email: 'ada@example.com', subject: 'Cotton cards', message: 'Hello '.repeat(300), context: 'Stock:  530 gsm'};
 
 // 1. Nothing configured: no network calls, no error.
 stub();
@@ -26,7 +26,7 @@ assert.equal(em.init.headers.Authorization, 'Bearer K');
 assert.deepEqual(emBody.to, ['owner@example.com']);
 assert.equal(emBody.reply_to, 'ada@example.com');
 assert.ok(!emBody.subject.includes('\n'), 'subject must be single line');
-assert.ok(emBody.text.includes('Stock: Montericca'));
+assert.ok(emBody.text.includes('Stock: '));
 
 // 3. HTTP failure and network failure never throw, and never log customer text.
 const logged = [];

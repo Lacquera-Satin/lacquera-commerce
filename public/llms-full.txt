@@ -104,17 +104,17 @@ URL: https://lacqueras.com/business-cards/cotton-letterpress/
 
 Thick, soft cotton card pressed with hand-mixed ink, so every letter sits slightly into the paper. Five stocks from 300 to 700 gsm, up to three ink colours a side, with deboss, foil and painted edges.
 
-- Thickness: Wilde 300 gsm · 24pt (0.6 mm ≈ 24 pt); Montericca 360 gsm · 24pt (0.6 mm ≈ 24 pt); Wilde 450 gsm · 26pt (0.65 mm ≈ 26 pt); Montericca 530 gsm · 33pt (0.85 mm ≈ 33 pt); Sumi 700 gsm · 39pt (1 mm ≈ 39 pt)
-- Paper colours: Beige, Black, Bright Red, Charcoal, Cream White, Denim Blue, Earth Gray, Espresso, Light Tan, Navy, Teal, White
+- Thickness:  300 gsm · 24pt (0.6 mm ≈ 24 pt);  360 gsm · 24pt (0.6 mm ≈ 24 pt);  450 gsm · 26pt (0.65 mm ≈ 26 pt);  530 gsm · 33pt (0.85 mm ≈ 33 pt);  700 gsm · 39pt (1 mm ≈ 39 pt)
+- Paper colours: 08, Black, 05, 07, 01, 04, 02, 06, 03, 09, 10, White
 - Size: 3.5 × 2 in (US standard) or 2.56 × 2.56 in square
 - Printing: Letterpress, up to 3 hand-mixed Pantone inks per side
-- Minimum order: 50 (Wilde 300 gsm · 24pt), 50 (Montericca 360 gsm · 24pt), 50 (Wilde 450 gsm · 26pt), 50 (Montericca 530 gsm · 33pt), 50 (Sumi 700 gsm · 39pt)
+- Minimum order: 50 ( 300 gsm · 24pt), 50 ( 360 gsm · 24pt), 50 ( 450 gsm · 26pt), 50 ( 530 gsm · 33pt), 50 ( 700 gsm · 39pt)
 - Production time: 5–7 business days
 - Finishes: Full-bleed flood, Hot foil, Blind deboss, Emboss, Doming (resin), Die-cut shape, Laser cut-out, Painted edges, Duplex (two layers), NFC chip, Rounded corners
 
 Standard 3.5 × 2 in or square
 
-| Quantity | Wilde 300 gsm · 24pt | Montericca 360 gsm · 24pt | Wilde 450 gsm · 26pt | Montericca 530 gsm · 33pt | Sumi 700 gsm · 39pt |
+| Quantity |  300 gsm · 24pt |  360 gsm · 24pt |  450 gsm · 26pt |  530 gsm · 33pt |  700 gsm · 39pt |
 |---|---|---|---|---|---|
 | 50 | $48.77 | $48.77 | $48.77 | $53.20 | $53.20 |
 | 100 | $51.33 | $51.33 | $51.33 | $56.00 | $56.00 |
@@ -131,7 +131,7 @@ FAQ
 - Q: How long does it take?
   A: Production takes 5–7 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: What is the minimum order?
-  A: The minimum is 50 for Wilde 300 gsm · 24pt, 50 for Montericca 360 gsm · 24pt, 50 for Wilde 450 gsm · 26pt, 50 for Montericca 530 gsm · 33pt, 50 for Sumi 700 gsm · 39pt.
+  A: The minimum is 50 for  300 gsm · 24pt, 50 for  360 gsm · 24pt, 50 for  450 gsm · 26pt, 50 for  530 gsm · 33pt, 50 for  700 gsm · 39pt.
 - Q: Why does each ink colour add to the price?
   A: Letterpress inks are mixed by hand and every colour is printed separately on its own plate, so each extra colour is another press setup and pass.
 
@@ -458,7 +458,6 @@ FAQ
 ## Stickers & Labels
 
 ### Logo Stickers
-URL: https://lacqueras.com/stickers-and-labels/logo-stickers/
 
 Round and square logo stickers for boxes, bags and envelopes. Circle, square, rounded or a custom outline all cost the same.
 
@@ -490,12 +489,11 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Circle Stickers
-URL: https://lacqueras.com/stickers-and-labels/circle-stickers/
 
 Round stickers in five standard diameters or your own size, on coated, kraft or writable paper.
 
@@ -527,14 +525,13 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Custom Sticker Sheets
-URL: https://lacqueras.com/stickers-and-labels/custom-sticker-sheets/
 
-Several stickers on one small sheet, kiss-cut so each one peels off. Choose A6, 4 × 6, 5 × 7 in or A5 sheets and mix designs on a sheet.
+ Choose A6, 4 × 6, 5 × 7 in or A5 sheets and mix designs on a sheet.
 
 - Materials: Coated Paper 128gsm, Coated Paper 157gsm, White Label Paper, Light Kraft, Brown Kraft, Writable (uncoated)
 - Shapes: custom die-cut shape (same price)
@@ -564,14 +561,13 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Thank You Stickers
-URL: https://lacqueras.com/stickers-and-labels/thank-you-stickers/
 
-Round thank-you stickers to seal tissue paper, boxes and mailers. 1.5 in circles on coated paper are the default.
+
 
 - Materials: Coated Paper 128gsm, Coated Paper 157gsm, White Label Paper, Light Kraft, Brown Kraft, Writable (uncoated)
 - Shapes: circle (same price)
@@ -601,12 +597,11 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Envelope Seal Stickers
-URL: https://lacqueras.com/stickers-and-labels/envelope-seals/
 
 Round seals on gold-flake and shimmer papers for invitations and letters. Washi with gold flakes in 1.5 in is the default.
 
@@ -638,14 +633,13 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Return Address Labels
-URL: https://lacqueras.com/stickers-and-labels/return-address-labels/
 
-Small rectangle labels with your name and return address, perfect for holiday cards and shop mailers.
+
 
 - Materials: Coated Paper 128gsm, Coated Paper 157gsm, White Label Paper, Light Kraft, Brown Kraft, Writable (uncoated)
 - Shapes: square corners, rounded corners (same price)
@@ -675,7 +669,7 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
@@ -712,12 +706,11 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Clear Labels
-URL: https://lacqueras.com/stickers-and-labels/clear-labels/
 
 Transparent labels that let the bottle or product show through. We print full colour without white ink, so design with dark colours for the strongest result.
 
@@ -749,12 +742,11 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Waterproof Labels
-URL: https://lacqueras.com/stickers-and-labels/waterproof-labels/
 
 Thick white PP film labels for products that get wet: bath and body, drinks, sauces and anything kept cold.
 
@@ -786,14 +778,14 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Paper Stickers
 URL: https://lacqueras.com/stickers-and-labels/paper/
 
-Everyday sticker paper for packaging, seals, price tags and labels you can write on. Six papers at one price, including light and brown kraft.
+ Six papers at one price, including light and brown kraft.
 
 - Materials: Coated Paper 128gsm, Coated Paper 157gsm, White Label Paper, Light Kraft, Brown Kraft, Writable (uncoated)
 - Shapes: square corners, rounded corners, circle, custom die-cut shape (same price)
@@ -823,7 +815,7 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
@@ -874,16 +866,16 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
 ### Clear & Waterproof Stickers
 URL: https://lacqueras.com/stickers-and-labels/clear-waterproof/
 
-Plastic films that resist water and tearing: white waterproof PP, clear and matte silver. We print full colour without white ink, so on clear film light colours look see-through.
+Plastic films that resist water and tearing: white waterproof PP, clear and 07. We print full colour without white ink, so on clear film light colours look see-through.
 
-- Materials: White Waterproof (PP), Clear, Matte Silver
+- Materials: White Waterproof (PP), Clear, 07
 - Shapes: square corners, rounded corners, circle, custom die-cut shape (same price)
 - Sizes: 1 × 1 in, 1.5 × 1.5 in, 2 × 2 in, 2.5 × 2.5 in, 3 × 3 in, 1 × 2 in, 2 × 3 in, 2 × 3.5 in, 3 × 4 in, 4 × 6 in, A6 sheet, 4 × 6 sheet, 5 × 7 sheet, A5 sheet, or custom 18 × 18 to 430 × 301 mm
 - Printing: Full colour (CMYK) on the front. No white ink.
@@ -911,7 +903,7 @@ FAQ
 - Q: How long does it take?
   A: Production takes 3–4 business days after you approve the proof. Shipping time is added on top and shown at checkout.
 - Q: Do you print white ink?
-  A: No. We print full colour without white ink, so on clear and matte silver film white areas show the film, and on kraft they show the brown paper.
+  A: No. We print full colour without white ink, so on clear and 07 film white areas show the film, and on kraft they show the brown paper.
 - Q: Does the shape change the price?
   A: No. Square, rounded, circle and custom shapes cost the same. Price depends on size, material and the total quantity across all designs.
 
@@ -920,7 +912,7 @@ FAQ
 ### Flyers
 URL: https://lacqueras.com/flyers-and-brochures/flyers/
 
-Flat flyers printed full colour on both sides at the price of one. Seven standard sizes from 4 × 6 to 11 × 17 in plus custom sizes, on coated, pearl, white card or fine ultra-white paper.
+
 
 - Sizes: 4 × 6 in, 5 × 7 in, 4 × 9 in (Rack card), 5.5 × 8.5 in (Half letter), 8.5 × 11 in (Letter), 8.5 × 14 in (Legal), 11 × 17 in (Tabloid), or custom 100–600 mm
 - Papers: Coated Paper 157gsm (≈ 106 lb text), Coated Paper 200gsm (≈ 74 lb cover), Coated Paper 300gsm (≈ 111 lb cover), Pearl Paper 240gsm (≈ 89 lb cover), White Card 250gsm (≈ 92 lb cover), Fine Ultra White 300gsm (≈ 111 lb cover)
@@ -967,7 +959,7 @@ FAQ
 ### Tri-Fold Brochures
 URL: https://lacqueras.com/flyers-and-brochures/tri-fold-brochures/
 
-The classic three-panel brochure: an 8.5 × 11 in sheet letter-folded to about 3.7 × 8.5 in. 157 gsm coated paper with gloss varnish is the default.
+
 
 - Sizes: 8.5 × 11 in (Letter)
 - Folds: Tri-fold (letter fold)
@@ -1015,7 +1007,7 @@ FAQ
 ### Bi-Fold Brochures
 URL: https://lacqueras.com/flyers-and-brochures/bi-fold-brochures/
 
-Brochures folded once down the middle to make four panels. An 11 × 17 in tabloid sheet folds to a letter-size booklet cover.
+
 
 - Sizes: 8.5 × 11 in (Letter), 8.5 × 14 in (Legal), 11 × 17 in (Tabloid), or custom 100–600 mm
 - Folds: Half fold (bi-fold)
@@ -1111,7 +1103,7 @@ FAQ
 ### Menu Printing
 URL: https://lacqueras.com/flyers-and-brochures/menu-printing/
 
-Folded menus for restaurants, cafés and takeout. Matte lamination on 200 gsm coated paper is the default, so menus wipe clean and don’t glare under lights.
+
 
 - Sizes: 8.5 × 11 in (Letter), 8.5 × 14 in (Legal), 11 × 17 in (Tabloid)
 - Folds: Half fold (bi-fold), Tri-fold (letter fold), Z-fold

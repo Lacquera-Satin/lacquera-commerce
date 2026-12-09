@@ -23,11 +23,13 @@ Studio 的隔离数据库预览、工作流和迁移注意事项见 [后台说�
 
 ## 不干胶分类与素材
 
-分类、页面预选参数和分组导航来自 `public/shop/sticker-experience.json`；仍使用 `public/shop/catalog.json` 与现有报价引擎，不另建价格。所有贴纸产品仅保留主图与放大查看，不显示场景缩略图、场景标题或浏览说明；材质按钮仍切换匹配的场景或材质样本并更改订单材质。缺失的精确棉纸照片明确标示；牛皮洒金未列价，只提供咨询，不以其他材料价格购买。共享贴纸导航只展示前四组，右侧使用 `public/images/navigation-stickers-honey.jpg`；“By paper”和“By use”不在桌面或移动导航中展示，对应产品页面仍保留在完整分类和产品目录中。
+2026-12-09 的授权清理已下架 31 条贴纸落地路径及其区域版本，并删除相关素材和分组导航。对应图片位置保持空白，等待用户提供替换素材；不要重新导入旧素材或用其他照片代替。`server/retired-content.ts` 在 Assets 回退之前返回 404，避免已删除的文件或页面被首页替代。
 
-原始素材保持只读。完整逐文件清单在 `content/sticker-source-audit.json`，列出复用、重复、排除原因及源文件校验值。需要重新导入时，在隔离 Python 环境安装 Pillow，再执行 `python scripts/audit-sticker-source.py /path/to/originals`；已存在的 WebP 保留复用，新增图片不放大。带竞品标识的四张图不使用，也不裁掉标识；CARD 尺寸示意图不作为贴纸规格。
+旧素材审计记录只用于追溯，不代表发布授权。旧贴纸素材导入与页面生成脚本已停用。合法商品规格和 38 个付费商品 ID 仍保留；下架页面不等于改变定价或禁止后台配置这些商品。
 
-页面生成顺序：`python3 scripts/build-sticker-pages.py` → `python3 scripts/build-product-directory.py` → `python3 scripts/build-regions.py --only /stickers-and-labels/ --only /products/` → `python3 scripts/site_navigation.py --include-regions`。局部区域生成保留其他商品的页面、价格与 SEO，不触发全站价格内容重建。应在其他产品页面生成器之后执行，避免覆盖分类页面。使用本地预览执行 `STICKER_TEST_URL=http://127.0.0.1:8788 PLAYWRIGHT_CHANNEL=chrome node scripts/verify-sticker-artwork.mjs`；脚本不创建订单。
+定价数据和计算代码在 `server/private-pricing/`，不得复制回 `public/`。`public/shop/catalog.json` 只提供可用规格和默认值，`public/shop/pricing.mjs` 通过 `/api/shop/price` 取得服务端计算结果；棉纸配置器使用 `/api/shop/config-price`。订单仍在服务端重新计算，后台手填金额、幂等性和审计规则不变。本次没有重新定价。局部内容生成后，应核对退休路径的 404、素材引用和后台付款配置流程，避免全站重建恢复已下架内容。
+
+修改私有商品规格后，运行 `node scripts/build-public-options.mjs` 更新公开选项元数据；不要将工厂总表或私有计价模块作为静态资源部署。
 
 ## 发布
 

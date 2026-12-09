@@ -16,14 +16,6 @@ START, END = '<!-- product-scroll:start -->', '<!-- product-scroll:end -->'
 STYLE = '<link rel="stylesheet" href="/product-scroll.css?v=2" data-product-scroll-style>'
 SCRIPT = '<script src="/product-scroll.js?v=1" defer data-product-scroll-script></script>'
 STANDARD_PRODUCTS = {'bc-cotton', 'bc-fine', 'bc-laminated'}
-STICKER_IMAGES = {
-    'paper-stickers': 'material-0', 'fine-paper-stickers': 'material-6',
-    'clear-waterproof-stickers': 'material-17', 'logo-stickers': 'logo',
-    'circle-stickers': 'material-0', 'sticker-sheets': 'sheet',
-    'thank-you-stickers': 'gift', 'envelope-seals': 'seal',
-    'return-address-labels': 'address', 'candle-wine-labels': 'candle-1',
-    'clear-labels': 'clearBottle', 'waterproof-labels': 'material-17',
-}
 CRAFTS = [
     ('Letterpress', 'letterpress', 'cotton-deboss.webp', 'Ink and impression on paper.'),
     ('Hot foil', 'foil', 'foil-multiple-colors.webp', 'Metallic detail applied with heat and pressure.'),
@@ -113,7 +105,7 @@ def related_section(pid, region):
     cards = []
     for other in candidates:
         product = shop.D[other]
-        picture = '/sticker-artwork/' + STICKER_IMAGES[other] + '.webp' if other in STICKER_IMAGES else shop.img(other)
+        picture = shop.img(other)
         cards.append(f'<a class="pdx-card" href="{details.product_link(other, region)}">'
                      f'{img(picture, product["name"])}<div><h3>{E(product["name"])}</h3>'
                      f'<p>{E(shop.COPY[other]["use"])}</p><span>Explore product &rarr;</span></div></a>')

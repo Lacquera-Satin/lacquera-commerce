@@ -4,12 +4,12 @@
   "whatsapp": "8615729216219",
   "papers": [
     {
-      "id": "montericca530",
+      "id": "m530",
       "family": "cotton",
-      "name": "Montericca",
+      "name": "m530",
       "weight": 530,
       "thickness": "0.85",
-      "label": "Softness. With substance",
+      "label": "",
       "edge": true,
       "finishes": [
         "foil",
@@ -24,32 +24,32 @@
       "tones": [
         {
           "id": "beige",
-          "name": "Beige",
+          "name": "01",
           "hex": "#e4d9c4"
         },
         {
           "id": "cream-white",
-          "name": "Cream White",
+          "name": "02",
           "hex": "#f6f3ea"
         },
         {
           "id": "earth-gray",
-          "name": "Earth Gray",
+          "name": "03",
           "hex": "#8c867a"
         },
         {
           "id": "navy",
-          "name": "Navy",
+          "name": "04",
           "hex": "#22304a"
         },
         {
           "id": "teal",
-          "name": "Teal",
+          "name": "05",
           "hex": "#2f5f5c"
         },
         {
           "id": "black",
-          "name": "Black",
+          "name": "06",
           "hex": "#222321"
         }
       ],
@@ -58,12 +58,12 @@
       ]
     },
     {
-      "id": "wilde300",
+      "id": "w300",
       "family": "cotton",
-      "name": "Wilde",
+      "name": "w300",
       "weight": 300,
       "thickness": "0.60",
-      "label": "Softness. With substance",
+      "label": "",
       "edge": false,
       "finishes": [
         "foil",
@@ -78,22 +78,22 @@
       "tones": [
         {
           "id": "white",
-          "name": "White",
+          "name": "01",
           "hex": "#f5f3ec"
         },
         {
           "id": "light-tan",
-          "name": "Light Tan",
+          "name": "02",
           "hex": "#cdb596"
         },
         {
           "id": "espresso",
-          "name": "Espresso",
+          "name": "03",
           "hex": "#4a3427"
         },
         {
           "id": "black",
-          "name": "Black",
+          "name": "04",
           "hex": "#222321"
         }
       ],
@@ -102,12 +102,12 @@
       ]
     },
     {
-      "id": "montericca360",
+      "id": "m360",
       "family": "cotton",
-      "name": "Montericca",
+      "name": "m360",
       "weight": 360,
       "thickness": "0.60",
-      "label": "Softness. With substance",
+      "label": "",
       "edge": true,
       "finishes": [
         "foil",
@@ -123,32 +123,32 @@
       "tones": [
         {
           "id": "beige",
-          "name": "Beige",
+          "name": "01",
           "hex": "#e4d9c4"
         },
         {
           "id": "cream-white",
-          "name": "Cream White",
+          "name": "02",
           "hex": "#f6f3ea"
         },
         {
           "id": "earth-gray",
-          "name": "Earth Gray",
+          "name": "03",
           "hex": "#8c867a"
         },
         {
           "id": "navy",
-          "name": "Navy",
+          "name": "04",
           "hex": "#22304a"
         },
         {
           "id": "teal",
-          "name": "Teal",
+          "name": "05",
           "hex": "#2f5f5c"
         },
         {
           "id": "black",
-          "name": "Black",
+          "name": "06",
           "hex": "#222321"
         }
       ],
@@ -157,12 +157,12 @@
       ]
     },
     {
-      "id": "wilde450",
+      "id": "w450",
       "family": "cotton",
-      "name": "Wilde",
+      "name": "w450",
       "weight": 450,
       "thickness": "TBC",
-      "label": "Softness. With substance",
+      "label": "",
       "edge": false,
       "finishes": [
         "foil",
@@ -176,22 +176,22 @@
       "tones": [
         {
           "id": "white",
-          "name": "White",
+          "name": "01",
           "hex": "#f5f3ec"
         },
         {
           "id": "light-tan",
-          "name": "Light Tan",
+          "name": "02",
           "hex": "#cdb596"
         },
         {
           "id": "espresso",
-          "name": "Espresso",
+          "name": "03",
           "hex": "#4a3427"
         },
         {
           "id": "black",
-          "name": "Black",
+          "name": "04",
           "hex": "#222321"
         }
       ],
@@ -200,12 +200,12 @@
       ]
     },
     {
-      "id": "sumi700",
+      "id": "s700",
       "family": "cotton",
-      "name": "Sumi",
+      "name": "s700",
       "weight": 700,
       "thickness": "1.00",
-      "label": "Softness. With substance",
+      "label": "",
       "edge": true,
       "finishes": [
         "foil",
@@ -220,32 +220,32 @@
       "tones": [
         {
           "id": "white",
-          "name": "White",
+          "name": "01",
           "hex": "#f5f3ec"
         },
         {
           "id": "bright-red",
-          "name": "Bright Red",
+          "name": "02",
           "hex": "#a8282b"
         },
         {
           "id": "navy",
-          "name": "Navy",
+          "name": "03",
           "hex": "#22304a"
         },
         {
           "id": "charcoal",
-          "name": "Charcoal",
+          "name": "04",
           "hex": "#45474a"
         },
         {
           "id": "denim",
-          "name": "Denim Blue",
+          "name": "05",
           "hex": "#3d5876"
         },
         {
           "id": "black",
-          "name": "Black",
+          "name": "06",
           "hex": "#222321"
         }
       ],
@@ -854,7 +854,7 @@
       "name": "Painted edges",
       "short": "Colour in the profile",
       "description": "Colour is applied to the cut edges. It is most visible on a thicker stock or when the cards are stacked together.",
-      "note": "Choose a compatible stock; Wilde is excluded from this option.",
+      "note": "",
       "image": "blue-edge.jpg"
     },
     {

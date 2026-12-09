@@ -25,7 +25,7 @@ test('laser numbering is single-sided and thin PVC cannot take foil', () => {
 });
 
 test('PVC foil prices each selected colour and its sides', () => {
-  const finishes = one('hotFoil', {pvcColours: [{name: 'Bright Gold', sides: 1}, {name: 'Bright Silver', sides: 2}]});
+  const finishes = one('hotFoil', {pvcColours: [{name: '03', sides: 1}, {name: '04', sides: 2}]});
   for (const [qty, amount] of [[50, 20], [100, 20], [200, 20], [500, 45], [1000, 80], [2000, 160], [5000, 300]]) {
     assert.deepEqual(finishAmount('pvc076', qty, finishes), [amount, amount * 2]);
   }
@@ -39,7 +39,7 @@ test('uncertain 33 mil and NFC prices remain quoted, not charged', () => {
     assert.equal(r.lines[1].amount, null);
   }
   assert.deepEqual(finishAmount('pvc076', 200, one('nfc')), [null]);
-  assert.deepEqual(finishAmount('pvc084', 50, one('hotFoil', {pvcColours: [{name: 'Bright Gold', sides: 1}]})), [null]);
+  assert.deepEqual(finishAmount('pvc084', 50, one('hotFoil', {pvcColours: [{name: '03', sides: 1}]})), [null]);
 });
 
 test('shipping weight includes one package and the actual PVC dimensions', () => {

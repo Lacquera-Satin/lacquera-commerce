@@ -5,10 +5,10 @@ import {checkoutEnv} from './payment-settings';
 //   POST /api/shop/stripe-webhook  mark an order paid (only when Stripe is configured)
 // Every order also opens a thread in the existing studio inbox and pushes a phone alert
 // (server/notify.ts), so the owner handles orders where they already answer messages.
-import catalog from '../public/shop/catalog.json';
+import catalog from './private-pricing/catalog.json';
 import settings from '../public/shop/settings.json';
 // @ts-ignore plain ES module shared with the browser
-import {quote, pvcShippingWeight, PRODUCTS as PRODUCTS_} from '../public/shop/pricing.mjs';
+import {quote, pvcShippingWeight, PRODUCTS as PRODUCTS_} from './private-pricing/pricing.mjs';
 // @ts-ignore plain ES module shared with the browser
 import {pvcFreightCny} from '../public/shop/pvc-freight.mjs';
 const PRODUCTS = PRODUCTS_ as Record<string, {name: string; engine: string; path: string}>;

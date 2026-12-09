@@ -1,4 +1,5 @@
 import {PRODUCTS} from '/shop/pricing.mjs?v=56';
+import {quoteProducts} from '/shop/product-quotes.mjs?v=1';
 const labelResponse = await fetch('/admin/locales/statuses.json?v=1');
 if (!labelResponse.ok) throw Error(window.AdminI18n.error('Unable to load data.'));
 const statusLabels = await labelResponse.json();
@@ -12,10 +13,15 @@ const dimensions = {
   shipping_status: ['pending_shipment','shipped','delivered','cancelled'],
 };
 const titles = ['Quotation','Payment','Files','Production','Shipping'], fields = Object.keys(dimensions);
-const navigation = [['dashboard','Dashboard'],['messages','Messages'],['orders','Orders'],['samples','Sample Kits'],['customers','Customers'],['stats','Insights'],['payments','Payments'],['shipping','Shipping'],['media','Media Library'],['settings','Settings']];
+const navigation = [['dashboard','Dashboard'],['chats','Website chats'],['emails','Email inbox'],['orders','Orders'],['samples','Sample Kits'],['customers','Customers'],['stats','Insights'],['payments','Payments'],['shipping','Shipping'],['media','Media Library'],['settings','Settings']];
 let actor, generation = 0, orderOffset = 0, customerOffset = 0, selectedEmail = '', selectedThread = '', threadState = 'open', threadCursor = null;
 let orderQuery = new URLSearchParams({sort:'date_desc'}), customerQuery = new URLSearchParams(), threadSearch = '';
 let messageTimer, conversationGeneration = 0, replyDrafts = new Map();
+const channelRoutes={chat:'chats',email:'emails',unknown:'unclassified'},routeChannels={chats:'chat',emails:'email',unclassified:'unknown'};
+const channelState=new Map();let activeChannel='chat',unreadOnly=false;
+function channelCounts(channels){
+  for(const item of channels||[]){const badge=document.querySelector('[data-channel-unread="'+item.channel+'"]');if(badge){badge.textContent=item.unread||'';badge.hidden=!item.unread;}}
+}
 const canWrite = () => actor?.role !== 'readonly';
 const element = (tag, text, cls) => {
   const node = document.createElement(tag);
@@ -321,37 +327,54 @@ async function customerDetail(email,root,current,offset=0) {
 async function classify(thread,kind) { await api('admin/panel/threads/'+encodeURIComponent(thread)+'/classify',{kind});status(t('Saved.')); }
 async function messages(current,id) {
   if(id)selectedThread=id;
-  const query=new URLSearchParams({status:threadState,q:threadSearch});
+  const query=new URLSearchParams({status:threadState,q:threadSearch,channel:activeChannel});if(unreadOnly)query.set('unread','1');
   const data=await api('admin/threads?'+query);if(current!==generation)return;
-  const sync=chip(null);sync.className='panel-chip warn';sync.textContent=t('Email sync: not connected');
+  channelCounts(data.channels);
+  const actions=[];
+  if(activeChannel==='email')actions.push(button('New email',newEmail,true,true));
   const frame=element('div',undefined,'panel-messages'),sidebar=element('aside',undefined,'panel-thread-sidebar'),search=element('div',undefined,'panel-thread-search'),list=element('div',undefined,'panel-thread-list');
   const center=element('section',undefined,'panel-message-center'),context=element('aside',undefined,'panel-message-context');
   search.append(searchBox('Search name, email or subject',threadSearch,run(value=>{threadSearch=value;threadCursor=null;return render();})));
   const tabs=element('div',undefined,'panel-thread-tabs');
   for(const [state,label,count] of [['open','Open',data.totals.open],['closed','Resolved',Number(data.totals.total)-Number(data.totals.open)],['all','All',data.totals.total]]){
     const b=button(label,run(()=>{threadState=state;threadCursor=null;return render();}));b.className='';b.textContent=t(label)+' '+Number(count||0);b.setAttribute('aria-pressed',String(threadState===state));tabs.append(b);
-  }search.append(tabs);sidebar.append(search,list);
+  }const unread=button('Unread only',run(()=>{unreadOnly=!unreadOnly;return render();}));unread.setAttribute('aria-pressed',String(unreadOnly));tabs.append(unread);search.append(tabs);sidebar.append(search,list);
   function appendThreads(threads) {
     for(const thread of threads){
       const b=element('button',undefined,'panel-thread');b.type='button';b.dataset.threadId=thread.id;b.setAttribute('aria-pressed',String(selectedThread===thread.id));
       b.append(element('time',new Date(thread.updated_at).toLocaleDateString(language,{month:'short',day:'numeric'})),element('strong',thread.name),element('p',thread.subject),element('small',thread.last_message||''));if(thread.unread)b.append(element('b',thread.unread));
-      b.onclick=run(async()=>{selectedThread=thread.id;history.replaceState(null,'','#messages/'+encodeURIComponent(thread.id));for(const row of list.querySelectorAll('button[data-thread-id]'))row.setAttribute('aria-pressed',String(row===b));await conversation(center,context,current);});list.append(b);
+      b.onclick=run(async()=>{selectedThread=thread.id;history.replaceState(null,'','#'+channelRoutes[activeChannel]+'/'+encodeURIComponent(thread.id));for(const row of list.querySelectorAll('button[data-thread-id]'))row.setAttribute('aria-pressed',String(row===b));await conversation(center,context,current);});list.append(b);
     }
-    if(threads.length===50){const last=threads.at(-1),more=button('Load more',run(async()=>{more.disabled=true;const q=new URLSearchParams({status:threadState,q:threadSearch,before:last.updated_at,beforeId:last.id});try{const next=await api('admin/threads?'+q);if(current!==generation)return;more.remove();appendThreads(next.threads);}catch(e){more.disabled=false;throw e;}}));list.append(more);}
+    if(threads.length===50){const last=threads.at(-1),more=button('Load more',run(async()=>{more.disabled=true;const q=new URLSearchParams(query);q.set('before',last.updated_at);q.set('beforeId',last.id);try{const next=await api('admin/threads?'+q);if(current!==generation)return;more.remove();appendThreads(next.threads);}catch(e){more.disabled=false;throw e;}}));list.append(more);}
   }
   appendThreads(data.threads);if(!data.threads.length)list.append(labelElement('p','No conversations match this filter.','panel-empty'));
-  center.append(labelElement('p','Select a conversation to view messages.','panel-empty'));context.append(labelElement('p','Email sync is not configured. Existing received messages remain available.'));
-  frame.append(sidebar,center,context);content.replaceChildren(heading('Messages',[sync,button('New email',newEmail,true,true)]),frame);
-  const unread=document.querySelector('[data-unread]');if(unread){unread.textContent=data.totals.unread||'';unread.hidden=!data.totals.unread;}
+  center.append(labelElement('p','Select a conversation to view messages.','panel-empty'));
+  frame.append(sidebar,center,context);
+  const title=activeChannel==='chat'?'Website chats':activeChannel==='email'?'Email inbox':'Unclassified conversations';
+  const nodes=[heading(title,actions)];
+  if(activeChannel==='email'){
+    const transport=await api('admin/email-status');if(current!==generation)return;
+    const evidence=transport.evidence||{},info=element('section',undefined,'panel-card panel-email-status');
+    const received=chip(null);received.textContent=t(evidence.last_received?'Inbound email received':'Inbound routing not yet observed');received.className='panel-chip '+(evidence.last_received?'ok':'warn');
+    const sending=chip(null);sending.textContent=t(transport.outboundConfigured?'Outbound sending configured':'Outbound sending not configured');sending.className='panel-chip '+(transport.outboundConfigured?'info':'warn');
+    info.append(received,sending,labelElement('p','Incoming: Cloudflare Email Routing. Replies: Resend. This is not a mailbox-history sync.'));
+    if(evidence.last_received)info.append(element('p',t('Last received')+': '+date(evidence.last_received)));
+    if(evidence.last_sent)info.append(element('p',t('Last accepted for sending')+': '+date(evidence.last_sent)));
+    nodes.push(info);
+  }
+  const unknown=data.channels.find(item=>item.channel==='unknown');if(unknown?.total&&activeChannel!=='unknown')nodes.push(link(t('Unclassified conversations')+' ('+unknown.total+')','#unclassified','panel-unclassified'));
+  if(activeChannel==='unknown')nodes.push(labelElement('p','These records have no verified channel. Replies are disabled; history is preserved.','panel-note-help'));
+  content.replaceChildren(...nodes,frame);
   if(selectedThread)await conversation(center,context,current);
 }
 async function conversation(center,context,current) {
   const selected=selectedThread,sequence=++conversationGeneration;
-  const [data,extra]=await Promise.all([api('admin/threads/'+encodeURIComponent(selected)),api('admin/panel/threads/'+encodeURIComponent(selected))]);
+  const [data,extra]=await Promise.all([api('admin/threads/'+encodeURIComponent(selected)+'?channel='+activeChannel),api('admin/panel/threads/'+encodeURIComponent(selected))]);
   if(current!==generation||selected!==selectedThread||sequence!==conversationGeneration)return;
-  const {thread}=data,mail=selected.startsWith('mail-');
+  const {thread}=data,mail=thread.channel==='email';
   const header=element('header',undefined,'panel-conversation-header'),identity=element('div'),linked=extra.orders[0];identity.append(element('h3',linked?t('Order')+' '+linked.order_no+' · '+money(linked.total):thread.subject),element('p',thread.name+' · '+thread.email));
-  header.append(identity);if(canWrite())header.append(button(thread.status==='closed'?'Reopen':'Mark as resolved',run(async()=>{await api('admin/threads/'+selected+'/status',{status:thread.status==='closed'?'open':'closed'});await render();})));
+  identity.append(chip(null));identity.lastChild.textContent=t(mail?'Email':thread.channel==='chat'?'Website chat':'Unknown channel');
+  header.append(identity);if(canWrite())header.append(button(thread.status==='closed'?'Reopen':'Mark as resolved',run(async()=>{await api('admin/threads/'+selected+'/status?channel='+activeChannel,{status:thread.status==='closed'?'open':'closed'});await render();})));
   const list=element('div',undefined,'panel-message-list');
   const combined=[...data.messages.map(m=>({...m,message:true})),...extra.notes.filter(n=>n.action==='private_note')].sort((a,b)=>(a.created_at-b.created_at)||(a.id-b.id));
   for(const entry of combined){
@@ -359,20 +382,22 @@ async function conversation(center,context,current) {
       const node=element('article',undefined,'panel-message'+(entry.sender==='studio'?' outgoing':''));node.append(element('time',(entry.sender==='studio'?'Lacquera':thread.name)+' · '+date(entry.created_at)),element('p',entry.body));
       for(const address of entry.body.matchAll(/https?:\/\/[^\s]+/g)){
         const a=safeLink(address[0],t('Download original'));if(!a)continue;
-        const url=new URL(a.href);if(url.origin===location.origin&&url.pathname.startsWith('/api/studio/threads/'+encodeURIComponent(selected)+'/attachments/')&&/\/[a-f0-9-]{36}$/.test(url.pathname))node.append(a);
+        const url=new URL(a.href);
+        if(url.origin===location.origin&&url.pathname.startsWith('/api/studio/threads/'+encodeURIComponent(selected)+'/attachments/')&&/\/[a-f0-9-]{36}$/.test(url.pathname))node.append(a);
+        else if(url.origin===location.origin&&url.pathname==='/checkout/'&&/^#product-quote=[a-f0-9]{64}$/.test(url.hash)){a.textContent=t('Payment link');node.append(a);}
       }
       list.append(node);
     }
     else{const node=logEntry(entry);node.className='panel-message private';list.append(node);}
   }
   center.replaceChildren(header,list);list.scrollTop=list.scrollHeight;
-  if(canWrite()){
+  if(canWrite()&&thread.channel!=='unknown'){
     const form=element('form',undefined,'panel-reply'),text=element('textarea',undefined,'panel-input'),actions=element('div',undefined,'panel-actions'),draft=replyDrafts.get(selected)||{text:'',key:crypto.randomUUID()};
     const {input:file,label:fileLabel,name:fileName}=filePicker(mail?'.png,.jpg,.jpeg':'.pdf,.png,.jpg,.jpeg');
     text.placeholder=t('Reply to customer…');text.ariaLabel=t('Your reply');text.maxLength=mail?8000:2000;text.value=draft.text;text.required=true;
     text.oninput=()=>{replyDrafts.set(selected,{text:text.value,key:crypto.randomUUID()});};
     const save=button('Save as private note',async()=>{save.disabled=true;try{const attachment=await upload(file.files[0]);await api('admin/panel/threads/'+selected+'/note',{note:text.value,attachments:attachment?[attachment]:[]});replyDrafts.delete(selected);await conversation(center,context,current);}catch(e){status(e.message);}finally{save.disabled=false;}});
-    const send=labelElement('button','Send reply','panel-button primary');send.type='submit';actions.append(fileLabel,save,send);form.append(text,fileName,actions);
+    const send=labelElement('button','Send reply','panel-button primary');send.type='submit';actions.append(fileLabel,save,button('Send payment link',()=>paymentLink(selected,mail,current)),send);form.append(text,fileName,actions);
     if(mail)form.append(labelElement('p','Sent from info@lacqueras.com.','panel-note-help'));
     form.onsubmit=async event=>{event.preventDefault();send.disabled=true;try{
       const draft=replyDrafts.get(selected)||{text:text.value,key:crypto.randomUUID()},body={message:text.value,clientId:draft.key};
@@ -380,7 +405,7 @@ async function conversation(center,context,current) {
         if(mail){const f=file.files[0];if(f.size>8*1024*1024||!['image/png','image/jpeg'].includes(f.type))throw Error(errorText('Choose up to 3 PNG or JPEG images, 8 MB total.'));body.attachments=[{filename:f.name,content:await fileBase64(f)}];}
         else{const f=file.files[0],attachment=await api('admin/panel/threads/'+selected+'/file?name='+encodeURIComponent(f.name),null,{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});body.message+='\n'+location.origin+attachment.url;}
       }
-      await api('admin/threads/'+selected+'/messages',body);replyDrafts.delete(selected);await conversation(center,context,current);status(t('Reply sent.'));
+      await api('admin/threads/'+selected+'/messages?channel='+thread.channel,body);replyDrafts.delete(selected);if(current===generation){await conversation(center,context,current);status(t('Reply sent.'));}
     }catch(e){status(e.message);}finally{send.disabled=false;}};
     center.append(form);
   }
@@ -388,7 +413,37 @@ async function conversation(center,context,current) {
   orderSection.append(caption('Linked order'));for(const order of extra.orders){orderSection.append(link(order.order_no,'#orders/'+encodeURIComponent(order.order_no)));for(const field of fields)orderSection.append(chip(order[field]));}
   if(canWrite())orderSection.append(button('Add to Quote',run(()=>classify(selected,'quote'))),button('Add to Sample Kit',run(()=>classify(selected,'sample'))));
   context.replaceChildren(customer,orderSection);
-  if(canWrite()&&data.messages.length)await api('admin/threads/'+selected+'/read',{id:data.messages.at(-1).id});
+  if(canWrite()&&data.messages.length){
+    await api('admin/threads/'+selected+'/read?channel='+thread.channel,{id:data.messages.at(-1).id});
+    const counts=await api('admin/threads?channel='+thread.channel);
+    if(current===generation){channelCounts(counts.channels);const row=[...document.querySelectorAll('.panel-thread')].find(node=>node.dataset.threadId===selected);row?.querySelector('b')?.remove();if(unreadOnly)row?.remove();}
+  }
+}
+function paymentLink(thread,mail,current){
+  const root=element('dialog',undefined,'panel-dialog panel-payment-dialog'),select=element('select',undefined,'panel-input');
+  select.ariaLabel=t('Product');
+  for(const [id,product] of Object.entries(quoteProducts)){if(id==='sample-kit')continue;const option=element('option',product.name);option.value=id;select.append(option);}
+  const frame=element('iframe',undefined,'panel-quote-frame');frame.title=t('Configure product quote');
+  const result=element('div',undefined,'panel-payment-result'),notice=element('p');notice.setAttribute('role','status');
+  let linkURL='',sendId=crypto.randomUUID();
+  const send=button('Send payment link',async()=>{
+    if(!linkURL||thread!==selectedThread||current!==generation)return;
+    send.disabled=true;notice.textContent=t('Sending...');
+    try{await api('admin/threads/'+thread+'/messages?channel='+activeChannel,{message:linkURL,clientId:sendId});root.close();await render();status(t('Payment link sent.'));}
+    catch(error){notice.textContent=error.message;send.disabled=false;}
+  },true);send.disabled=true;
+  const show=()=>{linkURL='';send.disabled=true;result.replaceChildren();notice.textContent='';const query=new URLSearchParams({'quote-admin':'1','payment-link':'1',thread,product:select.value});frame.src=(select.value==='card-config'?'/configure/':'/admin/quote-configure.html')+'?'+query;};
+  const receive=event=>{
+    if(event.origin!==location.origin||event.source!==frame.contentWindow||!root.open||thread!==selectedThread||current!==generation||event.data?.type!=='product-quote-created'||event.data.threadId!==thread)return;
+    let url;try{url=new URL(event.data.url);}catch{return;}
+    if(url.origin!==location.origin||url.pathname!=='/checkout/'||url.search||!/^#product-quote=[a-f0-9]{64}$/.test(url.hash))return;
+    linkURL=url.href;sendId=crypto.randomUUID();result.replaceChildren(link(linkURL,linkURL),element('p',t('Total')+': '+money(event.data.cents/100)+' · '+t('Valid until')+': '+date(event.data.expires)));
+    notice.textContent=t('Link saved. Review it, then send it to this conversation.');send.disabled=false;
+  };
+  const actions=element('div',undefined,'panel-actions');actions.append(button('Close',()=>root.close()),send);
+  root.append(labelElement('h2','Send payment link'),labelElement('p','Choose existing materials and finishes, then enter your final USD total. Global prices are unchanged.'),select,frame,result,notice,actions);
+  select.onchange=show;root.addEventListener('close',()=>{removeEventListener('message',receive);root.remove();});addEventListener('message',receive);
+  document.body.append(root);root.showModal();show();
 }
 async function fileBase64(file) { const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(binary); }
 function newEmail() {
@@ -396,13 +451,22 @@ function newEmail() {
     async form=>{const result=await api('admin/compose-email',{...Object.fromEntries(new FormData(form)),clientId:crypto.randomUUID()});location.hash='messages/'+encodeURIComponent(result.id);});
 }
 async function render() {
+  for(const root of document.querySelectorAll('.panel-payment-dialog'))root.close();
   const current=++generation;clearInterval(messageTimer);status('');content.setAttribute('aria-busy','true');
   const [route='orders',encoded]=location.hash.slice(1).split('/'),id=encoded?decodeURIComponent(encoded):'';
   for(const a of $('#panel-navigation').querySelectorAll('a')){if(a.dataset.route===route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   try {
     if(route==='orders'){if(id)await orderDetail(id,current);else await orders(current);}
     else if(route==='customers')await customers(current);
-    else if(route==='messages'){await messages(current,id);messageTimer=setInterval(()=>{if(!document.hidden&&selectedThread){const center=$('.panel-message-center'),context=$('.panel-message-context');if(center&&context&&!center.contains(document.activeElement))run(()=>conversation(center,context,current))();}},5000);}
+    else if(route==='messages'){
+      if(id){const data=await api('admin/threads/'+encodeURIComponent(id));if(current===generation)location.hash=channelRoutes[data.thread.channel||'unknown']+'/'+encodeURIComponent(id);}
+      else location.hash='chats';
+    }
+    else if(routeChannels[route]){
+      const next=routeChannels[route];
+      if(next!==activeChannel){channelState.set(activeChannel,{selectedThread,threadSearch,threadState,unreadOnly});const saved=channelState.get(next)||{};selectedThread=saved.selectedThread||'';threadSearch=saved.threadSearch||'';threadState=saved.threadState||'open';unreadOnly=saved.unreadOnly||false;activeChannel=next;}
+      await messages(current,id);messageTimer=setInterval(()=>{if(current===generation&&!document.hidden&&selectedThread){const center=$('.panel-message-center'),context=$('.panel-message-context');if(center&&context&&!center.contains(document.activeElement))run(()=>conversation(center,context,current))();}},5000);
+    }
     else {
       const allowed=navigation.find(([key])=>key===route);
       if(!allowed){location.hash='orders';return;}
@@ -417,7 +481,8 @@ async function init() {
   $('#panel-language').value=language;$('#panel-language').onchange=run(event=>window.AdminI18n.setLanguage(event.target.value));
   actor=await api('auth');if(!actor.admin){location.replace('/admin/login/');return;}
   $('#panel-identity').textContent=actor.email+(canWrite()?'':' · '+t('Read-only access'));
-  for(const [id,title] of navigation){const a=link(t(title),'#'+id);a.dataset.route=id;if(id==='messages'){const unread=element('b');unread.dataset.unread='';unread.hidden=true;a.append(unread);}$('#panel-navigation').append(a);}
+  for(const [id,title] of navigation){const a=link(t(title),'#'+id);a.dataset.route=id;if(routeChannels[id]){const unread=element('b');unread.dataset.channelUnread=routeChannels[id];unread.hidden=true;a.append(unread);}$('#panel-navigation').append(a);}
+  const counts=await api('admin/threads?channel=chat');channelCounts(counts.channels);
   addEventListener('hashchange',()=>render());await render();
 }
 init().catch(e=>{status(e.message);content.setAttribute('aria-busy','false');});

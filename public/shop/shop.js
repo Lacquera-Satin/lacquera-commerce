@@ -211,8 +211,17 @@ async function initConfigurator() {
     return `<details class="lqx-more"${count ? ' open' : ''}><summary>Add a finish${count ? ` (${count} selected)` : ' (optional)'}</summary>${rows}</details>`;
   };
 
-  function render() {
+  let renderRevision = 0;
+  async function render() {
+    const revision = ++renderRevision;
     const o = fixSel();
+    root._quote = null;
+    try { await P.prepare(c, id, structuredClone(sel)); }
+    catch (error) {
+      if (revision === renderRevision) root.innerHTML = `<p class="lqx-msg is-err">${esc(error.message || 'Unable to load prices. Please reload this page.')}</p>`;
+      return;
+    }
+    if (revision !== renderRevision) return;
     let h = '';
     if (prod.engine === 'bc') {
       h += field('Thickness', `<div class="lqx-pills">${o.variants.map(v => pill('variant', v.id, esc(v.name), sel.variant === v.id, esc(v.lead))).join('')}</div>`);
@@ -288,7 +297,7 @@ async function initConfigurator() {
     root._quote = q;
   }
 
-  root.addEventListener('change', e => {
+  root.addEventListener('change', async e => {
     const t = e.target, n = t.name;
     if (t.dataset.fin) { sel.finishes ||= {}; if (t.checked) sel.finishes[t.dataset.fin] = {on: true, sides: 1, colours: 1, ...(prod.line === 'pvc' && t.dataset.fin === 'hotFoil' ? {pvcColours: [{name: c.businessCards.foilColours[2], sides: 1}]} : {})}; else delete sel.finishes[t.dataset.fin]; }
     else if (t.dataset.sub === 'sides') sel.finishes[t.dataset.f].sides = Number(t.value);
@@ -307,7 +316,7 @@ async function initConfigurator() {
     else if (n === 'cw' || n === 'ch') { sel.custom[n === 'cw' ? 'w' : 'h'] = Number(t.value); }
     else if (n) sel[n] = t.value;
     if (sel.finishes?.hotFoil && !sel.finishes.hotFoil.colourNames) sel.finishes.hotFoil.colourNames = [c.businessCards.foilColours[2]];
-    render();
+    await render();
     if (n === 'material') sticker?.materialChanged(sel.material);
     // keep the focused control in view after re-render
     const again = n ? root.querySelector(`[name="${n}"][value="${CSS.escape(t.value)}"]`) || root.querySelector(`[name="${n}"]`) : t.dataset.fin && root.querySelector(`[data-fin="${t.dataset.fin}"]`);
@@ -411,6 +420,8 @@ async function initCheckout() {
   countrySel.innerHTML = settings.countries.map(k => `<option value="${k.code}">${esc(k.name)}</option>`).join('');
   try { const saved = JSON.parse(localStorage.getItem('lqx-buyer') || '{}'); for (const [k, v] of Object.entries(saved)) if (form.elements[k] && v && form.elements[k].type !== 'radio') form.elements[k].value = v; } catch {}
 
+  await Promise.all(checkoutCart.get().map(it => it.productQuoteToken || it.pvcQuoteToken ? undefined
+    : it.id === 'card-config' ? configPricing?.prepare(it.sel) : P.prepare(c, it.id, it.sel)));
   function lines() {
     return checkoutCart.get().map(it => {
       if (it.pvcQuoteToken||it.productQuoteToken) {
@@ -492,7 +503,7 @@ async function initCheckout() {
     freightSummary.querySelector('[data-sub]').textContent=money(sub);
     freightSummary.querySelector('[data-ship]').textContent=ship==null?'—':money(ship);
     freightSummary.querySelector('[data-due]').textContent=waiting?(freightPending?'—':'Awaiting shipping'):money(sub+(ship||0));
-    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freePvcQuote()?'Free delivery included.':freight?(L.some(x=>x.it.id==='bc-pvc'||x.it.id==='sample-kit')?'Shipping estimate':'Site shipping estimate · ¥'+freight.cny.toFixed(2)+' · '+freight.weight+' g billed, including 300 g packaging; volumetric weight is not included'+(freight.markupPercent?' · includes '+freight.markupPercent+'% non-US markup':'')):ship==null?'Shipping estimate unavailable.':'');
+    freightNote.textContent=freightPending?'Calculating shipping estimate…':freightError||(freePvcQuote()?'Free delivery included.':freight?'Shipping estimate':ship==null?'Shipping estimate unavailable.':'');
     if(freightError){const retry=document.createElement('button');retry.type='button';retry.textContent='Retry quote';retry.onclick=()=>{freightKey='';render();};freightNote.append(' ',retry);}
     const quoted = L.some(x => x.q.quoted.length);
     const total = sub + (ship || 0);

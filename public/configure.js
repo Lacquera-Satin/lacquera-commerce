@@ -65,7 +65,7 @@
   const quoteAdmin=new URLSearchParams(location.search).get('quote-admin')==='1'&&window.parent!==window;
   let initial={material:'laminated',paper:'c320'};try{const stored=!quoteAdmin&&JSON.parse(localStorage.getItem(key));if(stored&&typeof stored==='object')initial={...initial,...stored};}catch(_){}
   const query=new URLSearchParams(location.search),preset=data.products.find(p=>p.id===query.get('preset'));
-  if(preset)initial={...initial,material:'cotton',paper:'montericca530',tone:preset.tone,front:preset.ink,back:'0',finishes:preset.finish};
+  if(preset)initial={...initial,material:'cotton',paper:'m530',tone:preset.tone,front:preset.ink,back:'0',finishes:preset.finish};
   if(data.families.some(f=>f.id===query.get('material')))initial={...initial,material:query.get('material'),paper:'',front:'',back:'',tone:'',surface:''};
   if(data.papers.some(p=>p.id===query.get('paper')))initial={...initial,paper:query.get('paper')};
   if(query.get('surface'))initial.surface=query.get('surface');
@@ -92,14 +92,14 @@
     const [w,h]=dimensions(),ratio=w/h;preview.style.aspectRatio=String(Math.min(2.6,Math.max(.65,Number.isFinite(ratio)?ratio:1.75)));
     const rgb=tone.hex.slice(1).match(/../g).map(s=>parseInt(s,16)),dark=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<125;
     preview.style.setProperty('--paper-colour',tone.hex);preview.style.setProperty('--mark-colour',dark?'#e6d8bd':'#595348');preview.style.setProperty('--card-radius',value('corners')==='rounded'?'13px':'1px');
-    const edgeColours={'Navy blue':'#34577d','Black':'#27272c','Red':'#9e4141','Gold tone':'#af8d51','Custom colour':'#a98c69'};
+    const edgeColours={'09 blue':'#34577d','Black':'#27272c','Red':'#9e4141','Gold tone':'#af8d51','Custom colour':'#a98c69'};
     preview.style.setProperty('--edge-colour',f.includes('edge')?edgeColours[value('edge')]:'#c9bca4');
     data.families.forEach(x=>preview.classList.toggle('material-'+x.id,p.family===x.id));
     ['gloss','mirror','sparkle','brushed','frosted','matte','soft-touch'].forEach(s=>preview.classList.toggle('surface-'+s,value('surface').toLowerCase()===s));
     preview.classList.toggle('is-duplex',f.includes('duplex'));preview.classList.toggle('dark-paper',dark);
     const faceFinishes=surface&&(value('finishSide')==='both'||value('finishSide')===(reverse?'back':'front'));
     preview.classList.toggle('has-foil',faceFinishes&&(f.includes('foil')||f.includes('coldfoil')));preview.classList.toggle('is-deboss',faceFinishes&&['deboss','engraving','etching'].some(id=>f.includes(id))&&!f.includes('foil'));preview.classList.toggle('is-emboss',faceFinishes&&f.includes('emboss'));
-    preview.classList.toggle('silver-foil',value('foil')==='Silver');preview.classList.toggle('rose-foil',value('foil')==='Rose gold');
+    preview.classList.toggle('silver-foil',value('foil')==='Silver');preview.classList.toggle('rose-foil',value('foil')==='09');
     for(const side of ['front','back']){const hasFinish=surface&&(value('finishSide')==='both'||value('finishSide')===side);$(`.card-${side} .preview-mark`).style.opacity=value(side)==='0'&&!hasFinish?'0':'1';}
     $('#preview-name').textContent=value('company').trim()||'Lacquera';
     $('#selection-name').textContent=p.family==='cotton'?(f.includes('foil')?'Foil on cotton':f.includes('deboss')?'A blind impression':f.includes('edge')?'Colour at the edge':f.includes('duplex')?'Layered cotton':'Cotton letterpress'):family().name;

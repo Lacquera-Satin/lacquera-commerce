@@ -1,6 +1,6 @@
-import catalog from '../public/shop/catalog.json';
+import catalog from './private-pricing/catalog.json';
 // @ts-ignore shared browser module
-import {quote, options} from '../public/shop/pricing.mjs';
+import {quote, options} from './private-pricing/pricing.mjs';
 
 type Selection = Record<string, unknown>;
 type QuoteRecord = {sel: Selection; cents: number; expires: number};
