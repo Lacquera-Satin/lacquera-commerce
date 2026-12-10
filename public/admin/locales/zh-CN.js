@@ -1,4 +1,6 @@
 window.AdminChinese = {
+  "Any file type · multiple files · 8 MB total":"不限文件格式 · 支持多选 · 总计不超过 8 MB",
+  "Any file type · multiple files · 4 MB per file":"不限文件格式 · 支持多选 · 每个文件不超过 4 MB",
   "PNG, JPEG or XLSX · 8 MB total":"PNG、JPEG 或 XLSX · 总计不超过 8 MB",
   "PDF, PNG, JPEG or XLSX · 4 MB per file":"PDF、PNG、JPEG 或 XLSX · 每个文件不超过 4 MB",
   "Choose a valid PDF, PNG, JPEG or XLSX file.":"请选择有效的 PDF、PNG、JPEG 或 XLSX 文件。",

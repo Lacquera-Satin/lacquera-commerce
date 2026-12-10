@@ -67,16 +67,16 @@ assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).statu
 assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages WHERE thread_id=?').get(first.body.id).n,3);
 assert.equal(sql.prepare('SELECT count(*) n FROM artwork_files').get().n,filesBeforeFailure+1);
 for(const bad of [
- [...images,images[0],images[0]],
- [{filename:'x.svg',content:png.toString('base64')}],
- [{filename:'x.png',content:jpeg.toString('base64')}],
  [{filename:'../x.png',content:png.toString('base64')}],
  [{filename:'x.png',content:'invalid!'}],
- [{filename:'x.xlsx',content:Buffer.from('PK ordinary ZIP renamed xlsx').toString('base64')}],
- [{filename:'x.xlsx',content:png.toString('base64')}],
- [{filename:'x.xlsm',content:png.toString('base64')}],
  [{filename:'x.png',content:Buffer.concat([png,Buffer.alloc(8*1024*1024)]).toString('base64')}]
 ])assert.equal((await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:bad})).status,400);
+const arbitrary=['document.txt','script.html','archive.zip','NO_EXTENSION'].map(filename=>({filename,content:Buffer.from('Local arbitrary file '+filename).toString('base64')}));
+const arbitraryReply={message:'',clientId:randomUUID(),attachments:arbitrary};
+assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,arbitraryReply)).status,200);
+assert.deepEqual(sent.at(-1).body.attachments.map(file=>file.content_type),arbitrary.map(()=>'application/octet-stream'));
+assert.deepEqual(sent.at(-1).body.attachments.map(file=>file.filename),arbitrary.map(file=>file.filename));
+assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,arbitraryReply)).status,200);
 const makeImage=size=>Buffer.concat([png,Buffer.alloc(size-png.length)]);
 const large=makeImage(3*1024*1024);
 const largeMail={...mail,clientId:randomUUID(),attachments:[{filename:'large.png',content:large.toString('base64')}]};

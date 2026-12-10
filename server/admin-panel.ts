@@ -398,8 +398,7 @@ export async function handleAdminPanel(request: Request, db: D1Database, path: s
       const parts: Uint8Array[] = []; let size = 0;
       while (true) { const {done, value} = await reader.read(); if (done) break; size += value.length; if (size > 4 * 1024 * 1024) { await reader.cancel(); throw new PanelError(413, 'Each file must be 4 MB or smaller.'); } parts.push(value); }
       const bytes = new Uint8Array(size); let offset = 0; for (const p of parts) { bytes.set(p, offset); offset += p.length; }
-      const name = string(url.searchParams.get('name'), 160, true), mime = await attachmentMime(name, bytes);
-      if (!mime) throw new PanelError(400, 'Choose a valid PDF, PNG, JPEG or XLSX file.');
+      const name = string(url.searchParams.get('name'), 160, true), mime = await attachmentMime(name, bytes) || 'application/octet-stream';
       const response = await uploadArtwork(new Request(request.url, {method:'POST', body:bytes}), db, mime);
       if (!response.ok) return response;
       const file = await response.json<{id: string}>();

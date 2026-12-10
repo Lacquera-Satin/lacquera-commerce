@@ -120,7 +120,12 @@ for(const user of [admin,readonly,null]){
 }
 const otherToken='e'.repeat(64);sql.prepare('INSERT INTO chat_visitors(id,token_hash,created_at) VALUES(?,?,?)').run('other-visitor',createHash('sha256').update(otherToken).digest('hex'),1);
 assert.equal((await request(sharedPath,undefined,{user:null,cookie:'lacquera_visitor='+otherToken})).status,404);
-assert.equal((await upload('admin/panel/files?name=invalid.png',Buffer.from('not an image'))).status,400);
+const genericUpload=await upload('admin/panel/files?name=invalid.png',Buffer.from('not an image'));
+assert.equal(genericUpload.status,201);
+const genericFile=await genericUpload.json(),genericPath=genericFile.url.replace('/api/studio/','');
+const genericRead=await request(genericPath,undefined,{raw:true});
+assert.equal(genericRead.status,200);assert.equal(genericRead.headers.get('Content-Type'),'application/octet-stream');
+assert.equal((await request(genericPath+'?preview',undefined,{raw:true})).status,415);
 assert.equal((await upload('admin/panel/files?name=too-large.png',Buffer.alloc(4*1024*1024+1))).status,413);
 assert.equal((await upload('admin/panel/files?name=forbidden.png',image,readonly)).status,403);
 console.log('Admin statuses, append-only audit, privacy, readonly, filters, customers, manual orders and all-filter XLSX checks passed.');

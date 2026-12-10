@@ -53,18 +53,17 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  const subject=String(thread?.subject||input.subject||'').trim();
  if(!/^[a-f0-9-]{36}$/.test(key)||!addressPattern.test(address)||!subject||subject.length>300||/[\r\n]/.test(subject)||body.length>8000)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
  const raw=input.attachments===undefined?[]:input.attachments;
- if(!Array.isArray(raw)||raw.length>3)return Response.json({error:'Choose up to 3 PNG, JPEG or XLSX files, 8 MB total.'},{status:400});
+ if(!Array.isArray(raw))return Response.json({error:'Invalid attachments.'},{status:400});
  const attachments:{filename:string;content:string;content_type:string}[]=[];
  let size=0;
  for(const item of raw){
-  if(!item||typeof item!=='object'||typeof item.filename!=='string'||typeof item.content!=='string'||!item.filename||item.filename.length>160||/[\x00-\x1f\x7f/\\]/.test(item.filename))return Response.json({error:'Invalid image attachment.'},{status:400});
+  if(!item||typeof item!=='object'||typeof item.filename!=='string'||typeof item.content!=='string'||!item.filename||item.filename.length>160||/[\x00-\x1f\x7f/\\]/.test(item.filename))return Response.json({error:'Invalid attachments.'},{status:400});
   const length=base64Size(item.content);
-  if(length<0)return Response.json({error:'Invalid image attachment.'},{status:400});
+  if(length<0)return Response.json({error:'Invalid attachments.'},{status:400});
   size+=length;
   if(!length||size>imageLimit)return Response.json({error:'Files must total at most 8 MB.'},{status:400});
   const bytes=Uint8Array.from(atob(item.content),character=>character.charCodeAt(0));
-  const mime=await attachmentMime(item.filename,bytes,false);
-  if(!mime)return Response.json({error:'Only valid PNG, JPEG and XLSX files are supported.'},{status:400});
+  const mime=await attachmentMime(item.filename,bytes) || 'application/octet-stream';
   attachments.push({filename:item.filename,content:item.content,content_type:mime});
  }
  if(!body&&!attachments.length)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
@@ -85,7 +84,7 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
   const file=await uploaded.json<{id:string}>();
   originals.push(attachment.filename+'\n/api/studio/admin/media/'+file.id);
  }
- const record=body+(attachments.length?'\n\nSent '+(attachments.some(a=>/\.xlsx$/i.test(a.filename))?'files':'images')+': '+attachments.map(a=>a.filename).join(', ')+'\n'+originals.join('\n'):'');
+ const record=body+(attachments.length?'\n\nSent '+(attachments.every(a=>a.content_type.startsWith('image/'))?'images':'files')+': '+attachments.map(a=>a.filename).join(', ')+'\n'+originals.join('\n'):'');
  await save(db,id,address,subject,record,key+':'+fingerprint,false);
  return Response.json({id});
 }

@@ -195,10 +195,20 @@ async function upload(file) {
   const response=await api('admin/panel/files?name='+encodeURIComponent(file.name),null,{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});
   return response;
 }
-function filePicker(accept='.pdf,.png,.jpg,.jpeg,.xlsx') {
-  const input=element('input',undefined,'panel-file-input');input.type='file';input.accept=accept;input.ariaLabel=t('Attach file');
+function filePicker() {
+  const input=element('input',undefined,'panel-file-input');input.type='file';input.multiple=true;input.ariaLabel=t('Attach file');
   const label=labelElement('label','Attach file','panel-button panel-file-label'),name=element('span',undefined,'panel-file-name');
-  label.append(input);input.addEventListener('change',()=>{name.textContent=input.files[0]?.name||'';});
+  label.append(input);input.addEventListener('change',()=>{
+    name.replaceChildren();
+    for(const [index,file] of [...input.files].entries()){
+      const row=element('div'),remove=button('Remove',()=>{
+        const selected=new DataTransfer();
+        [...input.files].forEach((item,i)=>{if(i!==index)selected.items.add(item);});
+        input.files=selected.files;input.dispatchEvent(new Event('change'));
+      });
+      row.append(element('span',file.name),remove);name.append(row);
+    }
+  });
   return {input,label,name};
 }
 function noteForm(path,refresh) {
@@ -207,7 +217,7 @@ function noteForm(path,refresh) {
   const {input:file,label,name}=filePicker();
   const save=labelElement('button','Save to log','panel-button primary');save.type='submit';const actions=element('div',undefined,'panel-actions');actions.append(label,save);
   form.append(note,labelElement('p','Private notes are never sent to customers.','panel-note-help'),name,actions);
-  form.onsubmit=async event=>{event.preventDefault();save.disabled=true;try{const attachment=await upload(file.files[0]);await api(path,{note:note.value,attachments:attachment?[attachment]:[]});await refresh();status(t('Saved.'));}catch(e){status(e.message);}finally{save.disabled=false;}};
+  form.onsubmit=async event=>{event.preventDefault();save.disabled=true;try{const attachments=[];for(const selected of file.files)attachments.push(await upload(selected));await api(path,{note:note.value,attachments});await refresh();status(t('Saved.'));}catch(e){status(e.message);}finally{save.disabled=false;}};
   return form;
 }
 function specification(selection) {
@@ -387,8 +397,9 @@ async function conversation(center,context,current) {
           url.pathname.startsWith('/api/studio/threads/'+encodeURIComponent(selected)+'/attachments/')&&/\/[a-f0-9-]{36}$/.test(url.pathname)
           ||/^\/api\/studio\/admin\/media\/[a-f0-9-]{36}$/.test(url.pathname))){
           const filename=entry.body.slice(0,address.index).trim().split('\n').at(-1);
-          if(!/\.xlsx$/i.test(filename))node.append(safeLink(url.href+'?preview',t('Open PDF/image preview')));
-          else a.textContent=t('Download original')+' · '+filename;
+          const legacy=filename?.startsWith('http')||!filename;
+          if(legacy||/\.(?:pdf|png|jpe?g)$/i.test(filename))node.append(safeLink(url.href+'?preview',t('Open PDF/image preview')));
+          if(!legacy)a.textContent=t('Download original')+' · '+filename;
           node.append(a);
         }
         else if(url.origin===location.origin&&url.pathname==='/checkout/'&&/^#product-quote=[a-f0-9]{64}$/.test(url.hash)){a.textContent=t('Payment link');node.append(a);}
@@ -402,27 +413,36 @@ async function conversation(center,context,current) {
   center.replaceChildren(header,list);list.scrollTop=list.scrollHeight;
   if(canWrite()&&thread.channel!=='unknown'){
     const form=element('form',undefined,'panel-reply'),text=element('textarea',undefined,'panel-input'),actions=element('div',undefined,'panel-actions'),draft=replyDrafts.get(selected)||{text:'',key:crypto.randomUUID()};
-    const {input:file,label:fileLabel,name:fileName}=filePicker(mail?'.png,.jpg,.jpeg,.xlsx':'.pdf,.png,.jpg,.jpeg,.xlsx');
+    const {input:file,label:fileLabel,name:fileName}=filePicker();
     text.placeholder=t('Reply to customer…');text.ariaLabel=t('Your reply');text.maxLength=mail?8000:2000;text.value=draft.text;text.required=true;
     text.oninput=()=>{replyDrafts.set(selected,{text:text.value,key:crypto.randomUUID()});};
-    let sharedAttachment=null;
+    const sharedAttachments=new Map();
     file.addEventListener('change',()=>{
       text.required=!file.files.length;
-      sharedAttachment=null;
       replyDrafts.set(selected,{text:text.value,key:crypto.randomUUID()});
     });
-    const save=button('Save as private note',async()=>{save.disabled=true;try{const attachment=await upload(file.files[0]);await api('admin/panel/threads/'+selected+'/note',{note:text.value,attachments:attachment?[attachment]:[]});replyDrafts.delete(selected);await conversation(center,context,current);}catch(e){status(e.message);}finally{save.disabled=false;}});
+    const save=button('Save as private note',async()=>{save.disabled=true;try{const attachments=[];for(const selectedFile of file.files)attachments.push(await upload(selectedFile));await api('admin/panel/threads/'+selected+'/note',{note:text.value,attachments});replyDrafts.delete(selected);await conversation(center,context,current);}catch(e){status(e.message);}finally{save.disabled=false;}});
     const send=labelElement('button','Send reply','panel-button primary');send.type='submit';actions.append(fileLabel,save,button('Send payment link',()=>paymentLink(selected,mail,current)),send);form.append(text,fileName,actions);
     if(mail)form.append(labelElement('p','Sent from info@lacqueras.com.','panel-note-help'));
-    form.append(labelElement('p',mail?'PNG, JPEG or XLSX · 8 MB total':'PDF, PNG, JPEG or XLSX · 4 MB per file','panel-note-help'));
-    form.onsubmit=async event=>{event.preventDefault();send.disabled=true;try{
+    form.append(labelElement('p',mail?'Any file type · multiple files · 8 MB total':'Any file type · multiple files · 4 MB per file','panel-note-help'));
+    form.onsubmit=async event=>{event.preventDefault();send.disabled=true;file.disabled=true;text.disabled=true;for(const remove of fileName.querySelectorAll('button'))remove.disabled=true;try{
       const draft=replyDrafts.get(selected)||{text:text.value,key:crypto.randomUUID()},body={message:text.value,clientId:draft.key};
       if(file.files.length){
-        if(mail){const f=file.files[0];if(f.size>8*1024*1024||!/\.(?:png|jpe?g|xlsx)$/i.test(f.name))throw Error(errorText('Choose up to 3 PNG, JPEG or XLSX files, 8 MB total.'));body.attachments=[{filename:f.name,content:await fileBase64(f)}];}
-        else{const f=file.files[0];sharedAttachment||=await api('admin/panel/threads/'+selected+'/file?name='+encodeURIComponent(f.name),null,{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});body.message+='\n'+f.name+'\n'+location.origin+sharedAttachment.url;}
+        const selectedFiles=[...file.files];
+        if(mail){
+          if(selectedFiles.reduce((size,f)=>size+f.size,0)>8*1024*1024)throw Error(errorText('Files must total at most 8 MB.'));
+          body.attachments=[];for(const f of selectedFiles)body.attachments.push({filename:f.name,content:await fileBase64(f)});
+        }else{
+          if(selectedFiles.some(f=>f.size>4*1024*1024))throw Error(errorText('Each file must be 4 MB or smaller.'));
+          for(const f of selectedFiles){
+            let attachment=sharedAttachments.get(f);
+            if(!attachment){attachment=await api('admin/panel/threads/'+selected+'/file?name='+encodeURIComponent(f.name),null,{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});sharedAttachments.set(f,attachment);}
+            body.message+='\n'+f.name+'\n'+location.origin+attachment.url;
+          }
+        }
       }
       await api('admin/threads/'+selected+'/messages?channel='+thread.channel,body);replyDrafts.delete(selected);if(current===generation){await conversation(center,context,current);status(t('Reply sent.'));}
-    }catch(e){status(e.message);}finally{send.disabled=false;}};
+    }catch(e){status(e.message);}finally{send.disabled=false;file.disabled=false;text.disabled=false;for(const remove of fileName.querySelectorAll('button'))remove.disabled=false;}};
     center.append(form);
   }
   const customer=element('section'),orderSection=element('section');customer.append(caption('Customer'),element('strong',extra.customer?.name||thread.name),element('p',thread.email),element('p',extra.customer?.country||''));if(extra.customer)customer.append(chip(extra.customer.type));

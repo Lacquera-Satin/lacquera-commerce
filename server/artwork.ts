@@ -130,6 +130,7 @@ export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
  }
  let type=['image/png','image/jpeg','application/pdf',xlsxMime].includes(f.mime)?f.mime:'application/octet-stream';
  if(preview){
+   if(!/\.(?:pdf|png|jpe?g|gif|webp)$/i.test(f.name))return new Response('Download the original file instead.',{status:415,headers:{'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
    const head=await db.prepare('SELECT hex(substr(bytes,1,12)) AS sig FROM artwork_parts WHERE file_id=? AND part=0').bind(id).first<string>('sig')||'';
    if(head.startsWith('89504E470D0A1A0A'))type='image/png';
    else if(head.startsWith('FFD8FF'))type='image/jpeg';

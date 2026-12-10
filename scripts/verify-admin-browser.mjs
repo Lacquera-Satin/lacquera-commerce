@@ -179,7 +179,7 @@ try{
   const chooserPromise=page.waitForEvent('filechooser');
   await page.locator('.panel-reply .panel-file-label').click();
   await (await chooserPromise).setFiles({name:'image-only.png',mimeType:'image/png',buffer:attachment});
-  assert.equal(await page.locator('.panel-reply .panel-file-name').textContent(),'image-only.png');
+  assert.equal(await page.locator('.panel-reply .panel-file-name span').textContent(),'image-only.png');
   await page.locator('.panel-reply button[type=submit]').click();
   await page.waitForSelector('.panel-message.outgoing a[href*="/attachments/"]',{timeout:5000});
   assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id='local-thread-0' AND sender='studio' AND body LIKE '%/attachments/%'").get().n,1);
@@ -214,7 +214,7 @@ try{
   const failedMail=page.waitForResponse(response=>response.url().includes('/channel-mail-fixture/messages?channel=email')&&response.status()===502);
   await page.locator('.panel-reply button[type=submit]').click();await failedMail;
   await page.waitForFunction(()=>!document.querySelector('.panel-reply button[type=submit]').disabled);
-  assert.equal(await page.locator('.panel-reply .panel-file-name').textContent(),'email-with-text.png');
+  assert.equal(await page.locator('.panel-reply .panel-file-name span').textContent(),'email-with-text.png');
   assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE body LIKE 'Image with email text.%'").get().n,0);
   mailFailure=false;await page.locator('.panel-reply button[type=submit]').click();
   await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('email-with-text.png')));
@@ -262,7 +262,7 @@ try{
   for(const [channel,thread,text] of [['chat','local-thread-0',''],['email','channel-mail-fixture','Workbook attached.'],['chat','local-thread-0','Workbook with chat text.'],['email','channel-mail-fixture','']]){
     const filename=channel+'-'+(text?'text':'only')+'-records.xlsx';
     await page.goto(origin+'/admin/#'+(channel==='chat'?'chats':'emails')+'/'+thread);await page.waitForSelector('.panel-reply');
-    assert.ok((await page.locator('.panel-reply input[type=file]').getAttribute('accept')).includes('.xlsx'));
+    assert.equal(await page.locator('.panel-reply input[type=file]').getAttribute('accept'),null);
     const chooseWorkbook=page.waitForEvent('filechooser');await page.locator('.panel-reply .panel-file-label').click();
     await (await chooseWorkbook).setFiles({name:filename,mimeType:workbookMime,buffer:workbook});
     await page.locator('.panel-reply textarea').fill(text);
@@ -289,6 +289,60 @@ try{
     }
     if(channel==='email'){assert.equal(mailPayloads.at(-1).body.attachments[0].content_type,workbookMime);assert.equal(mailPayloads.at(-1).key,mailPayloads.at(-2).key);}
     await page.screenshot({path:path.join(output,channel+'-xlsx-attachment.png'),fullPage:true});
+  }
+  const mixedFiles=[
+    {name:'mixed.png',mimeType:'image/png',buffer:attachment},
+    {name:'mixed.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.7\nLocal PDF fixture')},
+    {name:'mixed.xlsx',mimeType:workbookMime,buffer:workbook},
+    {name:'remove-me.txt',mimeType:'text/plain',buffer:Buffer.from('Remove this selected file')},
+    {name:'active.html',mimeType:'text/html',buffer:Buffer.from('<script>throw new Error("must not execute")</script>')},
+    {name:'NO_EXTENSION',mimeType:'application/octet-stream',buffer:Buffer.from('No extension original bytes')},
+  ];
+  for(const [channel,thread] of [['chat','local-thread-0'],['email','channel-mail-fixture']]){
+    await page.goto(origin+'/admin/#'+(channel==='chat'?'chats':'emails')+'/'+thread);await page.waitForSelector('.panel-reply');
+    assert.equal(await page.locator('.panel-reply input[type=file]').evaluate(input=>input.multiple),true);
+    const chooseMany=page.waitForEvent('filechooser');await page.locator('.panel-reply .panel-file-label').click();
+    await (await chooseMany).setFiles(mixedFiles);
+    assert.equal(await page.locator('.panel-reply .panel-file-name>div').count(),6);
+    await page.locator('.panel-reply .panel-file-name>div').filter({hasText:'remove-me.txt'}).getByRole('button').click();
+    assert.equal(await page.locator('.panel-reply input[type=file]').evaluate(input=>input.files.length),5);
+    const sharedCount=sql.prepare('SELECT count(*) n FROM admin_shared_files').get().n;
+    const endpoint=origin+'/api/studio/admin/threads/'+thread+'/messages?channel='+channel;
+    if(channel==='chat')await page.route(endpoint,async route=>{await route.fetch();await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Local multi-file lost response.'})});},{times:1});
+    else mailFailure=true;
+    const failed=page.waitForResponse(response=>response.url()===endpoint&&response.status()===(channel==='chat'?503:502));
+    await page.locator('.panel-reply button[type=submit]').click();await failed;
+    await page.waitForFunction(()=>!document.querySelector('.panel-reply button[type=submit]').disabled);
+    assert.equal(await page.locator('.panel-reply input[type=file]').evaluate(input=>input.files.length),5);
+    mailFailure=false;await page.locator('.panel-reply button[type=submit]').click();
+    const record=page.locator('.panel-message.outgoing').filter({hasText:'NO_EXTENSION'});
+    await record.locator('a').first().waitFor();
+    await page.goto(origin+'/admin/#'+(channel==='chat'?'emails/channel-mail-fixture':'chats/local-thread-1'));await page.waitForSelector('.panel-reply');
+    await page.goto(origin+'/admin/#'+(channel==='chat'?'chats':'emails')+'/'+thread);await page.waitForSelector('.panel-reply');
+    await page.reload();await page.waitForSelector('.panel-reply');
+    assert.equal(await record.count(),1);assert.ok(!(await record.textContent()).includes('remove-me.txt'));
+    for(const file of mixedFiles.filter(file=>file.name!=='remove-me.txt')){
+      const link=record.locator('a').filter({hasText:file.name}).last();
+      const download=await page.request.get(await link.getAttribute('href'));
+      assert.equal(download.status(),200);assert.deepEqual(await download.body(),file.buffer);
+      assert.ok(download.headers()['content-disposition'].startsWith('attachment;'));
+      assert.ok(download.headers()['content-disposition'].includes(file.name));
+      assert.equal(download.headers()['x-content-type-options'],'nosniff');
+      if(['active.html','NO_EXTENSION'].includes(file.name)){
+        assert.equal(download.headers()['content-type'],'application/octet-stream');
+        const preview=await page.request.get((await link.getAttribute('href'))+'?preview');assert.equal(preview.status(),415);
+        if(channel==='chat'){
+          const customer=await handleStudio(new Request(await link.getAttribute('href'),{headers:{cookie:'lacquera_visitor='+visitorToken}}),{DB},null);
+          assert.equal(customer.status,200);assert.deepEqual(Buffer.from(await customer.arrayBuffer()),file.buffer);
+          assert.equal(customer.headers.get('content-type'),'application/octet-stream');
+        }
+      }
+    }
+    assert.equal(await record.locator('a[href*="preview"]').count(),2);
+    assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id=? AND body LIKE '%NO_EXTENSION%'").get(thread).n,1);
+    if(channel==='chat')assert.equal(sql.prepare('SELECT count(*) n FROM admin_shared_files').get().n,sharedCount+5);
+    else{assert.equal(mailPayloads.at(-1).body.attachments.length,5);assert.deepEqual(mailPayloads.at(-1).body,mailPayloads.at(-2).body);}
+    await page.screenshot({path:path.join(output,channel+'-multiple-attachments.png'),fullPage:true});
   }
   await page.goto(origin+'/admin/legacy.html?embedded=1#shipping');await page.waitForSelector('[data-panel=shipping] .shipping-card');
   assert.ok((await page.locator('[data-panel=shipping]').textContent()).includes('物流设置'));
