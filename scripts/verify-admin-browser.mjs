@@ -36,13 +36,13 @@ sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_i
 sql.prepare("INSERT INTO chat_visitors VALUES('unverified-source','unverified',?)").run(now);
 sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,status,created_at,updated_at,request_key) VALUES('mail-unknown-fixture','unverified-source','Unknown source','','Unclassified record','open',?,?,'mail-unknown-fixture')").run(now,now);
 let role='admin',signedIn=true,setup=false,mailFailure=false,mailRequests=0,paypalAmount;
-let mailDiagnosticFailure=false;
+let mailDiagnosticFailure=false,mailFieldFailure=false;
 const mailPayloads=[];
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async(url,init)=>{
   if(String(url).endsWith('/v1/oauth2/token'))return Response.json({access_token:'local-paypal'});
   if(String(url).endsWith('/v2/checkout/orders')){paypalAmount=JSON.parse(init.body).purchase_units[0].amount.value;return Response.json({id:'LOCAL-PAYMENT',links:[{rel:'payer-action',href:'https://www.sandbox.paypal.com/checkoutnow?token=LOCAL-PAYMENT'}]});}
-  assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;mailPayloads.push({key:init.headers['Idempotency-Key'],body:JSON.parse(init.body)});if(mailDiagnosticFailure)return Response.json({name:'daily_quota_exceeded',message:'Private provider text must not be exposed'},{status:429});return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
+  assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;const body=JSON.parse(init.body);mailPayloads.push({key:init.headers['Idempotency-Key'],body});if(!body.text&&!body.html)return Response.json({name:'validation_error',message:'Missing `html` or `text` field.'},{status:422});if(mailFieldFailure)return Response.json({name:'validation_error',message:'Invalid `to` field: private-provider-address@example.invalid'},{status:422});if(mailDiagnosticFailure)return Response.json({name:'daily_quota_exceeded',message:'Private provider text must not be exposed'},{status:429});return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
 };
 const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml'};
 const root=path.resolve('public');
@@ -359,6 +359,74 @@ try{
   await page.screenshot({path:path.join(output,'email-send-diagnostic-zh.png'),fullPage:true});
   mailDiagnosticFailure=false;await page.locator('.panel-reply button[type=submit]').click();
   await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('Local diagnostic retry.')));
+  await page.locator('.panel-reply textarea').fill('Local field diagnostic.');
+  mailFieldFailure=true;await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#panel-status').textContent.includes('fields=to'));
+  const fieldDiagnostic=await page.locator('#panel-status').textContent();
+  assert.ok(fieldDiagnostic.includes('EMAIL_PROVIDER_VALIDATION'));assert.ok(fieldDiagnostic.includes('Resend 422'));assert.ok(!fieldDiagnostic.includes('private-provider-address'));
+  await page.screenshot({path:path.join(output,'email-send-field-diagnostic-zh.png'),fullPage:true});
+  mailFieldFailure=false;await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('Local field diagnostic.')));
+  for(const withText of [false,true]){
+    await page.goto(origin+'/admin/#emails');await page.waitForSelector('.panel-heading');
+    await page.getByRole('button',{name:'新邮件',exact:true}).click();
+    const compose=page.locator('dialog[open]'),subject=withText?'Compose with body':'Compose attachments only';
+    await compose.locator('[name=to]').fill('compose@example.invalid');
+    await compose.locator('[name=subject]').fill(subject);
+    const picker=compose.locator('input[type=file]');
+    assert.equal(await picker.evaluate(input=>input.multiple),true);assert.equal(await picker.getAttribute('accept'),null);
+    if(!withText){
+      const before=mailPayloads.length;await compose.locator('button[type=submit]').click();
+      assert.equal(await compose.locator('textarea').evaluate(input=>input.validity.valueMissing),true);assert.equal(mailPayloads.length,before);
+      const oversized=[{name:'large-one.bin',mimeType:'application/octet-stream',buffer:Buffer.alloc(4*1024*1024)},{name:'large-two.bin',mimeType:'application/octet-stream',buffer:Buffer.alloc(4*1024*1024+1)}];
+      const largeChooser=page.waitForEvent('filechooser');await compose.locator('.panel-file-label').click();await (await largeChooser).setFiles(oversized);
+      await compose.locator('button[type=submit]').click();
+      await page.waitForFunction(()=>document.querySelector('dialog [role=status]').textContent.includes('8 MB'));
+      assert.equal(mailPayloads.length,before);assert.equal(await picker.evaluate(input=>input.files.length),2);
+    }
+    const chooseCompose=page.waitForEvent('filechooser');await compose.locator('.panel-file-label').click();await (await chooseCompose).setFiles(mixedFiles);
+    await compose.locator('.panel-file-name>div').filter({hasText:'remove-me.txt'}).getByRole('button').click();
+    assert.equal(await compose.locator('[role=status]').textContent(),'');
+    assert.equal(await picker.evaluate(input=>input.files.length),5);
+    assert.equal(await compose.locator('textarea').getAttribute('required'),null);
+    if(withText)await compose.locator('textarea').fill('Keep the administrator message exactly as entered.');
+    await page.screenshot({path:path.join(output,withText?'new-email-attachments-text-zh.png':'new-email-attachments-only-zh.png'),fullPage:true});
+    const endpoint=origin+'/api/studio/admin/compose-email',payloadsBefore=mailPayloads.length;
+    if(withText)await page.route(endpoint,async route=>{await route.fetch();await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Local lost compose response.'})});},{times:1});
+    else mailFailure=true;
+    const failed=page.waitForResponse(response=>response.url()===endpoint&&response.status()===(withText?503:502));
+    await compose.locator('button[type=submit]').click();await failed;
+    await page.waitForFunction(()=>document.querySelector('dialog[open] button[type=submit]')?.disabled===false);
+    assert.equal(await picker.evaluate(input=>input.files.length),5);assert.equal(await compose.locator('[name=subject]').inputValue(),subject);
+    assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages m JOIN chat_threads t ON t.id=m.thread_id WHERE t.subject=?').get(subject).n,withText?1:0);
+    const sentDraft=mailPayloads.at(-1),firstKey=sentDraft.key;
+    assert.equal(sentDraft.body.attachments.length,5);assert.equal(sentDraft.body.text,withText?'Keep the administrator message exactly as entered.':'');
+    assert.equal(sentDraft.body.html,withText?undefined:'<div></div>');
+    mailFailure=false;await compose.locator('button[type=submit]').click();
+    await page.waitForFunction(()=>!document.querySelector('dialog[open]')&&location.hash.startsWith('#emails/mail-'));
+    await page.waitForSelector('.panel-message.outgoing a');
+    const thread=decodeURIComponent(await page.evaluate(()=>location.hash.split('/')[1]));
+    assert.equal(mailPayloads.length,payloadsBefore+(withText?1:2));
+    assert.equal(mailPayloads.at(-1).key,firstKey);assert.deepEqual(mailPayloads.at(-1).body,sentDraft.body);
+    await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
+    await page.goto(origin+'/admin/#emails/'+thread);await page.waitForSelector('.panel-reply');await page.reload();await page.waitForSelector('.panel-reply');
+    const record=page.locator('.panel-message.outgoing').filter({hasText:'NO_EXTENSION'});assert.equal(await record.count(),1);
+    assert.ok(!(await record.textContent()).includes('remove-me.txt'));assert.ok(await record.locator('time').textContent());
+    for(const file of mixedFiles.filter(file=>file.name!=='remove-me.txt')){
+      const address=await record.locator('a').filter({hasText:file.name}).last().getAttribute('href');
+      const original=await page.request.get(address);assert.equal(original.status(),200);assert.deepEqual(await original.body(),file.buffer);
+      assert.ok(original.headers()['content-disposition'].startsWith('attachment;'));assert.equal(original.headers()['x-content-type-options'],'nosniff');
+      assert.equal((await handleStudio(new Request(new URL(address,origin)),{DB},null)).status,401);
+    }
+    assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages WHERE thread_id=?').get(thread).n,1);
+    await page.screenshot({path:path.join(output,withText?'new-email-sent-text-zh.png':'new-email-sent-only-zh.png'),fullPage:true});
+  }
+  await page.selectOption('#panel-language','en');await page.waitForSelector('.panel-heading');
+  await page.getByRole('button',{name:'New email',exact:true}).click();
+  assert.equal(await page.locator('dialog .panel-file-label').textContent(),'Attach file');
+  await page.screenshot({path:path.join(output,'new-email-attachments-en.png'),fullPage:true});
+  await page.locator('dialog').getByRole('button',{name:'Cancel',exact:true}).click();
+  await page.selectOption('#panel-language','zh-CN');await page.waitForSelector('.panel-heading');
   await page.goto(origin+'/admin/legacy.html?embedded=1#shipping');await page.waitForSelector('[data-panel=shipping] .shipping-card');
   assert.ok((await page.locator('[data-panel=shipping]').textContent()).includes('物流设置'));
   const quick=await page.locator('#quick-reply option').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,value:n.value})));
@@ -369,6 +437,8 @@ try{
   await page.goto(origin+'/admin/#orders/LQ-261208-TEST00');await page.waitForSelector('.panel-status-cards');
   assert.equal(await page.locator('.panel-status-cards select').count(),0);assert.equal(await page.locator('.panel-note-form').count(),0);
   assert.equal(await page.locator('.panel-heading button').first().isDisabled(),true);
+  await page.goto(origin+'/admin/#emails');await page.waitForSelector('.panel-heading');
+  assert.equal(await page.getByRole('button',{name:'新邮件',exact:true}).isDisabled(),true);
   for(const width of [390,768,1024]){
     await page.setViewportSize({width,height:900});
     for(const route of ['orders','orders/LQ-261208-TEST00','customers','chats/local-thread-0','emails/channel-mail-fixture']){

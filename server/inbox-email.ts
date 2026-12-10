@@ -83,7 +83,8 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  if(!env.RESEND_API_KEY)return failure('Email sending is not configured. The email has not been sent.','EMAIL_NOT_CONFIGURED',503);
  const titled=(thread&&!/^re:/i.test(subject)?'Re: ':'')+subject;
  stage='provider';
- const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'inbox-'+key},body:JSON.stringify({from:'Lacquera <'+mailbox+'>',reply_to:mailbox,to:[address],subject:titled.includes(tag)?titled:titled+' '+tag,text:body,...(attachments.length?{attachments}:{})})});
+ // Resend requires a body even for files-only mail; empty text disables HTML-to-text generation.
+ const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'inbox-'+key},body:JSON.stringify({from:'Lacquera <'+mailbox+'>',reply_to:mailbox,to:[address],subject:titled.includes(tag)?titled:titled+' '+tag,text:body,...(!body?{html:'<div></div>'}:{}),...(attachments.length?{attachments}:{})})});
  if(!response.ok){
   const known=new Set(['validation_error','missing_api_key','restricted_api_key','suspended_api_key','invalid_permission','invalid_attachment','missing_required_field','missing_required_parameter','daily_quota_exceeded','monthly_quota_exceeded','rate_limit_exceeded','concurrent_idempotent_requests','invalid_idempotent_request','application_error','service_unavailable','invalid_idempotency_key']);
   let name='unknown',reason='';
@@ -96,7 +97,9 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
     try{const detail=JSON.parse(new TextDecoder().decode(bytes));if(known.has(detail.name))name=detail.name;if(typeof detail.message==='string')reason=detail.message;}catch{console.warn('Inbox email provider returned a non-JSON error.');}
    }
   }
-  const diagnostic={providerStatus:response.status,providerCode:name};
+  const providerFields=['from','to','subject','reply_to','html','text','attachments','attachments.filename','attachments.content','attachments.content_type'].filter(field=>['`','"',"'"].some(quote=>reason.includes(quote+field+quote)));
+  if(!providerFields.length&&/missing.*(?:html|text)|(?:html|text).*required/i.test(reason))providerFields.push('html','text');
+  const diagnostic={providerStatus:response.status,providerCode:name,providerFields};
   if(name==='daily_quota_exceeded'||name==='monthly_quota_exceeded')return failure('Email sending quota has been reached. Check the Resend plan or wait for the quota to reset.','EMAIL_PROVIDER_QUOTA',502,diagnostic);
   if(response.status===429||name==='rate_limit_exceeded')return failure('Email sending is rate limited. Wait a minute, then retry the unchanged reply.','EMAIL_PROVIDER_RATE_LIMIT',502,diagnostic);
   if(response.status===401||['missing_api_key','restricted_api_key','suspended_api_key','invalid_permission'].includes(name)||/api key/i.test(reason))return failure('Email sending credentials were rejected. Ask the administrator to check the Resend API key and permissions.','EMAIL_PROVIDER_AUTH',502,diagnostic);
@@ -104,6 +107,7 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
   if(name==='invalid_idempotent_request')return failure('Resend rejected a changed retry. Restore the original reply or reselect the files to start a new send.','EMAIL_PROVIDER_RETRY_CONFLICT',502,diagnostic);
   if(name==='concurrent_idempotent_requests')return failure('This email is still being processed. Wait a moment, then retry without changing it.','EMAIL_PROVIDER_PENDING',502,diagnostic);
   if(name==='invalid_attachment'||/attachment|file type|file extension/i.test(reason))return failure('Resend rejected an attachment. Check the filename and file type; the sending service may block some formats.','EMAIL_PROVIDER_ATTACHMENT',502,diagnostic);
+  if(providerFields.some(field=>field==='html'||field==='text'))return failure('Resend rejected the message body format. Contact the administrator with this diagnostic code.','EMAIL_PROVIDER_BODY',502,diagnostic);
   if(['validation_error','missing_required_field','missing_required_parameter'].includes(name))return failure('Resend rejected the email fields. Check the recipient, subject and message.','EMAIL_PROVIDER_VALIDATION',502,diagnostic);
   return failure('Email was not accepted by the sending service.','EMAIL_PROVIDER_REJECTED',502,diagnostic);
  }

@@ -1,4 +1,5 @@
 window.AdminChinese = {
+  "Resend rejected the message body format. Contact the administrator with this diagnostic code.":"Resend 拒绝了正文格式。请携带此诊断码联系管理员。",
   "The email request could not be completed. Delivery is unconfirmed. Contact the administrator with this diagnostic code.":"邮件请求处理失败，投递状态未确认。请携带后面的诊断码联系管理员。",
   "Email was not accepted by the sending service.":"邮件服务未接受本次发送。请根据后面的诊断码处理，邮件尚未确认发出。",
   "Email sending quota has been reached. Check the Resend plan or wait for the quota to reset.":"邮件发送额度已用完。请检查 Resend 套餐，或等待额度重置。",

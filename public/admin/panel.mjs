@@ -60,6 +60,10 @@ async function api(path, data, options = {}) {
         const fields=[body.code,'HTTP '+response.status];
         if(Number.isInteger(body.providerStatus)&&body.providerStatus>=400&&body.providerStatus<=599)fields.push('Resend '+body.providerStatus);
         if(/^[a-z_]{1,60}$/.test(body.providerCode||''))fields.push(body.providerCode);
+        if(Array.isArray(body.providerFields)){
+          const names=body.providerFields.filter(field=>typeof field==='string'&&/^(?:from|to|subject|reply_to|html|text|attachments(?:\.(?:filename|content|content_type))?)$/.test(field)).slice(0,10);
+          if(names.length)fields.push('fields='+names.join(','));
+        }
         if(/^[a-f0-9-]{36}$/.test(body.requestId||''))fields.push(body.requestId);
         diagnostic=' ['+fields.join(' · ')+']';
       }
@@ -447,8 +451,7 @@ async function conversation(center,context,current,background=false) {
       if(file.files.length){
         const selectedFiles=[...file.files];
         if(mail){
-          if(selectedFiles.reduce((size,f)=>size+f.size,0)>8*1024*1024)throw Error(errorText('Files must total at most 8 MB.'));
-          body.attachments=[];for(const f of selectedFiles)body.attachments.push({filename:f.name,content:await fileBase64(f)});
+          body.attachments=await emailAttachments(selectedFiles);
         }else{
           if(selectedFiles.some(f=>f.size>4*1024*1024))throw Error(errorText('Each file must be 4 MB or smaller.'));
           for(const f of selectedFiles){
@@ -499,9 +502,29 @@ function paymentLink(thread,mail,current){
   document.body.append(root);root.showModal();show();
 }
 async function fileBase64(file) { const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(binary); }
+async function emailAttachments(files) {
+  const selected=[...files];
+  if(selected.reduce((size,file)=>size+file.size,0)>8*1024*1024)throw Error(errorText('Files must total at most 8 MB.'));
+  const attachments=[];for(const file of selected)attachments.push({filename:file.name,content:await fileBase64(file)});
+  return attachments;
+}
 function newEmail() {
-  dialog('New email',form=>{form.append(element('p','info@lacqueras.com'));inputField(form,'To','to','email','',true);inputField(form,'Subject','subject','text','',true);inputField(form,'Message','message','textarea','',true);},
-    async form=>{const result=await api('admin/compose-email',{...Object.fromEntries(new FormData(form)),clientId:crypto.randomUUID()});location.hash='messages/'+encodeURIComponent(result.id);});
+  let key=crypto.randomUUID(),file;
+  dialog('New email',form=>{
+    form.append(element('p','info@lacqueras.com'));inputField(form,'To','to','email','',true);inputField(form,'Subject','subject','text','',true);
+    const text=inputField(form,'Message','message','textarea','',true),picker=filePicker();file=picker.input;
+    const changed=()=>{key=crypto.randomUUID();form.querySelector('[role=status]')?.replaceChildren();};
+    form.addEventListener('input',changed);
+    file.addEventListener('change',()=>{text.required=!file.files.length;changed();});
+    form.append(picker.name,picker.label,labelElement('p','Any file type · multiple files · 8 MB total','panel-note-help'));
+  },async form=>{
+    const body={...Object.fromEntries(new FormData(form)),clientId:key},selected=[...file.files],controls=[...form.querySelectorAll('input,textarea,.panel-file-name button')];
+    for(const control of controls)control.disabled=true;
+    try{
+      body.attachments=await emailAttachments(selected);
+      const result=await api('admin/compose-email',body);location.hash='messages/'+encodeURIComponent(result.id);
+    }finally{for(const control of controls)control.disabled=false;}
+  });
 }
 async function render() {
   for(const root of document.querySelectorAll('.panel-payment-dialog'))root.close();

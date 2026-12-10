@@ -22,6 +22,7 @@ globalThis.fetch=async (url,options)=>{
  assert.equal(typeof body.text,'string');
  for(const file of body.attachments||[]){assert.ok(file.filename&&file.content);assert.equal(typeof file.content,'string');assert.equal(Buffer.from(file.content,'base64').toString('base64'),file.content);assert.equal(typeof file.content_type,'string');}
  sent.push({key,body});
+ if(!body.text&&!body.html)return Response.json({name:'validation_error',message:'Missing `html` or `text` field.'},{status:422});
  if(networkFailure){networkFailure=false;throw Error('Private provider connection detail');}
  if(providerFailure){const response=providerFailure;providerFailure=null;return Response.json(response.body,{status:response.status});}
  if(fail){fail=false;return new Response('unavailable',{status:503});}
@@ -59,6 +60,7 @@ const reply={message:'Another proof',clientId:randomUUID(),attachments:[images[1
 const imageOnly={message:'',clientId:randomUUID(),attachments:[images[0]]};
 assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,imageOnly)).status,200);
 assert.equal(sent.at(-1).body.text,'');
+assert.equal(sent.at(-1).body.html,'<div></div>');
 assert.deepEqual(Buffer.from(sent.at(-1).body.attachments[0].content,'base64'),png);
 assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,imageOnly)).status,200);
 assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,{message:'',clientId:randomUUID()})).status,400);
@@ -101,6 +103,7 @@ const over=boundaryImages.map(x=>({...x}));over[2].content=makeImage(3*1024*1024
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,{...boundaryReply,clientId:randomUUID(),attachments:over})).status,400);
 const text=await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:[]});
 assert.equal(text.status,200);assert.equal(sent.at(-1).body.attachments,undefined);
+assert.equal(sent.at(-1).body.html,undefined);assert.equal(sent.at(-1).body.text,mail.message);
 for(const [status,name,message,code] of [
  [429,'daily_quota_exceeded','Daily quota reached','EMAIL_PROVIDER_QUOTA'],
  [429,'rate_limit_exceeded','Too many requests','EMAIL_PROVIDER_RATE_LIMIT'],
@@ -108,7 +111,8 @@ for(const [status,name,message,code] of [
  [403,'validation_error','The sender domain is not verified','EMAIL_PROVIDER_DOMAIN'],
  [422,'invalid_attachment','Attachment must have content','EMAIL_PROVIDER_ATTACHMENT'],
  [422,'validation_error','Unsupported attachment file extension','EMAIL_PROVIDER_ATTACHMENT'],
- [422,'missing_required_field','Missing html or text field','EMAIL_PROVIDER_VALIDATION'],
+ [422,'validation_error','Missing `html` or `text` field.','EMAIL_PROVIDER_BODY'],
+ [422,'validation_error','Invalid `to` field: private-customer@example.invalid','EMAIL_PROVIDER_VALIDATION'],
  [409,'invalid_idempotent_request','Payload was changed','EMAIL_PROVIDER_RETRY_CONFLICT'],
  [503,'service_unavailable','Private customer data and secret must not be echoed','EMAIL_PROVIDER_REJECTED'],
 ]){
@@ -119,6 +123,9 @@ for(const [status,name,message,code] of [
  assert.equal(result.body.accepted,false);assert.equal(result.body.requestId,draft.clientId);
  assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages').get().n,before);
  assert.ok(!JSON.stringify(result.body).includes('secret'));assert.ok(!JSON.stringify(result.body).includes('Private customer'));
+ assert.ok(!JSON.stringify(result.body).includes('private-customer@example.invalid'));
+ if(code==='EMAIL_PROVIDER_BODY')assert.deepEqual(result.body.providerFields,['html','text']);
+ if(message.includes('`to`'))assert.deepEqual(result.body.providerFields,['to']);
 }
 const recordDraft={...mail,clientId:randomUUID(),attachments:[images[0]]};
 failRecord=true;const recordFailure=await post('admin/compose-email',recordDraft);

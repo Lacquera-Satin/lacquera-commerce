@@ -77,6 +77,14 @@ provider rejection leave the reply unsent and retain the draft for retry.
 
 Replies can contain attachments without text. Selecting files removes the
 composer's text requirement; empty replies without a file remain invalid.
+The New email window uses the same multiple-file picker, per-file removal,
+encoding, size check and authenticated send endpoint. Its existing Save action
+still sends the email; it is not a draft-only save. A failed send keeps the
+dialog, fields, selected files and unchanged-draft idempotency key for retry.
+For attachment-only emails, the provider payload includes an empty HTML
+container with empty plain text, satisfying the body contract without adding
+customer-facing wording. Nonempty administrator text remains unchanged.
+Validation diagnostics expose only allowlisted field names, never field values.
 Chat uploads retain their conversation-bound download authorization and
 4 MB per-file limit. Email attachments retain their
 8 MB total limit. Failed chat sends reuse uploaded attachments on retry;
