@@ -3,6 +3,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
+import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {nodeTestBundle} from './node-test-bundle.mjs';
 
@@ -18,7 +19,8 @@ const DB={
   async batch(statements){sql.exec('BEGIN');try{const rows=[];for(const s of statements)rows.push(await s.run());sql.exec('COMMIT');return rows;}catch(e){sql.exec('ROLLBACK');throw e;}},
 };
 const now=Date.parse('2026-12-08T16:30:00Z'),customerEmail='local@example.invalid';
-sql.prepare("INSERT INTO chat_visitors VALUES('local-visitor',?,?)").run('a'.repeat(64),now);
+const visitorToken='a'.repeat(64);
+sql.prepare("INSERT INTO chat_visitors VALUES('local-visitor',?,?)").run(createHash('sha256').update(visitorToken).digest('hex'),now);
 for(let i=0;i<6;i++){
   const thread='local-thread-'+i;
   sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,context,status,created_at,updated_at,request_key) VALUES(?,'local-visitor',?,?,?,?, 'open',?,?,?)").run(thread,'Local test customer '+i,i?`local${i}@example.invalid`:customerEmail,'Order LQ-261208-TEST0'+i,'Ship to: Local test customer, Local street, GB',now,now,thread);
@@ -31,11 +33,12 @@ sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_i
 sql.prepare("INSERT INTO chat_visitors VALUES('unverified-source','unverified',?)").run(now);
 sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,status,created_at,updated_at,request_key) VALUES('mail-unknown-fixture','unverified-source','Unknown source','','Unclassified record','open',?,?,'mail-unknown-fixture')").run(now,now);
 let role='admin',signedIn=true,setup=false,mailFailure=false,mailRequests=0,paypalAmount;
+const mailPayloads=[];
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async(url,init)=>{
   if(String(url).endsWith('/v1/oauth2/token'))return Response.json({access_token:'local-paypal'});
   if(String(url).endsWith('/v2/checkout/orders')){paypalAmount=JSON.parse(init.body).purchase_units[0].amount.value;return Response.json({id:'LOCAL-PAYMENT',links:[{rel:'payer-action',href:'https://www.sandbox.paypal.com/checkoutnow?token=LOCAL-PAYMENT'}]});}
-  assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
+  assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;mailPayloads.push({key:init.headers['Idempotency-Key'],body:JSON.parse(init.body)});return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
 };
 const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml'};
 const root=path.resolve('public');
@@ -170,11 +173,55 @@ try{
   }
   await page.goto(origin+'/admin/#messages/local-thread-0');await page.waitForSelector('.panel-reply');
   const attachment=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j8n8AAAAASUVORK5CYII=','base64');
+  const chooserPromise=page.waitForEvent('filechooser');
+  await page.locator('.panel-reply .panel-file-label').click();
+  await (await chooserPromise).setFiles({name:'image-only.png',mimeType:'image/png',buffer:attachment});
+  assert.equal(await page.locator('.panel-reply .panel-file-name').textContent(),'image-only.png');
+  await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForSelector('.panel-message.outgoing a[href*="/attachments/"]',{timeout:5000});
+  assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id='local-thread-0' AND sender='studio' AND body LIKE '%/attachments/%'").get().n,1);
+  const sharedURL=await page.locator('.panel-message.outgoing a[href*="/attachments/"]').getAttribute('href');
+  const customerDownload=await handleStudio(new Request(sharedURL,{headers:{cookie:'lacquera_visitor='+visitorToken}}),{DB},null);
+  assert.equal(customerDownload.status,200);assert.deepEqual(Buffer.from(await customerDownload.arrayBuffer()),attachment);
+  const anonymousDownload=await handleStudio(new Request(sharedURL),{DB},null);assert.equal(anonymousDownload.status,401);
+  const wrongThread=await handleStudio(new Request(sharedURL.replace('local-thread-0','local-thread-1'),{headers:{cookie:'lacquera_visitor='+visitorToken}}),{DB},null);assert.equal(wrongThread.status,404);
+  await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-reply');
+  const emailChooser=page.waitForEvent('filechooser');
+  await page.locator('.panel-reply .panel-file-label').click();
+  await (await emailChooser).setFiles({name:'email-image-only.png',mimeType:'image/png',buffer:attachment});
+  await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('email-image-only.png')),{},{timeout:5000});
+  assert.equal(mailPayloads.at(-1).body.text,'');assert.deepEqual(Buffer.from(mailPayloads.at(-1).body.attachments[0].content,'base64'),attachment);
+  await page.locator('.panel-reply input[type=file]').setInputFiles({name:'email-with-text.png',mimeType:'image/png',buffer:attachment});
+  await page.locator('.panel-reply textarea').fill('Image with email text.');
+  mailFailure=true;
+  const failedMail=page.waitForResponse(response=>response.url().includes('/channel-mail-fixture/messages?channel=email')&&response.status()===502);
+  await page.locator('.panel-reply button[type=submit]').click();await failedMail;
+  await page.waitForFunction(()=>!document.querySelector('.panel-reply button[type=submit]').disabled);
+  assert.equal(await page.locator('.panel-reply .panel-file-name').textContent(),'email-with-text.png');
+  assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE body LIKE 'Image with email text.%'").get().n,0);
+  mailFailure=false;await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('email-with-text.png')));
+  assert.equal(mailPayloads.at(-1).key,mailPayloads.at(-2).key);
+  assert.deepEqual(mailPayloads.at(-1).body,mailPayloads.at(-2).body);
+  assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id='channel-mail-fixture' AND body LIKE 'Image with email text.%'").get().n,1);
+  await page.screenshot({path:path.join(output,'email-image-attachment.png'),fullPage:true});
+  await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
   await page.locator('.panel-reply input[type=file]').setInputFiles({name:'local-shared.png',mimeType:'image/png',buffer:attachment});
   await page.locator('.panel-reply textarea').fill('Local shared attachment.');
-  await page.locator('.panel-reply button[type=submit]').click();await page.waitForSelector('.panel-message.outgoing a[href*="/attachments/"]');
-  const download=await page.request.get(await page.locator('.panel-message.outgoing a[href*="/attachments/"]').getAttribute('href'));
+  const sharedBefore=sql.prepare('SELECT count(*) n FROM admin_shared_files').get().n;
+  const messageURL=origin+'/api/studio/admin/threads/local-thread-0/messages?channel=chat';
+  await page.route(messageURL,async route=>{await route.fetch();await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Local simulated lost response.'})});},{times:1});
+  const failedChat=page.waitForResponse(response=>response.url()===messageURL&&response.status()===503);
+  await page.locator('.panel-reply button[type=submit]').click();await failedChat;
+  await page.waitForFunction(()=>!document.querySelector('.panel-reply button[type=submit]').disabled);
+  await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('Local shared attachment.')));
+  assert.equal(sql.prepare('SELECT count(*) n FROM admin_shared_files').get().n,sharedBefore+1);
+  assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id='local-thread-0' AND body LIKE 'Local shared attachment.%'").get().n,1);
+  const download=await page.request.get(await page.locator('.panel-message.outgoing a[href*="/attachments/"]').last().getAttribute('href'));
   assert.equal(download.status(),200);assert.deepEqual(await download.body(),attachment);
+  await page.screenshot({path:path.join(output,'chat-image-attachment.png'),fullPage:true});
   await page.goto(origin+'/admin/legacy.html?embedded=1#shipping');await page.waitForSelector('[data-panel=shipping] .shipping-card');
   assert.ok((await page.locator('[data-panel=shipping]').textContent()).includes('物流设置'));
   const quick=await page.locator('#quick-reply option').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,value:n.value})));

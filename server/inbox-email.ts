@@ -49,7 +49,7 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  const key=String(input.clientId||''),body=String(input.message||'').trim();
  const address=String(thread?.email||input.to||'').trim().toLowerCase();
  const subject=String(thread?.subject||input.subject||'').trim();
- if(!/^[a-f0-9-]{36}$/.test(key)||!addressPattern.test(address)||!subject||subject.length>300||/[\r\n]/.test(subject)||!body||body.length>8000)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
+ if(!/^[a-f0-9-]{36}$/.test(key)||!addressPattern.test(address)||!subject||subject.length>300||/[\r\n]/.test(subject)||body.length>8000)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
  const raw=input.attachments===undefined?[]:input.attachments;
  if(!Array.isArray(raw)||raw.length>3)return Response.json({error:'Choose up to 3 PNG or JPEG images, 8 MB total.'},{status:400});
  const attachments:{filename:string;content:string;content_type:string}[]=[];
@@ -66,6 +66,7 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
   if(!((png&&/\.png$/i.test(item.filename))||(jpeg&&/\.jpe?g$/i.test(item.filename))))return Response.json({error:'Only valid PNG and JPEG images are supported.'},{status:400});
   attachments.push({filename:item.filename,content:item.content,content_type:png?'image/png':'image/jpeg'});
  }
+ if(!body&&!attachments.length)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
  const id=thread?.id||'mail-'+(await digest(key)).slice(0,32),db=env.DB!;
  const fingerprint=await digest(JSON.stringify({address,subject,body,attachments}));
  const prior=await db.prepare("SELECT client_id FROM chat_messages WHERE thread_id=? AND (client_id=? OR client_id LIKE ?)").bind(id,key,key+':%').first<{client_id:string}>();

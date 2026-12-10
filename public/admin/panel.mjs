@@ -396,6 +396,12 @@ async function conversation(center,context,current) {
     const {input:file,label:fileLabel,name:fileName}=filePicker(mail?'.png,.jpg,.jpeg':'.pdf,.png,.jpg,.jpeg');
     text.placeholder=t('Reply to customer…');text.ariaLabel=t('Your reply');text.maxLength=mail?8000:2000;text.value=draft.text;text.required=true;
     text.oninput=()=>{replyDrafts.set(selected,{text:text.value,key:crypto.randomUUID()});};
+    let sharedAttachment=null;
+    file.addEventListener('change',()=>{
+      text.required=!file.files.length;
+      sharedAttachment=null;
+      replyDrafts.set(selected,{text:text.value,key:crypto.randomUUID()});
+    });
     const save=button('Save as private note',async()=>{save.disabled=true;try{const attachment=await upload(file.files[0]);await api('admin/panel/threads/'+selected+'/note',{note:text.value,attachments:attachment?[attachment]:[]});replyDrafts.delete(selected);await conversation(center,context,current);}catch(e){status(e.message);}finally{save.disabled=false;}});
     const send=labelElement('button','Send reply','panel-button primary');send.type='submit';actions.append(fileLabel,save,button('Send payment link',()=>paymentLink(selected,mail,current)),send);form.append(text,fileName,actions);
     if(mail)form.append(labelElement('p','Sent from info@lacqueras.com.','panel-note-help'));
@@ -403,7 +409,7 @@ async function conversation(center,context,current) {
       const draft=replyDrafts.get(selected)||{text:text.value,key:crypto.randomUUID()},body={message:text.value,clientId:draft.key};
       if(file.files.length){
         if(mail){const f=file.files[0];if(f.size>8*1024*1024||!['image/png','image/jpeg'].includes(f.type))throw Error(errorText('Choose up to 3 PNG or JPEG images, 8 MB total.'));body.attachments=[{filename:f.name,content:await fileBase64(f)}];}
-        else{const f=file.files[0],attachment=await api('admin/panel/threads/'+selected+'/file?name='+encodeURIComponent(f.name),null,{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});body.message+='\n'+location.origin+attachment.url;}
+        else{const f=file.files[0];sharedAttachment||=await api('admin/panel/threads/'+selected+'/file?name='+encodeURIComponent(f.name),null,{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});body.message+='\n'+location.origin+sharedAttachment.url;}
       }
       await api('admin/threads/'+selected+'/messages?channel='+thread.channel,body);replyDrafts.delete(selected);if(current===generation){await conversation(center,context,current);status(t('Reply sent.'));}
     }catch(e){status(e.message);}finally{send.disabled=false;}};

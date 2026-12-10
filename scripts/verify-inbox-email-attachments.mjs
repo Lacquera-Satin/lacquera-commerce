@@ -45,13 +45,19 @@ assert.equal((await post('admin/compose-email',mail)).status,200);
 assert.equal(sent.length,1);
 assert.equal((await post('admin/compose-email',{...mail,attachments:[images[0]]})).status,409);
 const reply={message:'Another proof',clientId:randomUUID(),attachments:[images[1]]};
+const imageOnly={message:'',clientId:randomUUID(),attachments:[images[0]]};
+assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,imageOnly)).status,200);
+assert.equal(sent.at(-1).body.text,'');
+assert.deepEqual(Buffer.from(sent.at(-1).body.attachments[0].content,'base64'),png);
+assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,imageOnly)).status,200);
+assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,{message:'',clientId:randomUUID()})).status,400);
 fail=true;
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,502);
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,200);
 assert.equal(sent.at(-1).key,sent.at(-2).key);
 assert.deepEqual(sent.at(-1).body.attachments[0].content,jpeg.toString('base64'));
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,200);
-assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages WHERE thread_id=?').get(first.body.id).n,2);
+assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages WHERE thread_id=?').get(first.body.id).n,3);
 for(const bad of [
  [...images,images[0],images[0]],
  [{filename:'x.svg',content:png.toString('base64')}],
