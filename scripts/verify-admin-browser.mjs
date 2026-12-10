@@ -36,12 +36,13 @@ sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_i
 sql.prepare("INSERT INTO chat_visitors VALUES('unverified-source','unverified',?)").run(now);
 sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,status,created_at,updated_at,request_key) VALUES('mail-unknown-fixture','unverified-source','Unknown source','','Unclassified record','open',?,?,'mail-unknown-fixture')").run(now,now);
 let role='admin',signedIn=true,setup=false,mailFailure=false,mailRequests=0,paypalAmount;
+let mailDiagnosticFailure=false;
 const mailPayloads=[];
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async(url,init)=>{
   if(String(url).endsWith('/v1/oauth2/token'))return Response.json({access_token:'local-paypal'});
   if(String(url).endsWith('/v2/checkout/orders')){paypalAmount=JSON.parse(init.body).purchase_units[0].amount.value;return Response.json({id:'LOCAL-PAYMENT',links:[{rel:'payer-action',href:'https://www.sandbox.paypal.com/checkoutnow?token=LOCAL-PAYMENT'}]});}
-  assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;mailPayloads.push({key:init.headers['Idempotency-Key'],body:JSON.parse(init.body)});return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
+  assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;mailPayloads.push({key:init.headers['Idempotency-Key'],body:JSON.parse(init.body)});if(mailDiagnosticFailure)return Response.json({name:'daily_quota_exceeded',message:'Private provider text must not be exposed'},{status:429});return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
 };
 const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml'};
 const root=path.resolve('public');
@@ -346,6 +347,18 @@ try{
     else{assert.equal(mailPayloads.at(-1).body.attachments.length,5);assert.deepEqual(mailPayloads.at(-1).body,mailPayloads.at(-2).body);}
     await page.screenshot({path:path.join(output,channel+'-multiple-attachments.png'),fullPage:true});
   }
+  await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-reply');
+  await page.locator('.panel-reply textarea').fill('Local diagnostic retry.');
+  mailDiagnosticFailure=true;
+  await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForFunction(()=>document.querySelector('#panel-status').textContent.includes('EMAIL_PROVIDER_QUOTA'));
+  const diagnostic=await page.locator('#panel-status').textContent();
+  assert.ok(diagnostic.includes('额度已用完'));assert.ok(diagnostic.includes('HTTP 502'));assert.ok(diagnostic.includes('Resend 429'));
+  assert.ok(!diagnostic.includes('Private provider'));assert.ok(!diagnostic.includes('操作未完成'));
+  assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE body='Local diagnostic retry.'").get().n,0);
+  await page.screenshot({path:path.join(output,'email-send-diagnostic-zh.png'),fullPage:true});
+  mailDiagnosticFailure=false;await page.locator('.panel-reply button[type=submit]').click();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('Local diagnostic retry.')));
   await page.goto(origin+'/admin/legacy.html?embedded=1#shipping');await page.waitForSelector('[data-panel=shipping] .shipping-card');
   assert.ok((await page.locator('[data-panel=shipping]').textContent()).includes('物流设置'));
   const quick=await page.locator('#quick-reply option').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,value:n.value})));

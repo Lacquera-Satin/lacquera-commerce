@@ -458,7 +458,15 @@ export async function handleStudio(request:Request,env:Env,user:{email:string;ro
    }
  }
  throw new ApiError(404,'Not found.');
- }catch(e){if(e instanceof ApiError)return json({error:e.message},e.status);console.error('Studio API error',e instanceof Error?e.message:'Unknown error');return json({error:'We could not complete that request. Please try again or contact us by email.'},500);}}
+ }catch(e){
+   const url=new URL(request.url);
+   if(user&&request.method==='POST'&&(url.pathname==='/api/studio/admin/compose-email'||/^\/api\/studio\/admin\/threads\/[\w-]+\/messages$/.test(url.pathname)&&url.searchParams.get('channel')==='email')){
+     const code=e instanceof ApiError?'EMAIL_REQUEST_REJECTED':'EMAIL_REQUEST_FAILED',requestId=crypto.randomUUID();
+     console.error('Inbox email request failure',{code,requestId});
+     return json({error:e instanceof ApiError?e.message:'The email request could not be completed. Delivery is unconfirmed. Contact the administrator with this diagnostic code.',code,stage:'request',requestId,accepted:null},e instanceof ApiError?e.status:500);
+   }
+   if(e instanceof ApiError)return json({error:e.message},e.status);console.error('Studio API error',e instanceof Error?e.message:'Unknown error');return json({error:'We could not complete that request. Please try again or contact us by email.'},500);
+ }}
 async function addMessage(request:Request,db:D1Database,t:Thread,sender:'visitor'|'studio',env?:Env,ctx?:ExecutionContext){
  const b=await body(request),message=str(b.message,2000,true),clientId=ident(b.clientId);
  const existing=await db.prepare('SELECT id FROM chat_messages WHERE thread_id=? AND client_id=?').bind(t.id,clientId).first<{id:number}>();if(existing)return json({id:existing.id});

@@ -53,10 +53,20 @@ async function api(path, data, options = {}) {
   });
   if (!response.ok) {
     let message = 'Unable to complete this action. Please try again.';
-    try { const body = await response.json(); message = body.error || message; }
+    let diagnostic='';
+    try {
+      const body = await response.json(); message = body.error || message;
+      if(/^EMAIL_[A-Z_]{1,60}$/.test(body.code||'')){
+        const fields=[body.code,'HTTP '+response.status];
+        if(Number.isInteger(body.providerStatus)&&body.providerStatus>=400&&body.providerStatus<=599)fields.push('Resend '+body.providerStatus);
+        if(/^[a-z_]{1,60}$/.test(body.providerCode||''))fields.push(body.providerCode);
+        if(/^[a-f0-9-]{36}$/.test(body.requestId||''))fields.push(body.requestId);
+        diagnostic=' ['+fields.join(' · ')+']';
+      }
+    }
     catch { console.warn('Administrator API returned a non-JSON error.', response.status); }
     if (response.status === 401) location.replace('/admin/login/');
-    throw Error(errorText(message));
+    throw Error(errorText(message)+diagnostic);
   }
   return options.binary ? response : response.json();
 }

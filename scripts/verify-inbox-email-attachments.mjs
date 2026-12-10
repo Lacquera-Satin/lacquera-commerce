@@ -8,16 +8,22 @@ import {nodeTestBundle} from './node-test-bundle.mjs';
 const bundled=await nodeTestBundle('server/studio.ts');
 const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
 const sql=new DatabaseSync(':memory:');
+let failRecord=false,failLookup=false;
 for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql'])sql.exec(await readFile('migrations/'+name,'utf8'));
 const DB={
- prepare(query){let args=[];return {bind(...values){args=values.map(value=>value instanceof ArrayBuffer?new Uint8Array(value):value);return this;},async first(column){const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return {results:sql.prepare(query).all(...args)};},async run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
+ prepare(query){let args=[];return {bind(...values){args=values.map(value=>value instanceof ArrayBuffer?new Uint8Array(value):value);return this;},async first(column){if(failLookup&&query.startsWith('SELECT * FROM chat_threads WHERE id=')){failLookup=false;throw Error('Private route database detail');}const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return {results:sql.prepare(query).all(...args)};},async run(){if(failRecord&&query.startsWith('INSERT INTO artwork_files')){failRecord=false;throw Error('Private database failure detail must not leave the server');}return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
  async batch(statements){sql.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.run());sql.exec('COMMIT');return results;}catch(error){sql.exec('ROLLBACK');throw error;}}
 };
-const sent=[],accepted=new Map();let fail=false;
+const sent=[],accepted=new Map();let fail=false,providerFailure=null,networkFailure=false;
 globalThis.fetch=async (url,options)=>{
  assert.equal(String(url),'https://api.resend.com/emails');
  const key=options.headers['Idempotency-Key'],body=JSON.parse(options.body);
+ assert.ok(key&&key.length<=256);assert.equal(typeof body.from,'string');assert.ok(body.to.length&&body.subject);
+ assert.equal(typeof body.text,'string');
+ for(const file of body.attachments||[]){assert.ok(file.filename&&file.content);assert.equal(typeof file.content,'string');assert.equal(Buffer.from(file.content,'base64').toString('base64'),file.content);assert.equal(typeof file.content_type,'string');}
  sent.push({key,body});
+ if(networkFailure){networkFailure=false;throw Error('Private provider connection detail');}
+ if(providerFailure){const response=providerFailure;providerFailure=null;return Response.json(response.body,{status:response.status});}
  if(fail){fail=false;return new Response('unavailable',{status:503});}
  if(accepted.has(key))assert.deepEqual(body,accepted.get(key));
  else accepted.set(key,body);
@@ -95,4 +101,34 @@ const over=boundaryImages.map(x=>({...x}));over[2].content=makeImage(3*1024*1024
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,{...boundaryReply,clientId:randomUUID(),attachments:over})).status,400);
 const text=await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:[]});
 assert.equal(text.status,200);assert.equal(sent.at(-1).body.attachments,undefined);
+for(const [status,name,message,code] of [
+ [429,'daily_quota_exceeded','Daily quota reached','EMAIL_PROVIDER_QUOTA'],
+ [429,'rate_limit_exceeded','Too many requests','EMAIL_PROVIDER_RATE_LIMIT'],
+ [401,'validation_error','API key is invalid','EMAIL_PROVIDER_AUTH'],
+ [403,'validation_error','The sender domain is not verified','EMAIL_PROVIDER_DOMAIN'],
+ [422,'invalid_attachment','Attachment must have content','EMAIL_PROVIDER_ATTACHMENT'],
+ [422,'validation_error','Unsupported attachment file extension','EMAIL_PROVIDER_ATTACHMENT'],
+ [422,'missing_required_field','Missing html or text field','EMAIL_PROVIDER_VALIDATION'],
+ [409,'invalid_idempotent_request','Payload was changed','EMAIL_PROVIDER_RETRY_CONFLICT'],
+ [503,'service_unavailable','Private customer data and secret must not be echoed','EMAIL_PROVIDER_REJECTED'],
+]){
+ const draft={...mail,clientId:randomUUID()},before=sql.prepare('SELECT count(*) n FROM chat_messages').get().n;
+ providerFailure={status,body:{name,message}};
+ const result=await post('admin/compose-email',draft);
+ assert.equal(result.status,502);assert.equal(result.body.code,code);assert.equal(result.body.providerStatus,status);assert.equal(result.body.providerCode,name);
+ assert.equal(result.body.accepted,false);assert.equal(result.body.requestId,draft.clientId);
+ assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages').get().n,before);
+ assert.ok(!JSON.stringify(result.body).includes('secret'));assert.ok(!JSON.stringify(result.body).includes('Private customer'));
+}
+const recordDraft={...mail,clientId:randomUUID(),attachments:[images[0]]};
+failRecord=true;const recordFailure=await post('admin/compose-email',recordDraft);
+assert.equal(recordFailure.status,502);assert.equal(recordFailure.body.code,'EMAIL_RECORD_SAVE_FAILED');assert.equal(recordFailure.body.accepted,true);
+assert.ok(!JSON.stringify(recordFailure.body).includes('Private database'));
+assert.equal((await post('admin/compose-email',recordDraft)).status,200);
+assert.equal(sent.at(-1).key,sent.at(-2).key);assert.deepEqual(sent.at(-1).body,sent.at(-2).body);
+networkFailure=true;const disconnected=await post('admin/compose-email',{...mail,clientId:randomUUID()});
+assert.equal(disconnected.body.code,'EMAIL_PROVIDER_CONNECTION');assert.ok(!JSON.stringify(disconnected.body).includes('Private provider'));
+assert.equal(disconnected.body.accepted,null);
+failLookup=true;const routeFailure=await post('admin/threads/'+first.body.id+'/messages?channel=email',{clientId:randomUUID(),message:'Local reply'});
+assert.equal(routeFailure.status,500);assert.equal(routeFailure.body.code,'EMAIL_REQUEST_FAILED');assert.ok(!JSON.stringify(routeFailure.body).includes('Private route'));
 console.log('Email image validation, provider bytes, authentication and idempotent retries verified.');

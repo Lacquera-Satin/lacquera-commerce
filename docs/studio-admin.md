@@ -81,6 +81,15 @@ Chat uploads retain their conversation-bound download authorization and
 4 MB per-file limit. Email attachments retain their
 8 MB total limit. Failed chat sends reuse uploaded attachments on retry;
 failed email sends retain the same provider idempotency key.
+Email failures display an allowlisted diagnostic code, HTTP/provider status,
+and draft reference in both languages. Provider response text is never shown or
+logged: quota, rate limits, credentials/domain, attachment and field rejections
+use fixed actionable messages. A network failure leaves delivery unconfirmed;
+provider acceptance followed by a failed local save explicitly warns not to send
+a new copy. Retry the unchanged draft to reuse the provider idempotency key
+(Resend retains keys for 24 hours); if delayed beyond that window, check the
+provider's send history before retrying. Configuration/previous accepted sends
+do not establish the outcome of the current attempt.
 The conversation renders preview/download controls for both legacy
 administrator media links and conversation-bound shared uploads. New email
 images are retained as administrator-only originals after provider acceptance,
