@@ -377,10 +377,17 @@ async function messages(current,id) {
   content.replaceChildren(...nodes,frame);
   if(selectedThread)await conversation(center,context,current);
 }
-async function conversation(center,context,current) {
+function hasReplyDraft(center){
+  return Boolean(center.querySelector('.panel-reply input[type=file]')?.files.length
+    ||center.querySelector('.panel-reply textarea')?.value
+    ||center.querySelector('.panel-reply button[type=submit]')?.disabled);
+}
+async function conversation(center,context,current,background=false) {
+  if(background&&hasReplyDraft(center))return;
   const selected=selectedThread,sequence=++conversationGeneration;
   const [data,extra]=await Promise.all([api('admin/threads/'+encodeURIComponent(selected)+'?channel='+activeChannel),api('admin/panel/threads/'+encodeURIComponent(selected))]);
   if(current!==generation||selected!==selectedThread||sequence!==conversationGeneration)return;
+  if(background&&hasReplyDraft(center))return;
   const {thread}=data,mail=thread.channel==='email';
   const header=element('header',undefined,'panel-conversation-header'),identity=element('div'),linked=extra.orders[0];identity.append(element('h3',linked?t('Order')+' '+linked.order_no+' · '+money(linked.total):thread.subject),element('p',thread.name+' · '+thread.email));
   identity.append(chip(null));identity.lastChild.textContent=t(mail?'Email':thread.channel==='chat'?'Website chat':'Unknown channel');
@@ -501,7 +508,7 @@ async function render() {
     else if(routeChannels[route]){
       const next=routeChannels[route];
       if(next!==activeChannel){channelState.set(activeChannel,{selectedThread,threadSearch,threadState,unreadOnly});const saved=channelState.get(next)||{};selectedThread=saved.selectedThread||'';threadSearch=saved.threadSearch||'';threadState=saved.threadState||'open';unreadOnly=saved.unreadOnly||false;activeChannel=next;}
-      await messages(current,id);messageTimer=setInterval(()=>{if(current===generation&&!document.hidden&&selectedThread){const center=$('.panel-message-center'),context=$('.panel-message-context');if(center&&context&&!center.contains(document.activeElement))run(()=>conversation(center,context,current))();}},5000);
+      await messages(current,id);messageTimer=setInterval(()=>{if(current===generation&&!document.hidden&&selectedThread){const center=$('.panel-message-center'),context=$('.panel-message-context');if(center&&context&&!center.contains(document.activeElement))run(()=>conversation(center,context,current,true))();}},5000);
     }
     else {
       const allowed=navigation.find(([key])=>key===route);

@@ -90,6 +90,8 @@ The file chooser and sending APIs accept any file type, including files without
 an extension, and support multiple files in one message. Selected files are
 listed individually and can be removed before sending. Existing size, role,
 private-file and conversation authorization restrictions still apply.
+Background conversation polling does not replace a composer containing selected
+files, unsent text or a pending send, even after focus leaves the reply area.
 Recognized PNG/JPEG/PDF signatures and validated bounded XLSX packages use their
 specific MIME types. Other files use application/octet-stream with attachment
 disposition, nosniff and sandbox headers; they are never offered inline preview.
