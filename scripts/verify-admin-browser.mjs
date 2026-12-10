@@ -30,6 +30,7 @@ for(let i=0;i<6;i++){
 sql.prepare("INSERT INTO chat_visitors VALUES('email-inbox','email-inbox',?)").run(now);
 sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,status,created_at,updated_at,request_key) VALUES('channel-mail-fixture','email-inbox','Email customer','email@example.invalid','Local inbound mail','open',?,?,'channel-mail-fixture')").run(now,now);
 sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) VALUES('channel-mail-fixture','visitor','Local inbound email body.',?,'local-email-message')").run(now);
+sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) VALUES('channel-mail-fixture','studio','Historical email\\n\\nSent images: historical.png',?,'historical-email-image')").run(now+1);
 sql.prepare("INSERT INTO chat_visitors VALUES('unverified-source','unverified',?)").run(now);
 sql.prepare("INSERT INTO chat_threads(id,visitor_id,name,email,subject,status,created_at,updated_at,request_key) VALUES('mail-unknown-fixture','unverified-source','Unknown source','','Unclassified record','open',?,?,'mail-unknown-fixture')").run(now,now);
 let role='admin',signedIn=true,setup=false,mailFailure=false,mailRequests=0,paypalAmount;
@@ -134,7 +135,7 @@ try{
   await page.locator('.panel-reply textarea').fill('Local email-only response.');
   mailFailure=true;await page.locator('.panel-reply button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#panel-status').textContent.includes('not accepted'));
   assert.equal(await page.locator('.panel-reply textarea').inputValue(),'Local email-only response.');
-  mailFailure=false;await page.locator('.panel-reply button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('.panel-message.outgoing')?.textContent.includes('Local email-only response.'));
+  mailFailure=false;await page.locator('.panel-reply button[type=submit]').click();await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('Local email-only response.')));
   assert.equal(mailRequests,2);
   await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
   await page.locator('.panel-thread-search input').fill('customer 5');await page.waitForFunction(()=>document.querySelectorAll('.panel-thread').length===1);
@@ -180,11 +181,15 @@ try{
   await page.locator('.panel-reply button[type=submit]').click();
   await page.waitForSelector('.panel-message.outgoing a[href*="/attachments/"]',{timeout:5000});
   assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id='local-thread-0' AND sender='studio' AND body LIKE '%/attachments/%'").get().n,1);
-  const sharedURL=await page.locator('.panel-message.outgoing a[href*="/attachments/"]').getAttribute('href');
+  const sharedURL=await page.locator('.panel-message.outgoing a[href*="/attachments/"]').last().getAttribute('href');
   const customerDownload=await handleStudio(new Request(sharedURL,{headers:{cookie:'lacquera_visitor='+visitorToken}}),{DB},null);
   assert.equal(customerDownload.status,200);assert.deepEqual(Buffer.from(await customerDownload.arrayBuffer()),attachment);
   const anonymousDownload=await handleStudio(new Request(sharedURL),{DB},null);assert.equal(anonymousDownload.status,401);
   const wrongThread=await handleStudio(new Request(sharedURL.replace('local-thread-0','local-thread-1'),{headers:{cookie:'lacquera_visitor='+visitorToken}}),{DB},null);assert.equal(wrongThread.status,404);
+  const legacyURL=origin+'/api/studio/admin/media/'+sharedURL.split('/').at(-1);
+  sql.prepare("INSERT INTO chat_messages(thread_id,sender,body,created_at,client_id) VALUES('local-thread-0','studio',?,?,'legacy-image-record')").run(legacyURL,now+1);
+  await page.reload();await page.waitForSelector('.panel-reply');
+  await page.locator('.panel-message.outgoing a[href="'+legacyURL+'?preview"]').waitFor({timeout:5000});
   await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-reply');
   const emailChooser=page.waitForEvent('filechooser');
   await page.locator('.panel-reply .panel-file-label').click();
@@ -192,6 +197,15 @@ try{
   await page.locator('.panel-reply button[type=submit]').click();
   await page.waitForFunction(()=>[...document.querySelectorAll('.panel-message.outgoing')].some(node=>node.textContent.includes('email-image-only.png')),{},{timeout:5000});
   assert.equal(mailPayloads.at(-1).body.text,'');assert.deepEqual(Buffer.from(mailPayloads.at(-1).body.attachments[0].content,'base64'),attachment);
+  await page.reload();await page.waitForSelector('.panel-reply');
+  const emailImage=page.locator('.panel-message.outgoing').filter({hasText:'email-image-only.png'});
+  await emailImage.locator('a[href*="/admin/media/"]').first().waitFor({timeout:5000});
+  assert.ok((await emailImage.locator('time').textContent()).includes('Lacquera'));
+  const emailDownload=await page.request.get(await emailImage.locator('a[href*="/admin/media/"]').last().getAttribute('href'));
+  assert.equal(emailDownload.status(),200);assert.deepEqual(await emailDownload.body(),attachment);
+  const historical=page.locator('.panel-message.outgoing').filter({hasText:'historical.png'});
+  assert.equal(await historical.locator('a').count(),0);
+  assert.equal(await historical.locator('.panel-note-help').textContent(),'无法预览');
   await page.locator('.panel-reply input[type=file]').setInputFiles({name:'email-with-text.png',mimeType:'image/png',buffer:attachment});
   await page.locator('.panel-reply textarea').fill('Image with email text.');
   mailFailure=true;
@@ -205,6 +219,16 @@ try{
   assert.equal(mailPayloads.at(-1).key,mailPayloads.at(-2).key);
   assert.deepEqual(mailPayloads.at(-1).body,mailPayloads.at(-2).body);
   assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id='channel-mail-fixture' AND body LIKE 'Image with email text.%'").get().n,1);
+  await page.goto(origin+'/admin/#chats/local-thread-1');await page.waitForSelector('.panel-reply');
+  await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-reply');
+  await page.reload();await page.waitForSelector('.panel-reply');
+  for(const filename of ['email-image-only.png','email-with-text.png']){
+    const record=page.locator('.panel-message.outgoing').filter({hasText:filename});
+    assert.equal(await record.count(),1);assert.ok((await record.locator('time').textContent()).includes('Lacquera'));
+    assert.equal(await record.locator('a[href*="/admin/media/"]').count(),2);
+    const original=await page.request.get(await record.locator('a[href*="/admin/media/"]').last().getAttribute('href'));
+    assert.equal(original.status(),200);assert.deepEqual(await original.body(),attachment);
+  }
   await page.screenshot({path:path.join(output,'email-image-attachment.png'),fullPage:true});
   await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
   await page.locator('.panel-reply input[type=file]').setInputFiles({name:'local-shared.png',mimeType:'image/png',buffer:attachment});
@@ -221,6 +245,15 @@ try{
   assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id='local-thread-0' AND body LIKE 'Local shared attachment.%'").get().n,1);
   const download=await page.request.get(await page.locator('.panel-message.outgoing a[href*="/attachments/"]').last().getAttribute('href'));
   assert.equal(download.status(),200);assert.deepEqual(await download.body(),attachment);
+  await page.goto(origin+'/admin/#emails/channel-mail-fixture');await page.waitForSelector('.panel-reply');
+  await page.goto(origin+'/admin/#chats/local-thread-0');await page.waitForSelector('.panel-reply');
+  await page.reload();await page.waitForSelector('.panel-reply');
+  assert.equal(await page.locator('.panel-message.outgoing').filter({hasText:'Local shared attachment.'}).count(),1);
+  await page.locator('.panel-message.outgoing a[href="'+legacyURL+'?preview"]').waitFor();
+  const persistedChat=page.locator('.panel-message.outgoing').filter({hasText:'Local shared attachment.'});
+  assert.ok((await persistedChat.locator('time').textContent()).includes('Lacquera'));
+  const persistedOriginal=await page.request.get(await persistedChat.locator('a').last().getAttribute('href'));
+  assert.equal(persistedOriginal.status(),200);assert.deepEqual(await persistedOriginal.body(),attachment);
   await page.screenshot({path:path.join(output,'chat-image-attachment.png'),fullPage:true});
   await page.goto(origin+'/admin/legacy.html?embedded=1#shipping');await page.waitForSelector('[data-panel=shipping] .shipping-card');
   assert.ok((await page.locator('[data-panel=shipping]').textContent()).includes('物流设置'));

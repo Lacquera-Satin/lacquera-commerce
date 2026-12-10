@@ -1,4 +1,5 @@
 import PostalMime from 'postal-mime';
+import {uploadArtwork} from './artwork';
 
 type MailEnv={DB?:D1Database;RESEND_API_KEY?:string};
 const mailbox='info@lacqueras.com';
@@ -76,7 +77,15 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  const titled=(thread&&!/^re:/i.test(subject)?'Re: ':'')+subject;
  const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'inbox-'+key},body:JSON.stringify({from:'Lacquera <'+mailbox+'>',reply_to:mailbox,to:[address],subject:titled.includes(tag)?titled:titled+' '+tag,text:body,...(attachments.length?{attachments}:{})})});
  if(!response.ok)return Response.json({error:'Email was not accepted by the sending service.'},{status:502});
- const record=body+(attachments.length?'\n\nSent images: '+attachments.map(a=>a.filename).join(', '):'');
+ const originals:string[]=[];
+ for(const attachment of attachments){
+  const bytes=Uint8Array.from(atob(attachment.content),character=>character.charCodeAt(0));
+  const uploaded=await uploadArtwork(new Request('https://studio.invalid/api/studio/admin/media?name='+encodeURIComponent(attachment.filename),{method:'POST',body:bytes}),db);
+  if(!uploaded.ok)return Response.json({error:'Email was accepted, but its attachment record could not be saved. Retry to restore the record.'},{status:502});
+  const file=await uploaded.json<{id:string}>();
+  originals.push('/api/studio/admin/media/'+file.id);
+ }
+ const record=body+(attachments.length?'\n\nSent images: '+attachments.map(a=>a.filename).join(', ')+'\n'+originals.join('\n'):'');
  await save(db,id,address,subject,record,key+':'+fingerprint,false);
  return Response.json({id});
 }

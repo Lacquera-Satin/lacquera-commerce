@@ -380,12 +380,19 @@ async function conversation(center,context,current) {
   for(const entry of combined){
     if(entry.message){
       const node=element('article',undefined,'panel-message'+(entry.sender==='studio'?' outgoing':''));node.append(element('time',(entry.sender==='studio'?'Lacquera':thread.name)+' · '+date(entry.created_at)),element('p',entry.body));
-      for(const address of entry.body.matchAll(/https?:\/\/[^\s]+/g)){
+      for(const address of entry.body.matchAll(/https?:\/\/[^\s<>"']+|\/api\/studio\/admin\/media\/[a-f0-9-]{36}/g)){
         const a=safeLink(address[0],t('Download original'));if(!a)continue;
         const url=new URL(a.href);
-        if(url.origin===location.origin&&url.pathname.startsWith('/api/studio/threads/'+encodeURIComponent(selected)+'/attachments/')&&/\/[a-f0-9-]{36}$/.test(url.pathname))node.append(a);
+        if(url.origin===location.origin&&!url.search&&!url.hash&&(
+          url.pathname.startsWith('/api/studio/threads/'+encodeURIComponent(selected)+'/attachments/')&&/\/[a-f0-9-]{36}$/.test(url.pathname)
+          ||/^\/api\/studio\/admin\/media\/[a-f0-9-]{36}$/.test(url.pathname))){
+          const preview=safeLink(url.href+'?preview',t('Open PDF/image preview'));
+          node.append(preview,a);
+        }
         else if(url.origin===location.origin&&url.pathname==='/checkout/'&&/^#product-quote=[a-f0-9]{64}$/.test(url.hash)){a.textContent=t('Payment link');node.append(a);}
       }
+      if(mail&&entry.body.includes('Sent images:')&&!node.querySelector('a'))
+        node.append(labelElement('p','Preview unavailable','panel-note-help'));
       list.append(node);
     }
     else{const node=logEntry(entry);node.className='panel-message private';list.append(node);}

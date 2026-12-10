@@ -10,7 +10,7 @@ const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bun
 const sql=new DatabaseSync(':memory:');
 for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql'])sql.exec(await readFile('migrations/'+name,'utf8'));
 const DB={
- prepare(query){let args=[];return {bind(...values){args=values;return this;},async first(column){const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return {results:sql.prepare(query).all(...args)};},async run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
+ prepare(query){let args=[];return {bind(...values){args=values.map(value=>value instanceof ArrayBuffer?new Uint8Array(value):value);return this;},async first(column){const row=sql.prepare(query).get(...args);return column?row?.[column]??null:row||null;},async all(){return {results:sql.prepare(query).all(...args)};},async run(){return {meta:{changes:Number(sql.prepare(query).run(...args).changes)}};}};},
  async batch(statements){sql.exec('BEGIN');try{const results=[];for(const statement of statements)results.push(await statement.run());sql.exec('COMMIT');return results;}catch(error){sql.exec('ROLLBACK');throw error;}}
 };
 const sent=[],accepted=new Map();let fail=false;
@@ -41,6 +41,11 @@ assert.equal(first.status,200);
 assert.deepEqual(sent[0].body.attachments.map(x=>Buffer.from(x.content,'base64')), [png,jpeg]);
 assert.deepEqual(sent[0].body.attachments.map(x=>x.content_type),['image/png','image/jpeg']);
 assert.match(sql.prepare('SELECT body FROM chat_messages WHERE thread_id=?').get(first.body.id).body,/客户\.png, back\.jpg/);
+assert.equal(sql.prepare('SELECT count(*) n FROM artwork_files').get().n,2);
+const originalPath=sql.prepare('SELECT body FROM chat_messages WHERE thread_id=?').get(first.body.id).body.match(/\/api\/studio\/admin\/media\/[a-f0-9-]{36}/)[0];
+const original=await handleStudio(new Request(origin+originalPath),env,admin);
+assert.equal(original.status,200);assert.deepEqual(Buffer.from(await original.arrayBuffer()),png);
+assert.equal((await handleStudio(new Request(origin+originalPath),env,null)).status,401);
 assert.equal((await post('admin/compose-email',mail)).status,200);
 assert.equal(sent.length,1);
 assert.equal((await post('admin/compose-email',{...mail,attachments:[images[0]]})).status,409);
@@ -52,12 +57,15 @@ assert.deepEqual(Buffer.from(sent.at(-1).body.attachments[0].content,'base64'),p
 assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,imageOnly)).status,200);
 assert.equal((await post(`admin/threads/${first.body.id}/messages?channel=email`,{message:'',clientId:randomUUID()})).status,400);
 fail=true;
+const filesBeforeFailure=sql.prepare('SELECT count(*) n FROM artwork_files').get().n;
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,502);
+assert.equal(sql.prepare('SELECT count(*) n FROM artwork_files').get().n,filesBeforeFailure);
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,200);
 assert.equal(sent.at(-1).key,sent.at(-2).key);
 assert.deepEqual(sent.at(-1).body.attachments[0].content,jpeg.toString('base64'));
 assert.equal((await post(`admin/threads/${first.body.id}/messages`,reply)).status,200);
 assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages WHERE thread_id=?').get(first.body.id).n,3);
+assert.equal(sql.prepare('SELECT count(*) n FROM artwork_files').get().n,filesBeforeFailure+1);
 for(const bad of [
  [...images,images[0],images[0]],
  [{filename:'x.svg',content:png.toString('base64')}],
