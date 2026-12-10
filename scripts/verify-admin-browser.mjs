@@ -12,6 +12,8 @@ const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bun
 const pricingBundle=await nodeTestBundle('server/public-pricing.ts'),shopBundle=await nodeTestBundle('server/shop.ts');
 const {handlePublicPricing}=await import('data:text/javascript;base64,'+Buffer.from(pricingBundle.outputFiles[0].contents).toString('base64'));
 const {handleShop}=await import('data:text/javascript;base64,'+Buffer.from(shopBundle.outputFiles[0].contents).toString('base64'));
+const xlsxBundle=await nodeTestBundle('server/admin-xlsx.ts');
+const {spreadsheet}=await import('data:text/javascript;base64,'+Buffer.from(xlsxBundle.outputFiles[0].contents).toString('base64'));
 const sql=new DatabaseSync(':memory:');
 for(const name of ['0001_chat.sql','0042_shop_orders.sql','0043_order_payment.sql','0045_customer_accounts.sql','0048_checkout_requests.sql','0050_admin_order_notes.sql','0051_studio_workflows.sql'])sql.exec(await readFile(`migrations/${name}`,'utf8'));
 const DB={
@@ -255,6 +257,39 @@ try{
   const persistedOriginal=await page.request.get(await persistedChat.locator('a').last().getAttribute('href'));
   assert.equal(persistedOriginal.status(),200);assert.deepEqual(await persistedOriginal.body(),attachment);
   await page.screenshot({path:path.join(output,'chat-image-attachment.png'),fullPage:true});
+  const workbook=Buffer.from(spreadsheet(['Item','Quantity'],[['Local workbook',12]]));
+  const workbookMime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  for(const [channel,thread,text] of [['chat','local-thread-0',''],['email','channel-mail-fixture','Workbook attached.'],['chat','local-thread-0','Workbook with chat text.'],['email','channel-mail-fixture','']]){
+    const filename=channel+'-'+(text?'text':'only')+'-records.xlsx';
+    await page.goto(origin+'/admin/#'+(channel==='chat'?'chats':'emails')+'/'+thread);await page.waitForSelector('.panel-reply');
+    assert.ok((await page.locator('.panel-reply input[type=file]').getAttribute('accept')).includes('.xlsx'));
+    const chooseWorkbook=page.waitForEvent('filechooser');await page.locator('.panel-reply .panel-file-label').click();
+    await (await chooseWorkbook).setFiles({name:filename,mimeType:workbookMime,buffer:workbook});
+    await page.locator('.panel-reply textarea').fill(text);
+    if(channel==='email'){
+      mailFailure=true;const failure=page.waitForResponse(response=>response.url().includes('/'+thread+'/messages?channel=email')&&response.status()===502);
+      await page.locator('.panel-reply button[type=submit]').click();await failure;
+      await page.waitForFunction(()=>!document.querySelector('.panel-reply button[type=submit]').disabled);
+      assert.equal(sql.prepare("SELECT count(*) n FROM chat_messages WHERE thread_id=? AND body LIKE ?").get(thread,'%'+filename+'%').n,0);
+      mailFailure=false;
+    }
+    await page.locator('.panel-reply button[type=submit]').click();
+    const record=page.locator('.panel-message.outgoing').filter({hasText:filename});
+    await record.locator('a').waitFor();assert.equal(await record.locator('a[href*="preview"]').count(),0);
+    await page.reload();await page.waitForSelector('.panel-reply');assert.equal(await record.count(),1);
+    const original=await page.request.get(await record.locator('a').getAttribute('href'));
+    assert.equal(original.status(),200);assert.deepEqual(await original.body(),workbook);
+    assert.equal(original.headers()['content-type'],workbookMime);
+    assert.ok(original.headers()['content-disposition'].includes(filename));
+    if(channel==='chat'){
+      const url=await record.locator('a').getAttribute('href');
+      const customer=await handleStudio(new Request(url,{headers:{cookie:'lacquera_visitor='+visitorToken}}),{DB},null);
+      assert.equal(customer.status,200);assert.deepEqual(Buffer.from(await customer.arrayBuffer()),workbook);
+      assert.equal(customer.headers.get('content-type'),workbookMime);
+    }
+    if(channel==='email'){assert.equal(mailPayloads.at(-1).body.attachments[0].content_type,workbookMime);assert.equal(mailPayloads.at(-1).key,mailPayloads.at(-2).key);}
+    await page.screenshot({path:path.join(output,channel+'-xlsx-attachment.png'),fullPage:true});
+  }
   await page.goto(origin+'/admin/legacy.html?embedded=1#shipping');await page.waitForSelector('[data-panel=shipping] .shipping-card');
   assert.ok((await page.locator('[data-panel=shipping]').textContent()).includes('物流设置'));
   const quick=await page.locator('#quick-reply option').evaluateAll(nodes=>nodes.map(n=>({label:n.textContent,value:n.value})));

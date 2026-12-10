@@ -78,7 +78,7 @@ provider rejection leave the reply unsent and retain the draft for retry.
 Replies can contain an image without text. Selecting a file removes the
 composer's text requirement; empty replies without a file remain invalid.
 Chat uploads retain their conversation-bound download authorization and
-4 MB PDF/PNG/JPEG limit. Email attachments retain their valid PNG/JPEG and
+4 MB PDF/PNG/JPEG/XLSX limit. Email attachments retain their valid PNG/JPEG/XLSX and
 8 MB total limit. Failed chat sends reuse the uploaded attachment on retry;
 failed email sends retain the same provider idempotency key.
 The conversation renders preview/download controls for both legacy
@@ -86,6 +86,11 @@ administrator media links and conversation-bound shared uploads. New email
 images are retained as administrator-only originals after provider acceptance,
 with links in the persisted sent message. Older filename-only email records
 remain visible; missing historical image bytes are not fabricated.
+XLSX files are validated as bounded OOXML ZIP packages with required workbook,
+relationship, content-type and worksheet parts. Renamed ZIP/executables,
+encrypted, macro-bearing, corrupt and oversized packages are rejected.
+Spreadsheet records show the filename and download only, using the Excel MIME
+type and attachment disposition; they are not offered an image/PDF preview.
 
 The **Send payment link** dialog reuses the existing product configurators and
 validated material/finish combinations. The administrator sets only the final

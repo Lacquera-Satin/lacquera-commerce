@@ -1,4 +1,10 @@
 window.AdminChinese = {
+  "PNG, JPEG or XLSX · 8 MB total":"PNG、JPEG 或 XLSX · 总计不超过 8 MB",
+  "PDF, PNG, JPEG or XLSX · 4 MB per file":"PDF、PNG、JPEG 或 XLSX · 每个文件不超过 4 MB",
+  "Choose a valid PDF, PNG, JPEG or XLSX file.":"请选择有效的 PDF、PNG、JPEG 或 XLSX 文件。",
+  "Choose up to 3 PNG, JPEG or XLSX files, 8 MB total.":"请选择最多 3 个 PNG、JPEG 或 XLSX 文件，总计不超过 8 MB。",
+  "Only valid PNG, JPEG and XLSX files are supported.":"仅支持有效的 PNG、JPEG 和 XLSX 文件。",
+  "Files must total at most 8 MB.":"文件总计不得超过 8 MB。",
   "Website chats":"网站聊天","Email inbox":"邮件收件箱","Website chat":"网站聊天","Email":"邮件","Unknown channel":"未知渠道","Unread only":"仅未读","Unclassified conversations":"未分类会话",
   "Inbound email received":"已接收入站邮件","Inbound routing not yet observed":"尚未观察到入站邮件","Outbound sending configured":"出站邮件已配置","Outbound sending not configured":"出站邮件未配置",
   "Incoming: Cloudflare Email Routing. Replies: Resend. This is not a mailbox-history sync.":"入站邮件由 Cloudflare Email Routing 接收，回复由 Resend 发送；这不是邮箱历史同步。",

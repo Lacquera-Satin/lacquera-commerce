@@ -195,7 +195,7 @@ async function upload(file) {
   const response=await api('admin/panel/files?name='+encodeURIComponent(file.name),null,{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});
   return response;
 }
-function filePicker(accept='.pdf,.png,.jpg,.jpeg') {
+function filePicker(accept='.pdf,.png,.jpg,.jpeg,.xlsx') {
   const input=element('input',undefined,'panel-file-input');input.type='file';input.accept=accept;input.ariaLabel=t('Attach file');
   const label=labelElement('label','Attach file','panel-button panel-file-label'),name=element('span',undefined,'panel-file-name');
   label.append(input);input.addEventListener('change',()=>{name.textContent=input.files[0]?.name||'';});
@@ -386,12 +386,14 @@ async function conversation(center,context,current) {
         if(url.origin===location.origin&&!url.search&&!url.hash&&(
           url.pathname.startsWith('/api/studio/threads/'+encodeURIComponent(selected)+'/attachments/')&&/\/[a-f0-9-]{36}$/.test(url.pathname)
           ||/^\/api\/studio\/admin\/media\/[a-f0-9-]{36}$/.test(url.pathname))){
-          const preview=safeLink(url.href+'?preview',t('Open PDF/image preview'));
-          node.append(preview,a);
+          const filename=entry.body.slice(0,address.index).trim().split('\n').at(-1);
+          if(!/\.xlsx$/i.test(filename))node.append(safeLink(url.href+'?preview',t('Open PDF/image preview')));
+          else a.textContent=t('Download original')+' · '+filename;
+          node.append(a);
         }
         else if(url.origin===location.origin&&url.pathname==='/checkout/'&&/^#product-quote=[a-f0-9]{64}$/.test(url.hash)){a.textContent=t('Payment link');node.append(a);}
       }
-      if(mail&&entry.body.includes('Sent images:')&&!node.querySelector('a'))
+      if(mail&&/Sent (?:images|files):/.test(entry.body)&&!node.querySelector('a'))
         node.append(labelElement('p','Preview unavailable','panel-note-help'));
       list.append(node);
     }
@@ -400,7 +402,7 @@ async function conversation(center,context,current) {
   center.replaceChildren(header,list);list.scrollTop=list.scrollHeight;
   if(canWrite()&&thread.channel!=='unknown'){
     const form=element('form',undefined,'panel-reply'),text=element('textarea',undefined,'panel-input'),actions=element('div',undefined,'panel-actions'),draft=replyDrafts.get(selected)||{text:'',key:crypto.randomUUID()};
-    const {input:file,label:fileLabel,name:fileName}=filePicker(mail?'.png,.jpg,.jpeg':'.pdf,.png,.jpg,.jpeg');
+    const {input:file,label:fileLabel,name:fileName}=filePicker(mail?'.png,.jpg,.jpeg,.xlsx':'.pdf,.png,.jpg,.jpeg,.xlsx');
     text.placeholder=t('Reply to customer…');text.ariaLabel=t('Your reply');text.maxLength=mail?8000:2000;text.value=draft.text;text.required=true;
     text.oninput=()=>{replyDrafts.set(selected,{text:text.value,key:crypto.randomUUID()});};
     let sharedAttachment=null;
@@ -412,11 +414,12 @@ async function conversation(center,context,current) {
     const save=button('Save as private note',async()=>{save.disabled=true;try{const attachment=await upload(file.files[0]);await api('admin/panel/threads/'+selected+'/note',{note:text.value,attachments:attachment?[attachment]:[]});replyDrafts.delete(selected);await conversation(center,context,current);}catch(e){status(e.message);}finally{save.disabled=false;}});
     const send=labelElement('button','Send reply','panel-button primary');send.type='submit';actions.append(fileLabel,save,button('Send payment link',()=>paymentLink(selected,mail,current)),send);form.append(text,fileName,actions);
     if(mail)form.append(labelElement('p','Sent from info@lacqueras.com.','panel-note-help'));
+    form.append(labelElement('p',mail?'PNG, JPEG or XLSX · 8 MB total':'PDF, PNG, JPEG or XLSX · 4 MB per file','panel-note-help'));
     form.onsubmit=async event=>{event.preventDefault();send.disabled=true;try{
       const draft=replyDrafts.get(selected)||{text:text.value,key:crypto.randomUUID()},body={message:text.value,clientId:draft.key};
       if(file.files.length){
-        if(mail){const f=file.files[0];if(f.size>8*1024*1024||!['image/png','image/jpeg'].includes(f.type))throw Error(errorText('Choose up to 3 PNG or JPEG images, 8 MB total.'));body.attachments=[{filename:f.name,content:await fileBase64(f)}];}
-        else{const f=file.files[0];sharedAttachment||=await api('admin/panel/threads/'+selected+'/file?name='+encodeURIComponent(f.name),null,{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});body.message+='\n'+location.origin+sharedAttachment.url;}
+        if(mail){const f=file.files[0];if(f.size>8*1024*1024||!/\.(?:png|jpe?g|xlsx)$/i.test(f.name))throw Error(errorText('Choose up to 3 PNG, JPEG or XLSX files, 8 MB total.'));body.attachments=[{filename:f.name,content:await fileBase64(f)}];}
+        else{const f=file.files[0];sharedAttachment||=await api('admin/panel/threads/'+selected+'/file?name='+encodeURIComponent(f.name),null,{method:'POST',headers:{'Content-Type':f.type||'application/octet-stream'},body:f});body.message+='\n'+f.name+'\n'+location.origin+sharedAttachment.url;}
       }
       await api('admin/threads/'+selected+'/messages?channel='+thread.channel,body);replyDrafts.delete(selected);if(current===generation){await conversation(center,context,current);status(t('Reply sent.'));}
     }catch(e){status(e.message);}finally{send.disabled=false;}};

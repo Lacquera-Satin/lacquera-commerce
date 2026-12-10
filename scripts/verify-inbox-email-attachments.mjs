@@ -72,6 +72,9 @@ for(const bad of [
  [{filename:'x.png',content:jpeg.toString('base64')}],
  [{filename:'../x.png',content:png.toString('base64')}],
  [{filename:'x.png',content:'invalid!'}],
+ [{filename:'x.xlsx',content:Buffer.from('PK ordinary ZIP renamed xlsx').toString('base64')}],
+ [{filename:'x.xlsx',content:png.toString('base64')}],
+ [{filename:'x.xlsm',content:png.toString('base64')}],
  [{filename:'x.png',content:Buffer.concat([png,Buffer.alloc(8*1024*1024)]).toString('base64')}]
 ])assert.equal((await post('admin/compose-email',{...mail,clientId:randomUUID(),attachments:bad})).status,400);
 const makeImage=size=>Buffer.concat([png,Buffer.alloc(size-png.length)]);

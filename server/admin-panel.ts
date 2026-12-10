@@ -1,5 +1,6 @@
 import {spreadsheet} from './admin-xlsx';
 import {uploadArtwork, mediaLibrary} from './artwork';
+import {attachmentMime} from './attachment-format';
 import statusLabels from '../public/admin/locales/statuses.json';
 const labels: Record<string, {en:string; 'zh-CN':string}> = statusLabels;
 const display = (value: unknown, locale: 'en' | 'zh-CN') => value == null ? '—' : labels[String(value)]?.[locale] || String(value);
@@ -397,9 +398,9 @@ export async function handleAdminPanel(request: Request, db: D1Database, path: s
       const parts: Uint8Array[] = []; let size = 0;
       while (true) { const {done, value} = await reader.read(); if (done) break; size += value.length; if (size > 4 * 1024 * 1024) { await reader.cancel(); throw new PanelError(413, 'Each file must be 4 MB or smaller.'); } parts.push(value); }
       const bytes = new Uint8Array(size); let offset = 0; for (const p of parts) { bytes.set(p, offset); offset += p.length; }
-      const name = string(url.searchParams.get('name'), 160, true), sig = [...bytes.slice(0, 8)].map(b => b.toString(16).padStart(2,'0')).join('');
-      if (!(/\.pdf$/i.test(name) && sig.startsWith('255044462d') || /\.png$/i.test(name) && sig === '89504e470d0a1a0a' || /\.jpe?g$/i.test(name) && sig.startsWith('ffd8ff'))) throw new PanelError(400, 'Choose a valid PDF, PNG or JPEG file.');
-      const response = await uploadArtwork(new Request(request.url, {method:'POST', body:bytes}), db);
+      const name = string(url.searchParams.get('name'), 160, true), mime = await attachmentMime(name, bytes);
+      if (!mime) throw new PanelError(400, 'Choose a valid PDF, PNG, JPEG or XLSX file.');
+      const response = await uploadArtwork(new Request(request.url, {method:'POST', body:bytes}), db, mime);
       if (!response.ok) return response;
       const file = await response.json<{id: string}>();
       if(sharedUpload){

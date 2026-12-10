@@ -1,4 +1,5 @@
 import {settingsKey} from './payment-settings';
+import {xlsxMime} from './attachment-format';
 
 const chunkSize = 256 * 1024;
 const checkoutLimit = 4 * 1024 * 1024;
@@ -55,7 +56,7 @@ async function schema(db:D1Database) {
   db.prepare('CREATE TABLE IF NOT EXISTS artwork_parts(file_id TEXT NOT NULL,part INTEGER NOT NULL,bytes BLOB NOT NULL,PRIMARY KEY(file_id,part))')
  ]);
 }
-export async function uploadArtwork(request:Request,db:D1Database){
+export async function uploadArtwork(request:Request,db:D1Database,mime='application/octet-stream'){
  const fail=(error:string,status:number)=>Response.json({error},{status});
  const reader=request.body?.getReader();if(!reader)return fail('Select a file.',400);
  const name=(new URL(request.url).searchParams.get('name')||'Artwork').replace(/[\x00-\x1f\x7f/\\]/g,'_').slice(0,160);
@@ -78,7 +79,7 @@ export async function uploadArtwork(request:Request,db:D1Database){
    }
    if(!size)return fail('The selected file is empty.',400);
    if(used)await queue(buffer.subarray(0,used));
-   pending.push(db.prepare('INSERT INTO artwork_files VALUES(?,?,?,?,?)').bind(id,name,'application/octet-stream',size,Date.now()));
+   pending.push(db.prepare('INSERT INTO artwork_files VALUES(?,?,?,?,?)').bind(id,name,mime,size,Date.now()));
    await db.batch(pending);
  }catch(error){
    await db.prepare('DELETE FROM artwork_parts WHERE file_id=?').bind(id).run();throw error;
@@ -119,7 +120,7 @@ export async function artworkTransfer(request:Request,db:D1Database,ticket:strin
 export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
  await schema(db);
  if(!id)return Response.json({files:(await db.prepare('SELECT id,name,size,created FROM artwork_files ORDER BY created DESC').all()).results});
- const f=await db.prepare('SELECT name,size FROM artwork_files WHERE id=?').bind(id).first<{name:string;size:number}>();
+ const f=await db.prepare('SELECT name,size,mime FROM artwork_files WHERE id=?').bind(id).first<{name:string;size:number;mime:string}>();
  if(!f)return new Response('File not found',{status:404});
  const parts=await db.prepare('SELECT count(*) AS count,coalesce(sum(length(bytes)),0) AS size,min(part) AS first,max(part) AS last,coalesce(sum(CASE WHEN length(bytes)!=min(?,?-part*?) THEN 1 ELSE 0 END),0) AS invalid FROM artwork_parts WHERE file_id=?').bind(chunkSize,f.size,chunkSize,id).first<{count:number;size:number;first:number;last:number;invalid:number}>();
  const expected=Math.ceil(f.size/chunkSize);
@@ -127,7 +128,7 @@ export async function mediaLibrary(db:D1Database,id:string,preview:boolean){
    console.error('Artwork data is incomplete',id);
    return new Response('The stored file is incomplete. Please contact the studio administrator.',{status:500,headers:{'Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff'}});
  }
- let type='application/octet-stream';
+ let type=['image/png','image/jpeg','application/pdf',xlsxMime].includes(f.mime)?f.mime:'application/octet-stream';
  if(preview){
    const head=await db.prepare('SELECT hex(substr(bytes,1,12)) AS sig FROM artwork_parts WHERE file_id=? AND part=0').bind(id).first<string>('sig')||'';
    if(head.startsWith('89504E470D0A1A0A'))type='image/png';

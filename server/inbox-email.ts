@@ -1,5 +1,6 @@
 import PostalMime from 'postal-mime';
 import {uploadArtwork} from './artwork';
+import {attachmentMime} from './attachment-format';
 
 type MailEnv={DB?:D1Database;RESEND_API_KEY?:string};
 const mailbox='info@lacqueras.com';
@@ -52,7 +53,7 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  const subject=String(thread?.subject||input.subject||'').trim();
  if(!/^[a-f0-9-]{36}$/.test(key)||!addressPattern.test(address)||!subject||subject.length>300||/[\r\n]/.test(subject)||body.length>8000)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
  const raw=input.attachments===undefined?[]:input.attachments;
- if(!Array.isArray(raw)||raw.length>3)return Response.json({error:'Choose up to 3 PNG or JPEG images, 8 MB total.'},{status:400});
+ if(!Array.isArray(raw)||raw.length>3)return Response.json({error:'Choose up to 3 PNG, JPEG or XLSX files, 8 MB total.'},{status:400});
  const attachments:{filename:string;content:string;content_type:string}[]=[];
  let size=0;
  for(const item of raw){
@@ -60,12 +61,11 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
   const length=base64Size(item.content);
   if(length<0)return Response.json({error:'Invalid image attachment.'},{status:400});
   size+=length;
-  if(!length||size>imageLimit)return Response.json({error:'Images must total at most 8 MB.'},{status:400});
-  let bytes:string;
-  try{bytes=atob(item.content.slice(0,12));}catch{return Response.json({error:'Invalid image attachment.'},{status:400});}
-  const png=bytes.startsWith('\x89PNG\r\n\x1a\n'),jpeg=bytes.startsWith('\xff\xd8\xff');
-  if(!((png&&/\.png$/i.test(item.filename))||(jpeg&&/\.jpe?g$/i.test(item.filename))))return Response.json({error:'Only valid PNG and JPEG images are supported.'},{status:400});
-  attachments.push({filename:item.filename,content:item.content,content_type:png?'image/png':'image/jpeg'});
+  if(!length||size>imageLimit)return Response.json({error:'Files must total at most 8 MB.'},{status:400});
+  const bytes=Uint8Array.from(atob(item.content),character=>character.charCodeAt(0));
+  const mime=await attachmentMime(item.filename,bytes,false);
+  if(!mime)return Response.json({error:'Only valid PNG, JPEG and XLSX files are supported.'},{status:400});
+  attachments.push({filename:item.filename,content:item.content,content_type:mime});
  }
  if(!body&&!attachments.length)return Response.json({error:'Check the recipient, subject and message.'},{status:400});
  const id=thread?.id||'mail-'+(await digest(key)).slice(0,32),db=env.DB!;
@@ -80,12 +80,12 @@ export async function sendInboxEmail(env:MailEnv,input:Record<string,unknown>,th
  const originals:string[]=[];
  for(const attachment of attachments){
   const bytes=Uint8Array.from(atob(attachment.content),character=>character.charCodeAt(0));
-  const uploaded=await uploadArtwork(new Request('https://studio.invalid/api/studio/admin/media?name='+encodeURIComponent(attachment.filename),{method:'POST',body:bytes}),db);
+  const uploaded=await uploadArtwork(new Request('https://studio.invalid/api/studio/admin/media?name='+encodeURIComponent(attachment.filename),{method:'POST',body:bytes}),db,attachment.content_type);
   if(!uploaded.ok)return Response.json({error:'Email was accepted, but its attachment record could not be saved. Retry to restore the record.'},{status:502});
   const file=await uploaded.json<{id:string}>();
-  originals.push('/api/studio/admin/media/'+file.id);
+  originals.push(attachment.filename+'\n/api/studio/admin/media/'+file.id);
  }
- const record=body+(attachments.length?'\n\nSent images: '+attachments.map(a=>a.filename).join(', ')+'\n'+originals.join('\n'):'');
+ const record=body+(attachments.length?'\n\nSent '+(attachments.some(a=>/\.xlsx$/i.test(a.filename))?'files':'images')+': '+attachments.map(a=>a.filename).join(', ')+'\n'+originals.join('\n'):'');
  await save(db,id,address,subject,record,key+':'+fingerprint,false);
  return Response.json({id});
 }
