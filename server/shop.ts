@@ -20,6 +20,8 @@ import {getPvcQuote, pricedPvcQuote} from './pvc-quote';
 import {getProductQuote, pricedProductQuote} from './product-quote';
 // @ts-ignore shared storefront quantity representation
 import {designQuantities} from '../public/shop/design-quantities.mjs';
+// @ts-ignore shared sample weight and valid destination directory
+import {SAMPLE_GRAMS, sampleDestinations} from '../public/shop/sample-destinations.mjs';
 
 export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYMENT_SETTINGS_KEY?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
 type Json = Record<string, unknown>;
@@ -99,7 +101,7 @@ async function ensureSamplesEnabled(db:D1Database,items:CartLine[]) {
 export function paperMass(item:CartLine):number|null {
   const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
   try{if(s.designQuantities!==undefined)designQuantities(s,item.id===CONFIG_ID?'quantity':'qty');}catch{return null;}
-  if(item.id==='sample-kit')return Number.isSafeInteger(s.qty)&&s.qty>=1&&s.qty<=20?350*s.qty:null;
+  if(item.id==='sample-kit')return Number.isSafeInteger(s.qty)&&s.qty>=1&&s.qty<=20?SAMPLE_GRAMS*s.qty:null;
   let width=0,height=0,gsm=0,count=Number(s.qty);
   const grams=(variant:any)=>Number(/([0-9.]+)\s*gsm/i.exec(variant?.thickness||'')?.[1]);
   if(item.id===CONFIG_ID){
@@ -159,7 +161,8 @@ async function cartFreight(items:CartLine[],country:string){
     if(!mass)throw new HttpError(422,'Shipping cannot be calculated for this selection.');
     grams+=mass;
   }
-  const estimate=pvc||samples?pvcFreightCny(grams,country,settings.countries):siteFreightCny(grams,country,!cotton);
+  const sampleOnly=items.every(item=>item.id==='sample-kit');
+  const estimate=pvc||samples?pvcFreightCny(grams,country,sampleOnly?sampleDestinations(settings.countries):settings.countries):siteFreightCny(grams,country,!cotton);
   if(!estimate)throw new HttpError(422,'Shipping is unavailable for this destination or parcel weight.');
   try{
     const fx=await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY',{cf:{cacheTtl:3600,cacheEverything:true},signal:AbortSignal.timeout(7000)});

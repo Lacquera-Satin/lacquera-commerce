@@ -213,6 +213,31 @@ comparisons, split validation and known pricing rules. Set
 add/remove/reload, checkout, stored order, bilingual detail and XLSX checks.
 Only local databases and mocked payment/email providers are used.
 
+## Sample payment checkout
+
+The sample page's primary action opens `/checkout/?sample-kit=1`; add
+`&country=KE` to preselect a real destination. This isolated checkout does not
+replace an existing shopping cart. Customers can also choose 1-20 kits on the
+sample page and add them to the normal cart.
+
+Samples remain free products. Shipping uses **300 g per kit**, multiplied by
+quantity, and the existing destination/total-weight tariff in
+`public/shop/pvc-freight.mjs`, with the existing live CNY/USD conversion. There
+is no fixed USD12 charge. Pure sample orders accept actual ISO 3166-1
+destinations and reuse the existing non-US tariff (including its 5% adjustment).
+`OTHER` has no numeric fallback and remains invalid. Carrier/service
+availability is still a dispatch constraint, not a worldwide delivery guarantee.
+
+Mixed carts retain the original ordinary-product country eligibility and
+combined-weight calculation; a sample cannot unlock an unsupported destination
+for an ordinary item. Other product weights, packaging rules, rates and design
+pricing are unchanged. The server recomputes shipping and the order total before
+creating payment, and preserves sample quantity and actual destination in orders.
+
+Run the isolated browser/API/SQLite/payment-mock checks with
+`VERIFY_SAMPLE_CHECKOUT=1 node scripts/verify-admin-browser.mjs`. These checks
+never create a production order or payment.
+
 ## Migration caution
 
 `0050_admin_order_notes.sql` and `0051_studio_workflows.sql` are required for

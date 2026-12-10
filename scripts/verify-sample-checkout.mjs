@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {chromium} from 'playwright';
-import {defaults, quote} from '../public/shop/pricing.mjs';
+import {defaults, quote} from '../server/private-pricing/pricing.mjs';
 import {pvcFreightCny, freightUsd} from '../public/shop/pvc-freight.mjs';
-import catalog from '../public/shop/catalog.json' with {type:'json'};
+import catalog from '../server/private-pricing/catalog.json' with {type:'json'};
 import settings from '../public/shop/settings.json' with {type:'json'};
 
 const base = process.env.CONFIG_TEST_URL || 'http://127.0.0.1:19246';
@@ -20,8 +20,8 @@ const mass = async item => (await (await post('/test/paper-mass',item)).json()).
 const expected = (grams,country='US') => pvcFreightCny(grams,country,settings.countries);
 
 for (const [items,grams,country] of [
-  [[sample],350,'US'], [[sample,sample],700,'CA'], [[{...sample,sel:{qty:10}}],3500,'US'],
-  [[sample,pvc],350+await mass(pvc),'US'], [[sample,paper],350+await mass(paper),'CA'],
+  [[sample],300,'US'], [[sample,sample],600,'CA'], [[{...sample,sel:{qty:10}}],3000,'US'],
+  [[sample,pvc],300+await mass(pvc),'US'], [[sample,paper],300+await mass(paper),'CA'],
 ]) {
   const response = await freight(items,country);
   assert.equal(response.status,200,await response.clone().text());
@@ -44,7 +44,7 @@ try {
   const root = page.locator('[data-sample-order]');
   await root.getByText('Shipping: $',{exact:false}).waitFor();
   await root.locator('[name=sample-country]').selectOption('CA');
-  const amount = freightUsd(expected(350,'CA').cny,7);
+  const amount = freightUsd(expected(300,'CA').cny,7);
   await root.getByText(`Shipping: $${amount.toFixed(2)} USD`).waitFor();
   await root.locator('[data-sample-add]').click();
   await root.getByText('Sample kit added to your cart.').waitFor();
@@ -53,7 +53,7 @@ try {
   const cotton = {id:'card-config',sel:await page.evaluate(() => window.LacqueraPricing.snapshot(document.querySelector('#config-form')))};
   const mixed = await freight([sample,cotton],'CA');
   assert.equal(mixed.status,200,await mixed.clone().text());
-  assert.equal((await mixed.json()).quote.weight,expected(350+await mass(cotton),'CA').weight);
+  assert.equal((await mixed.json()).quote.weight,expected(300+await mass(cotton),'CA').weight);
   await page.locator('#config-form [name=request]').evaluate(element => {element.value='samples';element.dispatchEvent(new Event('change',{bubbles:true}));});
   assert.equal(await page.locator('[data-sample-order-link] a').getAttribute('href'),'/sample-kit/');
   await page.goto(base+'/checkout/',{waitUntil:'networkidle'});

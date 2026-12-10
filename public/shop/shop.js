@@ -1,6 +1,7 @@
 // Lacquera shop v42 client: mega menu, search, cart, product configurator, checkout.
 import * as P from '/shop/pricing.mjs?v=57';
 import {createDesignEditor, designQuantities, designSelection, designUnit} from '/shop/design-quantities.mjs?v=1';
+import {sampleDestinations, validSampleDestination} from '/shop/sample-destinations.mjs?v=1';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const REG = document.documentElement.dataset, REGSYM = {GBP: '£', AUD: 'A$', CAD: 'C$'};
@@ -364,7 +365,12 @@ async function initCheckout() {
   const quoteParams = new URLSearchParams(location.hash.slice(1));
   const productQuote=quoteParams.has('product-quote');
   const quoteToken = productQuote ? quoteParams.get('product-quote') : quoteParams.has('pvc-quote') ? quoteParams.get('pvc-quote') : null;
+  const sampleQuantity=new URLSearchParams(location.search).get('sample-kit');
   let quoteItems, initialOffer;
+  if(sampleQuantity!==null){
+    if(quoteToken!==null||!/^(?:[1-9]|1\d|20)$/.test(sampleQuantity)){root.hidden=false;root.textContent='Choose between 1 and 20 sample kits and open their separate checkout.';return;}
+    quoteItems=[{key:'sample-order',id:'sample-kit',sel:{qty:Number(sampleQuantity)},name:'Free Sample Kit',image:'/images/scenes/sample-kit-hands.jpg'}];
+  }
   if (quoteToken !== null) {
     try {
       initialOffer=await pvcQuote(quoteToken,productQuote);
@@ -373,7 +379,7 @@ async function initCheckout() {
     } catch(error) { root.hidden=false;root.textContent=error.message;return; }
   }
   const checkoutCart = quoteItems ? {get:()=>quoteItems,set:items=>{quoteItems=items;},remove:key=>{quoteItems=quoteItems.filter(it=>it.key!==key);}} : cart;
-  const orderKeyName=quoteToken !== null ? 'lqxOrderKey:quote:'+quoteToken : 'lqxOrderKey';
+  const orderKeyName=quoteToken !== null ? 'lqxOrderKey:quote:'+quoteToken : sampleQuantity!==null?'lqxOrderKey:sample:'+sampleQuantity:'lqxOrderKey';
   const pvcQuotes = new Map();
   if(initialOffer) pvcQuotes.set(quoteToken,initialOffer);
   await Promise.all(checkoutCart.get().filter(it=>it.pvcQuoteToken||it.productQuoteToken).map(async it=>{
@@ -387,7 +393,7 @@ async function initCheckout() {
     try {
       await import('/catalog.js');
       await import('/retail-prices.js');
-      await import('/pricing.js?v=37');
+      await import('/pricing.js?v=38');
       configPricing = window.LacqueraPricing;
     } catch (error) {
       console.error('Unable to load card pricing', error);
@@ -435,8 +441,19 @@ async function initCheckout() {
     uploadDialog.close();render();
   });
   const countrySel = form.elements.country;
-  countrySel.innerHTML = settings.countries.map(k => `<option value="${k.code}">${esc(k.name)}</option>`).join('');
+  let sampleDestinationMode;
+  const samplesOnly=()=>checkoutCart.get().length>0&&checkoutCart.get().every(item=>item.id==='sample-kit');
+  function updateDestinations(){
+    const sample=samplesOnly();if(sample===sampleDestinationMode)return;
+    const previous=countrySel.value,entries=sample?sampleDestinations(settings.countries,document.documentElement.lang):settings.countries;
+    countrySel.innerHTML=entries.map(k=>`<option value="${k.code}">${esc(k.name)}</option>`).join('');
+    countrySel.value=entries.some(entry=>entry.code===previous)?previous:sampleDestinationMode===undefined?'US':'';
+    sampleDestinationMode=sample;
+  }
+  updateDestinations();
   try { const saved = JSON.parse(localStorage.getItem('lqx-buyer') || '{}'); for (const [k, v] of Object.entries(saved)) if (form.elements[k] && v && form.elements[k].type !== 'radio') form.elements[k].value = v; } catch {}
+  const sampleCountry=new URLSearchParams(location.search).get('country');
+  if(sampleQuantity!==null&&validSampleDestination(sampleCountry))countrySel.value=sampleCountry;
 
   await Promise.all(checkoutCart.get().map(it => it.productQuoteToken || it.pvcQuoteToken ? undefined
     : it.id === 'card-config' ? configPricing?.prepare(it.sel) : P.prepare(c, it.id, it.sel)));
@@ -507,6 +524,7 @@ async function initCheckout() {
   function render() {
     const L = lines();
     if (!L.length) { root.innerHTML = `<div class="lqx-empty"><h1>Your cart is empty</h1><p class="lqx-lead">Pick a product, choose your options and the price appears straight away.</p><p><a class="lqx-btn" href="/shop/">Browse all products</a></p></div>`; return; }
+    updateDestinations();
     list.innerHTML = L.map(({it, q}) => {
       const custom=it.productQuoteToken||it.pvcQuoteToken;
       return `<li><img src="${esc(it.image || '/shop/img/placeholder.jpg')}" alt="" width="72" height="54"><div><h3>${esc(P.PRODUCTS[it.id]?.name || it.name)}</h3>${it.sel?.artworkLink?.includes('/api/studio/admin/media/') ? '<p>Uploaded artwork: '+esc(it.sel.artworkName || 'File attached')+'</p>' : ''}<p>${esc(q.lines?.[0]?.label || '')}</p>${q.lines.slice(1).map(l => `<p>${esc(l.label)}</p>`).join('')}${custom ? `<p>Custom quote · ${q.qty || ''} items · ${q.ok ? 'approximately '+unitUsd(q.total/q.qty)+' USD each' : ''}. ${freePvcQuote() ? 'Free delivery.' : 'Shipping calculated at checkout.'}</p>` : ''}<p>${custom ? '' : `<a href="${it.id === 'card-config' ? '/configure/' : (P.PRODUCTS[it.id]?.path || '/shop/')}">Change options</a> · `}<button type="button" data-remove="${esc(it.key)}">Remove</button></p>${q.ok ? '' : `<p class="lqx-msg is-err">${esc(q.errors[0])}</p>`}</div><div><b>${q.ok ? money(q.total) : '—'}</b>${q.quoted.length ? '<p class="lqx-note">+ items priced at proof</p>' : ''}</div></li>`;
@@ -537,7 +555,7 @@ async function initCheckout() {
     if (liveButtons) liveButtons.hidden = waiting || !mark.paypal;
     if (!pp.hidden) pp.textContent = `Pay with PayPal · ${money(total)}`;
     $('#lqx-co-how').hidden=waiting;
-    $('#lqx-co-how').textContent = waiting ? '' : online ? `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
+    $('#lqx-co-how').textContent = waiting ? '' : online ? samplesOnly() ? `The sample kit is free. Pay ${money(total)} shipping on a secure page. Shipping is based on 300 g per kit and your destination. Dispatch is subject to carrier and service availability.` : `You pay ${money(total)} now on a secure page${quoted ? '; items still priced at proof are billed after we confirm them' : ''}${ship == null ? '; shipping is billed separately once confirmed' : ''}. We email a free digital proof before anything is printed.` : 'Nothing is charged now. Within one business day we email a free digital proof and the final total with a secure payment link. We print once you approve and pay.';
     $('#lqx-speed').hidden = freePvcQuote() || !settings.shipping.enabled;
     root.hidden = false;
   }
@@ -579,7 +597,7 @@ async function initCheckout() {
     };
     document.head.append(sdk);
   }
-  if (!quoteItems && pays.paypalSandbox && checkoutCart.get().length && lines().every(item => item.q.ok)) {
+  if (quoteToken===null && pays.paypalSandbox && checkoutCart.get().length && lines().every(item => item.q.ok)) {
     const panel = document.createElement('section');
     panel.className = 'lqx-sandbox-option';
     panel.innerHTML = '<h3>PayPal Sandbox</h3><p class="lqx-note">Test checkout with a sandbox buyer account. No real charge.</p><div class="sandbox-buttons"></div><p role="status"></p>';

@@ -11,7 +11,7 @@ const bundled=await nodeTestBundle('server/studio.ts');
 const {handleStudio}=await import('data:text/javascript;base64,'+Buffer.from(bundled.outputFiles[0].contents).toString('base64'));
 const pricingBundle=await nodeTestBundle('server/public-pricing.ts'),shopBundle=await nodeTestBundle('server/shop.ts');
 const {handlePublicPricing}=await import('data:text/javascript;base64,'+Buffer.from(pricingBundle.outputFiles[0].contents).toString('base64'));
-const {handleShop}=await import('data:text/javascript;base64,'+Buffer.from(shopBundle.outputFiles[0].contents).toString('base64'));
+const {handleShop,paperMass,siteFreightCny}=await import('data:text/javascript;base64,'+Buffer.from(shopBundle.outputFiles[0].contents).toString('base64'));
 const xlsxBundle=await nodeTestBundle('server/admin-xlsx.ts');
 const {spreadsheet}=await import('data:text/javascript;base64,'+Buffer.from(xlsxBundle.outputFiles[0].contents).toString('base64'));
 const sql=new DatabaseSync(':memory:');
@@ -462,6 +462,11 @@ try{
     signedIn=true;setup=false;role='admin';sql.exec('DELETE FROM chat_rate_limits');
     const {verifyDesignBrowser}=await import('./verify-design-browser.mjs');
     await verifyDesignBrowser({browser,origin,sql,output,paymentAmount:()=>paypalAmount});
+  }
+  if(process.env.VERIFY_SAMPLE_CHECKOUT){
+    signedIn=true;setup=false;role='admin';sql.exec('DELETE FROM chat_rate_limits');
+    const {verifySamplePayment}=await import('./verify-sample-payment.mjs');
+    await verifySamplePayment({browser,origin,sql,output,paymentAmount:()=>paypalAmount,paperMass,siteFreightCny});
   }
   console.log('Mock signed-in four-screen, status confirmation, private note, EN/zh-CN, unchanged customer messages, legacy settings, readonly and login browser checks passed.');
   console.log('Screenshots:',output);
