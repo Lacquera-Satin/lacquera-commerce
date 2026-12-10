@@ -20,6 +20,7 @@ add.addEventListener('click',()=>{
  const sel=P.snapshot(form),r=P.calculate(sel);
  if(!r.complete||!r.lines.length||!(r.subtotal>0)){status.textContent='This selection needs a quotation. Ask the studio for the full price.';return;}
  for(const name of ['width','height','designs','customQuantity']){const f=form.elements.namedItem(name);if(f&&!f.disabled&&!f.checkValidity()){for(let p=f.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;f.reportValidity();f.focus();return;}}
+ for(const input of form.querySelectorAll('[data-design-quantity]'))if(!input.checkValidity()){input.reportValidity();input.focus();return;}
  let did='';try{did=localStorage.getItem('lqx-design-id')||'';}catch{}
  if(sel.artwork==='Designed online (free)'&&/^[a-f0-9]{24}$/.test(did))sel.designId=did;
  const link=form.elements.namedItem('artworkLink'),notes=form.elements.namedItem('notes');

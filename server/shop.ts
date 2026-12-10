@@ -18,6 +18,8 @@ import {customerIdentity} from './customer-account';
 import {checkoutArtwork} from './artwork';
 import {getPvcQuote, pricedPvcQuote} from './pvc-quote';
 import {getProductQuote, pricedProductQuote} from './product-quote';
+// @ts-ignore shared storefront quantity representation
+import {designQuantities} from '../public/shop/design-quantities.mjs';
 
 export type ShopEnv = NotifyEnv & {DB?: D1Database; CUSTOMER_ACCOUNTS_ENABLED?: string; CUSTOMER_EMAIL_FROM?: string; STRIPE_SECRET_KEY?: string; STRIPE_WEBHOOK_SECRET?: string; PAYPAL_CLIENT_ID?: string; PAYPAL_CLIENT_SECRET?: string; PAYMENT_SETTINGS_KEY?: string; PAYPAL_ENV?: string; PAYPAL_ENABLED?: string; PAYPAL_RETURN_ORIGIN?: string; PAYPAL_WEBHOOK_ID?: string};
 type Json = Record<string, unknown>;
@@ -96,6 +98,7 @@ async function ensureSamplesEnabled(db:D1Database,items:CartLine[]) {
 }
 export function paperMass(item:CartLine):number|null {
   const s=item.sel||{},c:any=catalog,p=PRODUCTS[item.id] as {engine:string;line?:string}|undefined;
+  try{if(s.designQuantities!==undefined)designQuantities(s,item.id===CONFIG_ID?'quantity':'qty');}catch{return null;}
   if(item.id==='sample-kit')return Number.isSafeInteger(s.qty)&&s.qty>=1&&s.qty<=20?350*s.qty:null;
   let width=0,height=0,gsm=0,count=Number(s.qty);
   const grams=(variant:any)=>Number(/([0-9.]+)\s*gsm/i.exec(variant?.thickness||'')?.[1]);
@@ -103,7 +106,7 @@ export function paperMass(item:CartLine):number|null {
     const paper=(globalThis as any).LacqueraCatalog.papers.find((v:any)=>v.id===s.paper);
     if(!paper||['metal','pvc','nfc'].includes(paper.family))return null;
     if(!Number.isSafeInteger(Number(s.quantity))||Number(s.quantity)<=0||!Number.isSafeInteger(Number(s.designs))||Number(s.designs)<=0)return null;
-    gsm=Number(paper.paperProfiles?.find((profile:any)=>profile.name===s.surface)?.weight??paper.weight);count=Number(s.quantity)*Number(s.designs);
+    gsm=Number(paper.paperProfiles?.find((profile:any)=>profile.name===s.surface)?.weight??paper.weight);count=Number(s.quantity)*(s.designQuantities ? 1 : Number(s.designs));
     width=s.size==='square'?65.024:s.size==='standard'?88.9:Number(s.width);
     height=s.size==='square'?65.024:s.size==='standard'?50.8:Number(s.height);
     if(s.finishes?.includes('duplex'))return null;
@@ -120,7 +123,7 @@ export function paperMass(item:CartLine):number|null {
     else if(p.engine==='flyer')gsm=group.papers.find((v:any)=>v.id===s.paper)?.gsm;
     else {
       if(!Number.isSafeInteger(count)||count<=0||!Number.isSafeInteger(Number(s.designs))||Number(s.designs)<=0)return null;
-      gsm=157;count*=Number(s.designs);
+      gsm=157;if(!s.designQuantities)count*=Number(s.designs);
     }
   }
   const mass=width*height*gsm*count/1e6;

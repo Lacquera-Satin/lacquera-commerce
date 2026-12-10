@@ -1,5 +1,6 @@
 import {PRODUCTS} from '/shop/pricing.mjs?v=56';
 import {quoteProducts} from '/shop/product-quotes.mjs?v=1';
+import {designSummary,designUnit} from '/shop/design-quantities.mjs?v=1';
 const labelResponse = await fetch('/admin/locales/statuses.json?v=1');
 if (!labelResponse.ok) throw Error(window.AdminI18n.error('Unable to load data.'));
 const statusLabels = await labelResponse.json();
@@ -236,7 +237,7 @@ function noteForm(path,refresh) {
 }
 function specification(selection) {
   const labels={material:'Material',paper:'Paper',gsm:'Paper weight',shape:'Shape',size:'Size',width:'Width',height:'Height',finish:'Finish',finishes:'Finishes',color:'Colour',tone:'Paper colour',sides:'Print sides',printing:'Printing',variant:'Variant',lamination:'Lamination',fold:'Fold',corner:'Corners',notes:'Artwork notes',description:'Description'};
-  const excluded=new Set(['qty','quantity','artworkLink','artworkName','designId']);
+  const excluded=new Set(['qty','quantity','designQuantities','artworkLink','artworkName','designId']);
   const value=text=>{
     if(Array.isArray(text))return text.map(value).join(', ');
     if(text&&typeof text==='object')return Object.entries(text).map(([key,v])=>key+': '+value(v)).join('; ');
@@ -275,7 +276,8 @@ async function orderDetail(id,current) {
     if(!item||typeof item!=='object')continue;
     const row=element('div',undefined,'panel-item'),description=element('div');description.append(element('strong',item.name||item.title||PRODUCTS[item.id]?.name||item.id||'—'));
     const selection=item.sel||item.spec||{};description.append(element('p',specification(selection)));
-    const quantity=Number(item.qty||item.quantity||selection.qty||0),amount=item.lineTotal??item.total??(Number(item.unit_price||0)*quantity);
+    if(Array.isArray(selection.designQuantities))description.append(element('p',designSummary(selection.designQuantities,language,designUnit(item.id,language))));
+    const quantity=Number(item.qty||item.quantity||selection.qty||(selection.designQuantities?selection.quantity:Number(selection.quantity||0)*Number(selection.designs||1))||0),amount=item.lineTotal??item.total??(Number(item.unit_price||0)*quantity);
     if(quantity)description.append(element('p',t('Quantity')+': '+quantity+' · '+t('Unit price')+': '+money(Number(item.unit_price??(Number(amount)/quantity)))));
     row.append(description,element('strong',Number.isFinite(Number(amount))?money(Number(amount)):'—'));items.append(row);
     if(selection.artworkLink)files.push({url:selection.artworkLink,name:selection.artworkName||t('Artwork')});

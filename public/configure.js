@@ -72,6 +72,30 @@
   const finish=query.get('finish');if(data.finishes.some(f=>f.id===finish)){let p=data.papers.find(p=>p.id===initial.paper&&p.finishes.includes(finish))||data.papers.find(p=>p.family===(initial.material||'cotton')&&p.finishes.includes(finish))||data.papers.find(p=>p.finishes.includes(finish));initial={...initial,paper:p.id,finishes:[finish]};}
   initial=resolveArtwork(initial,query);
   apply(initial);
+  if(Array.isArray(initial.designQuantities))form.designQuantities=[...initial.designQuantities];
+  const designRoot=node('div'),designButton=node('button','Set quantities by design');
+  designRoot.dataset.designEditor='';
+  designButton.type='button';designButton.dataset.editDesigns='';
+  $('#quantity-fields').after(designRoot,designButton);
+  let designTools;
+  function renderDesigns(){
+    const active=!!form.designQuantities&&!quoteAdmin&&value('request')!=='samples';
+    designButton.hidden=active||quoteAdmin||value('request')==='samples';
+    designRoot.hidden=!active;designRoot.replaceChildren();
+    field('designs').closest('label').hidden=active;
+    if(active)field('designs').value=String(form.designQuantities.length);
+    if(active&&designTools)designRoot.append(designTools.createDesignEditor(form.designQuantities,{
+      unit:designTools.designUnit('card-config',document.documentElement.lang),language:document.documentElement.lang,allowed:window.LacqueraPrices?.variants[stock().id]?.quantities||[],
+      onChange:rows=>{form.designQuantities=rows;renderDesigns();update();},
+    }));
+    const quantity=$('#price-quantity');if(quantity)(quantity.closest('.quick-quantity')||quantity).hidden=active;
+  }
+  import('/shop/design-quantities.mjs?v=1').then(tools=>{designTools=tools;renderDesigns();update(false);}).catch(error=>{console.error('Unable to load design quantities.',error);$('#request-status').textContent='Unable to load design quantities. Please reload this page.';});
+  designButton.addEventListener('click',()=>{
+    const quantity=Number(value('quantity')==='custom'?value('customQuantity'):value('quantity')),count=Number(value('designs'))||1;
+    if(count>50){$('#request-status').textContent='Per-design quantities support up to 50 designs. Your existing selection has not changed.';return;}
+    form.designQuantities=Array.from({length:count},()=>quantity);renderDesigns();update();
+  });
   function toggle(selector,show){const wrapper=$(selector);wrapper.hidden=!show;wrapper.querySelectorAll('input,select').forEach(e=>e.disabled=!show);}
   const dimensions=()=>value('material')==='pvc'?[85.5,54]:value('material')==='metal'&&value('size')==='standard'?[89,51]:value('size')==='square'?[65.024,65.024]:value('size')==='custom'?[Number(value('width')),Number(value('height'))]:[88.9,50.8];
   const samples=()=>window.LacqueraSampleSelection?.get()||[];
@@ -86,9 +110,11 @@
     const surface=f.some(id=>!['edge','duplex','diecut','laser','nfc'].includes(id));
     toggle('#custom-size',value('size')==='custom');['width','height'].forEach(n=>field(n).required=value('size')==='custom');
     toggle('#foil-colour-field',f.includes('foil')||f.includes('coldfoil'));toggle('#edge-colour-field',f.includes('edge'));toggle('#finish-side-field',surface);
-    const isSample=value('request')==='samples';sampleOrder.hidden=!isSample;toggle('#quantity-fields',!isSample);toggle('#custom-quantity',!isSample&&value('quantity')==='custom');field('customQuantity').required=!isSample&&value('quantity')==='custom';$('#quantity-note').hidden=isSample;
+    const isSample=value('request')==='samples';sampleOrder.hidden=!isSample;toggle('#quantity-fields',!isSample&&!form.designQuantities);toggle('#custom-quantity',!isSample&&!form.designQuantities&&value('quantity')==='custom');field('customQuantity').required=!isSample&&!form.designQuantities&&value('quantity')==='custom';$('#quantity-note').hidden=isSample;
     const qty=Number(value('quantity')==='custom'?value('customQuantity'):value('quantity')),designs=Number(value('designs'));
     $('#quantity-note').textContent=`${qty.toLocaleString('en-US')} cards × ${designs.toLocaleString('en-US')} design${designs===1?'':'s'} = ${(qty*designs).toLocaleString('en-US')} cards total.`;
+    if(form.designQuantities)$('#quantity-note').textContent=form.designQuantities.map((quantity,index)=>`Design ${index+1}: ${quantity} cards`).join(' · ')+' · Total: '+form.designQuantities.reduce((sum,quantity)=>sum+quantity,0)+' cards';
+    designButton.hidden=!!form.designQuantities||quoteAdmin||isSample;designRoot.hidden=!form.designQuantities||isSample;
     const [w,h]=dimensions(),ratio=w/h;preview.style.aspectRatio=String(Math.min(2.6,Math.max(.65,Number.isFinite(ratio)?ratio:1.75)));
     const rgb=tone.hex.slice(1).match(/../g).map(s=>parseInt(s,16)),dark=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114<125;
     preview.style.setProperty('--paper-colour',tone.hex);preview.style.setProperty('--mark-colour',dark?'#e6d8bd':'#595348');preview.style.setProperty('--card-radius',value('corners')==='rounded'?'13px':'1px');
@@ -106,7 +132,7 @@
     $('#selection-spec').textContent=`${stockLabel(p)} · ${w||'—'} × ${h||'—'} mm`;
     $('#selection-tags').replaceChildren(...[tone.name,title(value('surface')),...data.finishes.filter(x=>f.includes(x.id)).map(x=>x.name)].map(t=>node('span',t)));
     const chosen=samples();$('#config-samples').hidden=!chosen.length;$('#config-sample-list').replaceChildren(...chosen.map(photo=>{const e=node('figure'),img=document.createElement('img'),label=node('figcaption',photo.title);img.src=photo.src||'/library/'+photo.thumbnail;img.alt='';e.append(img,label);return e;}));
-    if(persist&&!quoteAdmin)try{localStorage.setItem(key,JSON.stringify(Object.fromEntries([...savedFields.map(n=>[n,value(n)]),['finishes',f]])));}catch(_){}
+    if(persist&&!quoteAdmin)try{localStorage.setItem(key,JSON.stringify(Object.fromEntries([...savedFields.map(n=>[n,value(n)]),['finishes',f],...(form.designQuantities?[['designQuantities',form.designQuantities]]:[])])));}catch(_){}
     window.LacqueraPricing?.render(form);
     if(step===3)renderReview();
   }
@@ -115,7 +141,7 @@
     const craft=[['Front printing',field('front').selectedOptions[0].textContent],['Reverse printing',field('back').selectedOptions[0].textContent],['Finishes',data.finishes.filter(x=>f.includes(x.id)).map(x=>x.name).join(', ')||'None']];
     if(f.includes('foil')||f.includes('coldfoil'))craft.push(['Foil',value('foil')]);if(f.includes('edge'))craft.push(['Edge colour',value('edge')]);if(!$('#finish-side-field').hidden)craft.push(['Finish placement',{front:'Front',back:'Reverse',both:'Both sides'}[value('finishSide')]]);
     const project=[['Request',field('request').selectedOptions[0].textContent]];
-    if(value('request')!=='samples'){const qty=value('quantity')==='custom'?value('customQuantity'):value('quantity');project.push(['Quantity',`${qty} per design × ${value('designs')} design(s) = ${Number(qty)*Number(value('designs'))} cards`]);}
+    if(value('request')!=='samples'){const qty=value('quantity')==='custom'?value('customQuantity'):value('quantity');project.push(['Quantity',form.designQuantities?form.designQuantities.map((quantity,index)=>`Design ${index+1}: ${quantity} cards`).join(' · '):`${qty} per design × ${value('designs')} design(s) = ${Number(qty)*Number(value('designs'))} cards`]);}
     project.push(['Artwork',value('artwork')],...(value('artwork')==='Designed online (free)'&&localStorage.getItem('lqx-design-id')?[['Online design',location.origin+'/api/shop/design/'+localStorage.getItem('lqx-design-id')+'/front.jpg']]:[]),['Name',value('name').trim()],['Email',value('email').trim()||'Reply in this conversation / chosen messaging app'],['Brand',value('company').trim()||'To discuss'],['Destination',value('country').trim()],['Required by',value('deadline')||'Flexible / to discuss']);
     if(value('artworkLink').trim())project.push(['Reference link',value('artworkLink').trim()]);if(value('notes').trim())project.push(['Notes',value('notes').trim()]);
     const g=[{title:'Material & format',step:0,rows:[['Family',family().name],['Stock',stockLabel(p)],['Surface',title(value('surface'))],['Colour preference',tone.name],['Size',`${w} × ${h} mm (${value('size')})`],['Corners',value('corners')==='rounded'?'Rounded':'Square']]},{title:'Print & craft',step:1,rows:craft},{title:'Your project',step:2,rows:project}];
@@ -127,13 +153,13 @@
   function validate(limit){for(const e of form.querySelectorAll('input,select,textarea')){const group=e.closest('[data-step]');if(group&&Number(group.dataset.step)>limit)continue;if(!e.disabled&&!e.checkValidity()){for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;e.reportValidity();e.focus();return false;}}return true;}
   function go(next){update();if(next>step&&!validate(Math.min(next-1,2)))return;setStep(next);$('#request-status').textContent='';}
   $$('[data-step-go]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.stepGo))));$('#step-next').addEventListener('click',()=>go(step+1));$('#step-back').addEventListener('click',()=>go(step-1));form.noValidate=true;form.addEventListener('submit',e=>{e.preventDefault();if(step<3)go(step+1);});
-  form.addEventListener('change',e=>{if(e.target.name==='material')foundation({material:value('material')});else if(e.target.name==='paper')stockControls();update();});form.addEventListener('input',e=>{if(!['material','paper'].includes(e.target.name))update();});
+  form.addEventListener('change',e=>{if(e.target.name==='material')foundation({material:value('material')});else if(e.target.name==='paper')stockControls();if(['material','paper'].includes(e.target.name))renderDesigns();update();});form.addEventListener('input',e=>{if(!['material','paper'].includes(e.target.name)&&e.target.dataset.designQuantity===undefined)update();});
   document.addEventListener('lacquera:samples',()=>update(false));
   $('#flip-card').addEventListener('click',()=>{reverse=!reverse;preview.classList.toggle('is-back',reverse);$('#flip-card').setAttribute('aria-pressed',String(reverse));$('#flip-card').textContent=reverse?'View front ↻':'View reverse ↻';update(false);});
   if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){$('#preview-scene').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;preview.style.setProperty('--tilt-x',`${18+(y-.5)*15}deg`);preview.style.setProperty('--tilt-y',`${-18+(x-.5)*24}deg`);preview.style.setProperty('--shine',`${x*100}%`);});$('#preview-scene').addEventListener('pointerleave',()=>{preview.style.removeProperty('--tilt-x');preview.style.removeProperty('--tilt-y');});}
   $('#reset-config').addEventListener('click',()=>{
     const material=value('material'),paper=data.papers.find(p=>p.family===material).id;
-    form.reset();apply({material,paper,finishes:[]});
+    delete form.designQuantities;form.reset();apply({material,paper,finishes:[]});renderDesigns();
     reverse=false;preview.classList.remove('is-back');
     $('#flip-card').setAttribute('aria-pressed','false');$('#flip-card').textContent='View reverse ↻';
     try{localStorage.removeItem(key);}catch(_){}

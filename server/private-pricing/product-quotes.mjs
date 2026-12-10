@@ -1,4 +1,5 @@
 import {PRODUCTS, options, quote, canonicalSelection} from './pricing.mjs';
+import {designQuantities} from '../../public/shop/design-quantities.mjs';
 
 export const quoteProducts = {
   ...PRODUCTS,
@@ -13,7 +14,8 @@ export function productQuoteSelection(catalog, id, sel) {
   const o = options(catalog, id, sel);
   const includes = (values, value) => values?.includes(value);
   const has = (values, value) => values?.some(item => item.id === value);
-  let valid = includes(o.quantities, sel.qty);
+  const rows = designQuantities(sel);
+  let valid = rows ? rows.every(quantity => includes(o.quantities, quantity)) : includes(o.quantities, sel.qty);
   if (product.engine === 'bc') {
     valid &&= has(o.variants, sel.variant) && includes(o.surfaces, sel.surface) && includes(o.corners, sel.corners) &&
       o.sizes.some(size => size.id === sel.size && (!size.metal || size.metal === sel.metalSize));

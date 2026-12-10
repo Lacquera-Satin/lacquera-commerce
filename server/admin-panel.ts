@@ -1,4 +1,6 @@
 import {spreadsheet} from './admin-xlsx';
+// @ts-ignore shared, non-executable quantity labels
+import {designSummary,designUnit} from '../public/shop/design-quantities.mjs';
 import {uploadArtwork, mediaLibrary} from './artwork';
 import {attachmentMime} from './attachment-format';
 import statusLabels from '../public/admin/locales/statuses.json';
@@ -14,6 +16,17 @@ export const statuses = {
 } as const;
 type Field = keyof typeof statuses;
 type Row = Record<string, string | number | null>;
+function exportDesigns(record: Row, zh: boolean) {
+  try {
+    const items = JSON.parse(String(record.items));
+    if (!Array.isArray(items)) throw Error('Stored item details must be an array.');
+    return items.filter(item => Array.isArray(item?.sel?.designQuantities)).map(item =>
+      (item.name || item.id || '') + ': ' + designSummary(item.sel.designQuantities, zh ? 'zh-CN' : 'en', designUnit(item.id, zh ? 'zh-CN' : 'en'))).join('\n');
+  } catch (error) {
+    console.warn('Order design details could not be exported.', record.order_no, error instanceof Error ? error.name : 'Invalid data');
+    return zh ? '无法读取已存储的款式明细' : 'Stored design details could not be read.';
+  }
+}
 type Actor = {email: string; role?: 'admin' | 'readonly'};
 class PanelError extends Error { constructor(public status: number, message: string) { super(message); } }
 const json = (data: unknown, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store, private'}});
@@ -252,8 +265,9 @@ export async function handleAdminPanel(request: Request, db: D1Database, path: s
             SELECT order_no,thread_id,lower(email),?,'order_exported',? FROM shop_orders
             WHERE order_no IN (SELECT value FROM json_each(?))`).bind(actor.email, Date.now(), exportedOrders)]);
         const zh = url.searchParams.get('lang') === 'zh-CN';
-        const columns = zh ? ['订单','客户','日期','总额（USD）','报价','付款','文件','生产','物流','客户邮箱','收货国家'] : ['Order','Customer','Date','Total (USD)','Quotation','Payment','Files','Production','Shipping','Customer email','Shipping country'];
-        return new Response(spreadsheet(columns, rows.map(r => [r.order_no, r.name, new Date(Number(r.created_at)).toLocaleString(zh?'zh-CN':'en-US',{timeZone}), Number(r.total), ...fields.map(f => display(r[f],zh?'zh-CN':'en')), r.email, r.country])), {
+        const columns = zh ? ['订单','客户','日期','总额（USD）','报价','付款','文件','生产','物流','客户邮箱','收货国家','款式数量明细'] : ['Order','Customer','Date','Total (USD)','Quotation','Payment','Files','Production','Shipping','Customer email','Shipping country','Design quantities'];
+        return new Response(spreadsheet(columns, rows.map(r => [r.order_no, r.name, new Date(Number(r.created_at)).toLocaleString(zh?'zh-CN':'en-US',{timeZone}), Number(r.total), ...fields.map(f => display(r[f],zh?'zh-CN':'en')), r.email, r.country,
+          exportDesigns(r,zh)])), {
           headers: {'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': 'attachment; filename="lacquera-orders.xlsx"', 'Cache-Control': 'no-store, private'},
         });
       }

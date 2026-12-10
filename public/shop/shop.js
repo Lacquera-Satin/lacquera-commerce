@@ -1,5 +1,6 @@
 // Lacquera shop v42 client: mega menu, search, cart, product configurator, checkout.
-import * as P from '/shop/pricing.mjs?v=56';
+import * as P from '/shop/pricing.mjs?v=57';
+import {createDesignEditor, designQuantities, designSelection, designUnit} from '/shop/design-quantities.mjs?v=1';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const REG = document.documentElement.dataset, REGSYM = {GBP: '£', AUD: 'A$', CAD: 'C$'};
@@ -122,6 +123,11 @@ async function initConfigurator() {
   // URL presets, e.g. ?size=5x7&qty=100
   const qp = new URLSearchParams(location.search);
   for (const k of ['size', 'qty', 'variant', 'paper', 'material', 'fold', 'shape', 'lamination']) if (qp.get(k)) sel[k] = k === 'qty' ? Number(qp.get(k)) : qp.get(k);
+  const designDraftKey = 'lqx-design-selection:'+id;
+  if (!qp.has('quote-admin')) {
+    try {const saved=JSON.parse(localStorage.getItem(designDraftKey)||'null');if(saved?.designQuantities){designQuantities(saved);sel=saved;}}
+    catch(error){console.warn('Unable to restore the product design selection.',error);}
+  }
   const quoteAdmin = qp.get('quote-admin') === '1' && window.parent !== window;
   if (quoteAdmin && qp.has('thread')) {
     const {mountQuoteForm}=await import('/admin/quote-form.mjs?v=1');
@@ -150,7 +156,7 @@ async function initConfigurator() {
 
   const fixSel = () => {
     const o = P.options(c, id, sel);
-    if (o.quantities && !o.quantities.includes(Number(sel.qty))) sel.qty = o.quantities.find(q => q >= sel.qty) || o.quantities[0];
+    if (!sel.designQuantities && o.quantities && !o.quantities.includes(Number(sel.qty))) sel.qty = o.quantities.find(q => q >= sel.qty) || o.quantities[0];
     if (prod.engine === 'bc' && o.surfaces && !o.surfaces.includes(sel.surface)) sel.surface = o.surfaces[0];
     if (prod.engine === 'card') {
       if (o.papers.length && !o.papers.some(p => p.id === sel.paper)) sel.paper = (o.papers.find(p => p.bestseller) || o.papers[0]).id;
@@ -170,6 +176,7 @@ async function initConfigurator() {
   };
 
   const qtyBlock = (o) => {
+    if(sel.designQuantities)return '';
     const cells = o.quantities.map(q => {
       const r = P.quote(c, id, {...sel, qty: q});
       const unit = r.total && r.qty ? r.total / r.qty : 0;
@@ -262,7 +269,6 @@ async function initConfigurator() {
       h += field('Size', sizes.length > 6 ? select('size', sizes, sel.size) : `<div class="lqx-pills">${sizes.map(s => pill('size', s.v, esc(s.t), sel.size === s.v)).join('')}</div>`);
       if (sel.size === 'custom') h += `<div class="lqx-row"><label>${sel.shape === 'circle' ? 'Diameter' : 'Width'} (mm)<input type="number" min="18" max="430" name="cw" value="${sel.custom.w}"></label>${sel.shape === 'circle' ? '' : `<label>Height (mm)<input type="number" min="18" max="430" name="ch" value="${sel.custom.h}"></label>`}</div>`;
       h += qtyBlock(o);
-      h += field('Number of designs', `<input type="number" name="designs" min="1" max="50" value="${sel.designs}" style="max-width:120px">`, 'price uses the total across all designs');
       if (o.laminations.length > 1) h += `<details class="lqx-more"${sel.lamination !== 'none' ? ' open' : ''}><summary>Lamination (optional)</summary>${field('', `<div class="lqx-pills">${o.laminations.map(l => pill('lamination', l, {none: 'None', gloss: 'Gloss', matte: 'Matte'}[l], sel.lamination === l)).join('')}</div>`)}<p class="lqx-note">Gloss and matte lamination are included at no extra charge.</p></details>`;
     }
     if (prod.engine === 'sleeve') {
@@ -294,11 +300,23 @@ async function initConfigurator() {
     h += `<div class="lqx-cta"><button type="button" class="lqx-btn is-foil" data-go="checkout"${q.ok ? '' : ' disabled'}>Order now</button><button type="button" class="lqx-btn is-ghost" data-go="cart"${q.ok ? '' : ' disabled'}>Add to cart</button></div>`;
     h += `<ul class="lqx-trust"><li>Free digital proof before printing</li><li>No account needed</li><li>Reprint if we make a mistake</li></ul>`;
     root.innerHTML = h;
+    if(sel.designQuantities&&!quoteAdmin)try{localStorage.setItem(designDraftKey,JSON.stringify(sel));}catch(error){console.warn('Unable to save the product design selection.',error);}
+    if(prod.engine !== 'sample'){
+      const rows=sel.designQuantities || Array.from({length:sel.designs||1},()=>Number(sel.qty));
+      const unit=designUnit(id,document.documentElement.lang);
+      const editor=createDesignEditor(rows,{unit,language:document.documentElement.lang,allowed:o.quantities,onChange:quantities=>{
+        sel=designSelection(sel,quantities);
+        if(!quoteAdmin)try{localStorage.setItem(designDraftKey,JSON.stringify(sel));}catch(error){console.warn('Unable to save the product design selection.',error);}
+        render();
+      }});
+      root.querySelector('.lqx-price').before(editor);
+    }
     root._quote = q;
   }
 
   root.addEventListener('change', async e => {
     const t = e.target, n = t.name;
+    if(t.dataset.designQuantity!==undefined)return;
     if (t.dataset.fin) { sel.finishes ||= {}; if (t.checked) sel.finishes[t.dataset.fin] = {on: true, sides: 1, colours: 1, ...(prod.line === 'pvc' && t.dataset.fin === 'hotFoil' ? {pvcColours: [{name: c.businessCards.foilColours[2], sides: 1}]} : {})}; else delete sel.finishes[t.dataset.fin]; }
     else if (t.dataset.sub === 'sides') sel.finishes[t.dataset.f].sides = Number(t.value);
     else if (t.dataset.sub === 'pvcSide') { sel.finishes[t.dataset.f].sides = t.value === 'both' ? 2 : 1; sel.finishes[t.dataset.f].side = t.value; }

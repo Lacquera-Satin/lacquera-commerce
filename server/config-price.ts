@@ -7,13 +7,30 @@ import './private-pricing/config-retail-prices.js';
 import './private-pricing/cotton-pricing.js';
 // @ts-ignore
 import './private-pricing/config-pricing.js';
+// @ts-ignore shared storefront quantity representation
+import {designQuantities, designSummary} from '../public/shop/design-quantities.mjs';
 
 export const CONFIG_ID = 'card-config';
 type Line = {label: string; amount: number | null};
+type ConfigPrice = {ok:boolean; errors:string[]; lines:Line[]; total:number; quoted:string[]; name:string; qty?:number};
 const KEYS = ['paper', 'size', 'width', 'height', 'tone', 'surface', 'corners', 'front', 'back', 'foil', 'edge', 'finishSide', 'request', 'designs', 'artwork', 'quantity', 'finishes'];
 
 // Recomputes a /configure/ selection on the server so the browser can never set its own price.
-export function priceConfig(sel: any, customQuote = false) {
+export function priceConfig(sel: any, customQuote = false):ConfigPrice {
+  if (sel?.designQuantities !== undefined) {
+    try {
+      const rows = designQuantities(sel, 'quantity') as number[];
+      const {designQuantities: ignored, ...single} = sel;
+      const parts = rows.map(quantity => priceConfig({...single, quantity, designs: 1}, customQuote));
+      const invalid = parts.find(part => !part.ok);
+      if (invalid) return invalid;
+      const total = Math.round(parts.reduce((sum, part) => sum + part.total, 0) * 100) / 100;
+      return {ok:true, errors:[] as string[], total, qty: Number(sel.quantity), quoted:[] as string[], name:'Custom business cards',
+        lines: parts.flatMap((part, index) => [{label:designSummary([rows[index]],'en','cards').replace('Design 1:', `Design ${index + 1}:`),amount:0}, ...part.lines])};
+    } catch (error) {
+      return {ok:false, errors:[error instanceof Error ? error.message : 'Invalid design quantities.'], total:0, qty:0, quoted:[] as string[], lines:[] as Line[], name:'Custom business cards'};
+    }
+  }
   const w = globalThis as any;
   const s: Record<string, unknown> = {};
   for (const k of KEYS) if (sel && sel[k] !== undefined) s[k] = sel[k];

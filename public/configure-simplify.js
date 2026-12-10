@@ -58,6 +58,8 @@ clear.onclick=()=>{file.value='';file.dispatchEvent(new Event('change',{bubbles:
 const reviewGroup=details('Ask the studio','cfg-review');review.before(reviewGroup);reviewGroup.append(review);
 reviewGroup.addEventListener('toggle',()=>{if(reviewGroup.open)document.querySelector('[data-step-go="3"]').click();});
 const quantity=field('designs').closest('label');art.before(quantity);
+const designRows=form.querySelector('[data-design-editor]'),designAction=form.querySelector('[data-edit-designs]');
+if(designRows&&designAction)quantity.after(designRows,designAction);
 const note=$('#quantity-note');quantity.after(note);
 const refresh=()=>{
  const selected=name=>field(name)?.selectedOptions?.[0]?.textContent?.trim()||'';
@@ -147,6 +149,7 @@ function layoutCotton(){
  const price=$('#live-price'),quick=price.querySelector('.quick-quantity');
  const quantityCard=card(price,price.firstChild,'Quantity','quantity');
  move(quick,quantityCard);move(quantity,quantityCard);move($('#custom-quantity'),quantityCard);move(note,quantityCard);
+ if(designRows&&designAction){move(designRows,quantityCard);move(designAction,quantityCard);}
  const preview=$('.config-preview'),specification=make('details','cfg-paper-details cfg-selected-details');
  const previewCard=$('#preview-card'),stage=make('div','cfg-preview-stage'),plane=make('div','cfg-preview-plane');
  previewCard.before(stage);stage.append(plane);move(previewCard,plane);

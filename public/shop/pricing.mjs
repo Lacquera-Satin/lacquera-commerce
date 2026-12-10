@@ -17,7 +17,7 @@ export function quote(c,id,sel) {
 export async function prepare(c,id,sel) {
   const k=quoteKey(id,sel);if(pending.has(k))return pending.get(k);
   const run=(async()=>{
-    const o=options(c,id,sel), selections=[sel,...(o.quantities||[]).map(q=>({...sel,qty:q})),{...sel,finishes:{},corners:sel.corners}];
+    const o=options(c,id,sel), selections=[sel,...(sel.designQuantities ? [] : o.quantities||[]).map(q=>({...sel,qty:q})),{...sel,finishes:{},corners:sel.corners}];
     for(const f of o.finishes||[]) {
       selections.push({...sel,finishes:Object.fromEntries(Object.entries(sel.finishes||{}).filter(([name])=>name!==f.id))});
       selections.push({...sel,finishes:{...(sel.finishes||{}),[f.id]:{on:true,sides:1,colours:1,pvcColours:[{name:c.businessCards.foilColours[2],sides:1}]}}});

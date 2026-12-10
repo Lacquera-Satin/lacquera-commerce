@@ -188,6 +188,31 @@ view this loopback-only server.
 
 Run `npm run test:studio-workflows` for isolated workflow regression checks.
 
+## Per-design quantities
+
+Selections may carry `designQuantities: [100, 200]`; `qty` (or
+`quantity` for `card-config`) is the sum and `designs` is the row count.
+Missing arrays retain the old quantity-per-design representation. Checkout
+revalidates every row and stores the complete selection; order details and
+the XLSX export display those rows using product-specific units.
+
+The existing sticker engine prices the combined quantity using its exact
+coefficient tiers (an unsupported sum still needs a quote). `/configure/`
+prices each design with the existing independent quantity tier. Other shop
+engines, including PVC, price each design independently at its existing
+single-design quantity tier and sum those prices: two equal designs cost
+twice the single-design price, and three cost three times that price.
+The aggregate quantity is never charged again or used for a new discount.
+Existing proof-priced products remain proof-priced. Administrator-set quotes
+keep their fixed, server-stored amount without multiplying by the design count.
+
+Run `node scripts/verify-design-quantities.mjs` for all registry default-price
+comparisons, split validation and known pricing rules. Set
+`VERIFY_DESIGN_QUANTITIES=1` when running
+`node scripts/verify-admin-browser.mjs` to include real local browser
+add/remove/reload, checkout, stored order, bilingual detail and XLSX checks.
+Only local databases and mocked payment/email providers are used.
+
 ## Migration caution
 
 `0050_admin_order_notes.sql` and `0051_studio_workflows.sql` are required for

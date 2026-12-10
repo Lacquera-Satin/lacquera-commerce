@@ -40,6 +40,7 @@ let mailDiagnosticFailure=false,mailFieldFailure=false;
 const mailPayloads=[];
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async(url,init)=>{
+  if(String(url)==='https://api.frankfurter.dev/v1/latest?base=USD&symbols=CNY')return Response.json({rates:{CNY:7}});
   if(String(url).endsWith('/v1/oauth2/token'))return Response.json({access_token:'local-paypal'});
   if(String(url).endsWith('/v2/checkout/orders')){paypalAmount=JSON.parse(init.body).purchase_units[0].amount.value;return Response.json({id:'LOCAL-PAYMENT',links:[{rel:'payer-action',href:'https://www.sandbox.paypal.com/checkoutnow?token=LOCAL-PAYMENT'}]});}
   assert.equal(String(url),'https://api.resend.com/emails');mailRequests++;const body=JSON.parse(init.body);mailPayloads.push({key:init.headers['Idempotency-Key'],body});if(!body.text&&!body.html)return Response.json({name:'validation_error',message:'Missing `html` or `text` field.'},{status:422});if(mailFieldFailure)return Response.json({name:'validation_error',message:'Invalid `to` field: private-provider-address@example.invalid'},{status:422});if(mailDiagnosticFailure)return Response.json({name:'daily_quota_exceeded',message:'Private provider text must not be exposed'},{status:429});return mailFailure?new Response('rejected',{status:503}):Response.json({id:'local-mail-only'});
@@ -457,6 +458,11 @@ try{
   assert.equal(await page.locator('#login-submit').isEnabled(),true);
   await page.screenshot({path:path.join(output,'login-zh.png'),fullPage:true});
   assert.deepEqual(errors,[]);
+  if(process.env.VERIFY_DESIGN_QUANTITIES){
+    signedIn=true;setup=false;role='admin';sql.exec('DELETE FROM chat_rate_limits');
+    const {verifyDesignBrowser}=await import('./verify-design-browser.mjs');
+    await verifyDesignBrowser({browser,origin,sql,output,paymentAmount:()=>paypalAmount});
+  }
   console.log('Mock signed-in four-screen, status confirmation, private note, EN/zh-CN, unchanged customer messages, legacy settings, readonly and login browser checks passed.');
   console.log('Screenshots:',output);
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));sql.close();globalThis.fetch=originalFetch;}

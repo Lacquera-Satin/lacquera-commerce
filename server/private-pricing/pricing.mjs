@@ -3,6 +3,7 @@
 // pays is always recomputed from catalog.json on the server.
 
 import './cotton-pricing.js';
+import {designQuantities, designSummary, designUnit} from '../../public/shop/design-quantities.mjs';
 
 export const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
 const money = n => '$' + n.toFixed(2);
@@ -222,6 +223,29 @@ export function quote(catalog, id, sel, context = {}) {
   sel = canonicalSelection(id, sel);
   const p = PRODUCTS[id];
   if (!p) return {ok: false, errors: ['Unknown product.']};
+  if (sel?.designQuantities !== undefined) {
+    try {
+      const rows = designQuantities(sel), available = options(catalog, id, sel).quantities;
+      if (p.engine === 'sample' || rows.some(quantity => !available.includes(quantity))) throw Error('Choose an available quantity for each design.');
+      const {designQuantities: ignored, ...single} = sel;
+      if (p.engine !== 'sticker') {
+        const parts = rows.map(qty => quote(catalog, id, {...single, qty, designs: 1}, context));
+        const invalid = parts.find(part => !part.ok);
+        if (invalid) return invalid;
+        const total = round2(parts.reduce((sum, part) => sum + part.total, 0));
+        const lines = parts.flatMap((part, index) => [{label:designSummary([rows[index]],'en',designUnit(id)).replace('Design 1:', `Design ${index + 1}:`),amount:0}, ...part.lines]);
+        return {...parts[0], total, qty: sel.qty, unit: total / sel.qty, lines,
+          warnings: [...new Set(parts.flatMap(part => part.warnings || []))],
+          quoted: lines.filter(line => line.amount == null).map(line => line.label)};
+      }
+      const result = quote(catalog, id, {...single, qty: rows[0], designs: 1}, {...context, designTotal: p.engine === 'sticker' ? sel.qty : undefined});
+      if (!result.ok) return result;
+      return {...result, qty: sel.qty, unit: result.total / sel.qty,
+        lines: [{label: designSummary(rows,'en',designUnit(id)), amount: 0}, ...result.lines]};
+    } catch (error) {
+      return {ok:false, errors:[error.message], warnings:[], lines:[], total:0, qty:0, quoted:[]};
+    }
+  }
   if (p.engine === 'sample') {
     const qty = Number(sel?.qty);
     if (!Number.isSafeInteger(qty) || qty < 1 || qty > 20) return {ok: false, errors: ['Choose between 1 and 20 sample kits.'], lines: [], total: 0, quoted: []};
@@ -428,14 +452,14 @@ function quoteSticker(c, p, sel, context) {
     if (sheet && sel.shape !== 'custom') errors.push('Sticker sheets require a custom shape.');
   }
 
-  const area = (w * h) / 1e6, total = qty * designs;
+  const area = (w * h) / 1e6, total = context.designTotal ?? qty * designs;
   if (s.coef[String(total)] == null && !context.customQuote) {
     errors.push('This total quantity needs a custom quotation. Please contact us.');
     return {errors, warnings, lines, qty: total};
   }
   const rate = s.bands[mat.band].rate;
   const shape = {square: 'square corners', rounded: 'rounded corners', circle: 'circle', custom: 'custom shape'}[sel.shape] || '';
-  lines.push({label: `${qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: s.coef[String(total)] == null ? null : round2(area * total * rate * s.coef[String(total)] * 1.12)});
+  lines.push({label: `${context.designTotal ?? qty}${designs > 1 ? ' × ' + designs + ' designs' : ''} ${sheet ? 'sticker sheets' : 'stickers'}, ${mat.name}, ${shape}, ${label}`, amount: s.coef[String(total)] == null ? null : round2(area * total * rate * s.coef[String(total)] * 1.12)});
   if (sel.lamination && sel.lamination !== 'none') {
     if (!mat.laminate || !pr.laminations.allow.includes(sel.lamination) || !['gloss', 'matte'].includes(sel.lamination)) errors.push('Only gloss or matte lamination on coated paper is available.');
     else lines.push({label: {gloss: 'Gloss', matte: 'Matte'}[sel.lamination] + ' lamination', amount: 0});

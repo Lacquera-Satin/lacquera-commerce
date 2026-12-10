@@ -18,7 +18,7 @@ export async function handlePublicPricing(request: Request): Promise<Response | 
       const result = priceConfig(body.sel);
       const knownSubtotal = round2(result.lines.reduce((sum, line) => sum + (line.amount || 0), 0));
       return Response.json({...result, total: result.ok ? result.total : knownSubtotal,
-        qty: Number(body.sel?.quantity) * Number(body.sel?.designs || 1)}, {headers});
+        qty: body.sel?.designQuantities ? result.qty : Number(body.sel?.quantity) * Number(body.sel?.designs || 1)}, {headers});
     }
     if (!Array.isArray(body.selections) || body.selections.length > 100) throw Error('Choose valid product selections.');
     const results = body.selections.map((item: {id: string; sel: unknown}) => {

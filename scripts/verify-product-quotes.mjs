@@ -70,6 +70,12 @@ assert.equal((await studio(route+'?after='+otherThread)).status,400);
 assert.equal(sql.prepare('SELECT count(*) n FROM chat_messages').get().n,0,'Creating a quote must not send a customer message');
 const settings=await (await studio('settings')).json();
 assert.ok(!JSON.stringify(settings).includes(offers[0].token));
+for(const [id,selection] of [['bc-pvc',{...sel,qty:300,designs:2,designQuantities:[100,200]}],['card-config',{...cardSel,quantity:300,designs:2,designQuantities:[100,200]}]]){
+  const response=await create(id,selection);assert.equal(response.status,201,await response.clone().text());
+  const token=new URL((await response.json()).url).hash.split('=')[1],offer=await (await studio('product-quote',{token},null)).json();
+  assert.equal(offer.quote.total,123.45);assert.deepEqual(offer.sel.designQuantities,[100,200]);
+  offers.push({...offer,token});
+}
 const paymentRequest=randomUUID(),paymentData={threadId,id:'bc-pvc',sel,amount:'84.37',clientId:paymentRequest};
 const paymentLink=await studio(route,paymentData);assert.equal(paymentLink.status,201);const paymentOffer=await paymentLink.json();
 assert.deepEqual(await (await studio(route,paymentData)).json(),paymentOffer,'A retry must reuse the actual token and expiry');
@@ -108,6 +114,7 @@ try{
     const response=await shop('order',body);assert.equal(response.status,201,offer.id+': '+await response.clone().text());
     const order=await response.json(),stored=sql.prepare('SELECT subtotal,shipping,total,items FROM shop_orders WHERE order_no=?').get(order.order);
     assert.equal(stored.shipping,0);assert.equal(stored.total,expected);assert.equal(stored.subtotal,expected);assert.ok(JSON.parse(stored.items)[0].productQuoteRef);
+    if(offer.sel.designQuantities)assert.deepEqual(JSON.parse(stored.items)[0].sel.designQuantities,offer.sel.designQuantities);
     assert.equal((await shop('order',body)).status,200);
   }
   assert.equal(fxRequests,0,'Standalone quotes do not calculate freight');
