@@ -1,0 +1,275 @@
+{
+  "live": true,
+  "images": [
+    "/shop/img/print-examples/dec12/t17.webp",
+    "/shop/img/print-examples/dec12/t17-small.webp",
+    "/shop/img/print-examples/dec12/t18-small.webp",
+    "/shop/img/print-examples/dec12/t16-small.webp",
+    "/shop/img/print-examples/dec12/t19.webp",
+    "/shop/img/print-examples/dec12/t19-small.webp",
+    "/shop/img/print-examples/dec12/f01a.webp",
+    "/shop/img/print-examples/dec12/f01a-small.webp",
+    "/shop/img/print-examples/dec12/f01b-small.webp",
+    "/shop/img/print-examples/dec12/t16.webp",
+    "/shop/img/print-examples/dec12/t18.webp",
+    "/shop/img/print-examples/dec12/f02.webp",
+    "/shop/img/print-examples/dec12/f01b.webp",
+    "/shop/img/print-examples/dec12/f03.webp",
+    "/shop/img/print-examples/dec12/f02-small.webp",
+    "/shop/img/print-examples/dec12/f03-small.webp",
+    "/shop/img/print-examples/dec12/f05-small.webp",
+    "/shop/img/print-examples/dec12/f04.webp",
+    "/shop/img/print-examples/dec12/f04-small.webp",
+    "/shop/img/print-examples/dec12/f07.webp",
+    "/shop/img/print-examples/dec12/f07-small.webp",
+    "/shop/img/print-examples/dec12/f05.webp",
+    "/shop/img/print-examples/dec12/f06-small.webp",
+    "/shop/img/print-examples/dec12/fx1-small.webp",
+    "/shop/img/print-examples/dec12/fx1.webp",
+    "/shop/img/print-examples/dec12/fx2-small.webp",
+    "/shop/img/print-examples/dec12/c01a-small.webp",
+    "/shop/img/print-examples/dec12/f06.webp",
+    "/shop/img/print-examples/dec12/c01b-small.webp",
+    "/shop/img/print-examples/dec12/c01b.webp",
+    "/shop/img/print-examples/dec12/fx2.webp",
+    "/shop/img/print-examples/dec12/c02a.webp",
+    "/shop/img/print-examples/dec12/c02a-small.webp",
+    "/shop/img/print-examples/dec12/c02b-small.webp",
+    "/shop/img/print-examples/dec12/c01a.webp",
+    "/shop/img/print-examples/dec12/c03a-small.webp",
+    "/shop/img/print-examples/dec12/e01a-small.webp",
+    "/shop/img/print-examples/dec12/c02b.webp",
+    "/shop/img/print-examples/dec12/e01b-small.webp",
+    "/shop/img/print-examples/dec12/e04-small.webp",
+    "/shop/img/print-examples/dec12/e04.webp",
+    "/shop/img/print-examples/dec12/e05.webp",
+    "/shop/img/print-examples/dec12/e01a.webp",
+    "/shop/img/print-examples/dec12/e05-small.webp",
+    "/shop/img/print-examples/dec12/c03a.webp",
+    "/shop/img/print-examples/dec12/m04-small.webp",
+    "/shop/img/print-examples/dec12/e01b.webp",
+    "/shop/img/print-examples/dec12/m04.webp",
+    "/shop/img/print-examples/dec12/m06-small.webp",
+    "/shop/img/print-examples/dec12/m08-small.webp",
+    "/shop/img/print-examples/dec12/m06.webp",
+    "/shop/img/print-examples/dec12/m08.webp"
+  ],
+  "pages": [
+    {
+      "path": "/finishes/inkcoat/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/finishes/screen/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/finishes/numbering/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/flyers-and-brochures/flyers/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 3,
+      "original": "/shop/img/flyers.webp",
+      "hero": "/shop/img/print-examples/dec12/f01a.webp"
+    },
+    {
+      "path": "/flyers-and-brochures/tri-fold-brochures/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/booklets.webp",
+      "hero": "/shop/img/print-examples/dec12/f05.webp"
+    },
+    {
+      "path": "/finishes/lasernumber/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/flyers-and-brochures/real-estate-flyers/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/sticker-sheet.webp",
+      "hero": "/shop/img/print-examples/dec12/f02.webp"
+    },
+    {
+      "path": "/flyers-and-brochures/rack-cards/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/label-card.webp",
+      "hero": "/shop/img/print-examples/dec12/f03.webp"
+    },
+    {
+      "path": "/flyers-and-brochures/menu-printing/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/bookmark-flyer.webp",
+      "hero": "/shop/img/print-examples/dec12/f06.webp"
+    },
+    {
+      "path": "/flyers-and-brochures/wedding-programs/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/custom-envelopes.webp",
+      "hero": "/shop/img/print-examples/dec12/f07.webp"
+    },
+    {
+      "path": "/flyers-and-brochures/bi-fold-brochures/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/menu-card.webp",
+      "hero": "/shop/img/print-examples/dec12/f04.webp"
+    },
+    {
+      "path": "/cards-and-postcards/postcards/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 3,
+      "original": "/shop/img/postcards.webp",
+      "hero": "/shop/img/postcards.webp"
+    },
+    {
+      "path": "/cards-and-postcards/invitations/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 2,
+      "original": "/shop/img/invitation-fold.webp",
+      "hero": "/shop/img/invitation-fold.webp"
+    },
+    {
+      "path": "/flyers-and-brochures/fine-paper-flyers/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/paper-sleeve.webp",
+      "hero": "/shop/img/print-examples/dec12/fx1.webp"
+    },
+    {
+      "path": "/sleeves-envelopes-invitations/card-sleeves/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 3,
+      "original": "/shop/img/card-sleeves.png",
+      "hero": "/shop/img/card-sleeves.png"
+    },
+    {
+      "path": "/sleeves-envelopes-invitations/pocket-folders/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 2,
+      "original": "/shop/img/pocket-folders.png",
+      "hero": "/shop/img/pocket-folders.png"
+    },
+    {
+      "path": "/flyers-and-brochures/brochures/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/invitation-fold.webp",
+      "hero": "/shop/img/print-examples/dec12/fx2.webp"
+    },
+    {
+      "path": "/sleeves-envelopes-invitations/custom-envelopes/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 2,
+      "original": "/shop/img/custom-envelopes.png",
+      "hero": "/shop/img/custom-envelopes.png"
+    },
+    {
+      "path": "/cards-and-postcards/thank-you-cards/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 3,
+      "original": "/shop/img/thank-you-cards.webp",
+      "hero": "/shop/img/thank-you-cards.webp"
+    },
+    {
+      "path": "/cards-and-postcards/",
+      "examples": 0,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/flyers-and-brochures/",
+      "examples": 0,
+      "tiles": 9,
+      "thumbs": 0
+    },
+    {
+      "path": "/materials/metal/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 0
+    },
+    {
+      "path": "/materials/laminated/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/print/paper-sleeves/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/materials/pvc/",
+      "examples": 1,
+      "tiles": 2,
+      "thumbs": 0
+    },
+    {
+      "path": "/business-cards/laminated-paper/",
+      "examples": 1,
+      "tiles": 0,
+      "thumbs": 2,
+      "original": "/shop/img/bc-laminated.webp",
+      "hero": "/shop/img/bc-laminated.webp"
+    },
+    {
+      "path": "/sleeves-envelopes-invitations/",
+      "examples": 0,
+      "tiles": 0,
+      "thumbs": 0
+    },
+    {
+      "path": "/sleeves-envelopes-invitations/gift-card-sleeves/",
+      "examples": 0,
+      "tiles": 0,
+      "thumbs": 0,
+      "original": "/shop/img/gift-card-sleeves.png",
+      "hero": "/shop/img/gift-card-sleeves.png"
+    },
+    {
+      "path": "/en-au/flyers-and-brochures/tri-fold-brochures/",
+      "examples": 1,
+      "tiles": 4,
+      "thumbs": 2,
+      "original": "/shop/img/booklets.webp",
+      "hero": "/shop/img/print-examples/dec12/f05.webp"
+    },
+    {
+      "path": "/shop/shop.js?v=61",
+      "sha": "c677217b076398e8c146eaf8bc3acd65952a524f01a8246fd1848f3691a2437e"
+    }
+  ],
+  "failures": [],
+  "oldAssets": 64
+}

@@ -14,7 +14,8 @@
     "check": "tsc --noEmit",
     "audit:version": "node scripts/audit-current-version.mjs",
     "audit:catalog": "python3 scripts/audit-price-books.py",
-    "test": "node scripts/verify.mjs"
+    "test": "node scripts/verify.mjs",
+    "build:production": "node production/2026-12-12-v181/build.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "4.20260515.1",

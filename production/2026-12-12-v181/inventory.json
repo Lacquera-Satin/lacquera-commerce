@@ -1,0 +1,210 @@
+[
+  {
+    "id": "T16",
+    "name": "T16-laser-numbering",
+    "page": "/finishes/lasernumber/",
+    "alt": "Sequential laser marks 001, 002 and 003 on brushed metal cards.",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "id": "T17",
+    "name": "T17-printed-numbering",
+    "page": "/finishes/numbering/",
+    "alt": "Black numbers 026, 027 and 028 printed on white PVC cards.",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "id": "T18",
+    "name": "T18-screen-printing",
+    "page": "/finishes/screen/",
+    "alt": "Solid blue screen print on brushed steel.",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "id": "T19",
+    "name": "T19-ink-coating",
+    "page": "/finishes/inkcoat/",
+    "alt": "Navy ink coating with a narrow exposed metal edge.",
+    "width": 1536,
+    "height": 1024
+  },
+  {
+    "id": "F01a",
+    "name": "F01a-flyer-both-sides",
+    "page": "/flyers-and-brochures/flyers/",
+    "alt": "Front and reverse of a red and cream Print Fair flyer.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "F01b",
+    "name": "F01b-flyer-stack",
+    "page": "/flyers-and-brochures/flyers/",
+    "alt": "A stack of blue and yellow Jazz Night flyers.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "F02",
+    "name": "F02-real-estate",
+    "page": "/flyers-and-brochures/real-estate-flyers/",
+    "alt": "Open house flyer with interior and exterior photographs and a floor plan.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "F03",
+    "name": "F03-rack-display",
+    "page": "/flyers-and-brochures/rack-cards/",
+    "alt": "Tall coastal rack cards in a desktop holder with the reverse map beside it.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "F04",
+    "name": "F04-bifold",
+    "page": "/flyers-and-brochures/bi-fold-brochures/",
+    "alt": "A blue architectural brochure with a single centre fold, open and closed.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "F05",
+    "name": "F05-trifold",
+    "page": "/flyers-and-brochures/tri-fold-brochures/",
+    "alt": "A garden guide unfolded to show three panels beside a folded copy.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "F06",
+    "name": "F06-menu",
+    "page": "/flyers-and-brochures/menu-printing/",
+    "alt": "An open three-panel restaurant menu with illustrated dishes.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "F07",
+    "name": "F07-wedding-program",
+    "page": "/flyers-and-brochures/wedding-programs/",
+    "alt": "A wedding program and its open two-page ceremony spread.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "FX1",
+    "name": "FX1-fine-paper-flyer",
+    "page": "/flyers-and-brochures/fine-paper-flyers/",
+    "alt": "A poppy illustration on an uncoated gallery event flyer.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "FX2",
+    "name": "FX2-brochures",
+    "page": "/flyers-and-brochures/brochures/",
+    "alt": "An illustrated mountain panorama on a four-panel accordion brochure.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "C01a",
+    "name": "C01a-postcard-pair",
+    "page": "/cards-and-postcards/postcards/",
+    "alt": "San Francisco postcard with the address lines on the reverse.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "C01b",
+    "name": "C01b-postcard-stack",
+    "page": "/cards-and-postcards/postcards/",
+    "alt": "A stack of Big Sur coastal postcards.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "C02a",
+    "name": "C02a-thanks",
+    "page": "/cards-and-postcards/thank-you-cards/",
+    "alt": "Flat thank-you card framed by coral poppies.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "C02b",
+    "name": "C02b-parcel",
+    "page": "/cards-and-postcards/thank-you-cards/",
+    "alt": "A thank-you insert with a blue bow inside a parcel.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "C03a",
+    "name": "C03a-invitation",
+    "page": "/cards-and-postcards/invitations/",
+    "alt": "A flat garden party invitation with blue hydrangeas.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "E01a",
+    "name": "E01a-card-in-sleeve",
+    "page": "/sleeves-envelopes-invitations/card-sleeves/",
+    "alt": "An ivory business card fitted inside a navy notched sleeve.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "E01b",
+    "name": "E01b-sleeve-notch",
+    "page": "/sleeves-envelopes-invitations/card-sleeves/",
+    "alt": "An empty green sleeve showing its semicircular thumb notch.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "E04",
+    "name": "E04-lined-envelope",
+    "page": "/sleeves-envelopes-invitations/custom-envelopes/",
+    "alt": "Open envelope with a fitted blue floral liner.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "E05",
+    "name": "E05-pocket-folder",
+    "page": "/sleeves-envelopes-invitations/pocket-folders/",
+    "alt": "An open burgundy two-pocket folder with a portfolio sheet.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "M04",
+    "name": "M04-laminate",
+    "page": "/materials/laminated/",
+    "alt": "A comparison of diffuse matte and reflective gloss lamination.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "M06",
+    "name": "M06-pvc-finish",
+    "page": "/materials/pvc/",
+    "alt": "Rounded PVC cards with gloss, matte and frosted surfaces.",
+    "width": 1448,
+    "height": 1086
+  },
+  {
+    "id": "M08",
+    "name": "M08-steel-finish",
+    "page": "/materials/metal/",
+    "alt": "Brushed, matte, mirror and sandblasted metal surfaces.",
+    "width": 1448,
+    "height": 1086
+  }
+]
