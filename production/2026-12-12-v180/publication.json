@@ -1,0 +1,28 @@
+{
+  "site": "https://lacqueras.com",
+  "worker": "lacquera-studio",
+  "version": "aa267a59-ce1e-4522-8684-06a3df1e8996",
+  "version_number": 180,
+  "deployment": "167e7d46-e961-40a4-8fa6-816f5985ae0b",
+  "published_at_utc": "2026-12-12T01:33:36.04165Z",
+  "source_commit": "39684b359e4bdf9c33a397ee60a7f4437bcc2e1a",
+  "rollback_version": "d8f19db9-f532-45f3-8ecd-66097f2f3e42",
+  "modules": 23,
+  "module_hashes_matched": 23,
+  "bindings_preserved": 14,
+  "local_tests_passed": 102,
+  "public_cotton_payment_checks_passed": 41,
+  "simulated_cotton_payment_combinations": 40,
+  "real_emails_sent": 0,
+  "orders_changed": 0,
+  "payments_created": 0,
+  "real_payment_capture_verified": false,
+  "google_enabled": false,
+  "changes": [
+    "PayPal funding decline returned as actionable INSTRUMENT_DECLINED and SDK funding restart",
+    "Hosted checkout fallback when PayPal SDK cannot load",
+    "Uncertain captures are reconciled before any retry; same local checkout request remains idempotent",
+    "Fixed-amount quotations keep their agreed total and exclude additional automatic first-order discount"
+  ],
+  "payment_credentials_changed": false
+}
