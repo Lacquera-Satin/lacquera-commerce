@@ -1,0 +1,10 @@
+[
+  [
+    "deboss: { name: \"Blind deboss\"",
+    "deboss: { name: \"Deboss\""
+  ],
+  [
+    "\"id\": \"deboss\", \"name\": \"Blind deboss\", \"short\": \"An uninked impression\", \"description\": \"The design is pressed into the paper without ink.",
+    "\"id\": \"deboss\", \"name\": \"Deboss\", \"short\": \"A recessed detail\", \"description\": \"The design is pressed into the paper."
+  ]
+]
