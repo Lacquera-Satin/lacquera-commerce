@@ -1,0 +1,15 @@
+{
+  "deployment": "673ce981-0fe9-4074-a5b4-091cd2b1a716",
+  "active": [
+    {
+      "version_id": "b544f206-3926-4522-9ed7-886cd52bdfb3",
+      "percentage": 100
+    }
+  ],
+  "created": "2026-12-12T14:08:05.422304Z",
+  "number": 183,
+  "previous": "69091139-3ab2-432d-b879-e42c5fae7932",
+  "bindings": 14,
+  "allModules": true,
+  "assetWorkerUnchanged": true
+}
