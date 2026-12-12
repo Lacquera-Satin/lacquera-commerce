@@ -1,0 +1,24 @@
+{
+  "original": {
+    "bytes": 1548814,
+    "width": 1254,
+    "height": 1254,
+    "hash": "2c1f61eb3c43c0ed4bbdc799e1fc694ec6fc21f7eac3d0b5ca6be47af83c1765"
+  },
+  "published": [
+    {
+      "file": "/guides/media/square-sticker-384-3a0c2d0d5f.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 11966,
+      "hash": "3a0c2d0d5f1a7069cc0c1eb136509e92c7de99847285b57dc428f9da5cec74d7"
+    },
+    {
+      "file": "/guides/media/square-sticker-896-bf3f0cb7eb.webp",
+      "width": 896,
+      "height": 896,
+      "bytes": 56984,
+      "hash": "bf3f0cb7ebcab21ee51c1eabddb05ee1e9434c6bf2666a7db3f4943d26d64222"
+    }
+  ]
+}

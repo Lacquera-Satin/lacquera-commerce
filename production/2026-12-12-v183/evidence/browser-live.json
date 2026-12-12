@@ -24,32 +24,20 @@
     "table": false
   },
   {
+    "width": 1440,
+    "p": "/guides/sticker-size-and-price/",
+    "errors": [],
+    "overflow": 0,
+    "questions": 6,
+    "broken": 0,
+    "h1": 1,
+    "lang": "en",
+    "link": true,
+    "table": true
+  },
+  {
     "width": 390,
     "p": "/guides/sticker-size-and-price/",
-    "errors": [],
-    "overflow": 0,
-    "questions": 6,
-    "broken": 0,
-    "h1": 1,
-    "lang": "en",
-    "link": true,
-    "table": true
-  },
-  {
-    "width": 1440,
-    "p": "/guides/sticker-size-and-price/",
-    "errors": [],
-    "overflow": 0,
-    "questions": 6,
-    "broken": 0,
-    "h1": 1,
-    "lang": "en",
-    "link": true,
-    "table": true
-  },
-  {
-    "width": 1440,
-    "p": "/guides/sticker-artwork-and-bleed/",
     "errors": [],
     "overflow": 0,
     "questions": 6,
@@ -73,7 +61,7 @@
   },
   {
     "width": 1440,
-    "p": "/guides/measure-bottle-jar-labels/",
+    "p": "/guides/sticker-artwork-and-bleed/",
     "errors": [],
     "overflow": 0,
     "questions": 6,
@@ -86,6 +74,30 @@
   {
     "width": 390,
     "p": "/guides/sticker-artwork-and-bleed/",
+    "errors": [],
+    "overflow": 0,
+    "questions": 6,
+    "broken": 0,
+    "h1": 1,
+    "lang": "en",
+    "link": true,
+    "table": true
+  },
+  {
+    "width": 1440,
+    "p": "/guides/measure-bottle-jar-labels/",
+    "errors": [],
+    "overflow": 0,
+    "questions": 6,
+    "broken": 0,
+    "h1": 1,
+    "lang": "en",
+    "link": true,
+    "table": true
+  },
+  {
+    "width": 390,
+    "p": "/guides/paper-vs-waterproof-labels/",
     "errors": [],
     "overflow": 0,
     "questions": 6,
@@ -121,31 +133,7 @@
   },
   {
     "width": 390,
-    "p": "/guides/paper-vs-waterproof-labels/",
-    "errors": [],
-    "overflow": 0,
-    "questions": 6,
-    "broken": 0,
-    "h1": 1,
-    "lang": "en",
-    "link": true,
-    "table": true
-  },
-  {
-    "width": 390,
     "p": "/guides/clear-labels-white-ink/",
-    "errors": [],
-    "overflow": 0,
-    "questions": 6,
-    "broken": 0,
-    "h1": 1,
-    "lang": "en",
-    "link": true,
-    "table": true
-  },
-  {
-    "width": 390,
-    "p": "/guides/kraft-cotton-linen-stickers/",
     "errors": [],
     "overflow": 0,
     "questions": 6,
@@ -166,6 +154,18 @@
     "lang": "en",
     "link": true,
     "table": false
+  },
+  {
+    "width": 390,
+    "p": "/guides/kraft-cotton-linen-stickers/",
+    "errors": [],
+    "overflow": 0,
+    "questions": 6,
+    "broken": 0,
+    "h1": 1,
+    "lang": "en",
+    "link": true,
+    "table": true
   },
   {
     "width": 390,
@@ -216,6 +216,18 @@
     "table": true
   },
   {
+    "width": 390,
+    "p": "/guides/qr-code-stickers/",
+    "errors": [],
+    "overflow": 0,
+    "questions": 6,
+    "broken": 0,
+    "h1": 1,
+    "lang": "en",
+    "link": true,
+    "table": true
+  },
+  {
     "width": 1440,
     "p": "/faq/",
     "errors": [],
@@ -229,7 +241,7 @@
   },
   {
     "width": 390,
-    "p": "/guides/qr-code-stickers/",
+    "p": "/guides/apply-packaging-stickers/",
     "errors": [],
     "overflow": 0,
     "questions": 6,
@@ -250,18 +262,6 @@
     "lang": "en",
     "link": true,
     "table": false
-  },
-  {
-    "width": 390,
-    "p": "/guides/apply-packaging-stickers/",
-    "errors": [],
-    "overflow": 0,
-    "questions": 6,
-    "broken": 0,
-    "h1": 1,
-    "lang": "en",
-    "link": true,
-    "table": true
   },
   {
     "width": 390,

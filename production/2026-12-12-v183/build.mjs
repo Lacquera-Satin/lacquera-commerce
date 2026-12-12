@@ -30,4 +30,30 @@ fs.writeFileSync(join(current,'faq-entry.mjs'),entry);
 hashes['faq-entry.mjs']=sha(entry);
 assert.equal(Object.keys(hashes).length,31);
 fs.writeFileSync(join(here,'evidence/v183-build.json'),JSON.stringify(hashes,null,2)+'\n');
-console.log('Final release contains 31 modules. Use faq-entry.mjs.');
+console.log('Verified the 31 modules in v183.');
+const v183=JSON.parse(fs.readFileSync(join(here,'evidence/v183-preflight.json')));
+const finalDir=join(here,'../../dist/lacquera-v184/modules');
+fs.mkdirSync(finalDir,{recursive:true});
+for(const [file,hash] of Object.entries(v183.moduleHash)){
+ assert.equal(hashes[file],hash,file);
+ fs.copyFileSync(join(current,file),join(finalDir,file));
+}
+for(const file of ['responsive-entry.mjs','guide-images.mjs']){
+ const src=fs.readFileSync(join(here,'source',file),'utf8').replaceAll('\r\n','\n');
+ hashes[file]=sha(src);fs.writeFileSync(join(finalDir,file),src);
+}
+assert.equal(Object.keys(hashes).length,33);
+fs.writeFileSync(join(here,'evidence/v184-build.json'),JSON.stringify(hashes,null,2)+'\n');
+const v184=JSON.parse(fs.readFileSync(join(here,'evidence/v184-preflight.json')));
+const releaseDir=join(here,'../../dist/lacquera-v185/modules');
+fs.mkdirSync(releaseDir,{recursive:true});
+for(const [file,hash] of Object.entries(v184.moduleHash)){
+ assert.equal(hashes[file],hash,file);
+ fs.copyFileSync(join(finalDir,file),join(releaseDir,file));
+}
+const finalEntry=fs.readFileSync(join(here,'source/guide-entry.mjs'),'utf8').replaceAll('\r\n','\n');
+fs.writeFileSync(join(releaseDir,'guide-entry.mjs'),finalEntry);
+hashes['guide-entry.mjs']=sha(finalEntry);
+assert.equal(Object.keys(hashes).length,34);
+fs.writeFileSync(join(here,'evidence/v185-build.json'),JSON.stringify(hashes,null,2)+'\n');
+console.log('Final build contains 34 modules. Use guide-entry.mjs.');
