@@ -1,0 +1,258 @@
+{
+  "/shop/img/candle-wine-labels.jpg": {
+    "hash": "e224e73ad27adac05d57f5245448fb96",
+    "size": 247526
+  },
+  "/shop/img/clear-waterproof-stickers.jpg": {
+    "hash": "0984fadb5ea23a92f22c8b36de7b3cbe",
+    "size": 160180
+  },
+  "/shop/img/fine-paper-stickers.jpg": {
+    "hash": "234d607a664e537047ce9b35b1865021",
+    "size": 205461
+  },
+  "/shop/img/paper-stickers.jpg": {
+    "hash": "4d69d0249aaeec50ead19da204f13050",
+    "size": 216818
+  },
+  "/shop/img/stickers/materials/brown-kraft-thumb.webp": {
+    "hash": "c5250641dc61b5bc02940d05f9e8176f",
+    "size": 15280
+  },
+  "/shop/img/stickers/materials/brown-kraft.webp": {
+    "hash": "128c05067a556a3b7bab96338798249b",
+    "size": 186438
+  },
+  "/shop/img/stickers/materials/clear-film-thumb.webp": {
+    "hash": "22a408689ac32f61ce2611eb43b4eaf3",
+    "size": 33196
+  },
+  "/shop/img/stickers/materials/clear-film.webp": {
+    "hash": "46fe2a5329c716dbd59a3e64068634f6",
+    "size": 366488
+  },
+  "/shop/img/stickers/materials/coated-128-thumb.webp": {
+    "hash": "06c7637604fd7b7faae4a47a6f3827a5",
+    "size": 10002
+  },
+  "/shop/img/stickers/materials/coated-128.webp": {
+    "hash": "ee31df1a266e90ba997cd31c6350a3a3",
+    "size": 65534
+  },
+  "/shop/img/stickers/materials/coated-157-thumb.webp": {
+    "hash": "c97763ef5ff5e3f585d0517e5ed9e2ee",
+    "size": 18918
+  },
+  "/shop/img/stickers/materials/coated-157.webp": {
+    "hash": "b7fe42bfb17f6974a504ca6ed2df707d",
+    "size": 191684
+  },
+  "/shop/img/stickers/materials/cotton-off-white-thumb.webp": {
+    "hash": "a88b7b190db78a73f7f100d1970fea6f",
+    "size": 10818
+  },
+  "/shop/img/stickers/materials/cotton-off-white.webp": {
+    "hash": "403723d2509a2b1649ed57d1cf0b9ac8",
+    "size": 151198
+  },
+  "/shop/img/stickers/materials/gold-shimmer-thumb.webp": {
+    "hash": "29fea1636fdfc64d1d6d1db6bed27c75",
+    "size": 18032
+  },
+  "/shop/img/stickers/materials/gold-shimmer.webp": {
+    "hash": "93d5b10e7ce453ec8f94ed175fdd577f",
+    "size": 178860
+  },
+  "/shop/img/stickers/materials/grass-dark-yellow-thumb.webp": {
+    "hash": "eef0e75556362ccb33487a4ba326467f",
+    "size": 12554
+  },
+  "/shop/img/stickers/materials/grass-dark-yellow.webp": {
+    "hash": "097ea85974beadacbad513eb36354fd7",
+    "size": 150788
+  },
+  "/shop/img/stickers/materials/grass-off-white-thumb.webp": {
+    "hash": "683c0a28364d58a8cee61d09a39b7c5b",
+    "size": 10804
+  },
+  "/shop/img/stickers/materials/grass-off-white.webp": {
+    "hash": "4f794347906e30a18ccd41275500d4dd",
+    "size": 120688
+  },
+  "/shop/img/stickers/materials/laid-white-thumb.webp": {
+    "hash": "c1d442d46a79c048d267369c613ddbeb",
+    "size": 12996
+  },
+  "/shop/img/stickers/materials/laid-white.webp": {
+    "hash": "496089ac22ef17ede7fd1857e1818a6d",
+    "size": 224420
+  },
+  "/shop/img/stickers/materials/light-kraft-thumb.webp": {
+    "hash": "161e9f5e35fc09cf5a001cd6827d7c4e",
+    "size": 17080
+  },
+  "/shop/img/stickers/materials/light-kraft.webp": {
+    "hash": "06c62d3cbaae908059bb02e0f830e532",
+    "size": 254538
+  },
+  "/shop/img/stickers/materials/linen-white-thumb.webp": {
+    "hash": "3634b405a8e2d9244c4661c4466532a0",
+    "size": 9306
+  },
+  "/shop/img/stickers/materials/linen-white.webp": {
+    "hash": "b933244edb8a2e420922a59ff635541b",
+    "size": 182446
+  },
+  "/shop/img/stickers/materials/matte-silver-thumb.webp": {
+    "hash": "ef48c244735ccca68af783ac3ecd8e41",
+    "size": 11576
+  },
+  "/shop/img/stickers/materials/matte-silver.webp": {
+    "hash": "bb395aae3018afda2fbe08f21ebb71fa",
+    "size": 180942
+  },
+  "/shop/img/stickers/materials/pearl-white-thumb.webp": {
+    "hash": "316d11178782cd6ab35e3214def54bc4",
+    "size": 8758
+  },
+  "/shop/img/stickers/materials/pearl-white.webp": {
+    "hash": "54cd1262df751e5328c1f340d96ef1be",
+    "size": 187798
+  },
+  "/shop/img/stickers/materials/red-gold-flakes-thumb.webp": {
+    "hash": "cc2e313655e7056ddcbf8150d2aa3b36",
+    "size": 16176
+  },
+  "/shop/img/stickers/materials/red-gold-flakes.webp": {
+    "hash": "1b074e9b5c83bf9e494dbf469ca8cbe0",
+    "size": 319768
+  },
+  "/shop/img/stickers/materials/washi-gold-flakes-thumb.webp": {
+    "hash": "dec390df12308ce69434688c2f8c3f7b",
+    "size": 13722
+  },
+  "/shop/img/stickers/materials/washi-gold-flakes.webp": {
+    "hash": "e9dab710c3364b1e5c911e40a9502513",
+    "size": 191594
+  },
+  "/shop/img/stickers/materials/washi-thumb.webp": {
+    "hash": "a667f9a6d6e5bb8b0aac83148b4071eb",
+    "size": 10406
+  },
+  "/shop/img/stickers/materials/washi.webp": {
+    "hash": "88517574a57d9cc5601e53c3ed150da8",
+    "size": 199872
+  },
+  "/shop/img/stickers/materials/white-label-thumb.webp": {
+    "hash": "fe7ad9aa33acf4e73430b7296d556b44",
+    "size": 15006
+  },
+  "/shop/img/stickers/materials/white-label.webp": {
+    "hash": "0546bb90fcf0fcce0a03e4e5b9e6801d",
+    "size": 205302
+  },
+  "/shop/img/stickers/materials/white-pp-thumb.webp": {
+    "hash": "67cc8b44069a79519737acd856c391ed",
+    "size": 14648
+  },
+  "/shop/img/stickers/materials/white-pp.webp": {
+    "hash": "26245c1c69b8624afb130d33a0e2456a",
+    "size": 176950
+  },
+  "/shop/img/stickers/materials/woodgrain-thumb.webp": {
+    "hash": "501a74e8fbf0f4be753b4ca9ed96a531",
+    "size": 11454
+  },
+  "/shop/img/stickers/materials/woodgrain.webp": {
+    "hash": "e45eff4465a8b0aa245baa77bbd68000",
+    "size": 108690
+  },
+  "/shop/img/stickers/materials/writable-uncoated-thumb.webp": {
+    "hash": "0bf5c72d89c1d5c2f3feacfaa1e28686",
+    "size": 8964
+  },
+  "/shop/img/stickers/materials/writable-uncoated.webp": {
+    "hash": "6b86629f7aee010aa97d8b087f47c28c",
+    "size": 160730
+  },
+  "/shop/img/stickers/scenes/candle-jar-thumb.webp": {
+    "hash": "6488cdab7c0310f51f1e7c7099a3a2c3",
+    "size": 11784
+  },
+  "/shop/img/stickers/scenes/candle-jar.webp": {
+    "hash": "9340b8aebb5c38f81299e02e260c07a3",
+    "size": 239842
+  },
+  "/shop/img/stickers/scenes/chocolate-gift-thumb.webp": {
+    "hash": "100b863461316a7af43585e28aa4fc88",
+    "size": 9196
+  },
+  "/shop/img/stickers/scenes/chocolate-gift.webp": {
+    "hash": "0285ea60d97b5ac4be122291318b3779",
+    "size": 237336
+  },
+  "/shop/img/stickers/scenes/coffee-packaging-thumb.webp": {
+    "hash": "4485dbd3ef94490065731a04fbed9aea",
+    "size": 10518
+  },
+  "/shop/img/stickers/scenes/coffee-packaging.webp": {
+    "hash": "57d335f9a84a5cb74c99a52402953deb",
+    "size": 193878
+  },
+  "/shop/img/stickers/scenes/skincare-bottle-thumb.webp": {
+    "hash": "c9356c0f5b4c78b2d8639a6917b7c1e6",
+    "size": 7358
+  },
+  "/shop/img/stickers/scenes/skincare-bottle.webp": {
+    "hash": "234f2c8cbbb88f56098276e0dd0a9b2f",
+    "size": 102404
+  },
+  "/shop/img/stickers/scenes/tea-product-thumb.webp": {
+    "hash": "bb38506d4e3332504cc9cba1f9a07dfc",
+    "size": 11626
+  },
+  "/shop/img/stickers/scenes/tea-product.webp": {
+    "hash": "5b0303d8cdc2dbef1f9d8f252fc8edfa",
+    "size": 223588
+  },
+  "/shop/img/stickers/scenes/thank-you-parcel-thumb.webp": {
+    "hash": "766b125a8d884df2ae3cbbbc557a5cd1",
+    "size": 8320
+  },
+  "/shop/img/stickers/scenes/thank-you-parcel.webp": {
+    "hash": "1cfc829aa950a63c7f7f108de0a87e33",
+    "size": 138890
+  },
+  "/shop/img/stickers/scenes/wedding-favour-thumb.webp": {
+    "hash": "69903533cb7570106816ea4df0701dfb",
+    "size": 9906
+  },
+  "/shop/img/stickers/scenes/wedding-favour.webp": {
+    "hash": "986b935e98f3939575400f8988cbcb0f",
+    "size": 184216
+  },
+  "/shop/img/stickers/scenes/wine-bottle-thumb.webp": {
+    "hash": "38863b84d038c598a9ecb4a323bf5664",
+    "size": 5318
+  },
+  "/shop/img/stickers/scenes/wine-bottle.webp": {
+    "hash": "9b5ed7a093557555b3cc35fa37329411",
+    "size": 79436
+  },
+  "/shop/sticker-experience.js": {
+    "hash": "f8ad76fd461d43f634765421aeedc0eb",
+    "size": 5339
+  },
+  "/shop/sticker-experience.json": {
+    "hash": "5e49d3c05ba296035781a7dd0625fe0c",
+    "size": 11607
+  },
+  "/shop/img/stickers/products/square-stickers.webp": {
+    "hash": "cf53c098afbb45a9d3619e9c58a8fb50",
+    "size": 1548814
+  },
+  "/shop/img/stickers/products/custom-shape-stickers.webp": {
+    "hash": "6c2f0f91fd1c749fe77d36d09f0e9cb8",
+    "size": 1377268
+  }
+}

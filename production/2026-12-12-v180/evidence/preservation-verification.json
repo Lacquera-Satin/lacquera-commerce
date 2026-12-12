@@ -1,0 +1,507 @@
+{
+  "checkedAt": "2026-12-11T16:58:03.857Z",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/shop/img/paper-stickers.jpg",
+      "hashMatched": true,
+      "sha256": "9fb4792bb0adddda148d8c63ef83a23ddf8f89e9bc5d55106f4dc25723118ea9"
+    },
+    {
+      "path": "/shop/img/clear-waterproof-stickers.jpg",
+      "hashMatched": true,
+      "sha256": "345fa9ab5c839bd71bf40ecf082fa49b0f0e39f69e714609271e8003e13df389"
+    },
+    {
+      "path": "/shop/img/candle-wine-labels.jpg",
+      "hashMatched": true,
+      "sha256": "2e5e394b8036ede68c8fcd08225e07bb6d5f6fe6433d2f8b1c6a6d814703e07e"
+    },
+    {
+      "path": "/shop/img/fine-paper-stickers.jpg",
+      "hashMatched": true,
+      "sha256": "5cc2550f0e2c34de13f8c92393b64f132bc667db234f590cce7becc66204507c"
+    },
+    {
+      "path": "/shop/img/stickers/materials/clear-film-thumb.webp",
+      "hashMatched": true,
+      "sha256": "f6deeb3eac28d996f7a79f4284e79ef94445797015728f6339b510a6e1ad3839"
+    },
+    {
+      "path": "/shop/img/stickers/materials/brown-kraft-thumb.webp",
+      "hashMatched": true,
+      "sha256": "b9c67deb909c3fb2d3fbc9b282c32f5b448c8f368d38fdee1507e9988cae9135"
+    },
+    {
+      "path": "/shop/img/stickers/materials/brown-kraft.webp",
+      "hashMatched": true,
+      "sha256": "adbe9d9efd840541dbd10e51861cb542efc125425fcb907048d5436170feecd3"
+    },
+    {
+      "path": "/shop/img/stickers/materials/clear-film.webp",
+      "hashMatched": true,
+      "sha256": "ee0f55f962b29dd6659e5877250bb1568988357746a83c97632024d6598ddb41"
+    },
+    {
+      "path": "/shop/img/stickers/materials/coated-128-thumb.webp",
+      "hashMatched": true,
+      "sha256": "6c1b425e188bd191a4c642e98a7edd2b7adc66bec2b94e5cfdd34774bc1d86a2"
+    },
+    {
+      "path": "/shop/img/stickers/materials/coated-157-thumb.webp",
+      "hashMatched": true,
+      "sha256": "a77eadad156678117da2fc2e012b58bfd122ca699bf5a5dd1e7c2f82bf5d87b4"
+    },
+    {
+      "path": "/shop/img/stickers/materials/coated-157.webp",
+      "hashMatched": true,
+      "sha256": "beb8cb0b7f6b4a9d9743e311f25e4522a06403fa7a8731105626788b1694dcfe"
+    },
+    {
+      "path": "/shop/img/stickers/materials/coated-128.webp",
+      "hashMatched": true,
+      "sha256": "8309ee5dc0e8aa47c945ce7125ff488bd566702f7331843ccf3a7d0ca9f48c18"
+    },
+    {
+      "path": "/shop/img/stickers/materials/cotton-off-white-thumb.webp",
+      "hashMatched": true,
+      "sha256": "329fd82d495eaf740ca1e0d3d1e5b3a949cd069ab5e5bcc8fb97a185cae8bad9"
+    },
+    {
+      "path": "/shop/img/stickers/materials/gold-shimmer-thumb.webp",
+      "hashMatched": true,
+      "sha256": "a24ca4e1238a6e48a5f7188375cf84c5519ab6a2bbdbcaa7285f1eb9d7c78deb"
+    },
+    {
+      "path": "/shop/img/stickers/materials/gold-shimmer.webp",
+      "hashMatched": true,
+      "sha256": "5a34fe5027b55e428a8d6b601ff6b67ac7a1f004815e6f3b8ad05ab4c87a24b2"
+    },
+    {
+      "path": "/shop/img/stickers/materials/cotton-off-white.webp",
+      "hashMatched": true,
+      "sha256": "a2430ec8a5263954133f567fbc27af1e53a8772af4121fbc85a6066bf19ba58b"
+    },
+    {
+      "path": "/shop/img/stickers/materials/grass-dark-yellow-thumb.webp",
+      "hashMatched": true,
+      "sha256": "02b5bc4224ba1faf26c8042d8aa629c8ac4e0087328806ce4e509e923f30559c"
+    },
+    {
+      "path": "/shop/img/stickers/materials/grass-dark-yellow.webp",
+      "hashMatched": true,
+      "sha256": "86ccd1c852dd245c39b3079d6630af96523a3b94c45a20f3aa5df62fc6254282"
+    },
+    {
+      "path": "/shop/img/stickers/materials/grass-off-white.webp",
+      "hashMatched": true,
+      "sha256": "964264d2529866b0a8dbd6e550abf9a579c3d16d75634ec5e14af4af0fbc5796"
+    },
+    {
+      "path": "/shop/img/stickers/materials/grass-off-white-thumb.webp",
+      "hashMatched": true,
+      "sha256": "fb772753a161db93a0752640877316f9b0052ac5feccaafc277e871320e2d911"
+    },
+    {
+      "path": "/shop/img/stickers/materials/light-kraft-thumb.webp",
+      "hashMatched": true,
+      "sha256": "d917a5d0a1da2a941854dd7beb5232fc7a80f506dad7aa42434a3142a5b0b04b"
+    },
+    {
+      "path": "/shop/img/stickers/materials/laid-white-thumb.webp",
+      "hashMatched": true,
+      "sha256": "d8af10cfe5adcc98e55db0ef5bcb0b365104a7d1dc1ac1cadd8260804b77f2b9"
+    },
+    {
+      "path": "/shop/img/stickers/materials/laid-white.webp",
+      "hashMatched": true,
+      "sha256": "a1280edfe0c1140f43e7d4bbd6af1dd4200992c270aeb32b0988a043af655e9b"
+    },
+    {
+      "path": "/shop/img/stickers/materials/light-kraft.webp",
+      "hashMatched": true,
+      "sha256": "6cfbc870cf8e986de93b36708c9b5036d55861ef5afaa2679bbf2b17ef34e591"
+    },
+    {
+      "path": "/shop/img/stickers/materials/linen-white-thumb.webp",
+      "hashMatched": true,
+      "sha256": "f08369233a4330468e222ad8a639c6b561280a8424388f056321004b4e724a4a"
+    },
+    {
+      "path": "/shop/img/stickers/materials/matte-silver.webp",
+      "hashMatched": true,
+      "sha256": "defaeb6fed383fc06a941cdd952c9d04cbf59b6a6cc5423c2b6126b2aeb592bc"
+    },
+    {
+      "path": "/shop/img/stickers/materials/matte-silver-thumb.webp",
+      "hashMatched": true,
+      "sha256": "61741f1916ec2c53a8fd48f5dd72830099e608576b21f55b1d8b60cd9c541d3f"
+    },
+    {
+      "path": "/shop/img/stickers/materials/linen-white.webp",
+      "hashMatched": true,
+      "sha256": "6dae369db7e92d942774112b55c5107f13a15b8e3fcbeaed69ba8e991146fd56"
+    },
+    {
+      "path": "/shop/img/stickers/materials/pearl-white.webp",
+      "hashMatched": true,
+      "sha256": "63fe7fdc3fee6215bcbf4d1012eba9d2048d189c4ec75ccdb6dd211610b3ca88"
+    },
+    {
+      "path": "/shop/img/stickers/materials/red-gold-flakes.webp",
+      "hashMatched": true,
+      "sha256": "19576ac0807ecab155c69393bd9cd648656d9fabdb1b19e4a0eefdd8f6b9403e"
+    },
+    {
+      "path": "/shop/img/stickers/materials/pearl-white-thumb.webp",
+      "hashMatched": true,
+      "sha256": "93888c0fad7f87a380bac9f926cc3a2f6884f56e52e3f13438782b1541e16068"
+    },
+    {
+      "path": "/shop/img/stickers/materials/red-gold-flakes-thumb.webp",
+      "hashMatched": true,
+      "sha256": "558a4daffe6736a7807ae81f81a34750e1fbe9320fcf95bcd472dce27a2bbf16"
+    },
+    {
+      "path": "/shop/img/stickers/materials/washi-thumb.webp",
+      "hashMatched": true,
+      "sha256": "ff58e09ad1f8add4d93c87267b5229460df09c84741c4814abd22c24f191908d"
+    },
+    {
+      "path": "/shop/img/stickers/materials/washi.webp",
+      "hashMatched": true,
+      "sha256": "98a9e6b664c1f5d1c3831b015984ab1aee577667e23d4e61ca38a66f46d08539"
+    },
+    {
+      "path": "/shop/img/stickers/materials/washi-gold-flakes.webp",
+      "hashMatched": true,
+      "sha256": "59c80b27aebf52229c12f02e9687e2ae0f741f2229e8f4172e7912e9509193bf"
+    },
+    {
+      "path": "/shop/img/stickers/materials/washi-gold-flakes-thumb.webp",
+      "hashMatched": true,
+      "sha256": "2a49642929070b36ae4ee9454f5bc00623449f8125488fa550e74ed82777ea2f"
+    },
+    {
+      "path": "/shop/img/stickers/materials/white-pp.webp",
+      "hashMatched": true,
+      "sha256": "75cf9247584062fb2a86a0ac5fe72a1dcd094fcbc289d88de90cf8ce15742d6d"
+    },
+    {
+      "path": "/shop/img/stickers/materials/white-label.webp",
+      "hashMatched": true,
+      "sha256": "4f54a6fae9ad194e3e2cc9af0a6b21c68658cf60c17e26ad2378f3fe72848e73"
+    },
+    {
+      "path": "/shop/img/stickers/materials/white-label-thumb.webp",
+      "hashMatched": true,
+      "sha256": "0fe6c766cbfcbd153daf11b546bae8522ce8e0be045d00ad0a114fddfbce2ead"
+    },
+    {
+      "path": "/shop/img/stickers/materials/white-pp-thumb.webp",
+      "hashMatched": true,
+      "sha256": "606b316a56b9b79a9de7ad9b87ab4e97513a3a387bfd547f9e2fb39fd7651028"
+    },
+    {
+      "path": "/shop/img/stickers/materials/writable-uncoated-thumb.webp",
+      "hashMatched": true,
+      "sha256": "1270fd4bc764d295747c04805e5d0d2d5f95a23ddea4eb874dd7c042342de9b4"
+    },
+    {
+      "path": "/shop/img/stickers/materials/woodgrain.webp",
+      "hashMatched": true,
+      "sha256": "2c707c4a5e4bfc09025a852f6126429ddb8a946fbfac5c62a2bb1dfc18593e8d"
+    },
+    {
+      "path": "/shop/img/stickers/materials/writable-uncoated.webp",
+      "hashMatched": true,
+      "sha256": "31e89e5e6e46da0c616c6ad5739d0bbc354ec07be987020eddc2041b0e9bd42c"
+    },
+    {
+      "path": "/shop/img/stickers/materials/woodgrain-thumb.webp",
+      "hashMatched": true,
+      "sha256": "db99260cfe99a828a17f3afc3d4bdf229bdb4196be2c910eeeb2714fc06eaaf3"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/chocolate-gift.webp",
+      "hashMatched": true,
+      "sha256": "3a1c6aa55d0ff5e0325b69773bdd5f62496e62764b49ececc40d65ec0ccd344e"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/candle-jar-thumb.webp",
+      "hashMatched": true,
+      "sha256": "5e0aea55b35efe962ec274bec6917eef31ba9f253af876786b2aa800e18340c4"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/chocolate-gift-thumb.webp",
+      "hashMatched": true,
+      "sha256": "92364bd3b71434e0d7172da777eaea6ad63c4437837fd6f9bdcddd5c439d6689"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/candle-jar.webp",
+      "hashMatched": true,
+      "sha256": "12f079cd6ee41976f1a5bd22c9962cea9f48b45fbcc6e9a8c1bbae2df26e1b78"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/skincare-bottle-thumb.webp",
+      "hashMatched": true,
+      "sha256": "83aaef19ed7de151a46d7288431f84eb2f24e6c1db6f34e9f53f5dbf75e00501"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/skincare-bottle.webp",
+      "hashMatched": true,
+      "sha256": "f6bce2c561c1bfc926ba4c122af4c2dcf9e7b3986de3a3a3d7c77dcf8d079839"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/coffee-packaging-thumb.webp",
+      "hashMatched": true,
+      "sha256": "12226b159a90abec9914cccd606544fb35ad66efb62cedf914cbd59679d0f125"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/coffee-packaging.webp",
+      "hashMatched": true,
+      "sha256": "941da8a87ccfcb809a54cf8200108746ec38c7834c36827fb26ab5b524fa9d44"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/thank-you-parcel-thumb.webp",
+      "hashMatched": true,
+      "sha256": "001829444f3718af3fc2051d921b1e33198d25042dc38c004b1bd97e14c2071b"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/tea-product-thumb.webp",
+      "hashMatched": true,
+      "sha256": "6b1c98415e1c3bfe0bea0e709032a661a2eed633173fd10bfecf60cd78dcf39a"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/tea-product.webp",
+      "hashMatched": true,
+      "sha256": "8495d3ddfa52c2b2c51e0703995638f0da6db399ff4a4eba79f24bca95da676a"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/thank-you-parcel.webp",
+      "hashMatched": true,
+      "sha256": "cc98b626b60cb5f870b8e141c0ca0387f84402682a12ed464a4ff310c466fda8"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/wine-bottle-thumb.webp",
+      "hashMatched": true,
+      "sha256": "5b0a620e59fa1e69ead1ea78300dfc917868ef0a4012535832fad21e3764124b"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/wine-bottle.webp",
+      "hashMatched": true,
+      "sha256": "c8328af34d2a602fc8b4e684a2badd82f128c48992530df02c9cad92e5026285"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/wedding-favour.webp",
+      "hashMatched": true,
+      "sha256": "8064e0c9d1e9060d4e9817403dc75ff688bdbe1a83c8724ca8d088e3e68f6702"
+    },
+    {
+      "path": "/shop/img/stickers/scenes/wedding-favour-thumb.webp",
+      "hashMatched": true,
+      "sha256": "a18bcf56a619574879e1e100b085344d6a44fa13c6f4ff70148741e8a79c9233"
+    },
+    {
+      "path": "/shop/sticker-experience.json",
+      "hashMatched": true,
+      "sha256": "3335a1f0ccc7563e47026ee688b4b3ae38aec88e24ffc82451a198e2b80cccb5"
+    },
+    {
+      "path": "/shop/sticker-experience.js",
+      "hashMatched": true,
+      "sha256": "c81eb3fdd06b5ffed35bdafa3d1b1834876058582c108f3d4c8026b27a20bb36"
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "w300",
+      "quantity": 200,
+      "front": "1",
+      "back": "1",
+      "total": 84,
+      "printing": [
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 22.400000000000002
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 22.400000000000002
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "m360",
+      "quantity": 200,
+      "front": "1",
+      "back": "1",
+      "total": 84,
+      "printing": [
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 22.400000000000002
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 22.400000000000002
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "w450",
+      "quantity": 200,
+      "front": "1",
+      "back": "1",
+      "total": 84,
+      "printing": [
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 22.400000000000002
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 22.400000000000002
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "m530",
+      "quantity": 200,
+      "front": "1",
+      "back": "1",
+      "total": 89.6,
+      "printing": [
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 22.400000000000002
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 22.400000000000002
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "s700",
+      "quantity": 200,
+      "front": "1",
+      "back": "1",
+      "total": 89.6,
+      "printing": [
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 22.400000000000002
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 22.400000000000002
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "m530",
+      "quantity": 5000,
+      "front": "2",
+      "back": "1",
+      "total": 1773.33,
+      "printing": [
+        {
+          "label": "Front printing · 2 spot colours",
+          "amount": 709.3333329600001
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 354.66666648000006
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "w450",
+      "quantity": 50,
+      "front": "1",
+      "back": "0",
+      "total": 48.77,
+      "printing": [
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 17.7333333352
+        },
+        {
+          "label": "Back printing · no ink",
+          "amount": 0
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "m360",
+      "quantity": 100,
+      "front": "0",
+      "back": "0",
+      "total": 32.66,
+      "printing": [
+        {
+          "label": "Front printing · no ink",
+          "amount": 0
+        },
+        {
+          "label": "Back printing · no ink",
+          "amount": 0
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/config-price",
+      "stock": "w300",
+      "quantity": 250,
+      "front": "1",
+      "back": "1",
+      "total": 150.5,
+      "printing": [
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 17.7333333352
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 17.7333333352
+        },
+        {
+          "label": "Front printing · 1 spot colour",
+          "amount": 22.400000000000002
+        },
+        {
+          "label": "Back printing · 1 spot colour",
+          "amount": 22.400000000000002
+        }
+      ],
+      "matchesCheckout": true
+    },
+    {
+      "path": "/api/shop/price",
+      "quotes": 9,
+      "allMatched": true
+    },
+    {
+      "path": "/configure-simplify.js",
+      "method": "HEAD",
+      "bodyless": true
+    }
+  ],
+  "liveEmailsSent": 0,
+  "customerOrdersChanged": 0
+}

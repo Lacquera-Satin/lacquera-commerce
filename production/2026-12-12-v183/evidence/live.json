@@ -1,0 +1,311 @@
+{
+  "live": true,
+  "issues": [],
+  "pages": [
+    {
+      "p": "/guides/paper-vs-waterproof-labels/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/sticker-artwork-and-bleed/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/sticker-shapes-and-cuts/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/sticker-size-and-price/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/measure-bottle-jar-labels/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/clear-labels-white-ink/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/stickers-and-labels/",
+      "questions": 8
+    },
+    {
+      "p": "/guides/kraft-cotton-linen-stickers/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/coffee-bag-labels/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/qr-code-stickers/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/candle-and-wine-labels/",
+      "questions": 6
+    },
+    {
+      "p": "/guides/sticker-proof-and-ordering/",
+      "questions": 6
+    },
+    {
+      "p": "/stickers-and-labels/circle-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/square-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/rectangle-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/custom-shape-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/packaging-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/product-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/logo-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/guides/apply-packaging-stickers/",
+      "questions": 6
+    },
+    {
+      "p": "/stickers-and-labels/wine-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/candle-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/thank-you-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/kraft-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/coffee-bag-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/cotton-paper-stickers/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/bottle-jar-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/clear-waterproof-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/linen-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/clear-waterproof/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/candle-wine-labels/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/fine-paper/",
+      "questions": 2
+    },
+    {
+      "p": "/faq/",
+      "questions": 4
+    },
+    {
+      "p": "/stickers-and-labels/paper/",
+      "questions": 2
+    },
+    {
+      "p": "/stickers-and-labels/",
+      "questions": 0
+    },
+    {
+      "p": "/guides/artwork-setup/",
+      "questions": 0
+    },
+    {
+      "p": "/help/",
+      "questions": 0
+    },
+    {
+      "p": "/sitemap-regions.xml",
+      "count": 610
+    },
+    {
+      "p": "/guides/sticker-materials/",
+      "questions": 0
+    },
+    {
+      "p": "/guides/",
+      "questions": 0
+    },
+    {
+      "p": "/sitemap.xml",
+      "count": 183
+    },
+    {
+      "p": "/llms-full.txt"
+    },
+    {
+      "p": "/llms.txt"
+    }
+  ],
+  "questions": 120,
+  "media": [
+    "/shop/img/stickers/scenes/thank-you-parcel-thumb.webp",
+    "/shop/img/stickers/scenes/wine-bottle-thumb.webp",
+    "/shop/img/stickers/scenes/skincare-bottle-thumb.webp",
+    "/guides/media/square-sticker-384-3a0c2d0d5f.webp",
+    "/shop/img/stickers/scenes/tea-product-thumb.webp",
+    "/shop/img/stickers/materials/white-label-thumb.webp",
+    "/shop/img/stickers/materials/coated-128-thumb.webp",
+    "/shop/img/stickers/materials/white-pp.webp",
+    "/shop/img/stickers/materials/coated-157-thumb.webp",
+    "/shop/img/stickers/materials/coated-128.webp",
+    "/shop/img/stickers/materials/white-pp-thumb.webp",
+    "/shop/img/stickers/scenes/wine-bottle.webp",
+    "/shop/img/stickers/materials/linen-white-thumb.webp",
+    "/shop/img/stickers/scenes/candle-jar-thumb.webp",
+    "/shop/img/stickers/scenes/coffee-packaging-thumb.webp",
+    "/shop/img/stickers/scenes/chocolate-gift.webp",
+    "/shop/img/stickers/scenes/skincare-bottle.webp",
+    "/shop/img/stickers/materials/linen-white.webp",
+    "/guides/media/square-sticker-896-bf3f0cb7eb.webp",
+    "/shop/img/stickers/materials/coated-157.webp",
+    "/shop/img/stickers/materials/white-label.webp",
+    "/shop/img/stickers/scenes/tea-product.webp",
+    "/shop/img/stickers/scenes/coffee-packaging.webp",
+    "/shop/img/stickers/scenes/thank-you-parcel.webp",
+    "/shop/img/stickers/scenes/candle-jar.webp"
+  ],
+  "regional": [
+    "/en-us/stickers-and-labels/custom-shape-stickers/",
+    "/en-us/stickers-and-labels/logo-stickers/",
+    "/en-us/stickers-and-labels/rectangle-stickers/",
+    "/en-us/stickers-and-labels/square-stickers/",
+    "/en-us/stickers-and-labels/packaging-stickers/",
+    "/en-us/stickers-and-labels/bottle-jar-labels/",
+    "/en-us/stickers-and-labels/product-labels/",
+    "/en-us/stickers-and-labels/thank-you-stickers/",
+    "/en-us/stickers-and-labels/circle-stickers/",
+    "/en-us/stickers-and-labels/coffee-bag-labels/",
+    "/en-us/stickers-and-labels/candle-labels/",
+    "/en-us/stickers-and-labels/clear-waterproof-labels/",
+    "/en-us/stickers-and-labels/cotton-paper-stickers/",
+    "/en-us/stickers-and-labels/linen-labels/",
+    "/en-us/stickers-and-labels/fine-paper/",
+    "/en-us/stickers-and-labels/wine-labels/",
+    "/en-us/stickers-and-labels/clear-waterproof/",
+    "/en-us/stickers-and-labels/candle-wine-labels/",
+    "/en-us/stickers-and-labels/paper/",
+    "/en-us/guides/",
+    "/en-us/guides/sticker-materials/",
+    "/en-us/stickers-and-labels/",
+    "/en-us/help/",
+    "/en-us/guides/artwork-setup/",
+    "/en-us/stickers-and-labels/kraft-labels/",
+    "/en-us/faq/",
+    "/en-au/stickers-and-labels/circle-stickers/",
+    "/en-au/stickers-and-labels/custom-shape-stickers/",
+    "/en-au/stickers-and-labels/square-stickers/",
+    "/en-au/stickers-and-labels/product-labels/",
+    "/en-au/stickers-and-labels/logo-stickers/",
+    "/en-au/stickers-and-labels/packaging-stickers/",
+    "/en-au/stickers-and-labels/bottle-jar-labels/",
+    "/en-au/stickers-and-labels/rectangle-stickers/",
+    "/en-au/stickers-and-labels/wine-labels/",
+    "/en-au/stickers-and-labels/candle-labels/",
+    "/en-au/stickers-and-labels/thank-you-stickers/",
+    "/en-au/stickers-and-labels/coffee-bag-labels/",
+    "/en-au/stickers-and-labels/cotton-paper-stickers/",
+    "/en-au/stickers-and-labels/linen-labels/",
+    "/en-au/stickers-and-labels/kraft-labels/",
+    "/en-au/stickers-and-labels/paper/",
+    "/en-au/stickers-and-labels/clear-waterproof-labels/",
+    "/en-au/stickers-and-labels/fine-paper/",
+    "/en-au/stickers-and-labels/",
+    "/en-au/guides/",
+    "/en-au/stickers-and-labels/candle-wine-labels/",
+    "/en-au/guides/artwork-setup/",
+    "/en-au/guides/sticker-materials/",
+    "/en-au/help/",
+    "/en-gb/stickers-and-labels/rectangle-stickers/",
+    "/en-au/faq/",
+    "/en-au/stickers-and-labels/clear-waterproof/",
+    "/en-gb/stickers-and-labels/circle-stickers/",
+    "/en-gb/stickers-and-labels/custom-shape-stickers/",
+    "/en-gb/stickers-and-labels/square-stickers/",
+    "/en-gb/stickers-and-labels/logo-stickers/",
+    "/en-gb/stickers-and-labels/packaging-stickers/",
+    "/en-gb/stickers-and-labels/thank-you-stickers/",
+    "/en-gb/stickers-and-labels/coffee-bag-labels/",
+    "/en-gb/stickers-and-labels/bottle-jar-labels/",
+    "/en-gb/stickers-and-labels/product-labels/",
+    "/en-gb/stickers-and-labels/candle-labels/",
+    "/en-gb/stickers-and-labels/kraft-labels/",
+    "/en-gb/stickers-and-labels/wine-labels/",
+    "/en-gb/stickers-and-labels/cotton-paper-stickers/",
+    "/en-gb/stickers-and-labels/linen-labels/",
+    "/en-gb/stickers-and-labels/clear-waterproof-labels/",
+    "/en-gb/stickers-and-labels/fine-paper/",
+    "/en-gb/stickers-and-labels/paper/",
+    "/en-gb/stickers-and-labels/",
+    "/en-gb/stickers-and-labels/clear-waterproof/",
+    "/en-gb/stickers-and-labels/candle-wine-labels/",
+    "/en-gb/guides/sticker-materials/",
+    "/en-gb/guides/",
+    "/en-gb/guides/artwork-setup/",
+    "/en-ca/stickers-and-labels/square-stickers/",
+    "/en-gb/faq/",
+    "/en-ca/stickers-and-labels/rectangle-stickers/",
+    "/en-ca/stickers-and-labels/circle-stickers/",
+    "/en-gb/help/",
+    "/en-ca/stickers-and-labels/custom-shape-stickers/",
+    "/en-ca/stickers-and-labels/logo-stickers/",
+    "/en-ca/stickers-and-labels/bottle-jar-labels/",
+    "/en-ca/stickers-and-labels/coffee-bag-labels/",
+    "/en-ca/stickers-and-labels/product-labels/",
+    "/en-ca/stickers-and-labels/thank-you-stickers/",
+    "/en-ca/stickers-and-labels/candle-labels/",
+    "/en-ca/stickers-and-labels/packaging-stickers/",
+    "/en-ca/stickers-and-labels/wine-labels/",
+    "/en-ca/stickers-and-labels/clear-waterproof-labels/",
+    "/en-ca/stickers-and-labels/linen-labels/",
+    "/en-ca/stickers-and-labels/kraft-labels/",
+    "/en-ca/stickers-and-labels/paper/",
+    "/en-ca/stickers-and-labels/fine-paper/",
+    "/en-ca/stickers-and-labels/candle-wine-labels/",
+    "/en-ca/guides/sticker-materials/",
+    "/en-ca/stickers-and-labels/clear-waterproof/",
+    "/en-ca/stickers-and-labels/",
+    "/en-ca/guides/",
+    "/en-ca/stickers-and-labels/cotton-paper-stickers/",
+    "/en-ca/help/",
+    "/en-ca/guides/artwork-setup/",
+    "/en-ca/faq/"
+  ],
+  "instances": 124
+}

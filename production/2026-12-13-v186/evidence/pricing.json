@@ -1,0 +1,60 @@
+{
+  "url": "https://lacqueras.com/configure/?material=cotton&artwork=ready",
+  "local": false,
+  "time": "2026-12-12T18:22:13.830Z",
+  "prices": [
+    [
+      "default",
+      "$56.00"
+    ],
+    [
+      "3+0",
+      "$93.33"
+    ],
+    [
+      "3+1",
+      "$112.00"
+    ],
+    [
+      "3+1, front deboss",
+      "$135.33"
+    ],
+    [
+      "translated option labels",
+      "$135.33"
+    ],
+    [
+      "both sides deboss",
+      "$158.66"
+    ],
+    [
+      "mobile return to one side",
+      "$135.33"
+    ],
+    [
+      "w300",
+      "$130.66"
+    ],
+    [
+      "m360",
+      "$130.66"
+    ],
+    [
+      "w450",
+      "$130.66"
+    ],
+    [
+      "s700",
+      "$135.33"
+    ],
+    [
+      "m530",
+      "$135.33"
+    ],
+    [
+      "w300 200 cards 1+1",
+      "$84.00"
+    ]
+  ],
+  "cart": 135.33
+}

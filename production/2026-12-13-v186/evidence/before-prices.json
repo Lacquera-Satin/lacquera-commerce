@@ -1,0 +1,388 @@
+{
+  "time": "2026-12-12T18:15:31.874Z",
+  "local": false,
+  "checks": 540,
+  "problems": [],
+  "rows": [
+    {
+      "order": 1,
+      "name": "Coated Paper 128gsm",
+      "material": "m0",
+      "product": "paper-stickers",
+      "photo": "/shop/img/stickers/materials/coated-128-thumb.webp",
+      "prices": {
+        "50": 10.24,
+        "100": 11.95,
+        "200": 15.36,
+        "500": 34.14,
+        "1000": 64.87,
+        "2000": 122.91,
+        "3000": 174.12,
+        "4000": 218.51,
+        "5000": 256.06
+      },
+      "sha": "6c1b425e188bd191a4c642e98a7edd2b7adc66bec2b94e5cfdd34774bc1d86a2"
+    },
+    {
+      "order": 2,
+      "name": "Coated Paper 157gsm",
+      "material": "m1",
+      "product": "paper-stickers",
+      "photo": "/shop/img/stickers/materials/coated-157-thumb.webp",
+      "prices": {
+        "50": 10.24,
+        "100": 11.95,
+        "200": 15.36,
+        "500": 34.14,
+        "1000": 64.87,
+        "2000": 122.91,
+        "3000": 174.12,
+        "4000": 218.51,
+        "5000": 256.06
+      },
+      "sha": "a77eadad156678117da2fc2e012b58bfd122ca699bf5a5dd1e7c2f82bf5d87b4"
+    },
+    {
+      "order": 3,
+      "name": "White Label Paper",
+      "material": "m2",
+      "product": "paper-stickers",
+      "photo": "/shop/img/stickers/materials/white-label-thumb.webp",
+      "prices": {
+        "50": 10.24,
+        "100": 11.95,
+        "200": 15.36,
+        "500": 34.14,
+        "1000": 64.87,
+        "2000": 122.91,
+        "3000": 174.12,
+        "4000": 218.51,
+        "5000": 256.06
+      },
+      "sha": "0fe6c766cbfcbd153daf11b546bae8522ce8e0be045d00ad0a114fddfbce2ead"
+    },
+    {
+      "order": 4,
+      "name": "Light Kraft",
+      "material": "m3",
+      "product": "paper-stickers",
+      "photo": "/shop/img/stickers/materials/light-kraft-thumb.webp",
+      "prices": {
+        "50": 10.24,
+        "100": 11.95,
+        "200": 15.36,
+        "500": 34.14,
+        "1000": 64.87,
+        "2000": 122.91,
+        "3000": 174.12,
+        "4000": 218.51,
+        "5000": 256.06
+      },
+      "sha": "d917a5d0a1da2a941854dd7beb5232fc7a80f506dad7aa42434a3142a5b0b04b"
+    },
+    {
+      "order": 5,
+      "name": "Brown Kraft",
+      "material": "m4",
+      "product": "paper-stickers",
+      "photo": "/shop/img/stickers/materials/brown-kraft-thumb.webp",
+      "prices": {
+        "50": 10.24,
+        "100": 11.95,
+        "200": 15.36,
+        "500": 34.14,
+        "1000": 64.87,
+        "2000": 122.91,
+        "3000": 174.12,
+        "4000": 218.51,
+        "5000": 256.06
+      },
+      "sha": "b9c67deb909c3fb2d3fbc9b282c32f5b448c8f368d38fdee1507e9988cae9135"
+    },
+    {
+      "order": 6,
+      "name": "Writable (uncoated)",
+      "material": "m5",
+      "product": "paper-stickers",
+      "photo": "/shop/img/stickers/materials/writable-uncoated-thumb.webp",
+      "prices": {
+        "50": 10.24,
+        "100": 11.95,
+        "200": 15.36,
+        "500": 34.14,
+        "1000": 64.87,
+        "2000": 122.91,
+        "3000": 174.12,
+        "4000": 218.51,
+        "5000": 256.06
+      },
+      "sha": "1270fd4bc764d295747c04805e5d0d2d5f95a23ddea4eb874dd7c042342de9b4"
+    },
+    {
+      "order": 7,
+      "name": "Off-White Grass Fiber",
+      "material": "m6",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/grass-off-white-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "fb772753a161db93a0752640877316f9b0052ac5feccaafc277e871320e2d911"
+    },
+    {
+      "order": 8,
+      "name": "Off-White Cotton",
+      "material": "m7",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/cotton-off-white-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "329fd82d495eaf740ca1e0d3d1e5b3a949cd069ab5e5bcc8fb97a185cae8bad9"
+    },
+    {
+      "order": 9,
+      "name": "Dark Yellow Grass Fiber",
+      "material": "m8",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/grass-dark-yellow-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "02b5bc4224ba1faf26c8042d8aa629c8ac4e0087328806ce4e509e923f30559c"
+    },
+    {
+      "order": 10,
+      "name": "Woodgrain",
+      "material": "m9",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/woodgrain-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "db99260cfe99a828a17f3afc3d4bdf229bdb4196be2c910eeeb2714fc06eaaf3"
+    },
+    {
+      "order": 11,
+      "name": "Linen, Bright White",
+      "material": "m10",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/linen-white-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "f08369233a4330468e222ad8a639c6b561280a8424388f056321004b4e724a4a"
+    },
+    {
+      "order": 12,
+      "name": "Pearl Shimmer, Bright White",
+      "material": "m11",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/pearl-white-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "93888c0fad7f87a380bac9f926cc3a2f6884f56e52e3f13438782b1541e16068"
+    },
+    {
+      "order": 13,
+      "name": "Laid, Bright White",
+      "material": "m12",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/laid-white-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "d8af10cfe5adcc98e55db0ef5bcb0b365104a7d1dc1ac1cadd8260804b77f2b9"
+    },
+    {
+      "order": 14,
+      "name": "Washi",
+      "material": "m13",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/washi-thumb.webp",
+      "prices": {
+        "50": 14.34,
+        "100": 16.73,
+        "200": 21.51,
+        "500": 47.8,
+        "1000": 90.82,
+        "2000": 172.08,
+        "3000": 243.77,
+        "4000": 305.91,
+        "5000": 358.49
+      },
+      "sha": "ff58e09ad1f8add4d93c87267b5229460df09c84741c4814abd22c24f191908d"
+    },
+    {
+      "order": 15,
+      "name": "Red with Gold Flakes",
+      "material": "m14",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/red-gold-flakes-thumb.webp",
+      "prices": {
+        "50": 18.44,
+        "100": 21.51,
+        "200": 27.65,
+        "500": 61.46,
+        "1000": 116.77,
+        "2000": 221.24,
+        "3000": 313.42,
+        "4000": 393.31,
+        "5000": 460.92
+      },
+      "sha": "558a4daffe6736a7807ae81f81a34750e1fbe9320fcf95bcd472dce27a2bbf16"
+    },
+    {
+      "order": 16,
+      "name": "Washi with Gold Flakes",
+      "material": "m15",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/washi-gold-flakes-thumb.webp",
+      "prices": {
+        "50": 18.44,
+        "100": 21.51,
+        "200": 27.65,
+        "500": 61.46,
+        "1000": 116.77,
+        "2000": 221.24,
+        "3000": 313.42,
+        "4000": 393.31,
+        "5000": 460.92
+      },
+      "sha": "2a49642929070b36ae4ee9454f5bc00623449f8125488fa550e74ed82777ea2f"
+    },
+    {
+      "order": 17,
+      "name": "Gold Shimmer",
+      "material": "m16",
+      "product": "fine-paper-stickers",
+      "photo": "/shop/img/stickers/materials/gold-shimmer-thumb.webp",
+      "prices": {
+        "50": 18.44,
+        "100": 21.51,
+        "200": 27.65,
+        "500": 61.46,
+        "1000": 116.77,
+        "2000": 221.24,
+        "3000": 313.42,
+        "4000": 393.31,
+        "5000": 460.92
+      },
+      "sha": "a24ca4e1238a6e48a5f7188375cf84c5519ab6a2bbdbcaa7285f1eb9d7c78deb"
+    },
+    {
+      "order": 18,
+      "name": "White Waterproof (PP)",
+      "material": "m17",
+      "product": "clear-waterproof-stickers",
+      "photo": "/shop/img/stickers/materials/white-pp-thumb.webp",
+      "prices": {
+        "50": 18.44,
+        "100": 21.51,
+        "200": 27.65,
+        "500": 61.46,
+        "1000": 116.77,
+        "2000": 221.24,
+        "3000": 313.42,
+        "4000": 393.31,
+        "5000": 460.92
+      },
+      "sha": "606b316a56b9b79a9de7ad9b87ab4e97513a3a387bfd547f9e2fb39fd7651028"
+    },
+    {
+      "order": 19,
+      "name": "Clear",
+      "material": "m18",
+      "product": "clear-waterproof-stickers",
+      "photo": "/shop/img/stickers/materials/clear-film-thumb.webp",
+      "prices": {
+        "50": 18.44,
+        "100": 21.51,
+        "200": 27.65,
+        "500": 61.46,
+        "1000": 116.77,
+        "2000": 221.24,
+        "3000": 313.42,
+        "4000": 393.31,
+        "5000": 460.92
+      },
+      "sha": "f6deeb3eac28d996f7a79f4284e79ef94445797015728f6339b510a6e1ad3839"
+    },
+    {
+      "order": 20,
+      "name": "Matte Silver",
+      "material": "m19",
+      "product": "clear-waterproof-stickers",
+      "photo": "/shop/img/stickers/materials/matte-silver-thumb.webp",
+      "prices": {
+        "50": 18.44,
+        "100": 21.51,
+        "200": 27.65,
+        "500": 61.46,
+        "1000": 116.77,
+        "2000": 221.24,
+        "3000": 313.42,
+        "4000": 393.31,
+        "5000": 460.92
+      },
+      "sha": "61741f1916ec2c53a8fd48f5dd72830099e608576b21f55b1d8b60cd9c541d3f"
+    }
+  ]
+}

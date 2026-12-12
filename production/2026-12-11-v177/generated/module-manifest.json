@@ -1,0 +1,86 @@
+{
+  "bcrypt.mjs": {
+    "sha256": "90b4a8184384a3167a512466d48d6481b0294feb7e5b4b7ebaee2a61affd80e5",
+    "bytes": 41533
+  },
+  "cart-image.mjs": {
+    "sha256": "8ef4483c510f90787647868d146a77a992d94ea3ef41c1c6e3d7e9c7a5097f54",
+    "bytes": 687
+  },
+  "cotton-static.mjs": {
+    "sha256": "0e74adac27807c50af1f957638348dd0e2cf53b128fb9407c015da373c493c48",
+    "bytes": 116733
+  },
+  "customer-auth.mjs": {
+    "sha256": "7efd732155ca3caa691e45fc7d02f123f73134c730040f89383cc4ded529e323",
+    "bytes": 17154
+  },
+  "customer-cart.mjs": {
+    "sha256": "c10687c876c16cda837fa7079967b112ae774ca5bdbe0dcb315a32c0774116e2",
+    "bytes": 4044
+  },
+  "google-account.mjs": {
+    "sha256": "b15e420b2e01de45395dcca79622b0b3f135b1a9e9ec137def214aa3914db970",
+    "bytes": 2480
+  },
+  "lifecycle-mail.mjs": {
+    "sha256": "1a370a54de7b0431d2bae301168292ff856cdfc66e6ba551d3320bc630aa6561",
+    "bytes": 10997
+  },
+  "lifecycle-static.mjs": {
+    "sha256": "5280a3634964d2c176769b34b51a1422ff39244b7993a95c2ca2c624a68f60a4",
+    "bytes": 199992
+  },
+  "operations-static.mjs": {
+    "sha256": "47a2ca5f0fceb047f94deffacb49f82819980799ff59bd6fd233fb2d16942410",
+    "bytes": 199450
+  },
+  "order-email.mjs": {
+    "sha256": "2928cd359744a88fc70eb4b1838a05121ba70752ae89ca5e0f20d24e86f65109",
+    "bytes": 6361
+  },
+  "order-model.mjs": {
+    "sha256": "327c1f09fa7cbdb37bd049e28da423d2f07af19404bb197f7ea2e53310a3050d",
+    "bytes": 4168
+  },
+  "order-operations.mjs": {
+    "sha256": "41397c56fc5d1f71ae2fbafeadc2595a9abc94d4e12cc742c492c4899d40193e",
+    "bytes": 17542
+  },
+  "passwords.mjs": {
+    "sha256": "2e5a04752bd69edba767fb9f04c8a850bd628d5fc61835d76216068e9e6ac4d0",
+    "bytes": 594
+  },
+  "shop-categories.mjs": {
+    "sha256": "7045150c72dfce841dae63cb5c5d739ec8114ae40396d08598e3f47f2a247ad0",
+    "bytes": 4740
+  },
+  "sticker-catalog.mjs": {
+    "sha256": "6bfee6fe8a0b8c61820b01f41fdb2c0360db2d9915d4c1ffbd35317888c60617",
+    "bytes": 5542
+  },
+  "sticker-entry.mjs": {
+    "sha256": "ebbfe2f0b63f312a1a87ec5e0abc3aa97ea0052756d1affd1bccc16f86c17e7c",
+    "bytes": 3311
+  },
+  "sticker-routing.mjs": {
+    "sha256": "a9071ac5a28d33cb8dda2fed5955694854e8db8453b2ae2a161114b24d2e07b5",
+    "bytes": 1357
+  },
+  "sticker-storefront.mjs": {
+    "sha256": "0345c550089420298efe9be290d00ff2d21dcfe685b766d5dfe42a89ad66eb14",
+    "bytes": 13749
+  },
+  "storefront-base.mjs": {
+    "sha256": "5bcf2fb7fb5e695fa9e5182650e40c65723071038bda0937505a3c80ff9d533b",
+    "bytes": 947829
+  },
+  "welcome-promotion.mjs": {
+    "sha256": "03bbc879adf8b61fb40077bae79ee910bd91b4fcf9bc016cd0cd536eafd80c8c",
+    "bytes": 3735
+  },
+  "worker.js": {
+    "sha256": "04904c3b800a5aefc2f29d91650d4eaa784cc59600c7200e87b029ca8f945368",
+    "bytes": 693843
+  }
+}

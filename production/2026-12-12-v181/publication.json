@@ -1,0 +1,33 @@
+{
+  "version": "6d5de935-4929-46f5-809d-d241ae2f3de0",
+  "version_number": 181,
+  "deployment": "ec32949e-6561-4f6f-8c77-2fd11d022451",
+  "release_utc": "2026-12-12T09:12:19.012011Z",
+  "asset_deployment": {
+    "id": "b4b9754e-7df9-44f2-918a-077adedf7ee1",
+    "versions": [
+      {
+        "version_id": "1ed03e79-b34b-4527-a684-cf2201b80e71",
+        "percentage": 100
+      }
+    ],
+    "date": "2026-12-12T09:12:15.013498Z"
+  },
+  "previous": "aa267a59-ce1e-4522-8684-06a3df1e8996",
+  "modules": 26,
+  "preserved_modules": 23,
+  "bindings": 14,
+  "images": 26,
+  "thumbnails": 26,
+  "retained_assets": 64,
+  "published_pages_with_examples": 24,
+  "checked_live_routes": 30,
+  "ui_checks": 34,
+  "mobile_chrome_viewports": 26,
+  "desktop_chrome": 8,
+  "authenticated_tests": false,
+  "real_payment": false,
+  "real_order_modified": false,
+  "emails_sent": 0,
+  "source_recovery": "See production/2026-12-12-v180 and overlay files under source. Entry module is entry.mjs."
+}

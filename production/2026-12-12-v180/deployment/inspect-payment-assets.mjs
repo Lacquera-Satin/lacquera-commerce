@@ -1,0 +1,5 @@
+import fs from 'node:fs';import {JSDOM}from 'jsdom';
+const out=new URL('../../payment-baseline/',import.meta.url);fs.mkdirSync(out,{recursive:true});
+for(const path of ['/sitemap.xml','/business-cards/cotton-letterpress/','/finishes/letterpress/','/configure/','/catalog.js','/retail-prices.js','/pricing.js?v=38','/api/shop/payments']){
+ const r=await fetch('https://lacqueras.com'+path,{signal:AbortSignal.timeout(20000)}),text=await r.text();if(path==='/api/shop/payments'){const p=JSON.parse(text);console.log({path,status:r.status,paypal:p.paypal,stripe:p.stripe,sandbox:p.paypalSandbox});continue;}fs.writeFileSync(new URL(path.replace(/[^a-z0-9.-]/gi,'_')+'.txt',out),text);const dom=path.endsWith('/')?new JSDOM(text):null;console.log({path,status:r.status,links:dom?[...dom.window.document.querySelectorAll('a[href],iframe[src],script[src]')].map(e=>e.getAttribute('src')||e.getAttribute('href')).filter(s=>/configure|cotton|shop\.js|pricing\.js/.test(s)).slice(-20):undefined});dom?.window.close();
+}

@@ -1,0 +1,21 @@
+{
+  "id": "1ed03e79-b34b-4527-a684-cf2201b80e71",
+  "number": 4,
+  "bindings": true,
+  "runtime": {
+    "assets": {
+      "html_handling": "none",
+      "not_found_handling": "none",
+      "serve_directly": true,
+      "raw_run_worker_first": false,
+      "base_path": "/"
+    },
+    "compatibility_date": "2026-12-10",
+    "usage_model": "standard"
+  },
+  "count": 1,
+  "prev": "b72f0014-f9c0-412b-8a43-78ed63e1a745",
+  "hashes": {
+    "assets.mjs": "af799c7de450e8d0657f7bf255e22f9361bf81a57f20bdb49b7f4103b0917c54"
+  }
+}

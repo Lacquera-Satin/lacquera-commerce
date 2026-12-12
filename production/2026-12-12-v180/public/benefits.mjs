@@ -1,0 +1,5 @@
+export async function showWelcomeBenefit(root=document.querySelector('#lqx-config,.lc-products')){
+ if(!root)return;
+ try{const response=await fetch('/api/customer/benefits',{credentials:'same-origin'});if(!response.ok)return;const benefit=await response.json();if(!benefit.eligible&&!['sign_in','verify_email'].includes(benefit.reason))return;const note=document.createElement('p');note.className='lqx-note lc-welcome-offer';note.dataset.welcomeBenefit='';const link=document.createElement('a');link.textContent=benefit.eligible?'Your first-order gift: 15% off products at checkout.':benefit.reason==='verify_email'?'Confirm your email for your eligible 15% first-order gift.':'Create an account for your eligible 15% first-order gift.';link.href=benefit.reason==='sign_in'?'/account/login/?returnTo='+encodeURIComponent(location.pathname+location.search):'/account/';if(benefit.reason==='sign_in')link.onclick=()=>sessionStorage.setItem('lacquera:auth-return',location.pathname+location.search+location.hash);note.append(link,document.createTextNode(' Shipping and tax are excluded.'));root.after(note);}catch{}
+}
+showWelcomeBenefit();

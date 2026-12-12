@@ -1,0 +1,38 @@
+{
+  "site": "https://lacqueras.com",
+  "worker": "lacquera-studio",
+  "version": "a1feafe9-77cc-4817-bbb5-e7059e7b0f39",
+  "version_number": 177,
+  "deployment": "ee39ee52-e840-4ff0-9578-8a237958b64e",
+  "source_commit": "e843b06ee2efbb75ddb31f65394c68cb42e5ac4f",
+  "recorded_at": "2026-12-11T22:14:51+08:00",
+  "rollback_version": "b73d3e1d-1d36-447e-ae4e-e5cbc5b979dc",
+  "modules": 21,
+  "worker_sha256": "04904c3b800a5aefc2f29d91650d4eaa784cc59600c7200e87b029ca8f945368",
+  "local_tests_passed": 87,
+  "public_live_checks_passed": 24,
+  "runtime_hash_verify_requests_passed": 2,
+  "runtime_temporary_resources_removed": true,
+  "old_bindings_preserved": 13,
+  "new_secret_names": [
+    "CUSTOMER_LIFECYCLE_KEY"
+  ],
+  "secret_values_saved": false,
+  "google_enabled": false,
+  "real_email_delivery_verified": false,
+  "authenticated_live_visual_verified": false,
+  "real_emails_sent": 0,
+  "orders_changed": 0,
+  "payments_created": 0,
+  "published_at_utc": "2026-12-11T14:02:38.47993Z",
+  "preservation_live_checks": 73,
+  "module_hashes_matched": 21,
+  "authenticated_visual_checks": {
+    "admin_order_address_materials": true,
+    "admin_dispatch_form": true,
+    "admin_categories_and_welcome_link": true,
+    "admin_account_mail_history": true,
+    "public_registration_form": true,
+    "customer_orders_after_sign_in": false
+  }
+}

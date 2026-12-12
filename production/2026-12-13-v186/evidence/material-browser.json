@@ -1,0 +1,153 @@
+{
+  "local": false,
+  "time": "2026-12-12T18:22:12.949Z",
+  "results": [
+    {
+      "id": "m0",
+      "title": "Coated Paper 128gsm",
+      "price": "$10.24",
+      "src": "/shop/img/stickers/materials/coated-128.webp",
+      "cart": 10.24
+    },
+    {
+      "id": "m1",
+      "title": "Coated Paper 157gsm",
+      "price": "$10.24",
+      "src": "/shop/img/stickers/materials/coated-157.webp",
+      "cart": 10.24
+    },
+    {
+      "id": "m2",
+      "title": "White Label Paper",
+      "price": "$10.24",
+      "src": "/shop/img/stickers/materials/white-label.webp",
+      "cart": 10.24
+    },
+    {
+      "id": "m3",
+      "title": "Light Kraft",
+      "price": "$10.24",
+      "src": "/shop/img/stickers/materials/light-kraft.webp",
+      "cart": 10.24
+    },
+    {
+      "id": "m4",
+      "title": "Brown Kraft",
+      "price": "$10.24",
+      "src": "/shop/img/stickers/materials/brown-kraft.webp",
+      "cart": 10.24
+    },
+    {
+      "id": "m5",
+      "title": "Writable (uncoated)",
+      "price": "$10.24",
+      "src": "/shop/img/stickers/materials/writable-uncoated.webp",
+      "cart": 10.24
+    },
+    {
+      "id": "m6",
+      "title": "Off-White Grass Fiber",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/grass-off-white.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m7",
+      "title": "Off-White Cotton",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/cotton-off-white.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m8",
+      "title": "Dark Yellow Grass Fiber",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/grass-dark-yellow.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m9",
+      "title": "Woodgrain",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/woodgrain.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m10",
+      "title": "Linen, Bright White",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/linen-white.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m12",
+      "title": "Laid, Bright White",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/laid-white.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m11",
+      "title": "Pearl Shimmer, Bright White",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/pearl-white.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m13",
+      "title": "Washi",
+      "price": "$14.34",
+      "src": "/shop/img/stickers/materials/washi.webp",
+      "cart": 14.34
+    },
+    {
+      "id": "m14",
+      "title": "Red with Gold Flakes",
+      "price": "$18.44",
+      "src": "/shop/img/stickers/materials/red-gold-flakes.webp",
+      "cart": 18.44
+    },
+    {
+      "id": "m15",
+      "title": "Washi with Gold Flakes",
+      "price": "$18.44",
+      "src": "/shop/img/stickers/materials/washi-gold-flakes.webp",
+      "cart": 18.44
+    },
+    {
+      "id": "m16",
+      "title": "Gold Shimmer",
+      "price": "$18.44",
+      "src": "/shop/img/stickers/materials/gold-shimmer.webp",
+      "cart": 18.44
+    },
+    {
+      "id": "m17",
+      "title": "White Waterproof (PP)",
+      "price": "$18.44",
+      "src": "/shop/img/stickers/materials/white-pp.webp",
+      "cart": 18.44
+    },
+    {
+      "id": "m18",
+      "title": "Clear",
+      "price": "$18.44",
+      "src": "/shop/img/stickers/materials/clear-film.webp",
+      "cart": 18.44
+    },
+    {
+      "id": "m19",
+      "title": "Matte Silver",
+      "price": "$18.44",
+      "src": "/shop/img/stickers/materials/matte-silver.webp",
+      "cart": 18.44
+    }
+  ],
+  "regions": [
+    "en-us",
+    "en-gb",
+    "en-ca",
+    "en-au"
+  ],
+  "errors": []
+}

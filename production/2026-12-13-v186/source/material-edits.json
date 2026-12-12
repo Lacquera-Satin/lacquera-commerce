@@ -1,0 +1,26 @@
+[
+  [
+    "const version='20261211-stickers';",
+    "import {materialDirectory,materialCSS} from './material-index.mjs';\nconst version='20261213-materials';"
+  ],
+  [
+    "const category='<div class=\"lc-sticker-wrap\">",
+    "const index=materialDirectory({catalog,gallery,quote,publicCatalog,collections,escapeHtml});\n const category='<div class=\"lc-sticker-wrap\">"
+  ],
+  [
+    "href=\"#sticker-specialty\">Specialty materials</a></nav>",
+    "href=\"#sticker-specialty\">Specialty materials</a><a href=\"#materials\">All 20 materials</a></nav>"
+  ],
+  [
+    "details.relatedCards('Explore by material')",
+    "index+details.relatedCards('Explore by material')"
+  ],
+  [
+    "assets.set('/shop/shop.js',shop);",
+    "shop=shop.replace(\"if (!qp.has('quote-admin')) {\", \"if (!qp.has('quote-admin') && !(prod.engine==='sticker' && qp.get('from')==='materials' && qp.has('material'))) {\");\n assets.set('/shop/shop.js',shop);"
+  ],
+  [
+    "assets.set('/shop/sticker-catalog.css',base.css);",
+    "assets.set('/shop/sticker-catalog.css',base.css+'\\n'+materialCSS);"
+  ]
+]

@@ -1,0 +1,9 @@
+#cfg-live-total{display:none}
+@media(min-width:901px){
+ body.cfg-cotton #cfg-live-total{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;align-items:center;width:100%;margin:0 0 8px;border:0;padding:11px 16px;cursor:pointer;background:#152340;color:#fff;border-radius:10px;box-shadow:0 3px 8px #17243f13;text-transform:none;letter-spacing:0}
+ body.cfg-cotton #cfg-live-total strong{font:600 19px/1.35 Manrope,sans-serif;color:#fff}
+ body.cfg-cotton #cfg-live-total span{font:500 12px/1.4 Manrope,sans-serif;color:#fff}
+ body.cfg-cotton #cfg-live-total:hover span{text-decoration:underline}
+ body.cfg-cotton .config-preview{scroll-padding-top:75px!important}
+}
+@media(max-width:1100px){body.cfg-cotton .sc-header[data-home-navigation] .desktop-nav{display:none!important}}

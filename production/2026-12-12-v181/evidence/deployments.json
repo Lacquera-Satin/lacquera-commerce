@@ -1,0 +1,22 @@
+{
+  "lacquera-studio": {
+    "id": "ec32949e-6561-4f6f-8c77-2fd11d022451",
+    "versions": [
+      {
+        "version_id": "6d5de935-4929-46f5-809d-d241ae2f3de0",
+        "percentage": 100
+      }
+    ],
+    "date": "2026-12-12T09:12:19.012011Z"
+  },
+  "lacquera-sticker-assets": {
+    "id": "b4b9754e-7df9-44f2-918a-077adedf7ee1",
+    "versions": [
+      {
+        "version_id": "1ed03e79-b34b-4527-a684-cf2201b80e71",
+        "percentage": 100
+      }
+    ],
+    "date": "2026-12-12T09:12:15.013498Z"
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "checkedAt": "2026-12-12T01:33:37.314Z",
+  "checks": [
+    {
+      "label": "Cotton entry route /configure/",
+      "passed": true,
+      "path": "/configure/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/configure/?material=cotton",
+        "/cotton-pricing.js?v=1",
+        "/pricing.js?v=38",
+        "/configure.js?v=43",
+        "/configure-simplify.js?v=20261211-cotton",
+        "/configure-pay.js?v=48",
+        "/configure-fr.js?v=6"
+      ]
+    },
+    {
+      "label": "Cotton entry route /business-cards/cotton-letterpress/",
+      "passed": true,
+      "path": "/business-cards/cotton-letterpress/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/en-gb/business-cards/cotton-letterpress/",
+        "/en-au/business-cards/cotton-letterpress/",
+        "/en-ca/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /finishes/letterpress/",
+      "passed": true,
+      "path": "/finishes/letterpress/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/configure/?material=cotton&finish=letterpress",
+        "/materials/cotton/",
+        "/configure/?material=cotton",
+        "/materials/cotton/",
+        "/configure/?material=cotton"
+      ]
+    },
+    {
+      "label": "Cotton entry route /business-cards/letterpress/",
+      "passed": true,
+      "path": "/business-cards/letterpress/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/configure/?material=cotton&finish=letterpress",
+        "/materials/cotton/",
+        "/configure/?material=cotton",
+        "/configure/?material=cotton",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/configure/?material=cotton"
+      ]
+    },
+    {
+      "label": "Cotton entry route /guides/letterpress-business-cards/",
+      "passed": true,
+      "path": "/guides/letterpress-business-cards/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /materials/cotton/",
+      "passed": true,
+      "path": "/materials/cotton/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/en-gb/materials/cotton/",
+        "/en-au/materials/cotton/",
+        "/en-ca/materials/cotton/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/configure/?material=cotton",
+        "/configure/?material=cotton&paper=m530",
+        "/configure/?material=cotton&paper=w300",
+        "/configure/?material=cotton&paper=m360",
+        "/configure/?material=cotton&paper=w450",
+        "/configure/?material=cotton&paper=s700",
+        "/materials/cotton/",
+        "/blog/cotton-business-cards/",
+        "/materials/cotton/",
+        "/configure/?material=cotton"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/letterpress-printing-explained/",
+      "passed": true,
+      "path": "/blog/letterpress-printing-explained/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "https://lacqueras.com/configure/?material=cotton&finish=letterpress",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/cotton-business-cards/",
+      "passed": true,
+      "path": "/blog/cotton-business-cards/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "https://lacqueras.com/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/letterpress-vs-foil-vs-blind-deboss/",
+      "passed": true,
+      "path": "/blog/letterpress-vs-foil-vs-blind-deboss/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "https://lacqueras.com/configure/?material=cotton",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/letterpress-artwork-preparation/",
+      "passed": true,
+      "path": "/blog/letterpress-artwork-preparation/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/letterpress-business-card-cost-factors/",
+      "passed": true,
+      "path": "/blog/letterpress-business-card-cost-factors/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "https://lacqueras.com/configure/?material=cotton",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/buying-letterpress-business-cards-online/",
+      "passed": true,
+      "path": "/blog/buying-letterpress-business-cards-online/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/wedding-invitations-cotton-letterpress-foil/",
+      "passed": true,
+      "path": "/blog/wedding-invitations-cotton-letterpress-foil/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Cotton entry route /blog/template-vs-custom-letterpress/",
+      "passed": true,
+      "path": "/blog/template-vs-custom-letterpress/",
+      "configurationLinks": [
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "/materials/cotton/",
+        "/business-cards/cotton-letterpress/",
+        "https://lacqueras.com/configure/?material=cotton",
+        "/business-cards/cotton-letterpress/",
+        "/shop/shop.js?v=60"
+      ]
+    },
+    {
+      "label": "Live payment configuration exposes PayPal capability, without exporting credentials",
+      "passed": true,
+      "paypalEnabled": true,
+      "stripeEnabled": false,
+      "sandboxOnly": false
+    },
+    {
+      "label": "Both public cotton price engines w300 front 0 back 0",
+      "passed": true,
+      "total": 39.2
+    },
+    {
+      "label": "Both public cotton price engines w300 front 1 back 0",
+      "passed": true,
+      "total": 61.6
+    },
+    {
+      "label": "Both public cotton price engines w300 front 1 back 1",
+      "passed": true,
+      "total": 84
+    },
+    {
+      "label": "Both public cotton price engines w300 front 3 back 3",
+      "passed": true,
+      "total": 173.6
+    },
+    {
+      "label": "Both public cotton price engines m360 front 0 back 0",
+      "passed": true,
+      "total": 39.2
+    },
+    {
+      "label": "Both public cotton price engines m360 front 1 back 0",
+      "passed": true,
+      "total": 61.6
+    },
+    {
+      "label": "Both public cotton price engines m360 front 1 back 1",
+      "passed": true,
+      "total": 84
+    },
+    {
+      "label": "Both public cotton price engines m360 front 3 back 3",
+      "passed": true,
+      "total": 173.6
+    },
+    {
+      "label": "Both public cotton price engines w450 front 0 back 0",
+      "passed": true,
+      "total": 39.2
+    },
+    {
+      "label": "Both public cotton price engines w450 front 1 back 0",
+      "passed": true,
+      "total": 61.6
+    },
+    {
+      "label": "Both public cotton price engines w450 front 1 back 1",
+      "passed": true,
+      "total": 84
+    },
+    {
+      "label": "Both public cotton price engines w450 front 3 back 3",
+      "passed": true,
+      "total": 173.6
+    },
+    {
+      "label": "Both public cotton price engines m530 front 0 back 0",
+      "passed": true,
+      "total": 44.8
+    },
+    {
+      "label": "Both public cotton price engines m530 front 1 back 0",
+      "passed": true,
+      "total": 67.2
+    },
+    {
+      "label": "Both public cotton price engines m530 front 1 back 1",
+      "passed": true,
+      "total": 89.6
+    },
+    {
+      "label": "Both public cotton price engines m530 front 3 back 3",
+      "passed": true,
+      "total": 179.2
+    },
+    {
+      "label": "Both public cotton price engines s700 front 0 back 0",
+      "passed": true,
+      "total": 44.8
+    },
+    {
+      "label": "Both public cotton price engines s700 front 1 back 0",
+      "passed": true,
+      "total": 67.2
+    },
+    {
+      "label": "Both public cotton price engines s700 front 1 back 1",
+      "passed": true,
+      "total": 89.6
+    },
+    {
+      "label": "Both public cotton price engines s700 front 3 back 3",
+      "passed": true,
+      "total": 179.2
+    },
+    {
+      "label": "Cotton freight and checkout preview legacy US",
+      "passed": true,
+      "shipping": 28.87,
+      "productTotal": 89.6
+    },
+    {
+      "label": "Cotton freight and checkout preview legacy GB",
+      "passed": true,
+      "shipping": 30.32,
+      "productTotal": 89.6
+    },
+    {
+      "label": "Cotton freight and checkout preview modern US",
+      "passed": true,
+      "shipping": 28.87,
+      "productTotal": 89.6
+    },
+    {
+      "label": "Cotton freight and checkout preview modern GB",
+      "passed": true,
+      "shipping": 30.32,
+      "productTotal": 89.6
+    },
+    {
+      "label": "Actual payment client includes funding restart and secure hosted fallback",
+      "passed": true
+    },
+    {
+      "label": "Capture rejects cross-site requests and unknown orders without changing customer orders",
+      "passed": true
+    }
+  ],
+  "realEmailsSent": 0,
+  "ordersChanged": 0,
+  "paymentsCreated": 0
+}

@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-11T14:06:06.099Z",
+  "checks": [
+    {
+      "label": "Exact published asset /account/login/",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /account/",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /customer-account.js",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /admin/panel.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /customer-orders.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /admin/order-enhancements.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /server/order-model.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /account/cart-sync.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /account/checkout-promotion.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /account/benefits.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /admin/category-settings.mjs",
+      "passed": true
+    },
+    {
+      "label": "Exact published asset /account/lifecycle.css",
+      "passed": true
+    },
+    {
+      "label": "Both actual account HTML/script pairs parse in the declared mode",
+      "passed": true
+    },
+    {
+      "label": "All Products has five working category cards and a benefit module",
+      "passed": true
+    },
+    {
+      "label": "Google remains accurately disabled without owner credentials",
+      "passed": true
+    },
+    {
+      "label": "Anonymous session and benefits remain private and do not expose accounts",
+      "passed": true
+    },
+    {
+      "label": "Anonymous authorization boundary /api/customer/orders",
+      "passed": true
+    },
+    {
+      "label": "Anonymous authorization boundary /api/customer/cart",
+      "passed": true
+    },
+    {
+      "label": "Anonymous authorization boundary /api/studio/admin/categories",
+      "passed": true
+    },
+    {
+      "label": "Anonymous authorization boundary /api/studio/admin/account-mail",
+      "passed": true
+    },
+    {
+      "label": "Auth and cart reject cross-site posts before account changes",
+      "passed": true
+    },
+    {
+      "label": "Real anonymous first-order preview preserves v175 sticker price and has no discount",
+      "passed": true
+    },
+    {
+      "label": "Actual global shop script still contains category and checkout enhancements",
+      "passed": true
+    },
+    {
+      "label": "Current admin panel retains dispatch enhancement and adds category settings",
+      "passed": true
+    }
+  ],
+  "realEmailsSent": 0,
+  "ordersChanged": 0,
+  "paymentsCreated": 0
+}

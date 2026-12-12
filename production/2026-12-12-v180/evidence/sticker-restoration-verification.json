@@ -1,0 +1,469 @@
+{
+  "checkedAt": "2026-12-11T17:04:03.960Z",
+  "version": "d8f19db9-f532-45f3-8ecd-66097f2f3e42",
+  "checks": [
+    {
+      "label": "Exact restored page content /stickers-and-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/fine-paper/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/paper/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/clear-waterproof/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/candle-wine-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/square-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/circle-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/rectangle-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/logo-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/custom-shape-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/packaging-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/product-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/candle-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/thank-you-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/coffee-bag-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/bottle-jar-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/linen-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/kraft-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/cotton-paper-stickers/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/wine-labels/",
+      "passed": true
+    },
+    {
+      "label": "Exact restored page content /stickers-and-labels/clear-waterproof-labels/",
+      "passed": true
+    },
+    {
+      "label": "Sixteen distinct live category covers, complete comparison and FAQ",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote fine-paper-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote clear-waterproof-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote return-address-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote paper-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote clear-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote circle-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote logo-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote thank-you-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote waterproof-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote envelope-seals",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote square-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote candle-wine-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote custom-shape-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote product-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote rectangle-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote packaging-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote coffee-bag-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote candle-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote bottle-jar-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote wine-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote kraft-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote cotton-paper-stickers",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote clear-waterproof-labels",
+      "passed": true
+    },
+    {
+      "label": "Whole-order starting price matches public quote linen-labels",
+      "passed": true
+    },
+    {
+      "label": "Published gallery script and product profile start with the correct square cover",
+      "passed": true
+    },
+    {
+      "label": "Actual navigation retains the original Honey image and regional product links",
+      "passed": true
+    },
+    {
+      "label": "Original product information stylesheet /product-scroll.css?v=2",
+      "passed": true
+    },
+    {
+      "label": "Original product information stylesheet /product-details.css?v=2",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/fine-paper-stickers.jpg",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/candle-wine-labels.jpg",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/clear-waterproof-stickers.jpg",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/paper-stickers.jpg",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/brown-kraft-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/clear-film-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/clear-film.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/brown-kraft.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/coated-128-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/coated-157-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/coated-128.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/coated-157.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/cotton-off-white-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/cotton-off-white.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/gold-shimmer-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/gold-shimmer.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/grass-dark-yellow-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/grass-off-white-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/grass-dark-yellow.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/grass-off-white.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/laid-white-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/light-kraft-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/light-kraft.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/laid-white.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/matte-silver-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/linen-white-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/matte-silver.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/linen-white.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/pearl-white-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/red-gold-flakes-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/pearl-white.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/red-gold-flakes.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/washi-gold-flakes-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/washi-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/washi-gold-flakes.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/washi.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/white-pp-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/white-label-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/white-label.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/white-pp.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/writable-uncoated-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/woodgrain-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/woodgrain.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/materials/writable-uncoated.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/candle-jar-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/chocolate-gift-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/chocolate-gift.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/candle-jar.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/coffee-packaging-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/skincare-bottle-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/skincare-bottle.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/coffee-packaging.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/tea-product-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/thank-you-parcel.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/thank-you-parcel-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/tea-product.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/wine-bottle-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/wedding-favour-thumb.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/wine-bottle.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/scenes/wedding-favour.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/sticker-experience.js",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/sticker-experience.json",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/products/custom-shape-stickers.webp",
+      "passed": true
+    },
+    {
+      "label": "Exact retained or new image /shop/img/stickers/products/square-stickers.webp",
+      "passed": true
+    },
+    {
+      "label": "Privacy retains the existing policy and adds factual account / Google use",
+      "passed": true
+    }
+  ],
+  "realEmailsSent": 0,
+  "ordersChanged": 0,
+  "paymentsCreated": 0
+}
